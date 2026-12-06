@@ -93,8 +93,18 @@ const usFactors: ThreatFactor[] = [
     score: 85,
     weight: 25,
     evidence:
-      "The Five Eyes partnership remains the deepest and most institutionalised part of the relationship, and continued to operate jointly through 2026: the partners issued a joint bulletin on Chinese intelligence recruitment in June 2026. Nothing in the public record suggests the political friction below has reached it.",
+      "The Five Eyes partnership remains the deepest and most institutionalised part of the relationship, and continued to operate jointly through 2026: the partners issued a joint bulletin on Chinese intelligence recruitment in June, and their interior and security ministers agreed in August to act “swiftly and collectively” against state threats. Reporting in the spring suggested the UK may have adjusted some sharing over the legality of US strikes on suspected drug boats in the Caribbean; neither government confirmed a change.",
     sources: [
+      {
+        label: "GOV.UK, Five Country Ministerial communiqué 2026",
+        url: "https://www.gov.uk/government/publications/five-country-ministerial-communique-2026/five-country-ministerial-communique-2026",
+        date: "2026-08-28",
+      },
+      {
+        label: "Atlantic Council, By alienating its intelligence partners, the US risks losing more than trust",
+        url: "https://www.atlanticcouncil.org/dispatches/by-alienating-its-intelligence-partners-the-us-risks-losing-more-than-trust/",
+        date: "2026-03-31",
+      },
       {
         label: "House of Commons Library, Chinese state threat activities in the UK",
         url: "https://commonslibrary.parliament.uk/research-briefings/cbp-10417/",
@@ -121,8 +131,18 @@ const usFactors: ThreatFactor[] = [
     score: 45,
     weight: 20,
     evidence:
-      "The Economic Prosperity Deal agreed in May 2025 capped most additional US tariffs on UK goods at 10% and gave relief on steel and cars. In 2026 the President warned that the deal could be torn up. A deal that exists but is publicly conditional is worth less than one that is settled.",
+      "The Economic Prosperity Deal agreed in May 2025 capped most additional US tariffs on UK goods at 10% and gave relief on steel and cars. In June 2026 the President threatened a 100% tariff on countries with digital services taxes, which the UK has, saying it would “supersede Trade Deals”. In November the UK was left out of a new round of proposed US tariffs on 14 trading partners. A deal that exists but is publicly conditional is worth less than one that is settled.",
     sources: [
+      {
+        label: "LBC, Trump threatens 100% tariff on countries taxing US tech firms",
+        url: "https://www.lbc.co.uk/article/trump-uk-tariff-tax-tech-firms-5HjdcCf_2/",
+        date: "2026-06-26",
+      },
+      {
+        label: "Wiley, USTR proposes new tariffs on 14 trading partners",
+        url: "https://www.wiley.law/alert-USTR-Announces-Affirmative-Section-301-Determinations-and-Proposes-New-Tariffs-on-14-Trading-Partners-to-Address-Structural-Excess-Capacity",
+        date: "2026-11-25",
+      },
       {
         label: "Congressional Research Service, US-UK trade relations",
         url: "https://www.congress.gov/crs-product/R49037",
@@ -140,8 +160,23 @@ const usFactors: ThreatFactor[] = [
     score: 30,
     weight: 20,
     evidence:
-      "The President has criticised NATO allies over Iran and singled out the UK, denigrating its military and its domestic and foreign policies and questioning its loyalty. Rhetoric is not policy, but sustained public criticism from the head of the allied government is a real cost to the relationship and is scored as one.",
+      "The President has criticised NATO allies over Iran and singled out the UK, denigrating its military and its policies and questioning its loyalty. The tone between leaders warmed after the change of Prime Minister: at their first meeting, in September 2026, the President called Burnham a “great prime minister”. In the same month he said he would “review” the US position on the Falklands and called the Chagos deal “terrible”, and the Defence Secretary said the deal would not go ahead without US support. Rhetoric is not policy, but sustained public criticism from the head of the allied government is a real cost to the relationship and is scored as one.",
     sources: [
+      {
+        label: "Euronews, Burnham touts 'good connection' with Trump as pair meet for first time in New York",
+        url: "https://euronews.com/2026/09/22/burnham-touts-good-connection-with-trump-as-pair-meet-for-first-time-in-new-york",
+        date: "2026-09-22",
+      },
+      {
+        label: "AJ Bell (PA), UK support for Falklands 'unwavering' as Trump reviews US position",
+        url: "https://www.ajbell.co.uk/news/articles/uk-support-falklands-unwavering-trump-reviews-us-position",
+        date: "2026-09-01",
+      },
+      {
+        label: "LBC, Chagos deal on hold as Defence Secretary says it can't proceed without US support",
+        url: "https://www.lbc.co.uk/news/exclusive/chagos-deal-on-hold-as-defence-secretary-cant-proceed-us-support/",
+        date: "2026-09-23",
+      },
       {
         label: "CNBC, The US-UK special relationship sours ahead of royal visit to Washington",
         url: "https://www.cnbc.com/2026/04/18/us-uk-special-relationship-trump-starmer-king-charles.html",
@@ -154,8 +189,13 @@ const usFactors: ThreatFactor[] = [
     score: 45,
     weight: 15,
     evidence:
-      "The UK declined to join offensive US and Israeli action against Iran in late February 2026, then provided defensive support for UK bases and allies in the region from early March. Divergence on the offensive question, convergence on defence of shared assets.",
+      "The UK declined to join offensive US and Israeli action against Iran in late February 2026, then provided defensive support for UK bases and allies in the region from early March. The Burnham government has kept the policy of allowing the US to use UK bases for defensive operations. Divergence on the offensive question, convergence on defence of shared assets.",
     sources: [
+      {
+        label: "Congressional Research Service, The United Kingdom: background and relations with the United States",
+        url: "https://www.everycrsreport.com/files/2026-12-02_R49527_8cf2c707828896dc5c3d7494f18bb20aed6fea4a.pdf",
+        date: "2026-12-02",
+      },
       {
         label: "CNBC, The US-UK special relationship sours ahead of royal visit to Washington",
         url: "https://www.cnbc.com/2026/04/18/us-uk-special-relationship-trump-starmer-king-charles.html",
@@ -168,20 +208,30 @@ const usFactors: ThreatFactor[] = [
 const natoFactors: ThreatFactor[] = [
   {
     name: "Spending against the agreed target",
-    score: 60,
+    score: 65,
     weight: 25,
     evidence:
-      "NATO members agreed in July 2025 to reach 5% of GDP by 2035: 3.5% on core defence and 1.5% on related security. The UK spent 2.3% in 2024 and has committed to 2.5% by 2027, 3% in the next Parliament and 3.5% by 2035. On the core measure the UK is on a stated path to the target; it is not there yet, and the later commitments fall beyond this Parliament.",
+      "NATO members agreed in July 2025 to reach 5% of GDP by 2035: 3.5% on core defence and 1.5% on related security. NATO estimates UK core defence spending at 2.32% of GDP in 2025 and 2.56% in 2026, by calendar year. On the government's own financial-year plan, now fully funded, spending reaches 2.7% from 2027-28. The October 2026 Budget set 2030 as the target date for 3%, which is not yet funded (the OBR puts the extra cost at £17.3bn in 2029-30), and restated 3.5% by 2035, with the path to be set out at the 2027 Spending Review. On a stated and partly funded path to the target; not there yet.",
     sources: [
       {
-        label: "Institute for Government, UK defence spending",
-        url: "https://www.instituteforgovernment.org.uk/explainer/uk-defence-spending",
-        date: "2026-01-01",
+        label: "NATO, Defence investment of NATO countries (2014-2026)",
+        url: "https://www.nato.int/content/dam/nato/webready/documents/finance/def-exp-2026-en.pdf",
+        date: "2026-07-03",
       },
       {
-        label: "House of Commons Library, UK defence spending",
-        url: "https://commonslibrary.parliament.uk/research-briefings/cbp-8175/",
-        date: "2026-01-01",
+        label: "MOD and HM Treasury, The Defence Investment Plan: funding explainer",
+        url: "https://www.gov.uk/government/publications/the-defence-investment-plan/the-defence-investment-plan-funding-explainer",
+        date: "2026-06-30",
+      },
+      {
+        label: "HM Treasury, Budget 2026",
+        url: "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html",
+        date: "2026-10-28",
+      },
+      {
+        label: "Forces News, Govt aims to spend 3% of GDP on defence by 2030",
+        url: "https://www.forcesnews.com/politics/govt-aims-spend-3-gdp-defence-2030-chancellor-says-not-everyones-convinced",
+        date: "2026-10-28",
       },
     ],
   },
@@ -190,8 +240,18 @@ const natoFactors: ThreatFactor[] = [
     score: 75,
     weight: 25,
     evidence:
-      "The UK remains one of the alliance's principal contributors of deployable capability, and its own naval activity around UK waters (116 Royal Navy activations in 2025–26) is conducted as part of that posture.",
+      "The UK remains one of the alliance's principal contributors of deployable capability, and its own naval activity around UK waters (116 Royal Navy activations in 2025–26) is conducted as part of that posture. In autumn 2026 HMS Prince of Wales led Operation Firecrest in the Arctic and North Atlantic under NATO command, and NATO's Secretary General named the UK among allies acting against Russia's shadow fleet.",
     sources: [
+      {
+        label: "Forces News, Firecrest 2.0: HMS Prince of Wales sails for High North",
+        url: "https://www.forcesnews.com/services/navy/firecrest-20-hms-prince-wales-sails-high-north-f-35s-and-submarine-hunters",
+        date: "2026-10-19",
+      },
+      {
+        label: "NATO, Secretary General's press conference after the meeting of foreign ministers",
+        url: "https://nato.int/en/news-and-events/events/transcripts/2026/12/02/press-conference-by-nato-secretary-general-following-the-meeting-of-nato-ministers-of-foreign-affairs",
+        date: "2026-12-02",
+      },
       {
         label: "UK Defence Journal, Royal Navy shadowed 61 Russian warships around UK waters",
         url: "https://ukdefencejournal.org.uk/royal-navy-shadowed-61-russian-warships-around-uk-waters/",
@@ -204,8 +264,18 @@ const natoFactors: ThreatFactor[] = [
     score: 50,
     weight: 20,
     evidence:
-      "Public criticism of allies by the US administration over the Iran conflict, and questions raised about the UK specifically, are a strain on cohesion at the political level even where military integration is unaffected.",
+      "Public criticism of allies by the US administration over the Iran conflict, and questions raised about the UK specifically, are a strain on cohesion at the political level even where military integration is unaffected. In November 2026, when Russian missiles and a drone came down in Poland, NATO's Secretary General called it a “grave violation” while the President said they had landed “by mistake”; in December the Secretary General said there was “no consensus” on intercepting Russian missiles before they reach allied airspace. A US review of its forces in Europe is pending.",
     sources: [
+      {
+        label: "Al Jazeera, Russian missiles hit Poland: what happened, and could NATO respond?",
+        url: "https://www.aljazeera.com/news/2026/11/21/russian-missiles-hit-poland-what-happened-and-could-nato-respond",
+        date: "2026-11-21",
+      },
+      {
+        label: "NATO, Secretary General's press conference after the meeting of foreign ministers",
+        url: "https://nato.int/en/news-and-events/events/transcripts/2026/12/02/press-conference-by-nato-secretary-general-following-the-meeting-of-nato-ministers-of-foreign-affairs",
+        date: "2026-12-02",
+      },
       {
         label: "CNBC, The US-UK special relationship sours ahead of royal visit to Washington",
         url: "https://www.cnbc.com/2026/04/18/us-uk-special-relationship-trump-starmer-king-charles.html",
@@ -232,8 +302,18 @@ const natoFactors: ThreatFactor[] = [
     score: 55,
     weight: 15,
     evidence:
-      "The Strategic Defence Review set out capability ambitions on the argument that they can be delivered within the planned spending increase. Independent analysis has questioned whether the money covers the commitments. Stated intent is clear; delivery is not yet demonstrated.",
+      "The Defence Investment Plan of June 2026 set out £298bn to deliver the Strategic Defence Review, and the October 2026 Budget fully funded it. In November the National Audit Office found the Ministry of Defence had only limited assurance it could deliver all of it: mature plans existed for £2.4bn of £10.7bn in planned efficiency savings, and much of the cost falls after 2030. The money is now committed; delivery is not yet demonstrated.",
     sources: [
+      {
+        label: "National Audit Office, £298bn defence plan lays foundations for SDR delivery but cost pressures remain",
+        url: "https://www.nao.org.uk/press-releases/298bn-defence-plan-lays-foundations-for-sdr-delivery-but-cost-pressures-remain/",
+        date: "2026-11-25",
+      },
+      {
+        label: "HM Treasury, Budget 2026",
+        url: "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html",
+        date: "2026-10-28",
+      },
       {
         label: "IFS, UK defence spending: composition, commitments and challenges",
         url: "https://ifs.org.uk/publications/uk-defence-spending-composition-commitments-and-challenges",
@@ -254,8 +334,13 @@ const europeFactors: ThreatFactor[] = [
     score: 75,
     weight: 25,
     evidence:
-      "Defence cooperation with France runs on the 2010 Lancaster House treaties, the most structural part of the bilateral relationship, since modernised in a follow-on agreement. Treaty-based and durable across changes of government on both sides.",
+      "Defence cooperation with France runs on the 2010 Lancaster House treaties, the most structural part of the bilateral relationship, since modernised in a follow-on agreement. Treaty-based and durable across changes of government on both sides: in October 2026 the two countries held their first joint nuclear defence exercise, under the 2025 Northwood Declaration.",
     sources: [
+      {
+        label: "GOV.UK, UK and France deepen nuclear defence ties in first joint exercise",
+        url: "https://www.gov.uk/government/news/uk-france-deepen-nuclear-defence-ties-in-first-joint-exercise",
+        date: "2026-10-23",
+      },
       {
         label: "House of Commons Library, UK-French defence cooperation: a decade on from Lancaster House",
         url: "https://commonslibrary.parliament.uk/research-briefings/cbp-9743/",
@@ -270,11 +355,16 @@ const europeFactors: ThreatFactor[] = [
   },
   {
     name: "The EU Security and Defence Partnership",
-    score: 60,
+    score: 65,
     weight: 25,
     evidence:
-      "The UK and EU signed a Security and Defence Partnership at the first EU-UK summit on 19 May 2025, providing for regular cooperation on maritime, space and cyber security among other areas. A framework for talking, newly established and not yet long-tested.",
+      "The UK and EU signed a Security and Defence Partnership at the first EU-UK summit on 19 May 2025, providing for regular cooperation on maritime, space and cyber security among other areas. At the second summit, on 20 November 2026, they concluded negotiations on UK participation in EU civilian crisis-management missions and welcomed progress towards UK participation in two EU defence projects, on military mobility and logistics hubs. Moving from a framework for talking to signed instruments; most of the rest is still intent.",
     sources: [
+      {
+        label: "GOV.UK, UK-EU Summit 2026: joint statement",
+        url: "https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-joint-statement-html",
+        date: "2026-11-20",
+      },
       {
         label: "ECFR, Channelling security: a new era for EU-UK defence cooperation",
         url: "https://ecfr.eu/article/channelling-security-a-new-era-for-eu-uk-defence-cooperation/",
@@ -284,11 +374,21 @@ const europeFactors: ThreatFactor[] = [
   },
   {
     name: "Defence-industrial integration",
-    score: 35,
+    score: 40,
     weight: 20,
     evidence:
-      "Talks on UK participation in the EU's €150bn SAFE defence-procurement instrument collapsed in November 2025, with the UK citing value for money, and the UK is not joining the EU's new defence fund. This is where the reset has most clearly not delivered, and it is the weakest part of the picture.",
+      "Talks on UK participation in the EU's €150bn SAFE defence-procurement instrument collapsed in November 2025, with the UK citing value for money, and the UK is not joining the EU's new defence fund. In July 2026 the UK signed up to the EU's €90bn Ukraine Support Loan, which opens EU-financed defence purchases for Ukraine to UK companies; the November summit welcomed it as “a major step forward”. SAFE remains closed, and this is still the weakest part of the picture.",
     sources: [
+      {
+        label: "GOV.UK, Joint statement on UK participation under the Ukraine Support Loan",
+        url: "https://gov.uk/government/news/joint-statement-of-the-united-kingdom-and-the-european-union-on-united-kingdom-participation-under-the-ukraine-support-loan-13-july-2026",
+        date: "2026-07-13",
+      },
+      {
+        label: "GOV.UK, UK-EU Summit 2026: joint statement",
+        url: "https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-joint-statement-html",
+        date: "2026-11-20",
+      },
       {
         label: "Chatham House, The UK will not join the EU's new defence fund",
         url: "https://www.chathamhouse.org/2025/12/uk-will-not-join-eus-new-defence-fund-can-uk-eu-security-reset-still-succeed",
@@ -312,15 +412,15 @@ const europeFactors: ThreatFactor[] = [
   },
   {
     name: "Trajectory",
-    score: 55,
+    score: 60,
     weight: 15,
     evidence:
-      "A further EU-UK summit was scheduled for spring 2026 to take stock of the reset, including the areas where progress had not been made. Direction of travel is toward closer cooperation; the pace is disputed.",
+      "The second EU-UK summit, delayed from the spring, was held on 20 November 2026 and produced concrete agreements, including a common food and plant-health area from March 2028 and linked emissions trading from January 2028. The direction of travel is toward closer cooperation; the pace is slow.",
     sources: [
       {
-        label: "ECFR, Channelling security: a new era for EU-UK defence cooperation",
-        url: "https://ecfr.eu/article/channelling-security-a-new-era-for-eu-uk-defence-cooperation/",
-        date: "2025-05-19",
+        label: "GOV.UK, UK-EU Summit 2026: explainer",
+        url: "https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-explainer-html",
+        date: "2026-11-20",
       },
     ],
   },
@@ -328,7 +428,7 @@ const europeFactors: ThreatFactor[] = [
 
 /* ── The assessments ──────────────────────────────────────────────────── */
 
-const ASSESSED_ON = "2026-08-16";
+const ASSESSED_ON = "2026-12-06";
 
 export const assessments: Assessment[] = [
   {
@@ -369,17 +469,25 @@ export const assessments: Assessment[] = [
     kind: "threat",
     summary: "The most direct pressure of the three: plots against people living here.",
     standfirst:
-      "More than twenty Iran-backed plots presenting potentially lethal threats to British citizens and residents since 2022, run substantially through criminal proxies. Iran sits alongside Russia on the enhanced tier of the Foreign Influence Registration Scheme. The score is held down by the disruption record: these plots are known because they were stopped.",
+      "The Prime Minister has attributed a plot against RAF Fairford to Iran's Revolutionary Guard, and MI5 reports more than fifty Iran-linked arrests in the UK in a year, the work run substantially through criminal proxies. Iran sits alongside Russia on the enhanced tier of the Foreign Influence Registration Scheme, and the Revolutionary Guard was designated under new state-threats law in July 2026. The score is held down by the disruption record: these plots are known because they were stopped.",
     factors: factorsFrom(READINGS_BY_SLUG.iran),
     assessedOn: ASSESSED_ON,
     official: {
       label: "Enhanced tier, Foreign Influence Registration Scheme",
       detail:
-        "Specified from 1 July 2025, alongside Russia. The Islamic Revolutionary Guard Corps is not proscribed as a terrorist organisation, which remains a live argument in Parliament.",
+        "Specified from 1 July 2025, alongside Russia. In July 2026 the Islamic Revolutionary Guard Corps was also designated under the new National Security (State Threats) Act.",
       source: {
         label: "Sullivan & Cromwell, UK Foreign Influence Registration Scheme goes live",
         url: "https://www.sullcrom.com/insights/memo/2025/July/UK-Foreign-Influence-Registration-Scheme-Goes-Live",
         date: "2025-07-01",
+      },
+    },
+    dispute: {
+      text: "Iran's ambassador in London has denied any Iranian involvement in the plot against RAF Fairford.",
+      source: {
+        label: "The National, Burnham challenged over IRGC after airbase plot",
+        url: "https://www.thenationalnews.com/news/uk/2026/10/12/iran-smells-weakness-burnham-challenged-over-irgc-after-airbase-plot/",
+        date: "2026-10-12",
       },
     },
   },
@@ -391,7 +499,7 @@ export const assessments: Assessment[] = [
     kind: "threat",
     summary: "Broad espionage and cyber activity, but no top-tier UK designation.",
     standfirst:
-      "Espionage alerts to parliamentarians, a Five Eyes bulletin on intelligence officers posing as recruiters, prosecutions for foreign interference, and continual cyber activity. What holds the score below Russia and Iran is that the UK has not placed China on the enhanced tier of the Foreign Influence Registration Scheme, having considered specifying selected state-linked bodies instead.",
+      "Espionage alerts to parliamentarians and universities, a Five Eyes bulletin on intelligence officers posing as recruiters, the first convictions for China-connected national security offences, and continual cyber activity. What holds the score below Russia and Iran is that the UK has not placed China on the enhanced tier of the Foreign Influence Registration Scheme, having considered specifying selected state-linked bodies instead.",
     factors: factorsFrom(READINGS_BY_SLUG.china),
     assessedOn: ASSESSED_ON,
     dispute: {
@@ -423,7 +531,7 @@ export const assessments: Assessment[] = [
     kind: "partnership",
     summary: "A leading contributor on a stated path to the new spending target.",
     standfirst:
-      "The UK is one of three nuclear powers in the alliance and a principal contributor of deployable capability. It spent 2.3% of GDP on defence in 2024 against a target of 3.5% on core defence by 2035, with staged commitments in between: a credible path on paper, most of it falling beyond this Parliament, and questioned by independent analysts on affordability.",
+      "The UK is one of three nuclear powers in the alliance and a principal contributor of deployable capability. NATO estimates it will spend 2.56% of GDP on core defence in 2026, against a target of 3.5% by 2035. The government's funded plan reaches 2.7% from 2027-28, with 3% targeted for 2030 but not yet funded: a credible path on paper, most of it falling beyond this Parliament, and the National Audit Office has only limited assurance the plan behind it can be delivered in full.",
     factors: natoFactors,
     assessedOn: ASSESSED_ON,
   },
@@ -433,9 +541,9 @@ export const assessments: Assessment[] = [
     photo: "europe-eu",
     photoAlt: "The Berlaymont building, seat of the European Commission",
     kind: "partnership",
-    summary: "Treaty ties with France hold; the EU reset has stalled on procurement.",
+    summary: "Treaty ties with France hold; the EU reset is moving, except on procurement.",
     standfirst:
-      "Defence cooperation with France rests on the Lancaster House treaties and is the most durable part of the picture. The EU Security and Defence Partnership signed in May 2025 gave the relationship a framework, but talks on joining the EU's €150bn defence-procurement instrument collapsed in November 2025 over value for money, which is where the reset has most clearly not delivered.",
+      "Defence cooperation with France rests on the Lancaster House treaties and is the most durable part of the picture. The EU Security and Defence Partnership signed in May 2025 gave the relationship a framework, and the November 2026 summit added a concluded agreement on civilian missions. Talks on joining the EU's €150bn defence-procurement instrument collapsed in November 2025 over value for money; UK firms' route into EU-funded defence buying now runs through the Ukraine Support Loan instead.",
     factors: europeFactors,
     assessedOn: ASSESSED_ON,
   },
