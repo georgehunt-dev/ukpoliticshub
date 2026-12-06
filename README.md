@@ -24,7 +24,7 @@ Two tiers, deliberately:
 
 | Tier | What | Refresh |
 | --- | --- | --- |
-| **Live** | The news table: 13 politics RSS feeds fetched server-side, deduplicated, filtered to the last 21 days | Automatic, every 15 min (`revalidate = 900`) |
+| **Live** | The news table: 12 politics RSS feeds fetched server-side, deduplicated, filtered to the last 21 days | Automatic, every 15 min (`revalidate = 900`) |
 | **Curated** | Polls, approval ratings, threat scores, party dossiers, election calendar | Edited in `data/*.ts` when the picture moves |
 
 The live tier needs no human. The curated tier is where you (or a scheduled agent) update figures. Each file is plain TypeScript with a `Source` attached to every claim.
@@ -116,7 +116,7 @@ These are the guarantees the site makes, and the code enforces them:
 - **Newsletter needs a provider key** (`NEWSLETTER_PROVIDER` + `NEWSLETTER_API_KEY`). Everything else is built; until then the endpoint honestly refuses rather than dropping addresses.
 - **Email signup** is presentational: the field is `disabled`, there is no handler and no endpoint, and the form says so. Wire it to a provider before launch, and add a privacy notice. You will be collecting personal data under UK GDPR.
 - **The AI ask box works, but has no model behind it.** Typing a question opens `/briefing?q=…`, which matches it against a prepared answer set written from this site's data and says plainly when nothing fits. Live free-text answers need a server route and an API key (env var, never commit it).
-- **The Times and The Spectator** publish no open RSS feed, so they are rated at `/how-we-work` but absent from the news table. This is stated on the page rather than hidden.
+- **The Times and The Spectator** publish no open RSS feed, and **The Daily Telegraph** has refused automated requests to its feed since November 2026, so all three are rated at `/how-we-work` but absent from the news table. The page builds that sentence from each outlet's `notCarried` field, so it is stated rather than hidden and cannot go stale.
 
 ## Deploying
 

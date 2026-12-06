@@ -80,21 +80,27 @@ export const outlets: NewsOutlet[] = [
     id: "times",
     name: "The Times",
     bias: 3,
-    // No open RSS feed: rated here for reference, not carried in the table.
+    notCarried: "publishes no open RSS feed",
     homepage: "https://www.thetimes.com/politics",
   },
   {
     id: "spectator",
     name: "The Spectator",
     bias: 6,
-    // No open RSS feed: rated here for reference, not carried in the table.
+    notCarried: "publishes no open RSS feed",
     homepage: "https://www.spectator.co.uk",
   },
   {
     id: "telegraph",
     name: "The Daily Telegraph",
     bias: 6,
-    feed: "https://www.telegraph.co.uk/politics/rss.xml",
+    /* The politics feed (https://www.telegraph.co.uk/politics/rss.xml) has
+       answered automated requests with a 402 "unusual activity" page since
+       5 November 2026, from this machine and from the GitHub runners that
+       record coverage nightly. That is the publisher choosing not to serve
+       bots, and we do not dress requests up as a browser to get round it.
+       Restore the feed line if it starts answering again. */
+    notCarried: "has refused automated requests to its RSS feed since November 2026",
     homepage: "https://www.telegraph.co.uk/politics/",
   },
   {
@@ -129,6 +135,25 @@ export const outlets: NewsOutlet[] = [
 ];
 
 export const outletById = Object.fromEntries(outlets.map((o) => [o.id, o]));
+
+/** The mastheads in the news table, and the rated ones that are not. */
+export const carriedOutlets = outlets.filter((o) => o.feed);
+export const uncarriedOutlets = outlets.filter((o) => !o.feed);
+
+const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+  "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+  "eighteen", "nineteen", "twenty"];
+
+/**
+ * A count for running copy, in words up to twenty. Copy used to say "thirteen
+ * feeds" in four places as a literal, and went on saying it after a feed was
+ * dropped. Counted from the list instead, it cannot drift.
+ */
+export function countInWords(n: number): string {
+  return WORDS[n] ?? String(n);
+}
+
+export const FEED_COUNT = carriedOutlets.length;
 
 /**
  * Shown when the live feeds cannot be reached, during a network outage, or

@@ -139,6 +139,12 @@ export type NewsOutlet = {
    */
   feed?: string;
   /**
+   * Why an outlet without a feed is not in the news table, in a few words that
+   * finish the sentence "The Times ...". Printed on /how-we-work, so a reader
+   * can see who we do not carry and why rather than finding a gap.
+   */
+  notCarried?: string;
+  /**
    * Applied to title + summary + URL where the only available feed is a
    * general news one rather than a politics section feed.
    */
@@ -150,7 +156,7 @@ export type NewsItem = {
   /**
    * The publisher's own thumbnail, taken from the feed. Feeds carry these for
    * syndication; we show them next to a link back to the original. Eleven of
-   * the thirteen feeds provide one. Channel 4 and the FT do not, and those
+   * the feeds provide one. Channel 4 and the FT do not, and those
    * fall back to a generic press photograph.
    */
   imageUrl?: string;

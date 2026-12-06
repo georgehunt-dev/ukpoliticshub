@@ -116,7 +116,7 @@ curl -sI https://ukpoliticshub.com/ | head -1
 
 ## 5. After it's live
 
-- [ ] Visit `/` and confirm the news table is populating. It pulls 13 live RSS feeds server-side. If it shows "Live feeds unavailable", the feeds are being blocked from Vercel's egress IPs rather than broken.
+- [ ] Visit `/` and confirm the news table is populating. It pulls 12 live RSS feeds server-side. If it shows "Live feeds unavailable", the feeds are being blocked from Vercel's egress IPs rather than broken.
 - [ ] Check `/robots.txt` and `/sitemap.xml` resolve on the real domain.
 - [ ] Paste the URL into a Slack/WhatsApp message to confirm the social card renders.
 - [ ] Submit the sitemap in [Google Search Console](https://search.google.com/search-console).

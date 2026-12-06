@@ -7,6 +7,7 @@ import EmailCapture from "@/components/EmailCapture";
 import StoryRow from "@/components/StoryRow";
 import { MoreLink, formatDate } from "@/components/ui";
 import { subjectBySlug, subjects } from "@/data/subjects";
+import { countInWords, FEED_COUNT } from "@/data/news";
 import { getNews } from "@/lib/news";
 import { getPortrait } from "@/lib/portraits";
 import { getPhoto } from "@/lib/photos";
@@ -181,7 +182,7 @@ export default async function SubjectPage({ params }: PageProps<"/news/[subject]
           <Link href="/how-we-work" className="link-underline font-medium">
             how we work
           </Link>
-          . Two of the thirteen feeds publish no images, and those stories carry a generic
+          . Two of the {countInWords(FEED_COUNT)} feeds publish no images, and those stories carry a generic
           picture rather than one of the story.
         </p>
         <p className="mt-3">

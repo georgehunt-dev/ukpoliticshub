@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Storyline from "@/components/Storyline";
 import StoryRow from "@/components/StoryRow";
-import { outletById } from "@/data/news";
+import { countInWords, FEED_COUNT, outletById } from "@/data/news";
 import { subjects } from "@/data/subjects";
 import { getNews } from "@/lib/news";
 import { coverageFor, labelFor, leanOf, type MatchedStory } from "@/lib/subjects";
@@ -88,7 +88,7 @@ export default async function FrontPageNews() {
           <p className="measure mt-2 text-[0.92rem] leading-relaxed text-ink-soft">
             {best
               ? "One event, as the left and the right each worded it. Every masthead is marked for where it sits."
-              : "Every headline from thirteen politics feeds, marked for where each masthead sits."}
+              : `Every headline from ${countInWords(FEED_COUNT)} politics feeds, marked for where each masthead sits.`}
           </p>
         </div>
 

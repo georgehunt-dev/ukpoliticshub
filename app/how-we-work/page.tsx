@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BiasScale from "@/components/BiasScale";
 import { SectionHeading } from "@/components/ui";
-import { outlets } from "@/data/news";
+import { countInWords, outlets, uncarriedOutlets } from "@/data/news";
 import { parties } from "@/data/parties";
 import { RUSSIA_BANDS, russiaFactors, russiaScore } from "@/data/threat";
 import { PARTNERSHIP_BANDS, assessments, bandOf, scoreOf } from "@/data/states";
@@ -88,12 +88,20 @@ export default function MethodologyPage() {
             as being free of editorial judgement. Reasonable people place several of these mastheads
             a point or two from where we have.
           </p>
+          {/* Built from the outlet list, so a masthead that stops serving its
+              feed is named here the day it is taken out of the table. */}
           <p>
-            Two outlets below are rated but do not appear in the news table:{" "}
-            <strong className="font-semibold text-ink">The Times</strong> and{" "}
-            <strong className="font-semibold text-ink">The Spectator</strong> publish no open RSS
-            feed. We list their ratings for reference rather than quietly dropping them, so you can
-            see the full picture of who we do and do not carry.
+            {countInWords(uncarriedOutlets.length).replace(/^./, (c) => c.toUpperCase())}{" "}
+            outlets below are rated but do not appear in the news table.{" "}
+            {uncarriedOutlets.map((outlet, index) => (
+              <span key={outlet.id}>
+                <strong className="font-semibold text-ink">{outlet.name}</strong>{" "}
+                {outlet.notCarried}
+                {index === uncarriedOutlets.length - 1 ? ". " : "; "}
+              </span>
+            ))}
+            We list their ratings for reference rather than quietly dropping them, so you can see
+            the full picture of who we do and do not carry.
           </p>
         </div>
 
