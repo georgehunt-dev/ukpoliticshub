@@ -19,7 +19,15 @@ import path from "node:path";
 
 const UA = "ukpolitics.hub/1.0 (by-election index; contact: hello@ukpolitics.hub)";
 const ELECTIONS = "https://elections.democracyclub.org.uk/api/elections/";
-const CANDIDATES = "https://candidates.democracyclub.org.uk/api/next/ballots";
+/**
+ * Candidates come from the public CSV export, not the ballots API. In late
+ * 2026 the API began answering 401 to unauthenticated requests, which killed
+ * this script silently from the outside: the page kept serving August's
+ * ballots as though they were upcoming. The export needs no key, carries the
+ * same `candidates_locked` flag the API did, and takes one request per polling
+ * day instead of one per ballot.
+ */
+const CANDIDATES_CSV = "https://candidates.democracyclub.org.uk/data/export_csv/";
 const OUT = path.join(process.cwd(), "data", "generated", "byelections.json");
 
 /** How far ahead to look. Beyond this, nominations are usually not closed. */
@@ -63,6 +71,68 @@ async function getJson(url, tries = 7) {
       await sleep(5000 * (attempt + 1));
     }
   }
+}
+
+async function getText(url, tries = 7) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": UA } });
+      if (!r.ok) {
+        if ((r.status === 429 || r.status >= 500) && attempt < tries) {
+          const wait = Number(r.headers.get("retry-after")) * 1000 || 5000 * (attempt + 1);
+          console.log(`    ${r.status}, waiting ${Math.round(wait / 1000)}s`);
+          await sleep(wait);
+          continue;
+        }
+        throw new Error(`HTTP ${r.status} for ${url}`);
+      }
+      return await r.text();
+    } catch (err) {
+      if (attempt >= tries) throw err;
+      await sleep(5000 * (attempt + 1));
+    }
+  }
+}
+
+/** Parses the export. Quoted fields can hold commas, quotes and newlines. */
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (ch === '"') {
+        quoted = false;
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      quoted = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\n") {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else if (ch !== "\r") {
+      field += ch;
+    }
+  }
+  if (field || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+  const [header, ...body] = rows;
+  return body
+    .filter((r) => r.length === header.length)
+    .map((r) => Object.fromEntries(header.map((h, i) => [h, r[i]])));
 }
 
 function isoDay(date) {
@@ -113,27 +183,40 @@ console.log(`  ${ballots.length} ballot(s) in range`);
 
 const polls = new Map();
 
-for (const ballot of ballots) {
-  const detail = await getJson(`${CANDIDATES}/${ballot.election_id}/`);
-  // Paced deliberately: the candidates API rate-limits well below what a
-  // tight loop would ask of it.
+/** Every candidacy on each polling day in range, keyed by ballot. */
+const candidaciesByBallot = new Map();
+for (const date of [...new Set(ballots.map((b) => b.poll_open_date))].sort()) {
+  const url =
+    `${CANDIDATES_CSV}?election_date=${date}` +
+    "&extra_fields=candidates_locked&format=csv";
+  const rows = parseCsv(await getText(url));
+  for (const row of rows) {
+    const list = candidaciesByBallot.get(row.ballot_paper_id) ?? [];
+    list.push(row);
+    candidaciesByBallot.set(row.ballot_paper_id, list);
+  }
+  console.log(`  ${date}: ${rows.length} candidacies`);
   await sleep(1400);
+}
+
+for (const ballot of ballots) {
+  const rows = candidaciesByBallot.get(ballot.election_id) ?? [];
 
   // An unlocked ballot means nominations are not confirmed against the
   // council's own notice yet. We would rather show nothing than a list that
-  // changes under a reader.
-  if (!detail?.candidates_locked) {
+  // changes under a reader. No rows at all is the same: nothing confirmed.
+  if (!rows.length || rows.some((row) => row.candidates_locked !== "t")) {
     console.log(`  skip (not locked) ${ballot.election_id}`);
     continue;
   }
 
-  const candidates = (detail.candidacies ?? [])
-    .map((candidacy) => {
-      const party = candidacy.party ?? {};
-      const name = (party.name ?? "").trim();
+  const candidates = rows
+    .map((row) => {
+      const name = (row.party_name ?? "").trim();
+      const independent = !name || /^independent$/i.test(name);
       return {
-        name: candidacy.person?.name ?? null,
-        party: name || "Independent",
+        name: row.person_name || null,
+        party: independent ? "Independent" : name,
         /** Our own page for that party, where we have one. */
         partySlug: PARTY_SLUGS.get(name.toLowerCase()) ?? null,
       };
