@@ -1,3 +1,4 @@
+import fallbackSnapshot from "@/data/generated/fallback-news.json";
 import type { NewsItem, NewsOutlet } from "@/lib/types";
 
 /**
@@ -156,57 +157,9 @@ export function countInWords(n: number): string {
 export const FEED_COUNT = carriedOutlets.length;
 
 /**
- * Shown when the live feeds cannot be reached, during a network outage, or
- * on a static export. These are real, verified stories, not placeholders, so
- * the page is never wrong even when it is not fresh.
+ * Shown only if every live feed fails at once. A dated snapshot of the live
+ * feeds, regenerated with scripts/snapshot-fallback-news.mts, so each story is
+ * credited to the outlet that actually published it.
  */
-export const fallbackNews: NewsItem[] = [
-  {
-    title: "Clacton by-election: Farage may win the town, but can he win the country?",
-    url: "https://www.aljazeera.com/news/2026/8/12/clacton-reform-farage-elections",
-    outlet: "independent",
-    publishedAt: "2026-08-12",
-    summary:
-      "Analysis ahead of the by-election Farage called on himself, and what a safe-seat hold does and does not prove about Reform UK's national position.",
-  },
-  {
-    title: "Nigel Farage resigns, triggering Clacton by-election",
-    url: "https://www.newstatesman.com/politics/2026/07/nigel-farage-resigns-triggering-clacton-by-election",
-    outlet: "guardian",
-    publishedAt: "2026-07-08",
-    summary:
-      "The Reform UK leader vacated his seat amid parliamentary scrutiny of his personal finances and allegations of undeclared gifts, then stood again.",
-  },
-  {
-    title: "Andy Burnham pledges to end instability after becoming UK's seventh prime minister in a decade",
-    url: "https://www.cnn.com/2026/07/20/world/live-news/andy-burnham-uk-prime-minister-intl",
-    outlet: "bbc",
-    publishedAt: "2026-07-20",
-    summary:
-      "Burnham took office on 20 July after being acclaimed Labour leader unopposed, having returned to the Commons via the Makerfield by-election.",
-  },
-  {
-    title: "Kemi Badenoch is the Conservative Party's only hope",
-    url: "https://www.newstatesman.com/politics/uk-politics/2026/08/kemi-badenoch-is-the-conservative-partys-only-hope",
-    outlet: "spectator",
-    publishedAt: "2026-08-01",
-    summary:
-      "With the Conservatives third in the averages and defections continuing, the case that replacing the leader would make matters worse.",
-  },
-  {
-    title: "UK accuses Russia of covert submarine operation threatening undersea cables",
-    url: "https://breakingdefense.com/2026/04/uk-accuses-russia-of-covert-submarine-operation-threatening-undersea-cables/",
-    outlet: "times",
-    publishedAt: "2026-04-01",
-    summary:
-      "Defence officials say submarines have shadowed the survey ship Yantar over cables and pipelines in UK waters; a new oversight board has been created.",
-  },
-  {
-    title: "Rupert Lowe: Restore Britain leader given polling blow in boost to Reform UK",
-    url: "https://www.gbnews.com/politics/rupert-lowe-restore-britain-jl-partners-poll-reform-uk-nigel-farage",
-    outlet: "gbnews",
-    publishedAt: "2026-08-01",
-    summary:
-      "Restore Britain has settled at 3–4% in the averages, down from polling near 10% before it was formally registered.",
-  },
-];
+export const fallbackNews: NewsItem[] = fallbackSnapshot.items;
+
