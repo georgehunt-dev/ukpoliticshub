@@ -3,6 +3,7 @@ import PartyEmblem from "@/components/PartyEmblem";
 import Portrait from "@/components/Portrait";
 import { formatDate } from "@/components/ui";
 import { partyBySlug } from "@/data/parties";
+import { pollAverage } from "@/data/polls";
 import {
   bestPrimeMinister,
   governmentStanding,
@@ -12,6 +13,11 @@ import {
 
 export default function PrimeMinisterPanel() {
   const labour = partyBySlug.labour;
+  /* Read from the poll average rather than stored here. This was a literal
+     25.4 that stayed on the page from August while the average moved under
+     it, which is the kind of quietly wrong number this site exists not to
+     print. */
+  const governmentShare = pollAverage.find((entry) => entry.party === governmentStanding.party)?.pct;
 
   return (
     <section id="prime-minister" className="scroll-mt-24">
@@ -61,18 +67,18 @@ export default function PrimeMinisterPanel() {
           {/* Approval */}
           <div className="border-t border-rule">
             <div className="px-5 pt-4 sm:px-7">
-              <p className="eyebrow">Approval of Burnham as Prime Minister</p>
+              <p className="eyebrow">How the public rates Burnham as Prime Minister</p>
             </div>
             <div className="grid gap-px bg-[color:var(--rule)] sm:grid-cols-2">
               {primeMinisterRatings.map((rating) => (
                 <div key={rating.pollster} className="bg-[color:var(--paper-raised)] px-5 py-4 sm:px-7">
                   <div className="flex items-baseline gap-2">
                     <span className="font-display text-4xl font-bold tabular">{rating.approve}%</span>
-                    <span className="text-sm text-ink-soft">approve</span>
+                    <span className="text-sm text-ink-soft">{rating.positiveTerm ?? "approve"}</span>
                   </div>
                   {rating.disapprove != null ? (
                     <p className="mt-1 text-sm text-ink-soft tabular">
-                      {rating.disapprove}% disapprove ·{" "}
+                      {rating.disapprove}% {rating.negativeTerm ?? "disapprove"} ·{" "}
                       <span className="font-semibold text-ink">
                         net {rating.net != null && rating.net > 0 ? "+" : ""}
                         {rating.net}
@@ -121,7 +127,7 @@ export default function PrimeMinisterPanel() {
 
               <div className="mt-4 flex items-baseline gap-2 border-t border-rule pt-4">
                 <span className="font-display text-4xl font-bold tabular" style={{ color: labour.colour }}>
-                  {governmentStanding.voteShare}%
+                  {governmentShare}%
                 </span>
                 <span className="text-sm text-ink-soft">in the rolling voting-intention average</span>
               </div>
