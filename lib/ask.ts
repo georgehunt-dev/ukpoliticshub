@@ -1,10 +1,11 @@
+import { formatDate } from "@/components/ui";
 import { parties, partyBySlug } from "@/data/parties";
 import { POLICY_AREAS } from "@/data/policy-areas";
 import { GLOSSARY } from "@/data/glossary";
 import { CONSTITUENCIES } from "@/lib/constituencies";
 import { pollAverage, POLL_AVERAGE_AS_OF, POLL_AVERAGE_SOURCE } from "@/data/polls";
 import { officialTerrorismThreat, russiaBand, russiaScore } from "@/data/threat";
-import { crossingsYearToDate } from "@/data/immigration";
+import { crossingsYearToDate, IMMIGRATION_AS_OF } from "@/data/immigration";
 import { primeMinisterRatings } from "@/data/government";
 import {
   areasIn,
@@ -186,7 +187,7 @@ function figureAnswer(key: FigureKey): Answer {
       const change = crossingsYearToDate.comparisons[0].change;
       return {
         covered: true,
-        answer: `${crossingsYearToDate.total.toLocaleString("en-GB")} people have crossed the Channel in small boats so far in 2026, ${Math.abs(change)}% ${change < 0 ? "lower" : "higher"} than the same point in 2025. Home Office figures.`,
+        answer: `${crossingsYearToDate.total.toLocaleString("en-GB")} people have crossed the Channel in small boats in ${IMMIGRATION_AS_OF.slice(0, 4)} up to ${formatDate(IMMIGRATION_AS_OF)}, ${Math.abs(change)}% ${change < 0 ? "lower" : "higher"} than the same point in ${Number(IMMIGRATION_AS_OF.slice(0, 4)) - 1}. Home Office figures.`,
         sources: [{ label: "Immigration tracker", href: "/immigration" }],
       };
     }

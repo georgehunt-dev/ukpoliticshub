@@ -70,6 +70,11 @@ export default function ImmigrationTracker() {
             <p className="mt-5 text-[0.9rem] leading-relaxed text-ink-soft">
               {crossingsYearToDate.note}
             </p>
+            {crossingsYearToDate.noteSource ? (
+              <div className="mt-2">
+                <Cite source={crossingsYearToDate.noteSource} />
+              </div>
+            ) : null}
           </div>
 
           <div className="mt-auto border-t border-rule px-5 py-3 sm:px-6">
@@ -173,11 +178,13 @@ export default function ImmigrationTracker() {
       </div>
 
       <p className="mt-5 border-l-4 border-ink/30 bg-[color:var(--paper-sunk)]/50 px-4 py-3 text-[0.86rem] leading-relaxed text-ink-soft">
-        <strong className="font-semibold text-ink">On the wording:</strong> the government&rsquo;s own
-        statistical term is &ldquo;irregular migration&rdquo;, because claiming asylum is lawful
-        however someone arrived. Much of the press and several parties say &ldquo;illegal
-        immigration&rdquo;. We use the official term in our own words and keep whichever term a
-        source used. {trackerCaveat}
+        <strong className="font-semibold text-ink">On the wording:</strong> until February 2026
+        the Home Office&rsquo;s statistical term was &ldquo;irregular migration&rdquo;; it now
+        publishes these figures as &ldquo;illegal entry routes&rdquo;. Claiming asylum is lawful
+        however someone arrived, though entering without permission can be a separate offence.
+        Much of the press and several parties say &ldquo;illegal immigration&rdquo;. This page uses
+        &ldquo;irregular&rdquo; in its own words, the term the statistics used when it was written,
+        and keeps whichever term a source used. {trackerCaveat}
       </p>
     </section>
   );
