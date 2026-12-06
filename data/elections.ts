@@ -18,11 +18,13 @@ export const upcomingElections: ElectionEvent[] = [
   {
     name: "Northern Ireland Assembly election",
     date: "2027-05-06",
-    certainty: "expected",
-    detail: "Expected to be held alongside the 2027 local elections.",
+    certainty: "scheduled",
+    detail:
+      "Set in law for the first Thursday in May, five years after the 2022 election. The Secretary of State can move it by up to two months either way, and an earlier collapse of the Assembly would bring it forward.",
     source: {
-      label: "Wikipedia, 2027 United Kingdom local elections",
-      url: "https://en.wikipedia.org/wiki/2027_United_Kingdom_local_elections",
+      label: "Northern Ireland Act 1998, section 31",
+      url: "https://www.legislation.gov.uk/ukpga/1998/47/section/31",
+      date: "2026-12-06",
     },
   },
   {
@@ -57,20 +59,45 @@ export const recentResults: {
   source: Source;
 }[] = [
   {
+    name: "Holborn and St Pancras by-election",
+    date: "2026-10-08",
+    headline: "Labour holds Holborn and St Pancras as the Greens take second",
+    detail:
+      "Called when Sir Keir Starmer stood down from the Commons on 1 September. Sagal Abdi-Wali held the seat for Labour on 45.2%, down 3.7 points; Green leader Zack Polanski came second on 32.8%, up 22.4 points. Majority 3,364, down from Starmer's 11,572 in 2024; turnout fell 15.5 points to 38.6%.",
+    image: {
+      kind: "portrait",
+      slug: "sagal-abdi-wali",
+      name: "Sagal Abdi-Wali",
+      caption: "Sagal Abdi-Wali, returned for Holborn and St Pancras",
+    },
+    // Turnout is on Parliament's basis (valid votes over electorate) for both
+    // years, so the fall is like for like. Camden's declaration says 38.76%
+    // because it also counts the 108 rejected ballots.
+    source: {
+      label: "UK Parliament, By-election for Holborn and St Pancras on 8 October 2026",
+      url: "https://electionresults.parliament.uk/elections/4557",
+      date: "2026-10-08",
+    },
+  },
+  {
     name: "Clacton by-election",
     date: "2026-08-13",
     headline: "Farage holds Clacton on 63.3%",
     detail:
-      "Nigel Farage resigned his seat on 8 July amid scrutiny of his personal finances and undeclared gifts, then re-contested it. Labour, the Conservatives, the Liberal Democrats, the Greens and Restore Britain all stood aside, leaving the novelty candidate Count Binface as runner-up on 26.9%. Turnout fell 13.6 points to 44.4%; majority 12,784.",
+      "Nigel Farage resigned his seat on 8 July amid scrutiny of his personal finances and undeclared gifts, then re-contested it. Labour, the Conservatives, the Liberal Democrats, the Greens and Restore Britain all stood aside, leaving the novelty candidate Count Binface as runner-up on 26.9%. Turnout fell 14.7 points to 44.0%; majority 12,784.",
     image: {
       kind: "portrait",
       slug: "nigel-farage",
       name: "Nigel Farage",
       caption: "Nigel Farage, returned for Clacton",
     },
+    // Figures from Parliament. Its turnout is valid votes over electorate, in
+    // 2024 (58.7%) as in 2026; the 44.4% this used to say counted rejected
+    // ballots against a different 2024 base. The reasons for the resignation
+    // are from the Wikipedia article on the by-election.
     source: {
-      label: "Wikipedia, 2026 Clacton by-election",
-      url: "https://en.wikipedia.org/wiki/2026_Clacton_by-election",
+      label: "UK Parliament, By-election for Clacton on 13 August 2026",
+      url: "https://electionresults.parliament.uk/elections/4556",
       date: "2026-08-13",
     },
   },
@@ -79,7 +106,7 @@ export const recentResults: {
     date: "2026-06-18",
     headline: "Burnham returns to the Commons",
     detail:
-      "Held so Andy Burnham could re-enter Parliament and stand for the Labour leadership, party rules requiring any candidate to be an MP. Restore Britain took 6.8% and third place, ahead of the Conservatives.",
+      "Held so Andy Burnham could re-enter Parliament and stand for the Labour leadership, party rules requiring any candidate to be an MP. He won on 54.8% with a majority of 9,231, and became Prime Minister on 20 July. Restore Britain took 6.8% and third place, ahead of the Conservatives.",
     image: {
       kind: "portrait",
       slug: "andy-burnham",
@@ -87,8 +114,8 @@ export const recentResults: {
       caption: "Andy Burnham, returned for Makerfield",
     },
     source: {
-      label: "Wikipedia, 2026 Makerfield by-election",
-      url: "https://en.wikipedia.org/wiki/2026_Makerfield_by-election",
+      label: "UK Parliament, By-election for Makerfield on 18 June 2026",
+      url: "https://electionresults.parliament.uk/elections/4555",
       date: "2026-06-18",
     },
   },

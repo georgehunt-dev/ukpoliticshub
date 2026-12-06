@@ -2,6 +2,9 @@
  * Downloads leader/frontbench headshots from Wikimedia Commons and records
  * the licence + author for each one, so every portrait on the site can be
  * attributed properly. Run: node scripts/fetch-images.mjs
+ * To add or refresh only some people, name their slugs:
+ *   node scripts/fetch-images.mjs sagal-abdi-wali
+ * Everyone else's entry in portraits.json is kept as it was.
  *
  * Output: public/img/people/<slug>.jpg  +  data/generated/portraits.json
  */
@@ -71,6 +74,8 @@ const PEOPLE = {
   "hannah-spencer": "Hannah Spencer",
   // Restore Britain
   "charlie-downes": "Charlie Downes",
+  // By-election winners
+  "sagal-abdi-wali": "Sagal Abdi-Wali",
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -142,9 +147,11 @@ async function fetchOne(slug, title) {
     /* attribution lookup is best-effort; the download still proceeds */
   }
 
-  // 3. Download a consistently sized portrait.
+  // 3. Download a consistently sized portrait. Wikimedia only serves its
+  // standard thumbnail widths (a request for 640px now returns 400), so ask
+  // for the 500px bucket.
   const thumbUrl = bareSrc.includes("/thumb/")
-    ? bareSrc.replace(/\/\d+px-[^/]+$/, "/640px-" + bareSrc.split("/").pop().replace(/^\d+px-/, ""))
+    ? bareSrc.replace(/\/\d+px-[^/]+$/, "/500px-" + bareSrc.split("/").pop().replace(/^\d+px-/, ""))
     : bareSrc;
   const img = await fetch(thumbUrl, { headers: { "User-Agent": UA } });
   if (!img.ok) throw new Error(`image HTTP ${img.status}`);
@@ -165,13 +172,22 @@ async function fetchOne(slug, title) {
   };
 }
 
-const results = {};
-const failures = [];
+const only = process.argv.slice(2);
+const unknown = only.filter((slug) => !(slug in PEOPLE));
+if (unknown.length) throw new Error(`Not in PEOPLE: ${unknown.join(", ")}`);
+
+// A partial run starts from what is already on disk, so naming one slug never
+// drops everyone else's attribution.
+const previous = only.length
+  ? JSON.parse(await fs.readFile(path.join(DATA_DIR, "portraits.json"), "utf8"))
+  : null;
+const results = previous ? { ...previous.portraits } : {};
+const failures = previous ? previous.failures.filter((f) => !only.includes(f.slug)) : [];
 
 await fs.mkdir(OUT_DIR, { recursive: true });
 await fs.mkdir(DATA_DIR, { recursive: true });
 
-for (const [slug, title] of Object.entries(PEOPLE)) {
+for (const [slug, title] of Object.entries(PEOPLE).filter(([s]) => !only.length || only.includes(s))) {
   try {
     results[slug] = await fetchOne(slug, title);
     console.log(`  ok   ${slug.padEnd(22)} ${results[slug].licence ?? "licence unknown"}`);
@@ -184,7 +200,12 @@ for (const [slug, title] of Object.entries(PEOPLE)) {
 
 await fs.writeFile(
   path.join(DATA_DIR, "portraits.json"),
-  JSON.stringify({ fetchedAt: new Date().toISOString(), portraits: results, failures }, null, 2)
+  JSON.stringify(
+    // fetchedAt dates the full run; a partial run keeps it.
+    { fetchedAt: previous?.fetchedAt ?? new Date().toISOString(), portraits: results, failures },
+    null,
+    2
+  )
 );
 
 console.log(`\n${Object.keys(results).length} portraits saved, ${failures.length} missing.`);

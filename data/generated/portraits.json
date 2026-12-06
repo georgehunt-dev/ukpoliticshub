@@ -539,6 +539,17 @@
       "credit": "https://members.parliament.uk/member/5447/portrait",
       "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Hannah_Spencer_MP_crop_4.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Hannah_Spencer"
+    },
+    "sagal-abdi-wali": {
+      "slug": "sagal-abdi-wali",
+      "title": "Sagal Abdi-Wali",
+      "file": "/img/people/sagal-abdi-wali.jpg",
+      "fileName": "Official_portrait_of_Sagal_Abdi-Wali_MP_crop_2_(cropped).jpg",
+      "licence": "CC BY 3.0",
+      "author": "UK House of Commons",
+      "credit": "https://members.parliament.uk/member/5484/portrait",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Sagal_Abdi-Wali_MP_crop_2_(cropped).jpg",
+      "wikipedia": "https://en.wikipedia.org/wiki/Sagal_Abdi-Wali"
     }
   },
   "failures": [

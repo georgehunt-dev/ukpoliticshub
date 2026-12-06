@@ -47,7 +47,7 @@ export type Constituency = {
   } | null;
   /** Always the 2024 general election, so all 650 seats compare like with like. */
   election: ElectionResult | null;
-  /** A by-election held since 2024, where one has been. Six seats as of now. */
+  /** A by-election held since 2024, where one has been. Counted by the fetch script. */
   byElection: ElectionResult | null;
 };
 
