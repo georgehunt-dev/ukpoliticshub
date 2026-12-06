@@ -226,7 +226,10 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
           <section>
             <SectionHeading eyebrow="In the news" title="Recent developments" />
             <ul className="panel mt-5 divide-y divide-[color:var(--rule)]">
-              {party.recentNews.map((item) => (
+              {/* Newest first, whatever order the data file lists them in. */}
+              {[...party.recentNews]
+                .sort((a, b) => b.date.localeCompare(a.date))
+                .map((item) => (
                 <li key={item.headline} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-4">
                   <span className="w-28 shrink-0 text-[0.78rem] font-semibold uppercase tracking-[0.06em] text-ink-faint">
                     {formatDate(item.date)}
@@ -238,7 +241,7 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
                     <Cite source={item.source} prefix="via" />
                   </span>
                 </li>
-              ))}
+                ))}
             </ul>
           </section>
         ) : null}

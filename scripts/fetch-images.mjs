@@ -51,6 +51,11 @@ const PEOPLE = {
   "nick-timothy": "Nick Timothy",
   "stuart-andrew": "Stuart Andrew",
   "laura-trott": "Laura Trott (politician)",
+  "alex-burghart": "Alex Burghart",
+  "andrew-griffith": "Andrew Griffith",
+  "tom-tugendhat": "Tom Tugendhat",
+  "damian-hinds": "Damian Hinds",
+  "katie-lam": "Katie Lam",
   // Reform UK
   "richard-tice": "Richard Tice",
   "robert-jenrick": "Robert Jenrick",
@@ -64,6 +69,8 @@ const PEOPLE = {
   "helen-morgan": "Helen Morgan (politician)",
   "munira-wilson": "Munira Wilson",
   "james-maccleary": "James MacCleary",
+  "bobby-dean": "Bobby Dean (politician)",
+  "paul-kohler": "Paul Kohler (politician)",
   // Green Party
   "rachel-millward": "Rachel Millward",
   "mothin-ali": "Mothin Ali",
