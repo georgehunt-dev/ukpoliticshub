@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-08-16T12:41:50.902Z",
+  "fetchedAt": "2026-12-06T21:34:47.409Z",
   "source": "UK Parliament Members API",
   "sourceUrl": "https://members-api.parliament.uk/",
   "count": 650,
@@ -3932,7 +3932,7 @@
       "slug": "bishop-auckland",
       "nation": "England",
       "mp": {
-        "name": "Sam Rushworth",
+        "name": "Dr Sam Rushworth",
         "party": "Labour",
         "partyColour": "#d50000",
         "memberId": 5108
@@ -7519,8 +7519,8 @@
       "nation": "England",
       "mp": {
         "name": "Perran Moon",
-        "party": "Labour",
-        "partyColour": "#d50000",
+        "party": "Independent",
+        "partyColour": "#909090",
         "memberId": 5208
       },
       "election": {
@@ -9741,11 +9741,11 @@
         "date": "2026-08-13",
         "isGeneralElection": false,
         "electorate": 79785,
-        "turnout": 35118,
+        "turnout": 35111,
         "turnoutPct": 44,
         "majority": 12784,
         "majorityPct": 36.4,
-        "totalVotes": 35118,
+        "totalVotes": 35111,
         "candidates": [
           {
             "name": "Nigel Farage",
@@ -9880,16 +9880,16 @@
             "votes": 28
           },
           {
-            "name": "Michael Noel O'Keeffe",
-            "party": "Independent",
-            "colour": "#909090",
-            "votes": 26
-          },
-          {
             "name": "Ketankumar Pipaliya",
             "party": "UK Voice",
             "colour": null,
             "votes": 21
+          },
+          {
+            "name": "Michael Noel O'Keeffe",
+            "party": "Independent",
+            "colour": "#909090",
+            "votes": 19
           },
           {
             "name": "Howling Laud Hope",
@@ -19974,10 +19974,10 @@
       "slug": "holborn-and-st-pancras",
       "nation": "England",
       "mp": {
-        "name": "Sir Keir Starmer",
+        "name": "Sagal Abdi-Wali",
         "party": "Labour",
         "partyColour": "#d50000",
-        "memberId": 4514
+        "memberId": 5484
       },
       "election": {
         "title": "2024 General Election",
@@ -20064,7 +20064,109 @@
           }
         ]
       },
-      "byElection": null
+      "byElection": {
+        "title": "2026-10-08 Holborn and St Pancras By-election",
+        "date": "2026-10-08",
+        "isGeneralElection": false,
+        "electorate": 70449,
+        "turnout": 27211,
+        "turnoutPct": 38.6,
+        "majority": 3364,
+        "majorityPct": 12.4,
+        "totalVotes": 27211,
+        "candidates": [
+          {
+            "name": "Abdi-Wali, Sagal",
+            "party": "Labour",
+            "colour": "#d50000",
+            "votes": 12292
+          },
+          {
+            "name": "Polanski, Zack",
+            "party": "Green Party",
+            "colour": "#78b82a",
+            "votes": 8928
+          },
+          {
+            "name": "Cameron, Ewan",
+            "party": "Conservative",
+            "colour": "#0063ba",
+            "votes": 1922
+          },
+          {
+            "name": "Newman, Peter",
+            "party": "Reform UK",
+            "colour": "#12b6cf",
+            "votes": 1612
+          },
+          {
+            "name": "Stillman, Patrick Thomas",
+            "party": "Liberal Democrat",
+            "colour": "#fc7d0b",
+            "votes": 924
+          },
+          {
+            "name": "Johnson, Tyler Kurtis",
+            "party": "Restore Britain",
+            "colour": null,
+            "votes": 692
+          },
+          {
+            "name": "Galloway, George",
+            "party": "Workers Party of Britain",
+            "colour": "#539acb",
+            "votes": 314
+          },
+          {
+            "name": "Kapoor, Briony Anne Lonbay",
+            "party": "Rejoin EU",
+            "colour": "#052e88",
+            "votes": 236
+          },
+          {
+            "name": "Brunch, Barmy",
+            "party": "Official Monster Raving Loony Party",
+            "colour": "#ffff00",
+            "votes": 87
+          },
+          {
+            "name": "Spiby-Vann, Helen",
+            "party": "Christian Peoples Alliance",
+            "colour": "#813887",
+            "votes": 63
+          },
+          {
+            "name": "Fischer, Clare",
+            "party": "Climate Party",
+            "colour": null,
+            "votes": 51
+          },
+          {
+            "name": "Walker, Ben",
+            "party": "UK Independence Party",
+            "colour": "#722889",
+            "votes": 51
+          },
+          {
+            "name": "Pipaliya, Ketankumar",
+            "party": "UK Voice",
+            "colour": null,
+            "votes": 23
+          },
+          {
+            "name": "Silberman, Jonathan",
+            "party": "Communist League Election Campaign",
+            "colour": null,
+            "votes": 9
+          },
+          {
+            "name": "Darwood, Tom",
+            "party": "Independent",
+            "colour": "#909090",
+            "votes": 7
+          }
+        ]
+      }
     },
     {
       "id": 4106,
@@ -21749,8 +21851,8 @@
       "nation": "England",
       "mp": {
         "name": "Karl Turner",
-        "party": "Independent",
-        "partyColour": "#909090",
+        "party": "Labour",
+        "partyColour": "#d50000",
         "memberId": 4030
       },
       "election": {
@@ -36833,8 +36935,8 @@
       "nation": "England",
       "mp": {
         "name": "Mr Bayo Alaba",
-        "party": "Labour",
-        "partyColour": "#d50000",
+        "party": "Independent",
+        "partyColour": "#909090",
         "memberId": 5097
       },
       "election": {
@@ -40897,8 +40999,8 @@
       "nation": "Northern Ireland",
       "mp": {
         "name": "Carla Lockhart",
-        "party": "Democratic Unionist Party",
-        "partyColour": "#d46a4c",
+        "party": "Independent",
+        "partyColour": "#909090",
         "memberId": 4857
       },
       "election": {
