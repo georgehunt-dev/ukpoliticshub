@@ -9,26 +9,28 @@ import type { Poll, PollEntry, Source } from "@/lib/types";
  * reader can independently check.
  */
 
-export const POLL_AVERAGE_AS_OF = "2026-09-26";
+export const POLL_AVERAGE_AS_OF = "2026-12-03";
 
 export const POLL_AVERAGE_SOURCE: Source = {
   label: "PollCheck, 7-poll moving average",
   url: "https://www.pollcheck.co.uk/gb-polls",
-  date: "2026-09-26",
+  date: "2026-12-03",
 };
 
 export const pollAverage: PollEntry[] = [
-  { party: "labour", pct: 26.1, change: 0 },
-  { party: "reform", pct: 22.9, change: 0 },
-  { party: "conservative", pct: 20.3, change: 0 },
-  { party: "green", pct: 10.6, change: 0 },
-  { party: "liberal-democrats", pct: 10.3, change: 0 },
-  /* Not on the same basis as the five above, and the source says so: it is a
-     7-poll average of only those pollsters that offer Restore Britain as a
-     named option, currently a minority of them. It is listed here because
-     leaving the party off the front page entirely would be the larger
-     distortion, but it is not a like-for-like comparison and any note written
-     about the gap between it and the others has to say that. */
+  { party: "labour", pct: 27.9, change: 0 },
+  { party: "conservative", pct: 22.0, change: 0 },
+  { party: "reform", pct: 21.4, change: 0 },
+  { party: "liberal-democrats", pct: 9.7, change: 0 },
+  { party: "green", pct: 9.6, change: 0 },
+  /* Not on the same basis as the five above, and the source says so. It is a
+     7-poll average of only the polls that report the party at all, and the
+     figure depends heavily on how the question is put: in the 30 days to
+     3 December the source had Restore on 5.4% where pollsters name it in the
+     main list of parties, and 2.7% where it appears only on a second screen
+     after "another party". It is listed because leaving the party off the
+     front page would be the larger distortion, but any note about the gap
+     between it and the others has to say this. */
   { party: "restore-britain", pct: 4.4, change: 0 },
 ];
 
@@ -44,20 +46,20 @@ export const pollOther = Number(
 export const trendNotes: { text: string; source: Source }[] = [
   {
     text:
-      "YouGov's 20-21 September poll put Reform UK on 21%, which YouGov says is the lowest share it has recorded for the party since it restarted its voting intention tracker in January 2025.",
+      "YouGov's 29-30 November poll compared its tracker average over the last month with the month before the Makerfield by-election in June: Labour up seven points and the Conservatives up four, with the Greens down four, Reform UK down three and the Lib Dems down two.",
     source: {
-      label: "YouGov, Voting intention, 20-21 September 2026",
-      url: "https://yougov.com/en-gb/articles/55596-voting-intention-20-21-september-2026-lab-23-con-21-ref-21-grn-14-ld-12",
-      date: "2026-09-22",
+      label: "YouGov, Voting intention, 29-30 November 2026",
+      url: "https://yougov.com/en-gb/articles/56097-voting-intention-29-30-november-2026-lab-25-con-22-ref-22-ld-12-grn-10",
+      date: "2026-12-01",
     },
   },
   {
     text:
-      "Opinium's poll of 23-25 September had Labour up one to 28%, Reform UK unchanged on 24% and the Conservatives down one to 17%.",
+      "Opinium's poll of 18-20 November put Labour on 30%, up two points and eight ahead, with Reform UK second on 22% and the Conservatives on 21%, both up one.",
     source: {
-      label: "Opinium, Voting intention, 23rd September 2026",
-      url: "https://www.opinium.com/resource-center/voting-intention-23rd-september-2026/",
-      date: "2026-09-26",
+      label: "Opinium, Voting intention 18th November 2026",
+      url: "https://www.opinium.com/resource-center/voting-intention-18th-november-2026/",
+      date: "2026-11-21",
     },
   },
 ];
@@ -77,45 +79,51 @@ export const trendNotes: { text: string; source: Source }[] = [
  * left empty and renders as an em dash. Opinium's write-up does not name a
  * Restore Britain figure, so that cell is empty rather than borrowed from an
  * aggregator.
+ *
+ * YouGov's 29-30 November headline reads "Con 22%, LD 12%" but the figures in
+ * the body of the same write-up are Con 23% and LD 11%. The body is the
+ * detailed result, so that is what is printed here.
  */
 export const recentPolls: Poll[] = [
   {
-    pollster: "Opinium",
-    fieldwork: "23-25 September 2026",
-    sampleSize: 2050,
-    url: "https://www.opinium.com/resource-center/voting-intention-23rd-september-2026/",
+    pollster: "YouGov",
+    fieldwork: "29-30 November 2026",
+    sampleSize: 2255,
+    url: "https://yougov.com/en-gb/articles/56097-voting-intention-29-30-november-2026-lab-25-con-22-ref-22-ld-12-grn-10",
     results: {
-      labour: 28,
-      reform: 24,
-      conservative: 17,
-      "liberal-democrats": 10,
+      labour: 25,
+      conservative: 23,
+      reform: 22,
+      "liberal-democrats": 11,
       green: 10,
+      "restore-britain": 3,
     },
   },
   {
     pollster: "YouGov",
-    fieldwork: "20-21 September 2026",
-    url: "https://yougov.com/en-gb/articles/55596-voting-intention-20-21-september-2026-lab-23-con-21-ref-21-grn-14-ld-12",
+    fieldwork: "22-23 November 2026",
+    sampleSize: 2246,
+    url: "https://yougov.com/en-gb/articles/56028-voting-intention-22-23-november-2026-lab-25-con-22-ref-22-ld-12-grn-10",
     results: {
-      labour: 23,
-      conservative: 21,
-      reform: 21,
-      green: 14,
+      labour: 25,
+      conservative: 22,
+      reform: 22,
       "liberal-democrats": 12,
+      green: 10,
       "restore-britain": 4,
     },
   },
   {
-    pollster: "YouGov",
-    fieldwork: "13-14 September 2026",
-    url: "https://yougov.com/en-gb/articles/55556-voting-intention-13-14-september-2026-lab-23-ref-23-con-20-ld-13-grn-11",
+    pollster: "Opinium",
+    fieldwork: "18-20 November 2026",
+    sampleSize: 2050,
+    url: "https://www.opinium.com/resource-center/voting-intention-18th-november-2026/",
     results: {
-      labour: 23,
-      reform: 23,
-      conservative: 20,
-      "liberal-democrats": 13,
-      green: 11,
-      "restore-britain": 3,
+      labour: 30,
+      reform: 22,
+      conservative: 21,
+      green: 10,
+      "liberal-democrats": 9,
     },
   },
 ];

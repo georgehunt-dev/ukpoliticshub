@@ -4,7 +4,8 @@ import { primeMinisterRatings } from "@/data/government";
 import { upcomingElections } from "@/data/elections";
 import { officialTerrorismThreat, russiaBand, russiaScore } from "@/data/threat";
 import { pollAverage } from "@/data/polls";
-import { crossingsYearToDate } from "@/data/immigration";
+import { crossingsYearToDate, IMMIGRATION_AS_OF } from "@/data/immigration";
+import { partyBySlug } from "@/data/parties";
 import { getPhoto, type PhotoSlug } from "@/lib/photos";
 
 /**
@@ -28,8 +29,17 @@ export default function KeyIndicators({ today }: { today: string }) {
       )
     : null;
 
-  const opinium = primeMinisterRatings[0];
-  const gap = Number((pollAverage[0].pct - pollAverage[1].pct).toFixed(1));
+  const rating = primeMinisterRatings[0];
+  /* The lead is between whoever is first and second in the average, so the
+     label names them from the data. It used to say "Labour lead over Reform"
+     in a string while subtracting whoever happened to be second: correct
+     until the Conservatives moved into second, and wrong from that day. */
+  const [first, second] = pollAverage;
+  const gap = Number((first.pct - second.pct).toFixed(1));
+  const firstName = partyBySlug[first.party]?.shortName ?? first.party;
+  const secondName = partyBySlug[second.party]?.shortName ?? second.party;
+  const sameTime = crossingsYearToDate.comparisons[0];
+  const crossingsYear = IMMIGRATION_AS_OF.slice(0, 4);
 
   const cells: {
     href: string;
@@ -46,7 +56,9 @@ export default function KeyIndicators({ today }: { today: string }) {
       href: "/threat",
       label: "Terrorism threat level",
       value: officialTerrorismThreat.level,
-      note: "An attack is highly likely",
+      // The meaning travels with the level, so a change of level cannot
+      // leave the old meaning printed underneath it.
+      note: officialTerrorismThreat.meaning.replace(/^./, (c) => c.toUpperCase()),
       tag: "Official",
       photo: "justice",
       alt: "The Royal Courts of Justice",
@@ -65,24 +77,27 @@ export default function KeyIndicators({ today }: { today: string }) {
     {
       href: "/prime-minister",
       label: "PM approval",
-      value: `${opinium.net != null && opinium.net > 0 ? "+" : ""}${opinium.net}`,
-      note: `${opinium.approve}% approve, ${opinium.disapprove}% disapprove`,
-      tag: "Opinium",
+      value: `${rating.net != null && rating.net > 0 ? "+" : ""}${rating.net}`,
+      note: `${rating.approve}% approve, ${rating.disapprove}% disapprove`,
+      tag: rating.pollster,
       photo: "downing-street",
       alt: "The door of 10 Downing Street",
     },
     {
       href: "/immigration",
-      label: "Channel crossings, 2026",
+      label: `Channel crossings, ${crossingsYear}`,
       value: crossingsYearToDate.total.toLocaleString("en-GB"),
-      note: `${Math.abs(crossingsYearToDate.comparisons[0].change)}% lower than this point in 2025`,
+      note:
+        sameTime.change === 0
+          ? `Level with this point in ${Number(crossingsYear) - 1}`
+          : `${Math.abs(sameTime.change)}% ${sameTime.change < 0 ? "lower" : "higher"} than this point in ${Number(crossingsYear) - 1}`,
       tag: "Home Office",
       photo: "dover",
       alt: "The White Cliffs of Dover",
     },
     {
       href: "/polls",
-      label: "Labour lead over Reform",
+      label: `${firstName} lead over ${secondName}`,
       value: `${gap > 0 ? "+" : ""}${gap}`,
       suffix: "pts",
       note: "Rolling average of BPC polls",

@@ -173,7 +173,7 @@ function figureAnswer(key: FigureKey): Answer {
     case "terrorism":
       return {
         covered: true,
-        answer: `The official UK terrorism threat level is ${officialTerrorismThreat.level}, meaning an attack is highly likely. That is the Home Office's own figure and we do not adjust it.`,
+        answer: `The official UK terrorism threat level is ${officialTerrorismThreat.level}, meaning ${officialTerrorismThreat.meaning}. It is set by the ${officialTerrorismThreat.setBy} and we do not adjust it.`,
         sources: [{ label: "Threat level", href: "/threat" }],
       };
     case "russia":
@@ -194,7 +194,7 @@ function figureAnswer(key: FigureKey): Answer {
       const pm = primeMinisterRatings[0];
       return {
         covered: true,
-        answer: `The Prime Minister's net approval is ${pm.net != null && pm.net > 0 ? "+" : ""}${pm.net}, with ${pm.approve}% approving and ${pm.disapprove}% disapproving.`,
+        answer: `In ${pm.pollster}'s poll of ${pm.fieldwork}, the Prime Minister's net approval was ${pm.net != null && pm.net > 0 ? "+" : ""}${pm.net}, with ${pm.approve}% approving and ${pm.disapprove}% disapproving.`,
         sources: [{ label: "The Prime Minister", href: "/prime-minister" }],
       };
     }
