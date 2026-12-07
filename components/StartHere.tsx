@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import SpectrumRow, { type SpectrumParty } from "@/components/SpectrumRow";
 import { OurAssessment } from "@/components/ui";
 import { allPlacements, partiesLeftToRight, spectrumBand } from "@/lib/spectrum";
@@ -26,7 +27,7 @@ export default function StartHere() {
 
   return (
     <section aria-label="Start here">
-      <div className="shell py-14 sm:py-16">
+      <Reveal className="reveal-kids shell py-14 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-t border-rule-strong pt-6">
           <div>
             <p className="kicker">New to this?</p>
@@ -48,7 +49,7 @@ export default function StartHere() {
         </p>
 
         <SpectrumRow parties={parties} />
-      </div>
+      </Reveal>
     </section>
   );
 }

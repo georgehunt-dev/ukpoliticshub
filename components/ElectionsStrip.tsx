@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import { upcomingElections } from "@/data/elections";
 import { formatDate } from "@/components/ui";
 import { credit, getPhoto } from "@/lib/photos";
@@ -43,7 +44,7 @@ export default function ElectionsStrip({ today }: { today: string }) {
       ) : null}
 
       <Link href="/elections" className="group relative block">
-        <div className="shell pb-12 pt-40 sm:pb-14 sm:pt-56">
+        <Reveal className="reveal-kids shell pb-12 pt-40 sm:pb-14 sm:pt-56">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="kicker kicker-light">
@@ -79,7 +80,7 @@ export default function ElectionsStrip({ today }: { today: string }) {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </Link>
 
       {photo ? (

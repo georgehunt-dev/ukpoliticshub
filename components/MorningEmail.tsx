@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import { openSignupPrompt } from "@/lib/signup-prompt";
 
 /**
@@ -43,7 +44,7 @@ export default function MorningEmail() {
 
   return (
     <section aria-labelledby="morning-email-title" className="border-y border-rule bg-[color:var(--paper-raised)]">
-      <div className="shell grid gap-10 py-14 sm:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-[clamp(2rem,5vw,5.5rem)] lg:py-[4.75rem]">
+      <Reveal className="reveal-kids shell grid gap-10 py-14 sm:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-[clamp(2rem,5vw,5.5rem)] lg:py-[4.75rem]">
         <div>
           <p className="kicker">One email each morning</p>
           <h2
@@ -98,7 +99,7 @@ export default function MorningEmail() {
             </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
     </section>
   );
 }

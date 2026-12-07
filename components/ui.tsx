@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import type { Source } from "@/lib/types";
 
 /** Section heading: an oxblood kicker over a large Times title, on a hairline. */
@@ -22,8 +23,13 @@ export function SectionHeading({
   action?: React.ReactNode;
   as?: "h1" | "h2";
 }) {
+  // A section heading rises in as it scrolls into view, the standfirst a
+  // beat after the title. A page title does not: it is on the first screen,
+  // and hiding it until the script runs would only delay the one line a
+  // reader came for.
+  const Wrap = Heading === "h1" ? StaticHeader : RevealHeader;
   return (
-    <header className="border-t border-rule-strong pt-6">
+    <Wrap>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
           {eyebrow ? <p className="kicker">{eyebrow}</p> : null}
@@ -40,7 +46,19 @@ export function SectionHeading({
           {standfirst}
         </p>
       ) : null}
-    </header>
+    </Wrap>
+  );
+}
+
+function StaticHeader({ children }: { children: React.ReactNode }) {
+  return <header className="border-t border-rule-strong pt-6">{children}</header>;
+}
+
+function RevealHeader({ children }: { children: React.ReactNode }) {
+  return (
+    <Reveal as="header" className="reveal-kids border-t border-rule-strong pt-6">
+      {children}
+    </Reveal>
   );
 }
 

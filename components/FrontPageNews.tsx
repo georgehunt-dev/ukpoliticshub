@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import Storyline from "@/components/Storyline";
 import StoryRow from "@/components/StoryRow";
 import { countInWords, FEED_COUNT, outletById } from "@/data/news";
@@ -79,48 +80,50 @@ export default async function FrontPageNews() {
 
   return (
     <section id="news" className="scroll-mt-24">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-rule-strong pt-6">
-        <div className="min-w-0">
-          <p className="kicker">The papers</p>
-          <h2 className="mt-2 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3rem]">
-            {best ? "The same story, from both sides" : "Today, from left and right"}
-          </h2>
-          <p className="measure mt-3 text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.15rem]">
-            {best
-              ? "One event, as the left and the right each worded it. Every masthead is marked for where it sits."
-              : `Every headline from ${countInWords(FEED_COUNT)} politics feeds, marked for where each masthead sits.`}
-          </p>
+      <Reveal className="reveal-kids">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-rule-strong pt-6">
+          <div className="min-w-0">
+            <p className="kicker">The papers</p>
+            <h2 className="mt-2 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3rem]">
+              {best ? "The same story, from both sides" : "Today, from left and right"}
+            </h2>
+            <p className="measure mt-3 text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.15rem]">
+              {best
+                ? "One event, as the left and the right each worded it. Every masthead is marked for where it sits."
+                : `Every headline from ${countInWords(FEED_COUNT)} politics feeds, marked for where each masthead sits.`}
+            </p>
+          </div>
+
+          {/* A proper button, not a text link. Getting to the news desk was the
+              least obvious route on the page, and a small chevron link at the
+              end of a heading is not an instruction. */}
+          <Link
+            href="/news"
+            className="group pill pill-ink shrink-0"
+          >
+            Explore the news desk
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+              →
+            </span>
+          </Link>
         </div>
 
-        {/* A proper button, not a text link. Getting to the news desk was the
-            least obvious route on the page, and a small chevron link at the
-            end of a heading is not an instruction. */}
-        <Link
-          href="/news"
-          className="group pill pill-ink shrink-0"
-        >
-          Explore the news desk
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
-            →
-          </span>
-        </Link>
-      </div>
-
-      {best ? (
-        <>
-          <Storyline storyline={best.line} title={labelFor(best.line)} />
-          <p className="mt-2 text-[0.78rem] text-ink-faint">
-            One of {items.length} stories in the feeds now. See every subject, and the rest of
-            today&rsquo;s coverage, on the{" "}
-            <Link href="/news" className="link-underline font-medium">
-              news desk
-            </Link>
-            .
-          </p>
-        </>
-      ) : (
-        <Balance items={enriched} />
-      )}
+        {best ? (
+          <>
+            <Storyline storyline={best.line} title={labelFor(best.line)} />
+            <p className="mt-2 text-[0.78rem] text-ink-faint">
+              One of {items.length} stories in the feeds now. See every subject, and the rest of
+              today&rsquo;s coverage, on the{" "}
+              <Link href="/news" className="link-underline font-medium">
+                news desk
+              </Link>
+              .
+            </p>
+          </>
+        ) : (
+          <Balance items={enriched} />
+        )}
+      </Reveal>
     </section>
   );
 }

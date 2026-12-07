@@ -24,12 +24,15 @@ export default function Reveal({
   className,
   /** Fires slightly before the element is fully on screen. */
   margin = "0px 0px -12% 0px",
+  /** The element to render, so a list can stagger its own items. */
+  as: Tag = "div",
 }: {
   children: React.ReactNode;
   className?: string;
   margin?: string;
+  as?: "div" | "header" | "ul" | "ol";
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const node = ref.current;
@@ -81,8 +84,8 @@ export default function Reveal({
   }, [margin]);
 
   return (
-    <div ref={ref} data-reveal="out" className={className}>
+    <Tag ref={ref as never} data-reveal="out" className={className}>
       {children}
-    </div>
+    </Tag>
   );
 }

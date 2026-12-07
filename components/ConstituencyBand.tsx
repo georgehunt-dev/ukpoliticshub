@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import SeatSearch from "@/components/SeatSearch";
 import { PLACE_COUNT } from "@/lib/places";
 
@@ -15,7 +16,7 @@ const fmt = new Intl.NumberFormat("en-GB");
 export default function ConstituencyBand() {
   return (
     <section className="border-y border-rule bg-[color:var(--paper-raised)]">
-      <div className="shell grid gap-8 py-14 sm:py-16 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-[clamp(2rem,5vw,5.5rem)]">
+      <Reveal className="reveal-kids shell grid gap-8 py-14 sm:py-16 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-[clamp(2rem,5vw,5.5rem)]">
         <div>
           <p className="kicker">Your area</p>
           <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3rem]">
@@ -41,7 +42,7 @@ export default function ConstituencyBand() {
             {fmt.format(PLACE_COUNT)} towns and villages mapped to the 2024 boundaries.
           </p>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

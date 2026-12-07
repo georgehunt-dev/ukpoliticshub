@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import ElectionCountdown from "@/components/ElectionCountdown";
 import { type BandState, bandState, candidateCount } from "@/lib/byelections";
 
@@ -57,7 +58,7 @@ export default function ByElectionBand() {
   return (
     <section className="border-y border-rule bg-ink text-[color:var(--paper)]">
       <div className="shell py-12 sm:py-14">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-12">
+        <Reveal className="reveal-kids grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-12">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
               <Flag>
@@ -124,7 +125,7 @@ export default function ByElectionBand() {
               </p>
             )}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

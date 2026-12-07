@@ -54,7 +54,10 @@ headings and Source Sans for body. The look is a broadsheet set like a modern ap
   and the polling-station sign are weak pictures; keep them off new pages.
 - **The header floats.** A dark glass pill (`.glass-d`) over the photograph, with a glass
   tab bar along the bottom of a phone. `main` keeps 6rem of clearance for it unless the
-  page opens on a `.page-hero`.
+  page opens on a `.page-hero`. The phone bar is kept quiet: five tabs (Elections is in
+  the header and on the front page, not the bar), the current one marked by a lens that
+  slides across, and the bar tucks away while the reader scrolls down and returns when
+  they scroll up. Do not add a sixth tab.
 - **No cards.** Sections are divided by hairlines (`border-rule`, `border-rule-strong`), not
   boxes; `.panel` is deliberately borderless. Buttons are pills (`.pill` with `-ink`,
   `-light`, `-ghost`, `-outline`, `-sm`). Labels are `.kicker`; colour it with
@@ -76,7 +79,13 @@ headline restating the poll lead: the standings beside it already say it.
 
 It sits in the left column of the No. 10 photograph, with the Race for No. 10 standings in
 the right column, so the key numbers are above the fold on a wide screen. On a phone the
-standings follow the line directly. It wraps naturally; do not force it onto one line.
+photograph sits behind the line only and the standings follow on solid navy: rows of
+names and figures laid over a busy picture were hard to read at that size. It wraps
+naturally; do not force it onto one line.
+
+A party's policies are read one issue at a time (`components/PolicySwitcher.tsx`): an
+index of the ten areas, one position set large, and a Next button. Every panel is still
+rendered on the server, and `#policy-<area>` opens a party page at one issue.
 
 ## Motion
 
@@ -90,7 +99,15 @@ reading order (`.rise`, delayed per line), the photograph settles in behind them
 (`.settle`), and bars draw from the left (`.bar-grow`). Pure CSS, no JavaScript.
 
 Everything below the fold uses `components/Reveal.tsx`, which rises and un-blurs a group
-when it scrolls into view and staggers its children with CSS delays.
+when it scrolls into view and staggers its children with CSS delays. Mark the children
+with `.reveal-item`, or put `.reveal-kids` on the Reveal to stagger its direct children.
+Every `SectionHeading` already reveals itself (except a page's `h1`), so do not wrap one
+in another Reveal. Each front-page section is a Reveal.
+
+Anything tappable that is not a `.pill` takes `.tap`, which presses it in slightly the
+moment a finger lands, so the page answers before the next one loads.
+
+A reader whose phone has Reduce Motion switched on sees none of this, by design.
 
 The poll figures never count up. On a site whose whole claim is that every figure is
 checkable, a number spinning to its value reads as decoration. The bars may move; the

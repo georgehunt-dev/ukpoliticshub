@@ -111,16 +111,18 @@ export default function KeyIndicators({ today }: { today: string }) {
         At a glance
       </h2>
       {/* The rule colour shows through the 1px gaps, drawing the hairlines
-          between cells without a box round any of them. */}
-      <Reveal className="mt-5 grid grid-cols-2 gap-px border-y border-rule-strong bg-[color:var(--rule)] lg:grid-cols-3">
+          between cells without a box round any of them. On a phone each
+          figure is a row, its label on the left and the figure on the right:
+          two columns of long labels at that width wrapped into a crush. */}
+      <Reveal className="mt-5 grid grid-cols-1 gap-px border-y border-rule-strong bg-[color:var(--rule)] sm:grid-cols-2 lg:grid-cols-3">
         {cells.map((cell) => (
           <div key={cell.label} className="reveal-item bg-[color:var(--paper)]">
             <Link
               href={cell.href}
-              className="group flex h-full flex-col gap-1.5 px-3.5 pb-5 pt-5 transition-colors hover:bg-[color:var(--paper-sunk)]/60 sm:gap-2 sm:px-6 sm:pb-7 sm:pt-7 lg:px-8"
+              className="tap group grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 px-1 py-5 hover:bg-[color:var(--paper-sunk)]/60 sm:flex sm:flex-col sm:items-stretch sm:gap-2 sm:px-6 sm:pb-7 sm:pt-7 lg:px-8"
             >
-              <span className="kicker kicker-muted text-[0.72rem] leading-snug sm:text-[0.8rem]">{cell.label}</span>
-              <span className="mt-1 flex items-baseline gap-1.5">
+              <span className="kicker kicker-muted col-start-1 row-start-1 text-[0.74rem] leading-snug sm:text-[0.8rem]">{cell.label}</span>
+              <span className="col-start-2 row-span-3 row-start-1 flex items-baseline gap-1.5 justify-self-end sm:mt-1 sm:justify-self-auto">
                 <span
                   className={`font-display text-[2.5rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[3.4rem] lg:text-[4rem] ${
                     cell.accent ? "text-oxblood" : ""
@@ -132,8 +134,8 @@ export default function KeyIndicators({ today }: { today: string }) {
                   <span className="font-display text-base font-bold text-ink-faint sm:text-xl">{cell.suffix}</span>
                 ) : null}
               </span>
-              <span className="text-[0.92rem] leading-snug text-ink-soft sm:text-[1.08rem]">{cell.note}</span>
-              <span className="mt-auto pt-2.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-faint sm:text-[0.75rem]">
+              <span className="col-start-1 text-[0.98rem] leading-snug text-ink-soft sm:text-[1.08rem]">{cell.note}</span>
+              <span className="col-start-1 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-faint sm:mt-auto sm:pt-2.5 sm:text-[0.75rem]">
                 {cell.tag}
               </span>
             </Link>

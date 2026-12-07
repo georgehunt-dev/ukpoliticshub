@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -12,7 +13,10 @@ export const NAV = [
   { href: "/news", label: "News", short: "News", icon: "news" },
   { href: "/parties", label: "Parties", short: "Parties", icon: "parties" },
   { href: "/compare", label: "Compare", short: "Compare", icon: "compare" },
-  { href: "/elections", label: "Elections", short: "Elections", icon: "elections" },
+  // Not in the phone's tab bar: five tabs is the most a thumb-width bar holds
+  // without turning into a row of small print. Elections is a link from Today
+  // and the footer on a phone.
+  { href: "/elections", label: "Elections", short: "Elections", icon: "elections", desk: true },
   { href: "/constituencies", label: "Your area", short: "Your area", icon: "area" },
 ] as const;
 
@@ -89,38 +93,89 @@ const ICONS: Record<(typeof NAV)[number]["icon"], React.ReactNode> = {
   ),
 };
 
+const TABS = NAV.filter((item) => !("desk" in item && item.desk));
+
 /**
  * On a phone the sections sit in a bar of glass at the foot of the screen,
- * where a thumb reaches them, instead of a strip that scrolls sideways under
- * the logo. Hidden from `lg` up, where the header pill carries them.
+ * where a thumb reaches them. Hidden from `lg` up, where the header pill
+ * carries them.
+ *
+ * Kept quiet on purpose: five tabs, the current one marked by a lens that
+ * slides across when the reader moves, the rest in a softer white. While the
+ * reader scrolls down into a page the bar tucks away, and it comes back the
+ * moment they scroll up or reach the end. See `.tabbar` in globals.css.
  */
 export function TabBar() {
   const pathname = usePathname();
+  const current = TABS.findIndex((item) => isCurrent(pathname, item.href));
+  const [tucked, setTucked] = useState(false);
+  const last = useRef(0);
+
+  useEffect(() => {
+    let frame = 0;
+    last.current = window.scrollY;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        const delta = y - last.current;
+        const atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 80;
+        if (y < 120 || atEnd || delta < -6) setTucked(false);
+        else if (delta > 6) setTucked(true);
+        if (Math.abs(delta) > 6) last.current = y;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  /* A new page always arrives with the bar in view. Reset while rendering
+     rather than in an effect, so the bar never paints tucked for a frame. */
+  const [shownFor, setShownFor] = useState(pathname);
+  if (shownFor !== pathname) {
+    setShownFor(pathname);
+    setTucked(false);
+  }
+
   return (
     <nav
       aria-label="Primary, mobile"
-      className="glass-d fixed inset-x-2.5 z-50 rounded-full p-1 lg:hidden"
-      style={{ bottom: "calc(0.6rem + env(safe-area-inset-bottom))" }}
+      data-tucked={tucked ? "true" : "false"}
+      className="tabbar glass-d fixed inset-x-0 z-50 mx-auto w-[min(calc(100%-1.5rem),25rem)] rounded-full p-1 lg:hidden"
+      style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
     >
-      <ul className="grid grid-cols-6">
-        {NAV.map((item) => {
-          const current = isCurrent(pathname, item.href);
+      <div className="relative">
+        <span
+          aria-hidden="true"
+          className="tab-lens pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full bg-white/[0.15] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
+          style={{
+            transform: `translateX(${Math.max(current, 0) * 100}%)`,
+            opacity: current < 0 ? 0 : 1,
+          }}
+        />
+        <ul className="relative grid grid-cols-5">
+        {TABS.map((item, index) => {
+          const isHere = index === current;
           return (
-            <li key={item.href}>
+            <li key={item.href} className="relative">
               <Link
                 href={item.href}
-                aria-current={current ? "page" : undefined}
-                className={`flex min-h-[3.4rem] flex-col items-center justify-center gap-0.5 rounded-full text-[0.66rem] leading-none transition-colors ${
-                  current ? "bg-white/[0.16] font-bold text-white" : "font-semibold text-white/80"
+                aria-current={isHere ? "page" : undefined}
+                className={`tap flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-full text-[0.68rem] leading-none tracking-[0.01em] ${
+                  isHere ? "font-bold text-white" : "font-medium text-white/60"
                 }`}
               >
                 <svg
-                  width="21"
-                  height="21"
+                  width="22"
+                  height="22"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth={isHere ? 2 : 1.6}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
@@ -132,7 +187,8 @@ export function TabBar() {
             </li>
           );
         })}
-      </ul>
+        </ul>
+      </div>
     </nav>
   );
 }

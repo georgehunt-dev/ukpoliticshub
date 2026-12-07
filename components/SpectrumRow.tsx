@@ -38,7 +38,7 @@ export default function SpectrumRow({ parties }: { parties: SpectrumParty[] }) {
 
   return (
     <div>
-      <div className="mt-4 grid grid-cols-2 border-l border-rule/60 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="mt-6 grid grid-cols-2 border-l border-rule/60 sm:grid-cols-3 lg:grid-cols-6">
         {parties.map((party) => {
           const isOpen = party.slug === openSlug;
           return (
@@ -47,26 +47,26 @@ export default function SpectrumRow({ parties }: { parties: SpectrumParty[] }) {
               type="button"
               aria-pressed={isOpen}
               onClick={() => setOpenSlug(isOpen ? null : party.slug)}
-              className={`flex min-w-0 flex-col border-b border-r border-rule/60 px-3 pb-3 text-left transition-colors hover:bg-[color:var(--paper-sunk)] lg:border-b-0 ${
+              className={`tap flex min-w-0 flex-col border-b border-r border-rule/60 px-3.5 pb-4 text-left hover:bg-[color:var(--paper-sunk)] lg:border-b-0 ${
                 isOpen ? "bg-[color:var(--paper-sunk)]" : ""
               }`}
             >
               <span
                 aria-hidden="true"
-                className="-mx-3 mb-2.5 block h-[2px]"
+                className="-mx-3.5 mb-3 block h-[3px]"
                 style={{ background: party.colour }}
               />
-              <span className="text-[0.56rem] font-bold uppercase tracking-[0.13em] text-ink-faint">
+              <span className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
                 {party.band}
               </span>
               <span
-                className={`mt-0.5 font-display text-xl leading-none ${
+                className={`mt-1 font-display text-[1.45rem] leading-none ${
                   isOpen ? "text-oxblood" : ""
                 }`}
               >
                 {party.name}
               </span>
-              <span className="mt-1.5 text-[0.74rem] leading-snug text-ink-soft">
+              <span className="mt-2 text-[0.92rem] leading-snug text-ink-soft">
                 {party.gloss}
               </span>
             </button>
@@ -74,12 +74,12 @@ export default function SpectrumRow({ parties }: { parties: SpectrumParty[] }) {
         })}
       </div>
 
-      <div className="mt-2 flex justify-between text-[0.58rem] font-bold uppercase tracking-[0.18em] text-ink-faint">
+      <div className="mt-2.5 flex justify-between text-[0.7rem] font-bold uppercase tracking-[0.16em] text-ink-faint">
         <span>Left</span>
         <span>Right</span>
       </div>
 
-      <div className="mt-4 min-h-[4.5rem] border-t border-rule pt-3">
+      <div className="mt-5 min-h-[5rem] border-t border-rule pt-4">
         {open ? (
           <div className="flex items-start gap-3">
             <span
@@ -88,23 +88,23 @@ export default function SpectrumRow({ parties }: { parties: SpectrumParty[] }) {
               style={{ background: open.colour }}
             />
             <div className="min-w-0">
-              <p className="font-display text-lg leading-tight">
+              <p className="font-display text-[1.4rem] leading-tight">
                 {open.name}{" "}
-                <span className="font-body text-[0.78rem] font-normal text-ink-faint">
+                <span className="font-body text-[0.95rem] font-normal text-ink-faint">
                   {open.leader}
                 </span>
               </p>
-              <p className="mt-0.5 text-[0.63rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
+              <p className="mt-1 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
                 {open.band} · {open.spectrum > 0 ? "+" : ""}
                 {open.spectrum} on our scale
               </p>
-              <p className="measure mt-1.5 text-[0.86rem] leading-relaxed text-ink-soft">
+              <p className="measure mt-2 text-[1rem] leading-relaxed text-ink-soft">
                 {open.gloss}
               </p>
               <p className="mt-2">
                 <Link
                   href={`/parties/${open.slug}`}
-                  className="font-body text-[0.68rem] font-bold uppercase tracking-[0.12em] text-oxblood"
+                  className="tap inline-flex min-h-11 items-center font-body text-[0.95rem] font-semibold text-oxblood"
                 >
                   Read the full profile &rsaquo;
                 </Link>
@@ -112,7 +112,7 @@ export default function SpectrumRow({ parties }: { parties: SpectrumParty[] }) {
             </div>
           </div>
         ) : (
-          <p className="text-[0.76rem] italic leading-snug text-ink-faint">
+          <p className="text-[0.95rem] italic leading-snug text-ink-faint">
             Select a party for our placement and the reasoning behind it.
           </p>
         )}
