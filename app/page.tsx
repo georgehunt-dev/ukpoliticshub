@@ -111,7 +111,7 @@ const SECTIONS: {
     title: "Compare the parties",
     blurb: "Every party answering the same ten questions, in the same order, side by side.",
     photo: "westminster",
-    alt: "The Palace of Westminster seen across the Thames from the South Bank",
+    alt: "The Palace of Westminster at dusk, seen across the Thames from the South Bank",
   },
   {
     href: "/constituencies",

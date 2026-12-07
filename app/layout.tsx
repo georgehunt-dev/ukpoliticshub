@@ -58,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[data-reveal="out"] .reveal-item,[data-reveal="out"].reveal-kids>*{opacity:1;transform:none;filter:none}
 [data-reveal="out"] .reveal-rule::before{transform:scaleX(1)}
-[data-policy-panel="off"]{display:block!important}
+[data-policy-panel="off"],[data-tab-panel="off"]{display:block!important}
 [data-policy-panel]+[data-policy-panel]{margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid var(--rule)}
 [data-policy-js]{display:none!important}`}</style>
         </noscript>

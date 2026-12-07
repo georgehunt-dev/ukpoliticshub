@@ -71,33 +71,29 @@ function SeatList({ seats, note }: { seats: typeof closest; note: string }) {
 export default function ConstituenciesPage() {
   return (
     <>
+      {/* The box is on the photograph, so the first thing a reader sees is
+          the place to type. Most arrive wanting one seat: their own. */}
       <PageHero
         photo="england"
         alt="Cottages and a bridge in a village in the Cotswolds"
         eyebrow="Your area"
-        title="Your constituency"
-        standfirst="All 650 seats: who your MP is, how they won, and how safely."
+        title="Who represents you?"
+        standfirst="Your MP, how they won, and how safely, for all 650 seats."
+        meta={
+          <div className="max-w-xl">
+            <SeatSearch autoFocus onPhoto locate />
+            <p className="mt-3 pl-4 text-[0.85rem] leading-snug text-white/75">
+              A postcode, your town, or the constituency&rsquo;s name. {fmt.format(PLACE_COUNT)}{" "}
+              towns, villages and suburbs are mapped to the 2024 boundaries.
+            </p>
+          </div>
+        }
       />
 
       <div className="shell py-14 sm:py-16">
-        <section className="max-w-3xl">
-          <h2 className="font-display text-[2rem] leading-tight tracking-[-0.02em] sm:text-[2.6rem]">
-            Find your seat
-          </h2>
-          <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.15rem]">
-            Enter a postcode, the town you live in, or the name of a constituency.
-          </p>
-          <div className="mt-5">
-            <SeatSearch autoFocus />
-          </div>
-          <p className="mt-3 text-[0.85rem] leading-snug text-ink-faint">
-            {fmt.format(PLACE_COUNT)} towns, villages and suburbs mapped to the 2024 boundaries.
-          </p>
-        </section>
-
         {/* Browsing by nation: a way in for anyone who does not have a specific
             seat in mind, and it puts every seat within two clicks of here. */}
-        <section className="mt-16">
+        <section>
           <p className="kicker">Or browse by nation</p>
           <Reveal>
             <ul className="mt-4 grid grid-cols-2 border-t border-rule-strong lg:grid-cols-4">

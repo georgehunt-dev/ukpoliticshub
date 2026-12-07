@@ -45,9 +45,21 @@ export function tokenise(text: string): string[] {
     .map(stem);
 }
 
-/** Normalised form of a whole question, for phrase matching. */
+/**
+ * Normalised form of a whole question, for phrase matching.
+ *
+ * Question-word contractions are spelled out first. Stripping the apostrophe
+ * alone turned "who's winning" into "who s winning", which matched nothing,
+ * and on a phone the apostrophe is as often left out ("whos") as typed.
+ * Only the question words are expanded: a possessive like "Queen's Park" is
+ * part of a seat name and has to survive as it is.
+ */
 export function normalise(text: string): string {
-  return ` ${text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim()} `;
+  const spelled = text
+    .toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/\b(who|what|where|when|how)'?s\b/g, "$1 is");
+  return ` ${spelled.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim()} `;
 }
 
 /* ── What names a party ─────────────────────────────────────────────────── */
@@ -64,10 +76,10 @@ export function normalise(text: string): string {
  * away as the ordinary sense.
  */
 const PARTY_ALIASES: { slug: PartySlug; phrases: string[] }[] = [
-  { slug: "labour", phrases: ["labour", "starmer", "burnham"] },
+  { slug: "labour", phrases: ["labour", "labours", "labor", "starmer", "burnham"] },
   {
     slug: "conservative",
-    phrases: ["conservative", "conservatives", "tory", "tories", "badenoch"],
+    phrases: ["conservative", "conservatives", "tory", "tories", "torys", "badenoch"],
   },
   { slug: "reform", phrases: ["reform", "reform uk", "farage"] },
   {
@@ -121,8 +133,71 @@ function readsAsOrdinaryWord(haystack: string, word: string): boolean {
   return false;
 }
 
+/**
+ * Party names a slip of the thumb is forgiven on.
+ *
+ * Constituencies are matched exactly because 650 seat names sit too close
+ * together for any typo allowance to be safe. Party names are the opposite
+ * case: about twenty words with nothing near them, so "refrom" and
+ * "consevatives" can only mean one thing. Short names are left out ("green"
+ * is one letter from "greed" and "greet"), and so is Starmer, who is one
+ * letter from "starter" and "stammer".
+ */
+const FORGIVEN = [
+  "labour", "conservative", "conservatives", "tories", "reform", "farage", "liberal",
+  "badenoch", "polanski", "burnham",
+];
+
+/**
+ * Real words one slip from a party name. Checked against a dictionary, plus
+ * the plurals it leaves out: "NHS reforms" is about the NHS, not Reform UK.
+ */
+const REAL_WORDS = new Set(["reforms", "forage", "literal", "toriest", "conservatize"]);
+
+const ALIAS_WORDS = new Set(PARTY_ALIASES.flatMap(({ phrases }) => phrases));
+
+/**
+ * True when the two words are one edit apart: a letter added, dropped,
+ * changed, or two neighbours swapped ("refrom").
+ */
+function oneSlipApart(a: string, b: string): boolean {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  if (a.length === b.length) {
+    const diff: number[] = [];
+    for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) diff.push(i);
+    if (diff.length === 1) return true;
+    return (
+      diff.length === 2 &&
+      diff[1] === diff[0] + 1 &&
+      a[diff[0]] === b[diff[1]] &&
+      a[diff[1]] === b[diff[0]]
+    );
+  }
+  const [short, long] = a.length < b.length ? [a, b] : [b, a];
+  for (let i = 0; i < long.length; i += 1) {
+    if (long.slice(0, i) + long.slice(i + 1) === short) return true;
+  }
+  return false;
+}
+
+/**
+ * The question with misspelt party names put right. Only a word that starts
+ * with the same letter as the name is considered, which keeps "garage" away
+ * from Farage and "stories" away from the Tories.
+ */
+function withPartyNamesCorrected(haystack: string): string {
+  const words = haystack.trim().split(" ").map((word) => {
+    if (word.length < 5 || STOP.has(word) || ALIAS_WORDS.has(word) || REAL_WORDS.has(word)) {
+      return word;
+    }
+    const near = FORGIVEN.find((name) => name[0] === word[0] && oneSlipApart(word, name));
+    return near ?? word;
+  });
+  return ` ${words.join(" ")} `;
+}
+
 export function partiesIn(question: string): PartySlug[] {
-  const haystack = normalise(question);
+  const haystack = withPartyNamesCorrected(normalise(question));
   const found: PartySlug[] = [];
 
   for (const { slug, phrases } of PARTY_ALIASES) {
@@ -219,13 +294,28 @@ const AREA_ALIASES: { area: PolicyArea; phrases: string[] }[] = [
   },
 ];
 
+/**
+ * Every subject the question names, most specific first.
+ *
+ * The router answers on the first subject, so the order matters. It used to
+ * follow this file's list, which handed "Reform defence spending" to the
+ * economy: "spending" is an economy word and the economy is listed before
+ * defence. The longest phrase matched now leads, so "defence spending" beats
+ * "spending", and where two match equally the one asked about first wins.
+ */
 export function areasIn(question: string): PolicyArea[] {
   const haystack = normalise(question);
-  const found: PolicyArea[] = [];
+  const found: { area: PolicyArea; length: number; at: number }[] = [];
   for (const { area, phrases } of AREA_ALIASES) {
-    if (phrases.some((phrase) => haystack.includes(` ${phrase} `))) found.push(area);
+    let best: { length: number; at: number } | null = null;
+    for (const phrase of phrases) {
+      const at = haystack.indexOf(` ${phrase} `);
+      if (at === -1) continue;
+      if (!best || phrase.length > best.length) best = { length: phrase.length, at };
+    }
+    if (best) found.push({ area, ...best });
   }
-  return found;
+  return found.sort((a, b) => b.length - a.length || a.at - b.at).map(({ area }) => area);
 }
 
 /* ── What names a figure we track ───────────────────────────────────────── */
@@ -236,15 +326,25 @@ export type FigureKey =
   | "russia"
   | "crossings"
   | "pm-approval"
-  | "election-date";
+  | "pm"
+  | "election-date"
+  | "byelections"
+  | "upcoming-elections";
 
+/**
+ * Listed in the order they win when a question names more than one, so the
+ * narrower reading comes first: "how popular is the Prime Minister" wants the
+ * approval figure, not the biography, and "who would win the next election"
+ * wants the polls, not the date.
+ */
 const FIGURE_ALIASES: { key: FigureKey; phrases: string[] }[] = [
   {
     key: "polls",
     phrases: [
       "poll", "polls", "polling", "polling average", "rolling average", "race for no 10",
       "race for number 10", "who is leading", "who is winning", "who is ahead", "standings",
-      "vote share", "voting intention",
+      "vote share", "voting intention", "winning", "in the lead", "poll lead",
+      "who would win", "who will win", "who is going to win",
     ],
   },
   {
@@ -257,16 +357,30 @@ const FIGURE_ALIASES: { key: FigureKey; phrases: string[] }[] = [
   },
   {
     key: "crossings",
+    // "Small boats" on its own is left to the immigration subject, because
+    // "Reform on small boats" is asking for a position. These phrases all ask
+    // for a count.
     phrases: [
       "channel crossings", "channel crossing", "crossings", "boat arrivals", "how many crossed",
-      "small boat arrivals",
+      "small boat arrivals", "small boat crossings", "boat crossings", "small boat numbers",
+      "how many small boats", "how many boats", "small boats this year", "crossed the channel",
+      "crossing the channel", "migrants crossed", "people crossed",
     ],
   },
   {
     key: "pm-approval",
     phrases: [
-      "prime minister", "pm approval", "approval rating", "approval ratings", "net approval",
+      "pm approval", "approval", "approval rating", "approval ratings", "net approval",
       "how popular",
+    ],
+  },
+  {
+    // Who holds the office. "Prime minister" used to be read as a request for
+    // the approval rating, so "who is the prime minister" was answered with a
+    // percentage and never a name.
+    key: "pm",
+    phrases: [
+      "prime minister", "pm", "number 10", "no 10", "downing street", "starmer", "burnham",
     ],
   },
   {
@@ -276,13 +390,44 @@ const FIGURE_ALIASES: { key: FigureKey; phrases: string[] }[] = [
       "election due", "election date", "go to the polls",
     ],
   },
+  {
+    key: "byelections",
+    phrases: ["by election", "by elections", "byelection", "byelections"],
+  },
+  {
+    key: "upcoming-elections",
+    phrases: [
+      "local elections", "local election", "council elections", "council election",
+      "mayoral election", "mayoral elections", "assembly election", "elections",
+      "upcoming elections", "election calendar",
+    ],
+  },
 ];
+
+/**
+ * "Reform lead?" and "is Labour ahead" ask about the polls, but "lead" and
+ * "ahead" mean too many other things to count on their own ("will the runway
+ * go ahead"). They count only as the last word, and only where the question
+ * names a party or asks who.
+ */
+const ENDS_ON_THE_RACE = / (lead|leading|ahead) $/;
 
 export function figuresIn(question: string): FigureKey[] {
   const haystack = normalise(question);
   const found: FigureKey[] = [];
   for (const { key, phrases } of FIGURE_ALIASES) {
     if (phrases.some((phrase) => haystack.includes(` ${phrase} `))) found.push(key);
+  }
+  // "When do we next go to the polls" is asking for a date, not a poll.
+  if (haystack.includes(" go to the polls ")) {
+    return found.filter((key) => key !== "polls");
+  }
+  if (
+    !found.includes("polls") &&
+    ENDS_ON_THE_RACE.test(haystack) &&
+    (haystack.includes(" who ") || partiesIn(question).length)
+  ) {
+    found.unshift("polls");
   }
   return found;
 }

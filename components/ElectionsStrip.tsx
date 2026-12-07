@@ -27,7 +27,7 @@ export default function ElectionsStrip({ today }: { today: string }) {
         <>
           <Image
             src={photo.file}
-            alt="The Palace of Westminster and Elizabeth Tower from across the Thames"
+            alt="The Palace of Westminster and Elizabeth Tower at dusk, from across the Thames"
             fill
             sizes="100vw"
             className="object-cover"

@@ -2,8 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import PartyEmblem from "@/components/PartyEmblem";
 import PageHero from "@/components/PageHero";
+import PairPicker from "@/components/PairPicker";
 import { SectionHeading } from "@/components/ui";
 import { POLICY_AREAS } from "@/data/policy-areas";
+import { pollAverage } from "@/data/polls";
 import { allPairs, coverageFor, partiesBySpectrum } from "@/lib/compare";
 
 export const metadata: Metadata = {
@@ -14,6 +16,16 @@ export const metadata: Metadata = {
 
 export default function CompareIndex() {
   const pairs = allPairs();
+  const options = partiesBySpectrum.map((p) => ({
+    slug: p.slug,
+    name: p.shortName,
+    colour: p.colour,
+    spectrum: p.spectrum,
+  }));
+  // Start on the two parties leading the polls: the contest most readers
+  // come to see, and a choice the numbers make rather than us.
+  const [lead, second] = [...pollAverage].sort((x, y) => y.pct - x.pct);
+  const initial: [string, string] = [lead.party, second.party];
 
   return (
     <>
@@ -26,16 +38,51 @@ export default function CompareIndex() {
       />
 
     <div className="shell py-14 sm:py-16">
-      {/* By issue */}
+      {/* Head to head: two pickers rather than fifteen buttons. */}
       <section>
         <SectionHeading
+          title="Head to head"
+          standfirst="Any two parties across all ten areas, one line each."
+        />
+        <PairPicker options={options} initial={initial} />
+
+        {/* Every pairing is still a real link in the page, for readers
+            without JavaScript and for search engines, just folded away. */}
+        <details className="group mt-6">
+          <summary className="tap inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-[0.95rem] font-semibold text-ink-soft [&::-webkit-details-marker]:hidden">
+            All fifteen pairings
+            <svg aria-hidden="true" viewBox="0 0 12 8" className="h-2 w-3 fill-none stroke-current stroke-[1.6] transition-transform group-open:rotate-180">
+              <path d="M1 1.5l5 5 5-5" />
+            </svg>
+          </summary>
+          <ul className="mt-2 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+            {pairs.map((pair) => (
+              <li key={pair.slug} className="border-b border-rule">
+                <Link
+                  href={`/compare/${pair.slug}`}
+                  className="tap flex min-h-11 items-center gap-2.5 py-2 text-[1rem] transition-colors hover:text-oxblood"
+                >
+                  <PartyEmblem slug={pair.left.slug} colour={pair.left.colour} size={18} />
+                  {pair.left.shortName} <span className="text-[0.85rem] text-ink-faint">vs</span> {pair.right.shortName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
+
+      {/* By issue */}
+      <section className="mt-12">
+        <SectionHeading
           title="By issue"
-          standfirst="Every party on one question, ordered left to right by where we place them."
+          standfirst="All six on one question, ordered left to right by where we place them."
         />
 
         {/* Hairlines are borders on the cells rather than a gap over a ruled
-            background, so ten issues in rows of three leave no grey block. */}
-        <ul className="mt-8 grid border-t border-rule-strong sm:grid-cols-2 lg:grid-cols-3">
+            background, so ten issues in rows of three leave no grey block.
+            On a phone each issue is one line; the question it asks is on the
+            issue's own page. */}
+        <ul className="mt-6 grid border-t border-rule-strong sm:grid-cols-2 lg:grid-cols-3">
           {POLICY_AREAS.map((area, i) => {
             const { stated, total } = coverageFor(area.id);
             return (
@@ -47,17 +94,22 @@ export default function CompareIndex() {
               >
                 <Link
                   href={`/compare/${area.id}`}
-                  className="group flex h-full flex-col px-1 py-5 transition-colors hover:bg-[color:var(--paper-sunk)]/60 sm:px-5 sm:py-6"
+                  className="tap group flex h-full flex-col px-1 py-3.5 transition-colors hover:bg-[color:var(--paper-sunk)]/60 sm:px-5 sm:py-6"
                 >
                   <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-display text-[1.45rem] leading-tight group-hover:text-oxblood sm:text-[1.6rem]">
+                    <h3 className="font-display text-[1.3rem] leading-tight group-hover:text-oxblood sm:text-[1.6rem]">
                       {area.name}
                     </h3>
-                    <span className="shrink-0 text-[0.85rem] text-ink-faint tabular">
-                      {stated}/{total}
-                    </span>
+                    {/* Only worth saying when a party is missing. */}
+                    {stated < total ? (
+                      <span className="shrink-0 text-[0.85rem] text-ink-faint tabular">
+                        {stated} of {total} sourced
+                      </span>
+                    ) : (
+                      <span aria-hidden="true" className="text-ink-faint sm:hidden">›</span>
+                    )}
                   </div>
-                  <p className="measure mt-1.5 line-clamp-2 text-[0.95rem] leading-snug text-ink-soft">
+                  <p className="measure mt-1.5 hidden line-clamp-2 text-[0.95rem] leading-snug text-ink-soft sm:block">
                     {area.question}
                   </p>
                 </Link>
@@ -65,68 +117,6 @@ export default function CompareIndex() {
             );
           })}
         </ul>
-        <p className="mt-3 text-[0.88rem] text-ink-faint">
-          The fraction is how many of the six have a position we could source on that subject.
-        </p>
-      </section>
-
-      {/* Head to head */}
-      <section className="mt-20">
-        <SectionHeading
-          title="Head to head"
-          standfirst="Two parties across all ten areas. Fifteen pairings."
-        />
-
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {pairs.map((pair) => (
-            <li key={pair.slug}>
-              <Link
-                href={`/compare/${pair.slug}`}
-                className="group flex min-h-14 items-center gap-3 rounded-full px-5 py-2.5 shadow-[inset_0_0_0_1.5px_var(--rule-strong)] transition-colors hover:bg-ink hover:text-[color:var(--paper)]"
-              >
-                <PartyEmblem slug={pair.left.slug} colour={pair.left.colour} size={20} />
-                <span className="min-w-0 flex-1 truncate font-display text-[1.15rem] font-bold">
-                  {pair.left.shortName} <span className="font-body text-[0.85rem] font-semibold opacity-60">vs</span>{" "}
-                  {pair.right.shortName}
-                </span>
-                <PartyEmblem slug={pair.right.slug} colour={pair.right.colour} size={20} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* The spectrum, as a legend */}
-      <section className="mt-20 border-t border-rule-strong pt-6">
-        <p className="kicker mb-4">The order used throughout</p>
-        <ul className="flex flex-wrap gap-x-5 gap-y-2">
-          {partiesBySpectrum.map((party) => (
-            <li key={party.slug}>
-              <Link
-                href={`/parties/${party.slug}`}
-                className="flex min-h-11 items-center gap-2 text-[1rem] transition-colors hover:text-oxblood"
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: party.colour }}
-                />
-                {party.shortName}
-                <span className="text-ink-faint tabular">
-                  {party.spectrum > 0 ? "+" : ""}
-                  {party.spectrum}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 text-[0.88rem] leading-relaxed text-ink-faint">
-          Spectrum positions are editorial judgements, not measurements.{" "}
-          <Link href="/how-we-work#spectrum" className="link-underline">
-            How we place parties
-          </Link>
-          .
-        </p>
       </section>
     </div>
     </>

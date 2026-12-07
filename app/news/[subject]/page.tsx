@@ -54,7 +54,7 @@ const WEAK_PHOTOS = new Set<PhotoSlug>(["dover", "polling-station"]);
 /** Alt text for the photographs a subject page can open on. */
 const PHOTO_ALT: Partial<Record<PhotoSlug, string>> = {
   london: "The Thames and the London skyline at sunset",
-  westminster: "The Palace of Westminster seen across the Thames from the South Bank",
+  westminster: "The Palace of Westminster at dusk, seen across the Thames from the South Bank",
   economy: "The Bank of England on Threadneedle Street, in the City of London",
   health: "St Thomas' Hospital in London",
   energy: "Offshore wind turbines in the Irish Sea",

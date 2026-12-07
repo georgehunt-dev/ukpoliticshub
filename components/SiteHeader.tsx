@@ -1,6 +1,6 @@
 import Link from "next/link";
 import AskBar from "@/components/AskBar";
-import { HeaderNav, TabBar } from "@/components/SiteNav";
+import { HeaderNav, SiteMenu } from "@/components/SiteNav";
 
 /**
  * The header is a pill of dark glass floating over the top of the page, so a
@@ -8,9 +8,10 @@ import { HeaderNav, TabBar } from "@/components/SiteNav";
  * wrapper has no height of its own; pages that do not open on a photograph
  * are pushed clear of the pill by globals.css.
  *
- * From `lg` up the pill carries the sections and the ask box. On a phone it
- * carries the name and the ask button, and the sections move to the tab bar
- * at the foot of the screen.
+ * From `lg` up the pill carries the sections and the ask box. Below that it
+ * carries the name, a Menu button that drops the sections down from the pill,
+ * and the ask button. Nothing is fixed to the foot of the screen: on a phone
+ * that is where the browser keeps its own bars.
  */
 export default function SiteHeader() {
   return (
@@ -30,13 +31,13 @@ export default function SiteHeader() {
               <HeaderNav />
             </nav>
 
-            <div className="ml-auto lg:ml-0">
+            <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
+              <SiteMenu />
               <AskBar />
             </div>
           </div>
         </div>
       </header>
-      <TabBar />
     </>
   );
 }

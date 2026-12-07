@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { constituencyForPostcode, LOOKS_LIKE_POSTCODE, postcodeIn } from "@/lib/postcode";
 
 /**
  * The ask bar.
@@ -94,18 +95,55 @@ export default function AskBar() {
     setOpen(true);
     setState({ status: "asking" });
 
+    // A postcode is looked up here, in the browser, as the Your Area box does
+    // it, so it never reaches our server. Only the constituency name that
+    // comes back is sent on, and that has exactly one answer.
+    let question = q;
+    let postcode: string | null = postcodeIn(q);
+    if (postcode) {
+      try {
+        const seat = await constituencyForPostcode(postcode);
+        if (seat) {
+          question = `Who is the MP for ${seat}`;
+        } else if (LOOKS_LIKE_POSTCODE.test(q)) {
+          setState({
+            status: "answered",
+            answer: `We couldn't find the postcode ${postcode}. Check it, or try your town or the constituency's name instead.`,
+            sources: [],
+            covered: false,
+            suggestions: [],
+          });
+          return;
+        } else {
+          // Something postcode-shaped inside a longer question that turned
+          // out not to be one: answer the question as it was asked.
+          postcode = null;
+        }
+      } catch {
+        setState({
+          status: "error",
+          message: "Postcode lookup is unavailable just now. Try your town or the constituency's name.",
+        });
+        return;
+      }
+    }
+
     try {
       const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q }),
+        body: JSON.stringify({ question }),
       });
       const data = await res.json();
       if (data.ok) {
+        const sources: Source[] = data.sources ?? [];
         setState({
           status: "answered",
-          answer: data.answer,
-          sources: data.sources ?? [],
+          // Say which postcode the answer is for, so a mistyped one shows.
+          answer: postcode && data.covered !== false ? `For ${postcode}: ${data.answer}` : data.answer,
+          sources: postcode
+            ? [...sources, { label: "Postcode lookup: postcodes.io", href: "https://postcodes.io/" }]
+            : sources,
           covered: data.covered !== false,
           suggestions: data.suggestions ?? [],
         });

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-08-18T12:51:56.509Z",
+  "fetchedAt": "2026-12-07T13:32:28.400Z",
   "photos": {
     "downing-street": {
       "slug": "downing-street",
@@ -17,17 +17,17 @@
     },
     "westminster": {
       "slug": "westminster",
-      "file": "/img/photos/westminster.jpg",
+      "file": "/img/photos/westminster-dusk.jpg",
       "use": "Elections section",
-      "position": "50% 50%",
-      "commonsFile": "Palace of Westminster (Houses of Parliament) and Big Ben (Elizabeth Tower) (52002183721).jpg",
-      "licence": "CC BY 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-      "author": "Chris Rycroft from Cambridge, Massachusetts, United States",
-      "description": "Taken from the South Bank of the River Thames, London, United Kingdom",
-      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_(Houses_of_Parliament)_and_Big_Ben_(Elizabeth_Tower)_(52002183721).jpg",
-      "width": 2000,
-      "height": 1125
+      "position": "76% 50%",
+      "commonsFile": "Palace of Westminster, London - Feb 2007.jpg",
+      "licence": "CC BY-SA 2.5",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "author": "Diliff",
+      "description": "The Palace of Westminster at night as seen from the opposite side of the River Thames . Victoria Tower and the House of Lords is on the left. The Clock Tower of Big Ben and the House of Commons is on the right. The spire left of centre is t",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster,_London_-_Feb_2007.jpg",
+      "width": 3200,
+      "height": 1261
     },
     "royal-navy": {
       "slug": "royal-navy",

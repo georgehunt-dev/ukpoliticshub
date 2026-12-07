@@ -39,7 +39,7 @@ export default function PartyHeader({
         <>
           <Image
             src={photo.file}
-            alt="The Palace of Westminster seen across the Thames"
+            alt="The Palace of Westminster at dusk, seen across the Thames"
             fill
             priority
             sizes="100vw"

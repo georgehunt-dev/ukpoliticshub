@@ -66,6 +66,25 @@ export default function PrivacyPage() {
           </ul>
         </section>
 
+        <section id="finding-your-seat" className="scroll-mt-28">
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Finding your constituency</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+            When you look up a postcode, your browser sends it straight to{" "}
+            <a href="https://postcodes.io" target="_blank" rel="noopener noreferrer" className="link-underline font-medium">
+              postcodes.io
+            </a>
+            , a free public service, which says which constituency it is in. The postcode is not
+            sent to this site.
+          </p>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+            If you tap <strong className="font-semibold text-ink">Use my location</strong>, your
+            browser asks your permission first. If you agree, it sends your position to
+            postcodes.io to find the nearest postcode. Your position is not sent to this site
+            either. In both cases only the constituency&rsquo;s name comes back to us, to open its
+            page. Town and constituency names you type are searched on this site&rsquo;s server.
+          </p>
+        </section>
+
         <section>
           <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">If you sign up for the email</h2>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">

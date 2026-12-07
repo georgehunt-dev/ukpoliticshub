@@ -13,7 +13,9 @@ import { onDark } from "@/lib/colour";
  * standings are on the first screen a reader sees.
  *
  * It is the page's first element, so the header floats over the photograph
- * (see `.page-hero` in globals.css).
+ * (see `.page-hero` in globals.css). On a wide screen it fills the window
+ * exactly, so the first view is the photograph and the standings and nothing
+ * else; a sliver of the white section below read as unfinished.
  *
  * Arrival, pure CSS: the photograph settles, the line rises out of a blur,
  * then each party arrives 70ms behind the one above and draws its own bar.
@@ -25,7 +27,9 @@ import { onDark } from "@/lib/colour";
  *
  * On a phone the photograph carries the line alone and fades into solid ink;
  * the standings sit below it on that ink. Set over the door and the brickwork
- * they were hard to read, the leaders' names especially.
+ * they were hard to read, the leaders' names especially. The photograph is
+ * kept to under half the screen there, so all six parties are on the first
+ * screen rather than the first three.
  */
 export default function HeroRace() {
   const photo = getPhoto("downing-street");
@@ -37,10 +41,10 @@ export default function HeroRace() {
   return (
     <section
       id="polls"
-      className="page-hero relative isolate overflow-hidden bg-ink text-white lg:flex lg:min-h-[46rem] lg:items-end"
+      className="page-hero relative isolate overflow-hidden bg-ink text-white [--rise-blur:12px] lg:flex lg:min-h-svh lg:items-end"
     >
       {photo ? (
-        <div className="absolute inset-x-0 top-0 h-[min(64svh,34rem)] lg:inset-0 lg:h-auto">
+        <div className="absolute inset-x-0 top-0 h-[min(46svh,26rem)] lg:inset-0 lg:h-auto">
           <Image
             src={photo.file}
             alt="The door of 10 Downing Street, with a police officer on duty"
@@ -69,8 +73,8 @@ export default function HeroRace() {
       ) : null}
 
       <div className="shell relative w-full pb-12 lg:pb-12 lg:pt-36">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end lg:gap-[clamp(2rem,5vw,5rem)]">
-          <div className="flex min-h-[min(64svh,34rem)] flex-col justify-end pb-2 pt-28 lg:block lg:min-h-0 lg:pb-12 lg:pt-0">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end lg:gap-[clamp(2rem,5vw,5rem)]">
+          <div className="flex min-h-[min(46svh,26rem)] flex-col justify-end pb-2 pt-28 lg:block lg:min-h-0 lg:pb-12 lg:pt-0">
             <h1
               className="rise text-balance font-display text-[2.6rem] leading-[1.02] tracking-[-0.025em] sm:text-[3.4rem] lg:text-[clamp(3.6rem,4.9vw,5.4rem)] lg:leading-[0.98]"
               style={{ animationDelay: "0.2s" }}
@@ -99,7 +103,7 @@ export default function HeroRace() {
                   <li key={entry.party} className="rise" style={{ animationDelay: `${delay}s` }}>
                     <Link
                       href={`/parties/${party.slug}`}
-                      className="tap -mx-2.5 grid min-h-[3.9rem] grid-cols-[2.75rem_minmax(6.5rem,10rem)_minmax(0,1fr)_3.6rem] items-center gap-3 rounded-2xl px-2.5 hover:bg-white/[0.08] active:bg-white/[0.08] sm:gap-4 lg:min-h-[3.6rem]"
+                      className="tap -mx-2.5 grid min-h-[3.5rem] grid-cols-[2.75rem_minmax(6.5rem,10rem)_minmax(0,1fr)_3.6rem] items-center gap-3 rounded-2xl px-2.5 hover:bg-white/[0.08] active:bg-white/[0.08] sm:min-h-[3.9rem] sm:gap-4 lg:min-h-[3.6rem]"
                     >
                       <Portrait
                         slug={party.leader.slug}

@@ -1,5 +1,5 @@
 import type { PhotoSlug } from "@/lib/photos";
-import type { ElectionEvent, Source } from "@/lib/types";
+import type { ElectionEvent, PartySlug, Source } from "@/lib/types";
 
 export const upcomingElections: ElectionEvent[] = [
   {
@@ -49,12 +49,21 @@ export type ResultImage =
   | { kind: "portrait"; slug: string; name: string; caption: string }
   | { kind: "photo"; slug: PhotoSlug; alt: string; caption: string };
 
+/**
+ * Who won a single-seat contest, for the one-line row on the elections page.
+ * Every figure here is already printed in that entry's sourced `detail`; keep
+ * the two in step. A contest with no single winner (a day of local and
+ * devolved elections) has none.
+ */
+export type ResultWinner = { name: string; party: PartySlug; share: number };
+
 /** Contests already held in this Parliament that tell you something. */
 export const recentResults: {
   name: string;
   date: string;
   headline: string;
   detail: string;
+  winner?: ResultWinner;
   image: ResultImage;
   source: Source;
 }[] = [
@@ -64,6 +73,7 @@ export const recentResults: {
     headline: "Labour holds Holborn and St Pancras as the Greens take second",
     detail:
       "Called when Sir Keir Starmer stood down from the Commons on 1 September. Sagal Abdi-Wali held the seat for Labour on 45.2%, down 3.7 points; Green leader Zack Polanski came second on 32.8%, up 22.4 points. Majority 3,364, down from Starmer's 11,572 in 2024; turnout fell 15.5 points to 38.6%.",
+    winner: { name: "Sagal Abdi-Wali", party: "labour", share: 45.2 },
     image: {
       kind: "portrait",
       slug: "sagal-abdi-wali",
@@ -85,6 +95,7 @@ export const recentResults: {
     headline: "Farage holds Clacton on 63.3%",
     detail:
       "Nigel Farage resigned his seat on 8 July amid scrutiny of his personal finances and undeclared gifts, then re-contested it. Labour, the Conservatives, the Liberal Democrats, the Greens and Restore Britain all stood aside, leaving the novelty candidate Count Binface as runner-up on 26.9%. Turnout fell 14.7 points to 44.0%; majority 12,784.",
+    winner: { name: "Nigel Farage", party: "reform", share: 63.3 },
     image: {
       kind: "portrait",
       slug: "nigel-farage",
@@ -107,6 +118,7 @@ export const recentResults: {
     headline: "Burnham returns to the Commons",
     detail:
       "Held so Andy Burnham could re-enter Parliament and stand for the Labour leadership, party rules requiring any candidate to be an MP. He won on 54.8% with a majority of 9,231, and became Prime Minister on 20 July. Restore Britain took 6.8% and third place, ahead of the Conservatives.",
+    winner: { name: "Andy Burnham", party: "labour", share: 54.8 },
     image: {
       kind: "portrait",
       slug: "andy-burnham",
@@ -125,6 +137,7 @@ export const recentResults: {
     headline: "Greens win their first ever Westminster by-election",
     detail:
       "Hannah Spencer took the seat on 41% with a majority above 4,000: the party had never previously exceeded 10% in a by-election. Reform UK second, Labour third. Green membership passed 200,000 within days.",
+    winner: { name: "Hannah Spencer", party: "green", share: 41 },
     image: {
       kind: "portrait",
       slug: "hannah-spencer",

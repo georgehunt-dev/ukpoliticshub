@@ -79,9 +79,9 @@ export default function ConsentGate({ gaId }: { gaId: string }) {
         <div
           role="dialog"
           aria-labelledby="consent-heading"
-          /* A floating sheet: above the phone's tab bar, in the corner on a
+          /* A floating sheet: along the foot of a phone, in the corner on a
              wide screen, so it never covers the page's first screen. */
-          className="fixed inset-x-2.5 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[100] rounded-[1.4rem] bg-[color:var(--paper-raised)] shadow-[0_24px_60px_-20px_rgba(8,16,32,0.55),0_0_0_1px_rgba(15,31,56,0.1)] lg:inset-x-auto lg:bottom-6 lg:right-6 lg:w-[36rem]"
+          className="fixed inset-x-2.5 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[100] rounded-[1.4rem] bg-[color:var(--paper-raised)] shadow-[0_24px_60px_-20px_rgba(8,16,32,0.55),0_0_0_1px_rgba(15,31,56,0.1)] lg:inset-x-auto lg:bottom-6 lg:right-6 lg:w-[36rem]"
         >
           <div className="flex flex-col gap-4 p-5 sm:p-6">
             <div className="min-w-0 flex-1">

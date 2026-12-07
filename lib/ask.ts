@@ -6,13 +6,17 @@ import { CONSTITUENCIES } from "@/lib/constituencies";
 import { pollAverage, POLL_AVERAGE_AS_OF, POLL_AVERAGE_SOURCE } from "@/data/polls";
 import { officialTerrorismThreat, russiaBand, russiaScore } from "@/data/threat";
 import { crossingsYearToDate, IMMIGRATION_AS_OF } from "@/data/immigration";
-import { primeMinisterRatings } from "@/data/government";
+import { primeMinister, primeMinisterRatings } from "@/data/government";
+import { recentResults, upcomingElections } from "@/data/elections";
+import { upcomingBallots } from "@/lib/byelections";
+import { findPlaces } from "@/lib/places";
 import {
   areasIn,
   type FigureKey,
   figuresIn,
   normalise,
   partiesIn,
+  STOP,
   tokenise,
 } from "@/lib/ask-intent";
 import type { PolicyArea } from "@/lib/types";
@@ -41,6 +45,19 @@ export type Answer = {
 };
 
 const areaName = new Map(POLICY_AREAS.map((a) => [a.id, a.name]));
+
+const PROPER_NOUNS = new Set(["Europe", "European", "Britain", "British"]);
+
+/**
+ * A subject's name as it reads mid-sentence: "Labour on housing", but
+ * "Labour on NHS & social care" and "Labour on Europe & the constitution".
+ * Lower-casing the whole name, as this used to, printed "nhs" and "europe".
+ */
+function inSentence(name: string): string {
+  const first = name.split(" ")[0];
+  if (first === first.toUpperCase() || PROPER_NOUNS.has(first)) return name;
+  return name[0].toLowerCase() + name.slice(1);
+}
 
 const NOT_COVERED: Answer = {
   covered: false,
@@ -135,6 +152,192 @@ function seatSuggestions(question: string): Suggestion[] {
     .map(({ seat }) => ({ name: seat.name, href: `/constituencies/${seat.slug}` }));
 }
 
+/* ── Towns, cities and postcodes ────────────────────────────────────────── */
+
+type Seat = (typeof CONSTITUENCIES)[number];
+
+const seatBySlug = new Map(CONSTITUENCIES.map((seat) => [seat.slug, seat]));
+
+/**
+ * Words in seat names that say which part of somewhere, not where. "North"
+ * alone would offer seventy-five seats; "Leeds North" is two.
+ */
+const NOT_A_PLACE = new Set([
+  "north", "south", "east", "west", "central", "mid", "upon", "under", "valley", "vale",
+  "forest", "hill", "hills", "green", "down", "isle", "isles", "park", "outer", "inner",
+  "upper", "lower", "great", "little", "new", "old", "city", "cities", "town", "coast",
+  "heath", "cross", "bridge", "mp", "mps", "seat", "seats", "constituency", "member",
+  "parliament", "represents", "elected", "area", "local",
+]);
+
+function isPlaceWord(word: string): boolean {
+  return word.length >= 3 && !STOP.has(word) && !NOT_A_PLACE.has(word);
+}
+
+/**
+ * A run of words worth looking up: it holds a real place word, and does not
+ * start or end on a filler, so "city of London" is read as "London" rather
+ * than printed back as "Of London". "Leeds Central" still counts.
+ */
+function worthLookingUp(span: string[]): boolean {
+  return (
+    span.some(isPlaceWord) && !STOP.has(span[0]) && !STOP.has(span[span.length - 1])
+  );
+}
+
+const SEAT_NAMES = SEATS_BY_LENGTH.map((seat) => ({
+  seat,
+  name: ` ${normalise(seat.name).trim()} `,
+}));
+
+/**
+ * The longest run of the question's words that appears whole in any seat
+ * name, with every seat it appears in. "Leeds" is in seven seat names, so all
+ * seven come back and the reader picks: a city is almost never one
+ * constituency, and naming one would be a guess.
+ */
+function seatsNamed(question: string): { span: string; seats: Seat[] } | null {
+  const words = normalise(question).trim().split(" ");
+  for (let length = Math.min(4, words.length); length >= 1; length -= 1) {
+    for (let start = 0; start + length <= words.length; start += 1) {
+      const span = words.slice(start, start + length);
+      if (!worthLookingUp(span)) continue;
+      const needle = ` ${span.join(" ")} `;
+      const seats = SEAT_NAMES.filter(({ name }) => name.includes(needle)).map(({ seat }) => seat);
+      if (seats.length) return { span: span.join(" "), seats };
+    }
+  }
+  return null;
+}
+
+/**
+ * A town or village from the place index, for the many places no seat is
+ * named after. Exact names only, and every seat holding a place of that name
+ * comes back: there are eight Whitchurches.
+ */
+function seatsHolding(question: string): { place: string; seats: Seat[]; shared: boolean } | null {
+  const words = normalise(question).trim().split(" ");
+  for (let length = Math.min(3, words.length); length >= 1; length -= 1) {
+    for (let start = 0; start + length <= words.length; start += 1) {
+      const span = words.slice(start, start + length);
+      if (!worthLookingUp(span)) continue;
+      const wanted = span.join(" ");
+      const match = findPlaces(wanted, 1)[0];
+      if (!match || match.name.toLowerCase() !== wanted) continue;
+      const seats = match.seats
+        .map((place) => seatBySlug.get(place.slug))
+        .filter((seat): seat is Seat => Boolean(seat?.mp));
+      if (seats.length) {
+        const districts = new Map(match.seats.map((place) => [place.slug, place.district]));
+        return {
+          place: match.name,
+          shared: seats.length > 1,
+          seats: seats.map((seat) => ({
+            ...seat,
+            name:
+              seats.length > 1 && districts.get(seat.slug)
+                ? `${seat.name} (${districts.get(seat.slug)})`
+                : seat.name,
+          })),
+        };
+      }
+    }
+  }
+  return null;
+}
+
+/** Title case for a run of words from a seat name, for printing back. */
+function asPlaceName(span: string): string {
+  const small = new Set(["and", "of", "on", "upon", "under", "the", "with"]);
+  return span
+    .split(" ")
+    .map((word, i) => (i > 0 && small.has(word) ? word : word[0].toUpperCase() + word.slice(1)))
+    .join(" ");
+}
+
+const ASKING_FOR_MY_MP = /\b(my mp|my local mp|my member of parliament|my constituency|my seat|who represents me)\b/;
+
+const POSTCODE_HINT = "put your postcode in the box and we'll take you straight to it";
+
+const FIND_YOUR_SEAT: Source = { label: "Find your constituency", href: "/constituencies" };
+
+/**
+ * Where the reader is asking about a place rather than naming a seat
+ * exactly. Everything here is offered, never asserted: the reader picks
+ * their seat, or gives a postcode, which has exactly one answer.
+ */
+function placeAnswer(question: string): Answer | null {
+  const haystack = normalise(question);
+  const asking = ASKING_ABOUT_A_SEAT.test(haystack);
+
+  const named = seatsNamed(question);
+  if (named) {
+    // A bare place name ("Leeds") is asking for its seats as plainly as "my
+    // MP in Leeds" is. Anything else in the question and it must say so.
+    const spanWords = named.span.split(" ");
+    const bare = haystack
+      .trim()
+      .split(" ")
+      .every((word) => STOP.has(word) || spanWords.includes(word));
+    if (asking || bare) {
+      const where = asPlaceName(named.span);
+      const many = named.seats.length > 1;
+      return {
+        covered: true,
+        answer: many
+          ? `${named.seats.length} constituencies have ${where} in their name. Pick yours below, or ${POSTCODE_HINT}.`
+          : `One constituency has ${where} in its name. If it isn't yours, ${POSTCODE_HINT}.`,
+        sources: [FIND_YOUR_SEAT],
+        suggestions: [...named.seats]
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .slice(0, 12)
+          .map((seat) => ({ name: seat.name, href: `/constituencies/${seat.slug}` })),
+      };
+    }
+  }
+
+  if (!asking) return null;
+
+  const held = seatsHolding(question);
+  if (held) {
+    return {
+      covered: true,
+      answer: held.shared
+        ? `There is more than one place called ${held.place}. Pick yours below, or ${POSTCODE_HINT}.`
+        : `The only ${held.place} in our place index is in this constituency. If you meant somewhere else, or live near a boundary, ${POSTCODE_HINT}.`,
+      sources: [FIND_YOUR_SEAT],
+      suggestions: held.seats.map((seat) => ({
+        name: seat.name,
+        href: `/constituencies/${seat.slug}`,
+      })),
+    };
+  }
+
+  // A misspelt constituency should not dead-end. Offer, do not assume.
+  const near = seatSuggestions(question);
+  if (near.length) {
+    return {
+      covered: false,
+      answer:
+        near.length === 1
+          ? "We don't hold a constituency by that name. Did you mean this one?"
+          : "We don't hold a constituency by that name. Did you mean one of these?",
+      sources: [],
+      suggestions: near,
+    };
+  }
+
+  if (ASKING_FOR_MY_MP.test(haystack)) {
+    return {
+      covered: false,
+      answer: `Tell us where and we'll find your MP: a postcode, a town or the constituency's name, as in "my MP M1 1AE" or "my MP Leeds".`,
+      sources: [FIND_YOUR_SEAT],
+    };
+  }
+
+  return null;
+}
+
 function seatAnswer(seat: (typeof CONSTITUENCIES)[number]): Answer {
   const mp = seat.mp!;
   const who = `${mp.name}${mp.party ? ` (${mp.party})` : ""}`;
@@ -167,7 +370,7 @@ function figureAnswer(key: FigureKey): Answer {
         .join(", ");
       return {
         covered: true,
-        answer: `As of ${POLL_AVERAGE_AS_OF}, the rolling average of British Polling Council polls puts ${top}: a lead of ${lead} points. Source: ${POLL_AVERAGE_SOURCE.label}.`,
+        answer: `As of ${formatDate(POLL_AVERAGE_AS_OF)}, the rolling average of British Polling Council polls puts ${top}: a lead of ${lead} points. Source: ${POLL_AVERAGE_SOURCE.label}.`,
         sources: [{ label: "The polls", href: "/polls" }],
       };
     }
@@ -199,6 +402,19 @@ function figureAnswer(key: FigureKey): Answer {
         sources: [{ label: "The Prime Minister", href: "/prime-minister" }],
       };
     }
+    case "pm": {
+      // The same passage the Prime Minister page opens with, which already
+      // says why Keir Starmer is no longer in the job.
+      const party = partyBySlug[primeMinister.party];
+      const sources: Source[] = [{ label: "The Prime Minister", href: "/prime-minister" }];
+      const official = primeMinister.sources[0];
+      if (official) sources.push({ label: official.label, href: official.url });
+      return {
+        covered: true,
+        answer: `${primeMinister.name} (${party.shortName}) has been Prime Minister since ${primeMinister.sinceLabel}. ${primeMinister.precis}`,
+        sources,
+      };
+    }
     case "election-date":
       return {
         covered: true,
@@ -206,6 +422,55 @@ function figureAnswer(key: FigureKey): Answer {
           "The next general election must be held by 15 August 2029 at the latest. The full timetable, and the other elections due before it, are on the elections page.",
         sources: [{ label: "Upcoming elections", href: "/elections" }],
       };
+    case "byelections": {
+      // Westminster contests from the elections page, newest first, then the
+      // council by-elections still to come. Both lists are read at the moment
+      // of asking, so a polling day that has passed is never offered as next.
+      const westminster = recentResults
+        .filter((result) => result.name.endsWith(" by-election"))
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 3)
+        .map((result) => `${formatDate(result.date)}: ${result.headline}.`);
+      const council = upcomingBallots();
+      const parts = [`The latest Westminster by-elections, newest first. ${westminster.join(" ")}`];
+      if (council.length) {
+        parts.push(
+          `${council.length} council ${council.length === 1 ? "by-election is" : "by-elections are"} still to be held, the next on ${formatDate(council[0].date)}, with every candidate listed.`
+        );
+      }
+      return {
+        covered: true,
+        answer: parts.join(" "),
+        sources: [
+          { label: "By-election results", href: "/elections#results" },
+          { label: "Council by-elections", href: "/elections/by-elections" },
+        ],
+      };
+    }
+    case "upcoming-elections": {
+      const scheduled = upcomingElections
+        .filter((election) => election.certainty === "scheduled")
+        .sort((a, b) => a.date.localeCompare(b.date));
+      const sources: Source[] = [{ label: "Upcoming elections", href: "/elections" }];
+      const parts: string[] = [];
+      if (scheduled.length) {
+        const first = scheduled[0];
+        const sameDay = scheduled.filter((election) => election.date === first.date);
+        const names = sameDay.map((election) => election.name);
+        parts.push(
+          `Next on the calendar, ${formatDate(first.date)}: ${names.join("; ")}. ${first.detail}`
+        );
+      }
+      const council = upcomingBallots();
+      if (council.length) {
+        parts.push(
+          `${scheduled.length ? "Before then, " : ""}${council.length} council ${council.length === 1 ? "by-election is" : "by-elections are"} listed, the next on ${formatDate(council[0].date)}.`
+        );
+        sources.push({ label: "Council by-elections", href: "/elections/by-elections" });
+      }
+      parts.push("The next general election must be held by 15 August 2029 at the latest.");
+      return { covered: true, answer: parts.join(" "), sources };
+    }
   }
 }
 
@@ -219,7 +484,7 @@ function partyOnArea(slug: string, area: PolicyArea): Answer {
   if (!policy) {
     return {
       covered: true,
-      answer: `We haven't been able to source a ${party.shortName} position on ${name.toLowerCase()} that we're confident enough to publish. The row is left blank on their page rather than filled with a guess, and that may be our gap as much as theirs.`,
+      answer: `We haven't been able to source a ${party.shortName} position on ${inSentence(name)} that we're confident enough to publish. The row is left blank on their page rather than filled with a guess, and that may be our gap as much as theirs.`,
       sources: [{ label: `${party.shortName}: party page`, href: `/parties/${party.slug}` }],
     };
   }
@@ -231,7 +496,7 @@ function partyOnArea(slug: string, area: PolicyArea): Answer {
 
   return {
     covered: true,
-    answer: `${party.shortName} on ${name.toLowerCase()}: ${policy.position}${
+    answer: `${party.shortName} on ${inSentence(name)}: ${policy.position}${
       policy.caveat ? ` Worth noting: ${policy.caveat}` : ""
     }`,
     sources,
@@ -357,19 +622,6 @@ export function answer(question: string): Answer {
     };
   }
 
-  // A misspelt constituency should not dead-end. Offer, do not assume.
-  const near = seatSuggestions(question);
-  if (near.length) {
-    return {
-      covered: false,
-      answer:
-        near.length === 1
-          ? "We don't hold a constituency by that name. Did you mean this one?"
-          : "We don't hold a constituency by that name. Did you mean one of these?",
-      sources: [],
-      suggestions: near,
-    };
-  }
-
-  return NOT_COVERED;
+  // A town, a city, a misspelt seat, or "my MP" with no place at all.
+  return placeAnswer(question) ?? NOT_COVERED;
 }

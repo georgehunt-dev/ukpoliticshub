@@ -3,6 +3,9 @@
  * and records licence + photographer for each, so every picture can be
  * credited at /colophon. Run: node scripts/fetch-photos.mjs
  *
+ * Name slugs to fetch only those and keep every other entry in photos.json as
+ * it is: node scripts/fetch-photos.mjs westminster
+ *
  * Files were chosen by hand from the candidates listed by find-photos.mjs,
  * free licences only, no fair-use material.
  */
@@ -26,9 +29,17 @@ const PHOTOS = {
     position: "50% 42%",
   },
   westminster: {
-    file: "Palace of Westminster (Houses of Parliament) and Big Ben (Elizabeth Tower) (52002183721).jpg",
+    // Dusk panorama from across the river, chosen over the earlier South Bank
+    // view because that one had scaffolding on the tower. It is very wide
+    // (3200 x 1261), so it is kept at full width: at the usual 2000 it would be
+    // under 800 pixels tall and soft when a phone crops into it.
+    file: "Palace of Westminster, London - Feb 2007.jpg",
     use: "Elections section",
-    position: "50% 50%",
+    position: "76% 50%",
+    width: 3200,
+    // A new file name, not westminster.jpg: image caches (Next's and Vercel's)
+    // are keyed on the address, and kept serving the old picture under it.
+    name: "westminster-dusk",
   },
   "royal-navy": {
     file: "Royal Navy Type 23 frigate HMS Kent MOD 45151431.jpg",
@@ -168,16 +179,25 @@ const plain = (h) =>
 await fs.mkdir(OUT_DIR, { recursive: true });
 await fs.mkdir(DATA_DIR, { recursive: true });
 
-const results = {};
+const only = process.argv.slice(2);
+const unknown = only.filter((slug) => !(slug in PHOTOS));
+if (unknown.length) throw new Error(`no such photo: ${unknown.join(", ")}`);
+
+// Fetching a few photos keeps everyone else's entry as it was.
+const results = only.length
+  ? JSON.parse(await fs.readFile(path.join(DATA_DIR, "photos.json"), "utf8")).photos
+  : {};
 
 for (const [slug, spec] of Object.entries(PHOTOS)) {
+  if (only.length && !only.includes(slug)) continue;
+  const width = spec.width ?? WIDTH;
   try {
     // iiurlwidth makes Commons render the thumbnail for us at exactly the size
     // we want, rather than downloading a 16-megapixel master.
     const api =
       "https://commons.wikimedia.org/w/api.php?action=query&format=json" +
       `&titles=${encodeURIComponent("File:" + spec.file)}` +
-      `&prop=imageinfo&iiprop=url|extmetadata|size|mime&iiurlwidth=${WIDTH}` +
+      `&prop=imageinfo&iiprop=url|extmetadata|size|mime&iiurlwidth=${width}` +
       "&iiextmetadatafilter=LicenseShortName|LicenseUrl|Artist|ImageDescription";
 
     const data = await (await get(api, "application/json")).json();
@@ -195,17 +215,18 @@ for (const [slug, spec] of Object.entries(PHOTOS)) {
     const src = (info.thumburl || info.url).split("?")[0];
     const ext = (src.match(/\.(jpe?g|png)$/i)?.[1] || "jpg").toLowerCase().replace("jpeg", "jpg");
     const buf = Buffer.from(await (await get(src)).arrayBuffer());
-    const outPath = path.join(OUT_DIR, `${slug}.${ext}`);
+    const name = spec.name ?? slug;
+    const outPath = path.join(OUT_DIR, `${name}.${ext}`);
     await fs.writeFile(outPath, buf);
 
     // Downloads are full-resolution masters: several MB each. Re-running this
     // script used to silently undo any compression done afterwards, so the
     // resize happens here instead of being remembered as a manual step.
-    await run("sips", ["-Z", "2000", "-s", "formatOptions", "68", outPath, "--out", outPath]).catch(() => {});
+    await run("sips", ["-Z", String(width), "-s", "formatOptions", "68", outPath, "--out", outPath]).catch(() => {});
 
     results[slug] = {
       slug,
-      file: `/img/photos/${slug}.${ext}`,
+      file: `/img/photos/${name}.${ext}`,
       use: spec.use,
       position: spec.position,
       commonsFile: spec.file,
@@ -231,4 +252,8 @@ await fs.writeFile(
   JSON.stringify({ fetchedAt: new Date().toISOString(), photos: results }, null, 2)
 );
 
-console.log(`\n${Object.keys(results).length}/${Object.keys(PHOTOS).length} photos saved.`);
+console.log(
+  only.length
+    ? `\n${only.filter((slug) => slug in results).length}/${only.length} fetched; ${Object.keys(results).length} photos on record.`
+    : `\n${Object.keys(results).length}/${Object.keys(PHOTOS).length} photos saved.`
+);

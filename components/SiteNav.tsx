@@ -1,27 +1,30 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 /**
- * The primary sections, shared by the header pill on a wide screen and the
- * tab bar on a phone, so the two can never list different places.
+ * The sections, shared by the header pill on a wide screen and the menu on a
+ * phone, so the two can never list different places. There is no entry for
+ * the front page: the wordmark goes there, as readers expect.
+ *
+ * Each carries one line saying what is there, shown in the phone menu.
  */
 export const NAV = [
-  { href: "/", label: "Today", short: "Today", icon: "today" },
-  { href: "/news", label: "News", short: "News", icon: "news" },
-  { href: "/parties", label: "Parties", short: "Parties", icon: "parties" },
-  { href: "/compare", label: "Compare", short: "Compare", icon: "compare" },
-  // Not in the phone's tab bar: five tabs is the most a thumb-width bar holds
-  // without turning into a row of small print. Elections is a link from Today
-  // and the footer on a phone.
-  { href: "/elections", label: "Elections", short: "Elections", icon: "elections", desk: true },
-  { href: "/constituencies", label: "Your area", short: "Your area", icon: "area" },
+  { href: "/news", label: "News", blurb: "The same story, from both sides" },
+  { href: "/parties", label: "Parties", blurb: "The six, in order of polling average" },
+  { href: "/compare", label: "Compare", blurb: "Where they stand, issue by issue" },
+  { href: "/elections", label: "Elections", blurb: "What is coming up, and the results so far" },
+  { href: "/constituencies", label: "Your area", blurb: "Your MP, and how your seat voted" },
 ] as const;
 
+/* Nothing here points at "/". If an entry ever does, note that when Vercel
+   re-renders the front page in the background it reads the pathname as
+   "/index", so a match on "/" would fail in the cached page. */
 function isCurrent(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function HeaderNav() {
@@ -50,145 +53,128 @@ export function HeaderNav() {
   );
 }
 
-const ICONS: Record<(typeof NAV)[number]["icon"], React.ReactNode> = {
-  today: (
-    <>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M7 8h10M7 12h10M7 16h6" />
-    </>
-  ),
-  news: (
-    <>
-      <path d="M4 5h13v14H6a2 2 0 0 1-2-2z" />
-      <path d="M17 9h3v8a2 2 0 0 1-2 2" />
-      <path d="M8 9h5M8 13h5" />
-    </>
-  ),
-  parties: (
-    <>
-      <circle cx="9" cy="8" r="3" />
-      <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-      <circle cx="17" cy="9" r="2.5" />
-      <path d="M15.5 14.2a5 5 0 0 1 6.5 4.8" />
-    </>
-  ),
-  compare: (
-    <>
-      <path d="M12 4v16" />
-      <path d="M4 8h5M4 12h5M4 16h5M15 8h5M15 12h5M15 16h5" />
-    </>
-  ),
-  elections: (
-    <>
-      <path d="M4 12h16v8H4z" />
-      <path d="M8 12V5h8v7" />
-      <path d="M10 8.5l1.5 1.5L14 7.5" />
-    </>
-  ),
-  area: (
-    <>
-      <path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z" />
-      <circle cx="12" cy="10" r="2.2" />
-    </>
-  ),
-};
-
-const TABS = NAV.filter((item) => !("desk" in item && item.desk));
-
 /**
- * On a phone the sections sit in a bar of glass at the foot of the screen,
- * where a thumb reaches them. Hidden from `lg` up, where the header pill
- * carries them.
+ * Below `lg`, a Menu button in the header pill. It drops the sections down
+ * from the header, each with its line, and dims the page behind.
  *
- * Kept quiet on purpose: five tabs, the current one marked by a lens that
- * slides across when the reader moves, the rest in a softer white. While the
- * reader scrolls down into a page the bar tucks away, and it comes back the
- * moment they scroll up or reach the end. See `.tabbar` in globals.css.
+ * This replaced a tab bar fixed to the foot of the screen. That is an app's
+ * pattern: in a phone browser it sat straight on top of the browser's own
+ * bars and covered the bottom of every page. A website keeps its navigation
+ * in its header.
+ *
+ * The panel is positioned against the pill (the nearest positioned ancestor),
+ * so it lines up with it exactly. It is not glass: inside the pill's own
+ * backdrop filter a second one would blur nothing behind it. The dimmed layer
+ * is portalled to the body for the same reason, since the pill's filter would
+ * otherwise trap a fixed layer inside the pill.
  */
-export function TabBar() {
+export function SiteMenu() {
   const pathname = usePathname();
-  const current = TABS.findIndex((item) => isCurrent(pathname, item.href));
-  const [tucked, setTucked] = useState(false);
-  const last = useRef(0);
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    let frame = 0;
-    last.current = window.scrollY;
-    const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        const y = window.scrollY;
-        const delta = y - last.current;
-        const atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 80;
-        if (y < 120 || atEnd || delta < -6) setTucked(false);
-        else if (delta > 6) setTucked(true);
-        if (Math.abs(delta) > 6) last.current = y;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  /* A new page always arrives with the bar in view. Reset while rendering
-     rather than in an effect, so the bar never paints tucked for a frame. */
+  /* Arriving on a new page closes it. Reset while rendering rather than in an
+     effect, so the next page never paints with the menu still open. */
   const [shownFor, setShownFor] = useState(pathname);
   if (shownFor !== pathname) {
     setShownFor(pathname);
-    setTucked(false);
+    setOpen(false);
   }
 
+  useEffect(() => {
+    if (!open) return;
+    // Focus the first section, so a keyboard lands in the menu it opened.
+    panel.current?.querySelector("a")?.focus({ preventScroll: true });
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    // A tap anywhere but the menu or its button closes it, the dimmed page
+    // and the ask button included.
+    const onDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!panel.current?.contains(target) && !button.current?.contains(target)) setOpen(false);
+    };
+    // The page underneath stays where it is while the menu is open.
+    const root = document.documentElement;
+    const overflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      root.style.overflow = overflow;
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
   return (
-    <nav
-      aria-label="Primary, mobile"
-      data-tucked={tucked ? "true" : "false"}
-      className="tabbar glass-d fixed inset-x-0 z-50 mx-auto w-[min(calc(100%-1.5rem),25rem)] rounded-full p-1 lg:hidden"
-      style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
-    >
-      <div className="relative">
-        <span
-          aria-hidden="true"
-          className="tab-lens pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full bg-white/[0.15] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
-          style={{
-            transform: `translateX(${Math.max(current, 0) * 100}%)`,
-            opacity: current < 0 ? 0 : 1,
-          }}
-        />
-        <ul className="relative grid grid-cols-5">
-        {TABS.map((item, index) => {
-          const isHere = index === current;
-          return (
-            <li key={item.href} className="relative">
-              <Link
-                href={item.href}
-                aria-current={isHere ? "page" : undefined}
-                className={`tap flex min-h-[3.25rem] flex-col items-center justify-center gap-1 rounded-full text-[0.68rem] leading-none tracking-[0.01em] ${
-                  isHere ? "font-bold text-white" : "font-medium text-white/60"
-                }`}
-              >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={isHere ? 2 : 1.6}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  {ICONS[item.icon]}
-                </svg>
-                <span className="whitespace-nowrap">{item.short}</span>
-              </Link>
-            </li>
-          );
-        })}
-        </ul>
-      </div>
-    </nav>
+    <>
+      <button
+        ref={button}
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        aria-controls="site-menu"
+        className="tap inline-flex h-11 items-center gap-2 rounded-full bg-white/[0.14] pl-3.5 pr-4 font-body text-[0.95rem] font-bold text-white transition-colors hover:bg-white/[0.22] lg:hidden"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+          {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
+        </svg>
+        {/* On the narrowest phones the icon carries it alone. */}
+        <span className="max-[359px]:sr-only">{open ? "Close" : "Menu"}</span>
+      </button>
+
+      {open ? (
+        <>
+          {createPortal(
+            <div aria-hidden="true" className="menu-dim fixed inset-0 z-40 bg-[rgba(8,16,32,0.55)] backdrop-blur-[3px] lg:hidden" />,
+            document.body
+          )}
+          <nav
+            ref={panel}
+            id="site-menu"
+            aria-label="Sections"
+            className="menu-drop absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-[1.75rem] bg-[rgba(15,31,56,0.96)] px-5 py-1.5 text-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] lg:hidden"
+          >
+            <ul>
+              {NAV.map((item, index) => {
+                const current = isCurrent(pathname, item.href);
+                return (
+                  <li key={item.href} className={index ? "border-t border-white/[0.12]" : undefined}>
+                    <Link
+                      href={item.href}
+                      aria-current={current ? "page" : undefined}
+                      // Tapping the page you are already on still closes it.
+                      onClick={() => setOpen(false)}
+                      className="tap flex min-h-[4.25rem] items-center justify-between gap-4 rounded-xl py-3"
+                    >
+                      <span className="min-w-0">
+                        <span className="block font-display text-[1.45rem] font-bold leading-tight tracking-[-0.01em]">
+                          {item.label}
+                        </span>
+                        <span className="mt-0.5 block text-[0.9rem] text-white/70">{item.blurb}</span>
+                      </span>
+                      {current ? (
+                        <span className="shrink-0 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-white/70">
+                          Here
+                        </span>
+                      ) : (
+                        <span aria-hidden="true" className="shrink-0 text-[1.4rem] leading-none text-white/50">
+                          ›
+                        </span>
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </>
+      ) : null}
+    </>
   );
 }

@@ -23,7 +23,7 @@ export default function PartiesPage() {
     <>
       <PageHero
         photo="westminster"
-        alt="The Palace of Westminster seen across the Thames"
+        alt="The Palace of Westminster at dusk, seen across the Thames"
         position="62% 45%"
         eyebrow="Who they are"
         title="The six parties"

@@ -208,20 +208,38 @@ h1, h2, h3, h4, h5, h6, .font-display {
 }
 
 /* Out of focus and a little low, then sharpening as it rises into place.
-   Only for readers who have not asked for less motion: everyone else is
-   served the finished page and never waits on an observer. `.reveal-kids`
-   does the same for every direct child of a group, which is how a whole
-   section rises in without marking up each of its parts. */
+   A reader who asked for less motion gets the blur without the rise (below).
+   `.reveal-kids` does the same for every direct child of a group, which is
+   how a whole section rises in without marking up each of its parts. */
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal="out"] .reveal-item,
   [data-reveal="out"].reveal-kids > * {
     opacity: 0;
     transform: translateY(26px);
-    filter: blur(12px);
+    filter: blur(5px);
   }
 
   [data-reveal="out"] .reveal-rule::before {
     transform: scaleX(0);
+  }
+}
+
+/* Reduce Motion asks for less movement, not for a page that snaps into being.
+   iOS answers it with dissolves in place of slides and zooms, so the site does
+   the same: nothing rises and no rule wipes across, but a group still comes in
+   out of a soft blur, all at once. These win over the blanket rule at the end
+   of this file because they are more specific. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="out"] .reveal-item,
+  [data-reveal="out"].reveal-kids > * {
+    opacity: 0;
+    filter: blur(5px);
+  }
+
+  [data-reveal] .reveal-item,
+  [data-reveal].reveal-kids > * {
+    transition-property: opacity, filter !important;
+    transition-duration: 0.8s !important;
   }
 }
 
@@ -262,6 +280,11 @@ html {
   display: none;
 }
 
+/* Page tabs show one panel at a time; see PageTabs.tsx. */
+[data-tab-panel="off"] {
+  display: none;
+}
+
 .tap {
   transition:
     transform 120ms ease-out,
@@ -284,14 +307,20 @@ html {
    about 100ms behind the one before; on the front page each party's bar then
    draws from the left. Delays are set inline where they are used.
 
+   The words come out of a 5px blur. The front page's opening alone keeps the
+   deeper 12px (`--rise-blur` on HeroRace): it is the one entrance worth
+   staging, and the same depth on every page and every section read as
+   overdone once a reader had seen it a few times.
+
    The poll figures never count up. On a site whose whole claim is that every
    figure is checkable, a number spinning to its value reads as decoration.
 
-   Scoped to `no-preference`, so a reader who asked for no motion, or any
-   engine that never runs the keyframes, simply gets the finished screen. */
+   Scoped to `no-preference`, so any engine that never runs the keyframes
+   simply gets the finished screen. A reader who asked for less motion gets
+   the dissolve below instead: `both` ends it visible too. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes v-rise {
-    from { opacity: 0; transform: translateY(22px); filter: blur(12px); }
+    from { opacity: 0; transform: translateY(22px); filter: blur(var(--rise-blur, 5px)); }
     to { opacity: 1; transform: none; filter: none; }
   }
 
@@ -306,7 +335,7 @@ html {
   }
 
   @keyframes v-swap {
-    from { opacity: 0; transform: translateY(10px); filter: blur(6px); }
+    from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
     to { opacity: 1; transform: none; filter: none; }
   }
 
@@ -318,6 +347,18 @@ html {
     transform-origin: left center;
     animation: v-grow 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
+}
+
+/* The same opening under Reduce Motion: the words dissolve in out of the blur
+   without rising, and the photograph and bars are simply there. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes v-dissolve {
+    from { opacity: 0; filter: blur(var(--rise-blur, 5px)); }
+    to { opacity: 1; filter: none; }
+  }
+
+  .rise { animation: v-dissolve 0.8s ease-out both !important; }
+  .swap-in { animation: v-dissolve 0.35s ease-out both !important; }
 }
 
 /* ── Photography, glass and the floating header ─────────────────────────────
@@ -340,28 +381,32 @@ main#main:has(> :first-child > .page-hero:first-child) {
   text-shadow: 0 2px 22px rgba(8, 16, 32, 0.45);
 }
 
-/* The phone's tab bar tucks away while the reader scrolls down into a page
-   and comes back the moment they scroll up, so it is there when wanted and
-   out of the text when not. The lens behind the current tab slides between
-   tabs with a little overshoot, the one place the site lets anything spring. */
-.tabbar {
-  transition:
-    transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    opacity 300ms ease;
+/* The phone's menu drops out of the header: it rises out of a soft blur from
+   the corner its button sits in, and the page behind dims. Under Reduce
+   Motion it dissolves in without moving, like everything else. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes v-menu {
+    from { opacity: 0; transform: translateY(-8px) scale(0.98); filter: blur(4px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+
+  .menu-drop {
+    transform-origin: top right;
+    animation: v-menu 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
 }
 
-.tabbar[data-tucked="true"] {
-  transform: translateY(calc(100% + 1.5rem));
-  opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  .menu-drop { animation: v-dissolve 0.2s ease-out both !important; }
 }
 
-.tab-lens {
-  transition:
-    transform 450ms cubic-bezier(0.3, 1.25, 0.5, 1),
-    opacity 200ms ease;
+@keyframes v-dim {
+  from { opacity: 0; }
 }
 
-/* Dark glass for the header and the phone's tab bar. Dense enough that white
+.menu-dim { animation: v-dim 0.2s ease-out both; }
+
+/* Dark glass for the header. Dense enough that white
    type on it passes contrast over parchment as well as over a photograph. */
 .glass-d {
   background: rgba(15, 31, 56, 0.66);

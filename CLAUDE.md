@@ -52,12 +52,13 @@ headings and Source Sans for body. The look is a broadsheet set like a modern ap
   white Times on a dark foot of the picture, and the credit printed on it. A page with no
   suitable photograph passes none and gets the same opening in plain ink. The Dover cliffs
   and the polling-station sign are weak pictures; keep them off new pages.
-- **The header floats.** A dark glass pill (`.glass-d`) over the photograph, with a glass
-  tab bar along the bottom of a phone. `main` keeps 6rem of clearance for it unless the
-  page opens on a `.page-hero`. The phone bar is kept quiet: five tabs (Elections is in
-  the header and on the front page, not the bar), the current one marked by a lens that
-  slides across, and the bar tucks away while the reader scrolls down and returns when
-  they scroll up. Do not add a sixth tab.
+- **The header floats.** A dark glass pill (`.glass-d`) over the photograph. `main` keeps
+  6rem of clearance for it unless the page opens on a `.page-hero`. On a wide screen the
+  pill carries the sections; on a phone it carries a Menu button that drops them down
+  from the header, each with one line saying what is there. Nothing is fixed to the foot
+  of a phone's screen: there used to be an app-style tab bar there, and in a phone
+  browser it sat straight on top of the browser's own bars. Navigation lives in the
+  header, as on any website. The wordmark is the way to the front page.
 - **No cards.** Sections are divided by hairlines (`border-rule`, `border-rule-strong`), not
   boxes; `.panel` is deliberately borderless. Buttons are pills (`.pill` with `-ink`,
   `-light`, `-ghost`, `-outline`, `-sm`). Labels are `.kicker`; colour it with
@@ -85,18 +86,24 @@ naturally; do not force it onto one line.
 
 A party's policies are read one issue at a time (`components/PolicySwitcher.tsx`): an
 index of the ten areas, one position set large, and a Next button. Every panel is still
-rendered on the server, and `#policy-<area>` opens a party page at one issue.
+rendered on the server, and `#policy-<area>` opens a party page at one issue. The
+elections page is split the same way into Coming up and Results (`components/PageTabs.tsx`),
+and `/elections#results` opens it on the results.
 
 ## Motion
 
-Two patterns, both in `app/globals.css`, both declared inside
-`@media (prefers-reduced-motion: no-preference)` so a reader who asked for no motion is
-served the finished page rather than an invisible one that an override has to rescue.
-Anything animated from a hidden start state must follow that rule.
+Two patterns, both in `app/globals.css`. The movement in them is declared inside
+`@media (prefers-reduced-motion: no-preference)`. Anything animated from a hidden start
+state must end visible without help: CSS keyframes hold their last frame with `both`, and
+the scroll reveals are rescued by `Reveal.tsx` and the `<noscript>` rule in the layout.
 
 The opening of each page composes itself once, on load: words rise out of a soft blur in
 reading order (`.rise`, delayed per line), the photograph settles in behind them
 (`.settle`), and bars draw from the left (`.bar-grow`). Pure CSS, no JavaScript.
+
+The blur is 5px everywhere except the front page's opening, which keeps 12px
+(`--rise-blur` on `HeroRace`). The deeper blur read as overdone once it was on every page
+and every section; do not raise it again.
 
 Everything below the fold uses `components/Reveal.tsx`, which rises and un-blurs a group
 when it scrolls into view and staggers its children with CSS delays. Mark the children
@@ -107,7 +114,10 @@ in another Reveal. Each front-page section is a Reveal.
 Anything tappable that is not a `.pill` takes `.tap`, which presses it in slightly the
 moment a finger lands, so the page answers before the next one loads.
 
-A reader whose phone has Reduce Motion switched on sees none of this, by design.
+A reader whose phone has Reduce Motion switched on gets what iOS itself does: no
+movement, but dissolves. Nothing rises, scales, draws or wipes; the words still come in
+out of the soft blur. Keep it that way rather than switching everything off, which is
+what the site used to do, so a phone with Reduce Motion on never saw the blur at all.
 
 The poll figures never count up. On a site whose whole claim is that every figure is
 checkable, a number spinning to its value reads as decoration. The bars may move; the

@@ -1,86 +1,43 @@
 import Link from "next/link";
 
-const SECTIONS = [
-  { href: "/polls", label: "The Race for No.10" },
-  { href: "/immigration", label: "Channel crossings" },
-  { href: "/threat", label: "Threat levels" },
-  { href: "/prime-minister", label: "The Prime Minister" },
-  { href: "/news", label: "News by topic" },
-  { href: "/parties", label: "The parties" },
-  { href: "/elections", label: "Elections" },
-];
-
-const ABOUT = [
-  { href: "/mission", label: "Our mission" },
-  { href: "/how-we-work", label: "How we work" },
-  { href: "/how-we-work#bias", label: "How we rate outlets" },
-  { href: "/how-we-work#russia", label: "The Russia assessment" },
-  { href: "/colophon", label: "Image credits" },
-  { href: "/privacy", label: "Privacy & cookies" },
-];
-
 /**
- * The foot of every page: the name, the standing disclaimers, and the index.
- * Hairlines rather than boxes. On a phone it keeps clear of the tab bar.
+ * The foot of every page, kept to what has to be there and nothing else.
+ *
+ * It used to be a full index of the site with two paragraphs of small print.
+ * Nobody scrolled that far, and on a page explaining something complicated it
+ * was noise. What stays: the disclaimer the site's neutrality rests on, how
+ * we work, the privacy notice (the cookie banner points to it), and the photo
+ * credits, which the Wikimedia licences require us to link. The fuller notes
+ * on crests, trademarks and sources live on those pages, and every section is
+ * still in the header and the sitemap.
  */
+const LINKS = [
+  { href: "/how-we-work", label: "How we work" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/colophon", label: "Photo credits" },
+];
+
 export default function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-rule-strong">
-      <div className="shell pb-32 pt-12 lg:pb-14 lg:pt-14">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
-          <div>
-            <Link href="/" className="font-display text-[1.75rem] font-bold leading-none tracking-[-0.01em]">
-              ukpolitics<span className="text-oxblood">hub</span>
-            </Link>
-            <p className="mt-4 max-w-sm text-[1rem] leading-relaxed text-ink-soft">
-              Up-to-date information from both sides of the political spectrum about the United
-              Kingdom.
-            </p>
-            <p className="kicker kicker-ink mt-5">Not endorsed by or affiliated with any political party</p>
-          </div>
-
-          <nav aria-label="Footer">
-            <p className="eyebrow mb-3">Sections</p>
-            <ul className="space-y-2 text-[0.98rem]">
-              {SECTIONS.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="link-underline text-ink-soft">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div>
-            <p className="eyebrow mb-3">About</p>
-            <ul className="space-y-2 text-[0.98rem]">
-              {ABOUT.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="link-underline text-ink-soft">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="measure mt-10 border-t border-rule pt-6 text-[0.82rem] leading-relaxed text-ink-faint">
-          <p>
-            Photographs and portraits are from Wikimedia Commons and remain under their original
-            licences: each photograph is credited on the picture, with full credits at{" "}
-            <Link href="/colophon" className="link-underline">the colophon</Link>. Party crests and
-            outlet name-marks on this site are our own work, not the parties&rsquo; or
-            publishers&rsquo; official logos, which are trademarks and are not reproduced here.
-            Headlines and article links belong to their publishers.
-          </p>
-          <p className="mt-2">
-            Poll figures are reported from published aggregators and pollsters. The terrorism threat
-            level is the official government figure. The Russia score is our own editorial
-            assessment and carries no official standing.
-          </p>
-        </div>
+    <footer className="mt-20 border-t border-rule">
+      <div className="shell flex flex-col gap-3 pb-8 pt-6 text-[0.88rem] text-ink-faint sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          <Link href="/" className="font-display text-[1.05rem] font-bold text-ink">
+            ukpolitics<span className="text-oxblood">hub</span>
+          </Link>
+          <span className="ml-2">Not affiliated with any political party.</span>
+        </p>
+        <nav aria-label="Footer">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1">
+            {LINKS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="tap inline-flex min-h-11 items-center hover:text-ink">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );
