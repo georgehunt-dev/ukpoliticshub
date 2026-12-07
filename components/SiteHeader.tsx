@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AskBar from "@/components/AskBar";
+import { LogoMark } from "@/components/Logo";
 import { HeaderNav, SiteMenu } from "@/components/SiteNav";
 
 /**
@@ -18,13 +19,18 @@ export default function SiteHeader() {
     <>
       <header className="pointer-events-none sticky top-0 z-50 h-0">
         <div className="shell pt-3 sm:pt-4">
-          <div className="glass-d pointer-events-auto relative flex min-h-14 items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 lg:min-h-[3.9rem] lg:gap-4 lg:pl-6">
+          {/* The mark is round, so the pill's left edge hugs it as closely as
+              the right edge hugs the round buttons. */}
+          <div className="glass-d pointer-events-auto relative flex min-h-14 items-center gap-3 rounded-full py-1.5 pl-3 pr-1.5 lg:min-h-[3.9rem] lg:gap-4 lg:pl-3.5">
             <Link
               href="/"
               aria-label="ukpoliticshub: front page"
-              className="whitespace-nowrap font-display text-[1.4rem] font-bold leading-none tracking-[-0.01em] lg:text-[1.55rem]"
+              className="flex items-center gap-2.5 whitespace-nowrap font-display text-[clamp(1.15rem,5.7vw,1.4rem)] font-bold leading-none tracking-[-0.01em] lg:text-[1.55rem]"
             >
-              ukpolitics<span className="text-white/70">hub</span>
+              <LogoMark size={30} className="lg:h-[34px] lg:w-[34px]" />
+              <span>
+                ukpolitics<span className="text-white/70">hub</span>
+              </span>
             </Link>
 
             <nav aria-label="Primary" className="hidden min-w-0 flex-1 justify-center lg:flex">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from "@/components/Logo";
 
 /**
  * The foot of every page, kept to what has to be there and nothing else.
@@ -22,8 +23,11 @@ export default function SiteFooter() {
     <footer className="mt-20 border-t border-rule">
       <div className="shell flex flex-col gap-3 pb-8 pt-6 text-[0.88rem] text-ink-faint sm:flex-row sm:items-center sm:justify-between">
         <p>
-          <Link href="/" className="font-display text-[1.05rem] font-bold text-ink">
-            ukpolitics<span className="text-oxblood">hub</span>
+          <Link href="/" className="inline-flex items-center gap-2 align-middle font-display text-[1.05rem] font-bold text-ink">
+            <LogoMark size={20} />
+            <span>
+              ukpolitics<span className="text-oxblood">hub</span>
+            </span>
           </Link>
           <span className="ml-2">Not affiliated with any political party.</span>
         </p>

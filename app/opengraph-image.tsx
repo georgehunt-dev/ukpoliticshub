@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 /**
@@ -8,7 +10,10 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "ukpoliticshub. UK politics from both sides, sourced and dated";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const svg = await readFile(path.join(process.cwd(), "public/brand/ukph-mark.svg"), "utf8");
+  const MARK = `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -25,17 +30,8 @@ export default function OpengraphImage() {
       >
         {/* Mark + wordmark */}
         <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
-          <svg width="84" height="84" viewBox="-50 -50 100 100">
-            <circle cx="0" cy="0" r="47" fill="#fbf9f4" stroke="#0f1f38" strokeWidth="4" />
-            <circle cx="0" cy="0" r="40" fill="none" stroke="#0f1f38" strokeWidth="1.5" opacity="0.55" />
-            <g stroke="#0f1f38" strokeWidth="2" opacity="0.16" strokeLinecap="round">
-              <path d="M-27 -27L27 27M27 -27L-27 27" />
-            </g>
-            <g stroke="#7a1c2b" strokeWidth="11" strokeLinecap="round">
-              <path d="M-19 -19L19 19" />
-              <path d="M19 -19L-19 19" />
-            </g>
-          </svg>
+          {/* The hub, from the same file the favicon is made from. */}
+          <img src={MARK} width={84} height={84} alt="" />
           {/* One text run, not two spans: the renderer inserts a space between
               flex children, which split the wordmark into "ukpolitics hub". */}
           <div style={{ display: "flex", fontSize: 56, fontWeight: 700, color: "#0f1f38" }}>

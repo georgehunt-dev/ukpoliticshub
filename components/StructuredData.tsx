@@ -36,7 +36,7 @@ export function SiteStructuredData() {
           "@id": `${BASE}/#organization`,
           name: "ukpoliticshub",
           url: BASE,
-          logo: `${BASE}/icon`,
+          logo: `${BASE}/brand/ukph-mark-512.png`,
           description:
             "UK politics from both sides of the spectrum, polling, Channel crossings, threat levels, elections and news, every figure sourced.",
           publishingPrinciples: `${BASE}/how-we-work`,

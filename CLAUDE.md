@@ -63,6 +63,12 @@ headings and Source Sans for body. The look is a broadsheet set like a modern ap
   boxes; `.panel` is deliberately borderless. Buttons are pills (`.pill` with `-ink`,
   `-light`, `-ghost`, `-outline`, `-sm`). Labels are `.kicker`; colour it with
   `.kicker-ink`, `.kicker-muted` or `.kicker-light`, because Tailwind text colours lose to it.
+- **The mark is the hub.** The centre of the Union Flag cropped to a circle, where every
+  arm meets (`components/Logo.tsx`), beside the wordmark in the header and footer.
+  `node scripts/make-brand.mjs` draws it once and writes the favicon, the home-screen icon,
+  the share card's copy and `public/brand`; rerun it after any change to the mark. It is
+  the flag's own pattern and the right way up; never a waving flag, and never red set
+  against blue, which reads as one party against another.
 - **People are round.** `components/Portrait.tsx` crops every portrait to the face
   (`data/generated/portrait-crops.json`) and can carry the party's crest as a badge.
 - **Type is large.** Key figures are set big in Times; body copy starts at about 1rem.

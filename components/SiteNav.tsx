@@ -124,8 +124,9 @@ export function SiteMenu() {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
         </svg>
-        {/* On the narrowest phones the icon carries it alone. */}
-        <span className="max-[359px]:sr-only">{open ? "Close" : "Menu"}</span>
+        {/* Below 390px the icon carries it alone, so the header's mark,
+            wordmark and both buttons fit on a 360px phone. */}
+        <span className="max-[389px]:sr-only">{open ? "Close" : "Menu"}</span>
       </button>
 
       {open ? (

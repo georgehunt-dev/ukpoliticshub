@@ -1,19 +1,35 @@
 /**
- * ukpoliticshub brand marks.
+ * The ukpoliticshub mark: the hub. The centre of the Union Flag, cropped to
+ * a circle, where every arm of the flag meets.
  *
- * The mark is a ballot cross inside an engraved roundel: the one symbol every
- * British voter recognises, and one nobody owns. Navy ring, oxblood cross, with
- * the saltire of the Union Flag implied in the fine diagonals behind it. It
- * reads at 16px in a browser tab and at 200px on a title card.
+ * Drawn to the flag's own proportions, with St Patrick's red saltire offset
+ * as it is on the real flag, so it is the right way up. The favicon, the
+ * home-screen icon and the files in public/brand are made from the same
+ * geometry by scripts/make-brand.mjs; keep the two in step.
+ *
+ * The circle is cut with CSS rather than an SVG clipPath, which needs an id,
+ * and the same mark appears more than once on some pages.
  */
 
+const NAVY = "#0f1f38";
+const RED = "#b4152b";
+const WHITE = "#ffffff";
+
+/** St Patrick's arms, each offset to the same side, so they form a pinwheel. */
+const K = 3.4 / Math.SQRT2;
+const NEAR = (90 + K).toFixed(2);
+const FAR = (90 - K).toFixed(2);
+const k = K.toFixed(2);
+const PATRICK = `M-${k} ${k}L-${NEAR} -${FAR}M-${k} -${k}L${FAR} -${NEAR}M${k} -${k}L${NEAR} ${FAR}M${k} ${k}L-${FAR} ${NEAR}`;
+
 export function LogoMark({
-  size = 40,
+  size = 32,
   className = "",
-  title = "ukpoliticshub",
+  title,
 }: {
   size?: number;
   className?: string;
+  /** Leave out where the mark sits inside a link that is already named. */
   title?: string;
 }) {
   return (
@@ -21,55 +37,17 @@ export function LogoMark({
       viewBox="-50 -50 100 100"
       width={size}
       height={size}
-      className={className}
-      role="img"
+      className={`shrink-0 ${className}`}
+      style={{ clipPath: "circle(50%)" }}
+      role={title ? "img" : undefined}
       aria-label={title}
+      aria-hidden={title ? undefined : true}
     >
-      {/* Roundel */}
-      <circle cx="0" cy="0" r="47" fill="var(--paper-raised, #fbf9f4)" />
-      <circle cx="0" cy="0" r="47" fill="none" stroke="#0f1f38" strokeWidth="4" />
-      <circle cx="0" cy="0" r="40" fill="none" stroke="#0f1f38" strokeWidth="1.5" opacity="0.55" />
-
-      {/* Implied saltire, kept faint so the cross reads first */}
-      <g stroke="#0f1f38" strokeWidth="2" opacity="0.16" strokeLinecap="round">
-        <path d="M-27 -27L27 27M27 -27L-27 27" />
-      </g>
-
-      {/* The ballot cross */}
-      <g stroke="#7a1c2b" strokeWidth="11" strokeLinecap="round">
-        <path d="M-19 -19L19 19" />
-        <path d="M19 -19L-19 19" />
-      </g>
+      <rect x="-50" y="-50" width="100" height="100" fill={NAVY} />
+      <path d="M-70 -70L70 70M70 -70L-70 70" stroke={WHITE} strokeWidth="20" />
+      <path d={PATRICK} stroke={RED} strokeWidth="6.8" />
+      <path d="M0 -70V70M-70 0H70" stroke={WHITE} strokeWidth="33" />
+      <path d="M0 -70V70M-70 0H70" stroke={RED} strokeWidth="20" />
     </svg>
-  );
-}
-
-/** Full lockup: mark plus wordmark, for the header and footer. */
-export function LogoLockup({
-  size = 30,
-  className = "",
-  showDomain = false,
-}: {
-  size?: number;
-  className?: string;
-  showDomain?: boolean;
-}) {
-  return (
-    <span className={`flex items-center gap-2.5 ${className}`}>
-      <LogoMark size={size} />
-      <span className="flex items-baseline">
-        <span className="font-display text-xl font-bold leading-none tracking-tight">
-          ukpolitics
-        </span>
-        <span className="font-display text-xl font-bold leading-none tracking-tight text-oxblood">
-          hub
-        </span>
-        {showDomain ? (
-          <span className="ml-0.5 font-body text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-ink-faint">
-            .com
-          </span>
-        ) : null}
-      </span>
-    </span>
   );
 }
