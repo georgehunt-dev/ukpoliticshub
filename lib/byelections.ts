@@ -48,12 +48,26 @@ export const BYELECTION_SOURCE = {
 };
 
 /**
- * Polls close at 22:00 on polling day. British Summer Time runs from late
- * March to late October, which covers every date this data will hold in
- * practice, so 21:00 UTC is the close.
+ * Polls close at 22:00 UK time on polling day: 21:00 UTC in British Summer
+ * Time, 22:00 UTC in winter. By-elections are held in both, so the offset is
+ * read for the day itself rather than assumed.
  */
 export function pollsCloseAt(date: string): Date {
-  return new Date(`${date}T21:00:00Z`);
+  const noon = new Date(`${date}T12:00:00Z`);
+  const londonHour = Number(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/London",
+      hour: "2-digit",
+      hourCycle: "h23",
+    }).format(noon)
+  );
+  const offset = londonHour - 12;
+  return new Date(`${date}T${String(22 - offset).padStart(2, "0")}:00:00Z`);
+}
+
+/** Today's date in the UK, as YYYY-MM-DD. */
+export function londonToday(now: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(now);
 }
 
 /** How long a finished contest stays on the front page before it comes down. */

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ElectionCountdown from "@/components/ElectionCountdown";
-import { type BandState, bandState, candidateCount } from "@/lib/byelections";
+import { type BandState, bandState, candidateCount, londonToday } from "@/lib/byelections";
 
 /**
  * The by-election band on the front page.
@@ -29,12 +29,13 @@ function Flag({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** "Voting Thursday" while it is this week, otherwise the date. */
+/** "Voting today" on the day itself, "Voting Thursday" while it is this week,
+ *  otherwise "Polls open soon". The day is the UK's, not the server's. */
 function flagFor(state: Extract<BandState, { kind: "counting-down" }>, now: Date): string {
+  if (londonToday(now) === state.day.date) return "Voting today";
   const days = Math.ceil(
     (new Date(state.closesAt).getTime() - now.getTime()) / 86_400_000
   );
-  if (days <= 1) return "Voting today";
   if (days <= 7) {
     return `Voting ${new Intl.DateTimeFormat("en-GB", {
       weekday: "long",
