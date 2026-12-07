@@ -38,7 +38,7 @@ export default function SpectrumRow({ parties }: { parties: SpectrumParty[] }) {
 
   return (
     <div>
-      <div className="mt-6 grid grid-cols-2 border-l border-rule/60 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="mt-6 grid grid-cols-2 border-l border-rule/60 sm:grid-cols-3 lg:grid-cols-6 lg:gap-2.5 lg:border-l-0">
         {parties.map((party) => {
           const isOpen = party.slug === openSlug;
           return (
@@ -47,13 +47,13 @@ export default function SpectrumRow({ parties }: { parties: SpectrumParty[] }) {
               type="button"
               aria-pressed={isOpen}
               onClick={() => setOpenSlug(isOpen ? null : party.slug)}
-              className={`tap flex min-w-0 flex-col border-b border-r border-rule/60 px-3.5 pb-4 text-left hover:bg-[color:var(--paper-sunk)] lg:border-b-0 ${
-                isOpen ? "bg-[color:var(--paper-sunk)]" : ""
+              className={`tap flex min-w-0 flex-col border-b border-r border-rule/60 px-3.5 pb-4 text-left hover:bg-[color:var(--paper-sunk)] lg:rounded-[1.25rem] lg:border-0 lg:px-4 lg:pb-5 lg:pt-4 ${
+                isOpen ? "bg-[color:var(--paper-sunk)]" : "lg:bg-[color:var(--paper-raised)]"
               }`}
             >
               <span
                 aria-hidden="true"
-                className="-mx-3.5 mb-3 block h-[3px]"
+                className="-mx-3.5 mb-3 block h-[3px] lg:mx-0 lg:h-1 lg:w-9 lg:rounded-full"
                 style={{ background: party.colour }}
               />
               <span className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-faint">

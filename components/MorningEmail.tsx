@@ -6,8 +6,8 @@ import Reveal from "@/components/Reveal";
 import { openSignupPrompt } from "@/lib/signup-prompt";
 
 /**
- * The morning email: a band on the front page, after the six numbers, so the
- * one ask comes once the reader has seen what the site holds.
+ * The morning email: a panel under the news on the front page, so the one ask
+ * sits next to a sample of what the email carries.
  *
  * This is the front page's one ask, so it says what arrives rather than
  * asserting that it is good: four lines of contents, then the field.
@@ -23,19 +23,15 @@ import { openSignupPrompt } from "@/lib/signup-prompt";
 const INCLUDED: { title: string; detail: string }[] = [
   {
     title: "The same story from both sides",
-    detail: "The day's topics as the left and the right each reported them, so you can see the gap.",
+    detail: "The day's topics as the left and the right each reported them",
   },
   {
-    title: "Channel crossings and the backlog",
-    detail: "Straight from Home Office figures, never adjusted by us.",
+    title: "The figures behind the arguments",
+    detail: "Channel crossings, the threat level and Russia pressure, each with its source",
   },
   {
-    title: "Russia pressure and the threat level",
-    detail: "The official terrorism level, and our own six-factor read alongside it.",
-  },
-  {
-    title: "Local news for your seat",
-    detail: "Tailored to your constituency. Coming soon.",
+    title: "Your seat",
+    detail: "Local news for your constituency, once it is built",
   },
 ];
 
@@ -43,17 +39,50 @@ export default function MorningEmail() {
   const [email, setEmail] = useState("");
 
   return (
-    <section aria-labelledby="morning-email-title" className="border-y border-rule bg-[color:var(--paper-raised)]">
-      <Reveal className="reveal-kids shell grid gap-10 py-14 sm:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-[clamp(2rem,5vw,5.5rem)] lg:py-[4.75rem]">
+    <section
+      aria-labelledby="morning-email-title"
+      className="sheet bg-[color:var(--paper-sunk)]/75 px-6 py-7 sm:px-8 lg:px-9 lg:py-8"
+    >
+      {/* Side by side on a wide screen: what arrives, then the field. */}
+      <Reveal className="reveal-kids lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-10">
         <div>
           <p className="kicker">One email each morning</p>
           <h2
             id="morning-email-title"
-            className="mt-3 text-balance font-display text-[2rem] leading-[1.08] tracking-[-0.02em] sm:text-[2.6rem]"
+            className="mt-2.5 text-balance font-display text-[1.75rem] leading-[1.1] tracking-[-0.015em]"
           >
             Know where Britain stands before your first coffee.
           </h2>
 
+          <ul className="mt-4 space-y-2.5">
+            {INCLUDED.map((item) => (
+              <li key={item.title} className="flex gap-2.5 text-[0.95rem] leading-snug">
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  className="mt-[0.2rem] shrink-0 text-oxblood"
+                >
+                  <path
+                    d="M3.5 8.5l3 3 6-7"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>
+                  <b className="font-semibold text-ink">{item.title}</b>
+                  <span className="text-ink-soft">. {item.detail}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
           {/* The prompt owns the submit, the consent copy, the honeypot and the
               under-13 check, so there is one path to maintain rather than two. */}
           <form
@@ -61,7 +90,7 @@ export default function MorningEmail() {
               event.preventDefault();
               openSignupPrompt({ email: email.trim() || undefined, reason: "The morning email" });
             }}
-            className="mt-7 flex max-w-xl gap-2 rounded-full bg-[color:var(--paper-sunk)] p-1.5"
+            className="mt-6 flex gap-2 rounded-full bg-[color:var(--paper-raised)] p-1.5 shadow-[inset_0_0_0_1px_var(--rule)] lg:mt-0"
           >
             <label htmlFor="morning-email" className="sr-only">
               Email address
@@ -80,25 +109,15 @@ export default function MorningEmail() {
             </button>
           </form>
 
-          <p className="mt-3 max-w-xl text-[0.82rem] leading-snug text-ink-faint">
-            We&rsquo;ll ask for your constituency and year of birth next. Both optional, and the
-            year only so we know readers are 13 or over. No spam, one click to leave, and we never
-            share your address.{" "}
+          <p className="mt-3 text-[0.78rem] leading-snug text-ink-faint">
+            We&rsquo;ll ask for your constituency and year of birth next, both optional. No
+            spam, one click to leave, and we never share your address.{" "}
             <Link href="/privacy" className="link-underline">
               How we handle data
             </Link>
             .
           </p>
         </div>
-
-        <ul className="border-t border-rule-strong">
-          {INCLUDED.map((item) => (
-            <li key={item.title} className="border-b border-rule py-4 sm:py-5">
-              <p className="font-display text-[1.25rem] font-bold leading-snug sm:text-[1.4rem]">{item.title}</p>
-              <p className="mt-1 text-[0.98rem] leading-snug text-ink-soft sm:text-[1.05rem]">{item.detail}</p>
-            </li>
-          ))}
-        </ul>
       </Reveal>
     </section>
   );

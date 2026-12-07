@@ -87,6 +87,28 @@ export default function PrivacyPage() {
           </p>
         </section>
 
+        <section id="your-profile" className="scroll-mt-28">
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Your profile</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+            If you answer the profile questions (who you would vote for, where you vote, what
+            matters to you and where you sit, left to right), the answers are kept in your
+            browser&rsquo;s own storage on your device.{" "}
+            <strong className="font-semibold text-ink">They are never sent to this site</strong>, so
+            we do not hold them and cannot see them. Who you would vote for is a political opinion,
+            which the law treats with particular care, and keeping it on your device is how we
+            treat it with care too.
+          </p>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+            To show your MP, your browser asks this site for your constituency&rsquo;s figures by
+            its name; nothing else about you goes with that request. Another phone or computer will
+            not have your answers. Delete them any time from{" "}
+            <Link href="/you" className="link-underline font-medium">
+              your profile
+            </Link>
+            , or by clearing this site&rsquo;s data in your browser.
+          </p>
+        </section>
+
         <section>
           <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">If you sign up for the email</h2>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">

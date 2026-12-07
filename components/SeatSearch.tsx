@@ -71,6 +71,7 @@ export default function SeatSearch({
   placeholder = "Postcode, town, or constituency",
   onPhoto = false,
   locate = false,
+  onPick,
 }: {
   autoFocus?: boolean;
   placeholder?: string;
@@ -78,6 +79,11 @@ export default function SeatSearch({
   onPhoto?: boolean;
   /** Offers "Use my location" under the box. */
   locate?: boolean;
+  /**
+   * Hands the chosen seat back instead of opening its page: the profile
+   * questions use the same box to ask where the reader votes.
+   */
+  onPick?: (seat: { slug: string; name: string }) => void;
 }) {
   const [query, setQuery] = useState("");
   const [async_, setAsync] = useState<Async>({ kind: "none" });
@@ -88,6 +94,25 @@ export default function SeatSearch({
   const seq = useRef(0);
 
   const mode = modeFor(query);
+
+  /** Where an answer goes: back to the caller, or to the seat's own page. */
+  async function go(slug: string, name?: string) {
+    if (!onPick) {
+      router.push(`/constituencies/${slug}`);
+      return;
+    }
+    if (name) {
+      onPick({ slug, name });
+      return;
+    }
+    // A place hit carries the seat's slug but the place's name.
+    try {
+      const body = await (await fetch(`/api/seat?slug=${encodeURIComponent(slug)}`)).json();
+      onPick({ slug, name: body?.seat?.name ?? slug });
+    } catch {
+      onPick({ slug, name: slug });
+    }
+  }
 
   useEffect(() => {
     if (modeFor(query) !== "search") return;
@@ -139,7 +164,7 @@ export default function SeatSearch({
         }
         const match = await seatPage(seat);
         if (match) {
-          router.push(`/constituencies/${match.slug}`);
+          void go(match.slug, match.name);
           return;
         }
         setAsync({ kind: "empty", query: trimmed });
@@ -151,7 +176,8 @@ export default function SeatSearch({
 
     // A single unambiguous match on Enter is a redirect; anything else is a list.
     if (async_.kind === "hits" && async_.hits.length === 1) {
-      router.push(`/constituencies/${async_.hits[0].slug}`);
+      const [hit] = async_.hits;
+      void go(hit.slug, hit.kind === "seat" ? hit.name : undefined);
     }
   }
 
@@ -276,22 +302,37 @@ export default function SeatSearch({
 
         {located.kind === "error" ? <p className={problem}>{located.message}</p> : null}
 
-        {mode === "search" && async_.kind === "hits" ? <Hits hits={async_.hits} onPhoto={onPhoto} /> : null}
+        {mode === "search" && async_.kind === "hits" ? (
+          <Hits hits={async_.hits} onPhoto={onPhoto} onGo={onPick ? go : undefined} />
+        ) : null}
 
         {located.kind === "found" ? (
           <div className={answers(onPhoto)}>
             <p className="py-2.5 text-[0.85rem] text-ink-soft">
               Your nearest postcode is <b className="text-ink">{located.postcode}</b>, in
             </p>
-            <Link
-              href={`/constituencies/${located.slug}`}
-              className="tap flex items-baseline justify-between gap-4 border-y border-rule px-1 py-3 hover:bg-[color:var(--paper-sunk)]"
-            >
-              <span className="font-display text-[1.3rem] leading-tight">{located.seat}</span>
-              <span className="shrink-0 text-[0.85rem] font-semibold text-ink-soft">
-                Open <span aria-hidden="true">→</span>
-              </span>
-            </Link>
+            {onPick ? (
+              <button
+                type="button"
+                onClick={() => onPick({ slug: located.slug, name: located.seat })}
+                className="tap flex w-full items-baseline justify-between gap-4 border-y border-rule px-1 py-3 text-left hover:bg-[color:var(--paper-sunk)]"
+              >
+                <span className="font-display text-[1.3rem] leading-tight">{located.seat}</span>
+                <span className="shrink-0 text-[0.85rem] font-semibold text-ink-soft">
+                  That&rsquo;s mine <span aria-hidden="true">→</span>
+                </span>
+              </button>
+            ) : (
+              <Link
+                href={`/constituencies/${located.slug}`}
+                className="tap flex items-baseline justify-between gap-4 border-y border-rule px-1 py-3 hover:bg-[color:var(--paper-sunk)]"
+              >
+                <span className="font-display text-[1.3rem] leading-tight">{located.seat}</span>
+                <span className="shrink-0 text-[0.85rem] font-semibold text-ink-soft">
+                  Open <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            )}
             <p className="py-2.5 text-[0.8rem] leading-snug text-ink-faint">
               Close to a boundary? Type your own postcode to be sure.
             </p>
@@ -324,7 +365,16 @@ function answers(onPhoto: boolean) {
     : "mt-3 border-t border-rule";
 }
 
-function Hits({ hits, onPhoto }: { hits: PlaceHit[]; onPhoto: boolean }) {
+function Hits({
+  hits,
+  onPhoto,
+  onGo,
+}: {
+  hits: PlaceHit[];
+  onPhoto: boolean;
+  /** Set when the box is picking a seat rather than opening one. */
+  onGo?: (slug: string, name?: string) => void;
+}) {
   const shared = hits.filter((hit) => hit.shared);
   const sharedName = shared.length > 1 ? shared[0].name : null;
 
@@ -347,22 +397,40 @@ function Hits({ hits, onPhoto }: { hits: PlaceHit[]; onPhoto: boolean }) {
       >
         {hits.map((hit) => (
           <li key={`${hit.kind}-${hit.name}-${hit.slug}`}>
-            <Link
-              href={`/constituencies/${hit.slug}`}
-              className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-1 py-2.5 hover:bg-[color:var(--paper-sunk)] ${
-                onPhoto ? "" : "border-b border-rule"
-              }`}
-            >
-              <span className="font-display text-[1.05rem] leading-tight">{hit.name}</span>
-              <span className="text-[0.75rem] text-ink-faint">
-                {hit.kind === "seat"
-                  ? "Constituency"
-                  : [hit.type, hit.district].filter(Boolean).join(" · ")}
-              </span>
-            </Link>
+            {onGo ? (
+              <button
+                type="button"
+                onClick={() => onGo(hit.slug, hit.kind === "seat" ? hit.name : undefined)}
+                className={`flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-1 py-2.5 text-left hover:bg-[color:var(--paper-sunk)] ${
+                  onPhoto ? "" : "border-b border-rule"
+                }`}
+              >
+                <HitLabel hit={hit} />
+              </button>
+            ) : (
+              <Link
+                href={`/constituencies/${hit.slug}`}
+                className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-1 py-2.5 hover:bg-[color:var(--paper-sunk)] ${
+                  onPhoto ? "" : "border-b border-rule"
+                }`}
+              >
+                <HitLabel hit={hit} />
+              </Link>
+            )}
           </li>
         ))}
       </ul>
     </div>
+  );
+}
+
+function HitLabel({ hit }: { hit: PlaceHit }) {
+  return (
+    <>
+      <span className="font-display text-[1.05rem] leading-tight">{hit.name}</span>
+      <span className="text-[0.75rem] text-ink-faint">
+        {hit.kind === "seat" ? "Constituency" : [hit.type, hit.district].filter(Boolean).join(" · ")}
+      </span>
+    </>
   );
 }

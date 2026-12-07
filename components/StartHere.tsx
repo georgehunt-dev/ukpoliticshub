@@ -27,11 +27,11 @@ export default function StartHere() {
 
   return (
     <section aria-label="Start here">
-      <Reveal className="reveal-kids shell py-14 sm:py-16">
+      <Reveal className="reveal-kids frame py-14 sm:py-16 lg:py-14">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-t border-rule-strong pt-6">
           <div>
             <p className="kicker">New to this?</p>
-            <h2 className="mt-2 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3rem]">
+            <h2 className="mt-2 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[2.5rem]">
               The whole spectrum, left to right
             </h2>
           </div>

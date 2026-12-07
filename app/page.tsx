@@ -3,14 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import ByElectionBand from "@/components/ByElectionBand";
 import MissionBand from "@/components/MissionBand";
-import ConstituencyBand from "@/components/ConstituencyBand";
 import ElectionsStrip from "@/components/ElectionsStrip";
 import HeroRace from "@/components/HeroRace";
 import MorningEmail from "@/components/MorningEmail";
 import KeyIndicators from "@/components/KeyIndicators";
 import FrontPageNews from "@/components/FrontPageNews";
+import ProfilePromo from "@/components/ProfilePromo";
+import Reveal from "@/components/Reveal";
 import StartHere from "@/components/StartHere";
-import { SectionHeading } from "@/components/ui";
+import YourSeat from "@/components/YourSeat";
 import { getPhoto, type PhotoSlug } from "@/lib/photos";
 import { pageMeta } from "@/lib/seo";
 
@@ -34,163 +35,183 @@ export const metadata = pageMeta({
  *  freeze on the day this was written and drift further every day after. */
 const today = () => new Date().toISOString().slice(0, 10);
 
+/**
+ * The front page, v1.2. Held to a frame (`.frame`) rather than the whole
+ * screen, with the blocks that carry their own ground set as inset sheets, so
+ * the page never cuts from parchment to navy across the full width.
+ *
+ * On a wide screen the first view is the line, the Race for No.10 and the six
+ * figures; then the news with the reader's seat and the morning email beside
+ * it, the profile question, the spectrum, the rest of the site as photographs,
+ * and the election countdowns. About four and a half screens on a laptop,
+ * where it used to run to seven and a half.
+ */
 export default function Home() {
   return (
     <>
-      {/* The opening screen: No.10 full bleed, the site's one line, and the
-          Race for No.10 beside it, so the standings are on the first screen.
-          First on the page, so the header floats over the photograph. */}
+      {/* The opening screen: No.10, the site's one line and the Race for
+          No.10. First on the page, so the header floats over the photograph. */}
       <HeroRace />
 
-      {/* What the site stands for, before it starts handing over numbers. */}
-      <MissionBand />
+      {/* On a phone the mission keeps its own band; on a wide screen it is the
+          line under the headline. */}
+      <div className="lg:hidden">
+        <MissionBand />
+      </div>
+
+      {/* Overlaps the foot of the photograph on a wide screen. */}
+      <KeyIndicators today={today()} />
 
       {/* Renders nothing at all unless a poll is close or has just been held,
           so the front page is never carrying a dead countdown. */}
       <ByElectionBand />
 
-      <KeyIndicators today={today()} />
-      <MorningEmail />
-      <StartHere />
-      <ConstituencyBand />
-
-      <div className="shell space-y-16 py-16">
-        <Suspense fallback={<NewsSkeleton />}>
-          <FrontPageNews />
-        </Suspense>
-
-        <GoDeeper />
+      {/* The news with the morning email under it, and the reader's own seat
+          in the column beside them: these used to be three full-width bands. */}
+      <div className="frame grid gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(21rem,25rem)] lg:gap-x-12 lg:gap-y-10 lg:py-16 xl:gap-x-16">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+          <Suspense fallback={<NewsSkeleton />}>
+            <FrontPageNews />
+          </Suspense>
+        </div>
+        {/* Second in the source, so a phone reaches the seat search before
+            the email; beside the news on a wide screen, and it stays in view
+            while the news scrolls past. */}
+        <aside
+          aria-label="Your seat"
+          className="lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-6"
+        >
+          <YourSeat />
+        </aside>
+        <div className="lg:col-start-1 lg:row-start-2">
+          <MorningEmail />
+        </div>
       </div>
 
+      <ProfilePromo />
+      <StartHere />
+      <GoDeeper />
       <ElectionsStrip today={today()} />
     </>
   );
 }
 
 /**
- * The front page used to stack every section end to end, which came to twenty
- * screens on a phone: no way to judge how deep the page ran, and no way to
- * skip. Each of those sections now has its own page, and this is the index to
- * them: one tap to any of it, and the front page stays short enough to read.
+ * The rest of the site as four photographs, where it used to be a list of
+ * seven rows with a thumbnail each. The sections already in the header (the
+ * parties, compare, elections, your area) sit in the line of links below them,
+ * so every page is still one tap and one crawlable link from the front page.
  */
-const SECTIONS: {
-  href: string;
-  title: string;
-  blurb: string;
-  photo: PhotoSlug;
-  alt: string;
-}[] = [
+const TILES: { href: string; title: string; blurb: string; photo: PhotoSlug; alt: string }[] = [
   {
     href: "/polls",
-    title: "The polls themselves",
-    blurb:
-      "The polls inside the rolling average, with fieldwork dates and a link to each pollster's own write-up.",
+    title: "The polls",
+    blurb: "Every poll inside the average, with fieldwork dates and the pollster's own write-up.",
     photo: "election-count",
     alt: "Sealed ballot boxes waiting to be opened at a general election count",
-  },
-  {
-    href: "/immigration",
-    title: "Immigration",
-    blurb:
-      "Channel crossings year-to-date and by year, the asylum backlog, and where each party stands.",
-    photo: "dover",
-    alt: "The White Cliffs of Dover and South Foreland Lighthouse, seen from the sea",
-  },
-  {
-    href: "/threat",
-    title: "Threats & alliances",
-    blurb:
-      "The official terrorism level, unadjusted, plus our own weighted read on Russia, Iran and China, and on what the UK can rely on from the US, NATO and Europe.",
-    photo: "royal-navy",
-    alt: "HMS Kent, a Royal Navy Type 23 frigate, under way",
   },
   {
     href: "/prime-minister",
     title: "The Prime Minister",
     blurb: "Approval, the best-prime-minister head-to-head, and how the government is standing.",
-    photo: "downing-street",
-    alt: "The front door of 10 Downing Street",
+    photo: "london",
+    alt: "The London skyline from the south bank of the Thames",
+  },
+  {
+    href: "/threat",
+    title: "Threats & alliances",
+    blurb: "The official terrorism level, and our weighted read on Russia, Iran and China.",
+    photo: "royal-navy",
+    alt: "HMS Kent, a Royal Navy Type 23 frigate, under way",
   },
   {
     href: "/parties",
     title: "The six parties",
-    blurb:
-      "Policies, leadership, spectrum position, what each can credibly claim and what is fairly held against it.",
+    blurb: "Policies, leadership, and what each can credibly claim and what is held against it.",
     photo: "buckingham-palace",
     alt: "The eastern façade of Buckingham Palace",
   },
-  {
-    href: "/compare",
-    title: "Compare the parties",
-    blurb: "Every party answering the same ten questions, in the same order, side by side.",
-    photo: "westminster",
-    alt: "The Palace of Westminster at dusk, seen across the Thames from the South Bank",
-  },
-  {
-    href: "/constituencies",
-    title: "Your constituency",
-    blurb:
-      "All 650 seats: your MP, the full 2024 result with every candidate, turnout and the margin.",
-    photo: "england",
-    alt: "Cottages and a bridge in a village in the Cotswolds",
-  },
+];
+
+const MORE: { href: string; label: string }[] = [
+  { href: "/immigration", label: "Immigration" },
+  { href: "/compare", label: "Compare the parties" },
+  { href: "/constituencies", label: "All 650 constituencies" },
+  { href: "/elections", label: "Elections and results" },
+  { href: "/news/outlets", label: "Which papers lean which way" },
+  { href: "/how-we-work", label: "How we work" },
 ];
 
 function GoDeeper() {
   return (
-    <section id="go-deeper" className="scroll-mt-24">
-      <SectionHeading
-        eyebrow="The rest of it"
-        title="Go deeper"
-        standfirst="Everything the site holds, one tap away. Each page carries its sources on the same page as its figures."
-      />
+    <section id="go-deeper" aria-labelledby="go-deeper-title" className="frame scroll-mt-28 pb-14 pt-4 lg:pb-16">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t border-rule-strong pt-6">
+        <div>
+          <p className="kicker">The rest of it</p>
+          <h2
+            id="go-deeper-title"
+            className="mt-2 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.5rem]"
+          >
+            Go deeper
+          </h2>
+        </div>
+        <p className="max-w-md text-[0.98rem] leading-relaxed text-ink-soft">
+          Each page carries its sources on the same page as its figures.
+        </p>
+      </div>
 
-      <ul className="mt-5 border-y border-rule">
-        {SECTIONS.map((section) => {
-          const photo = getPhoto(section.photo);
+      <Reveal className="reveal-kids mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {TILES.map((tile) => {
+          const photo = getPhoto(tile.photo);
           return (
-            <li key={section.href} className="border-b border-rule last:border-b-0">
-              <Link
-                href={section.href}
-                className="group flex items-center gap-4 py-5 transition-colors hover:bg-[color:var(--paper-sunk)]/55 sm:gap-7 sm:py-6"
-              >
-                {photo ? (
-                  <span className="relative h-20 w-20 shrink-0 overflow-hidden bg-ink sm:h-24 sm:w-36 lg:h-28 lg:w-48">
-                    <Image
-                      src={photo.file}
-                      alt={section.alt}
-                      fill
-                      sizes="(max-width: 640px) 80px, (max-width: 1024px) 144px, 192px"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      style={{
-                        objectPosition: photo.position,
-                        // These are overcast British
-                        // exteriors and read muddy without a small lift.
-                        filter: "brightness(1.18) contrast(0.97) saturate(1.06)",
-                      }}
-                    />
-                  </span>
-                ) : null}
-
-                <span className="min-w-0 flex-1">
-                  <span className="block font-display text-[1.35rem] leading-tight group-hover:text-oxblood sm:text-[1.75rem]">
-                    {section.title}
-                  </span>
-                  <span className="mt-1.5 block max-w-2xl text-[0.98rem] leading-relaxed text-ink-soft sm:text-[1.05rem]">
-                    {section.blurb}
-                  </span>
+            <Link
+              key={tile.href}
+              href={tile.href}
+              className="tap group sheet flex min-h-[12rem] flex-col justify-end bg-ink p-4 text-white sm:min-h-[19rem] sm:p-5 lg:p-6"
+            >
+              {photo ? (
+                <Image
+                  src={photo.file}
+                  alt={tile.alt}
+                  fill
+                  sizes="(min-width: 1024px) 22rem, 50vw"
+                  className="-z-10 object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  style={{ objectPosition: photo.position }}
+                />
+              ) : null}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -z-10"
+                style={{
+                  background:
+                    "linear-gradient(to bottom, rgba(8,16,32,0.05) 0%, rgba(8,16,32,0.25) 40%, rgba(8,16,32,0.92) 100%)",
+                }}
+              />
+              <span className="flex items-end justify-between gap-3">
+                <span className="font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] sm:text-[1.6rem]">
+                  {tile.title}
                 </span>
-
                 <span
-                  aria-hidden
-                  className="shrink-0 font-display text-2xl text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:text-oxblood"
+                  aria-hidden="true"
+                  className="hidden h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15 transition-transform group-hover:translate-x-0.5 sm:grid"
                 >
-                  &rsaquo;
+                  →
                 </span>
-              </Link>
-            </li>
+              </span>
+              <span className="mt-1.5 hidden text-[0.92rem] leading-snug text-white/85 sm:block">{tile.blurb}</span>
+            </Link>
           );
         })}
+      </Reveal>
+
+      <ul className="mt-6 flex flex-wrap gap-2">
+        {MORE.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} className="pill pill-outline pill-sm">
+              {item.label}
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
   );

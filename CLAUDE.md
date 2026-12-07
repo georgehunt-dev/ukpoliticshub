@@ -60,7 +60,11 @@ headings and Source Sans for body. The look is a broadsheet set like a modern ap
   browser it sat straight on top of the browser's own bars. Navigation lives in the
   header, as on any website. The wordmark is the way to the front page.
 - **No cards.** Sections are divided by hairlines (`border-rule`, `border-rule-strong`), not
-  boxes; `.panel` is deliberately borderless. Buttons are pills (`.pill` with `-ink`,
+  boxes; `.panel` is deliberately borderless. The one exception is the front page (v1.2),
+  which is held to a centred `.frame` and sets the blocks that carry their own ground
+  (navy, a photograph, sunk parchment) as rounded inset `.sheet`s, so it never cuts from
+  parchment to navy across the full width of a wide screen. Do not carry sheets onto
+  inner pages. Buttons are pills (`.pill` with `-ink`,
   `-light`, `-ghost`, `-outline`, `-sm`). Labels are `.kicker`; colour it with
   `.kicker-ink`, `.kicker-muted` or `.kicker-light`, because Tailwind text colours lose to it.
 - **The mark is the hub.** The centre of the Union Flag cropped to a circle, where every
@@ -88,7 +92,21 @@ It sits in the left column of the No. 10 photograph, with the Race for No. 10 st
 the right column, so the key numbers are above the fold on a wide screen. On a phone the
 photograph sits behind the line only and the standings follow on solid navy: rows of
 names and figures laid over a busy picture were hard to read at that size. It wraps
-naturally; do not force it onto one line.
+naturally; do not force it onto one line. On a wide screen the mission sits under it as
+the standfirst (a phone keeps `MissionBand`), the standings sit on a dark glass panel, and
+the six key figures overlap the foot of the photograph as one raised row.
+
+## The reader's profile
+
+`/you`, the header's "Make it yours" button and the "Who would you vote for?" question on
+the front page all run on `lib/profile.ts`: four questions (vote tomorrow, constituency,
+up to three issues, left–right lean) asked in `components/OnboardingDialog.tsx`. The
+answers are kept in the reader's own browser (`localStorage`, key `ukph-profile`) and are
+never sent to the site: a voting intention is a political opinion, special category data
+under UK GDPR. The only request it makes is `/api/seat?slug=`, which carries a
+constituency name and nothing else. Keep it that way unless accounts are built with
+explicit consent and the privacy page (`/privacy#your-profile`) is rewritten first. Party
+options are listed alphabetically, never by poll position.
 
 A party's policies are read one issue at a time (`components/PolicySwitcher.tsx`): an
 index of the ten areas, one position set large, and a Next button. Every panel is still

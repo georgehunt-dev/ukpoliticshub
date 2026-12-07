@@ -3,6 +3,7 @@ import { Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import ConsentGate from "@/components/ConsentGate";
 import SignupModal from "@/components/SignupModal";
+import Onboarding from "@/components/Onboarding";
 import SiteFooter from "@/components/SiteFooter";
 import { SiteStructuredData } from "@/components/StructuredData";
 import SiteHeader from "@/components/SiteHeader";
@@ -86,6 +87,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ConsentGate gaId={GA_ID} />
         {/* Shown once, well after arrival, and never again once answered. */}
         <SignupModal />
+        {/* The profile questions, opened from the header, the front page and /you. */}
+        <Onboarding />
       </body>
     </html>
   );

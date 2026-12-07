@@ -84,7 +84,7 @@ export default async function FrontPageNews() {
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-rule-strong pt-6">
           <div className="min-w-0">
             <p className="kicker">The papers</p>
-            <h2 className="mt-2 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3rem]">
+            <h2 className="mt-2 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[2.5rem]">
               {best ? "The same story, from both sides" : "Today, from left and right"}
             </h2>
             <p className="measure mt-3 text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.15rem]">

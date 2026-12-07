@@ -56,8 +56,8 @@ export default function ByElectionBand() {
   const index = `/elections/by-elections`;
 
   return (
-    <section className="border-y border-rule bg-ink text-[color:var(--paper)]">
-      <div className="shell py-12 sm:py-14">
+    <section className="frame pt-2 lg:pt-8">
+      <div className="sheet bg-ink px-6 py-10 text-[color:var(--paper)] sm:px-10 sm:py-12 lg:px-12">
         <Reveal className="reveal-kids grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-12">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
@@ -68,7 +68,7 @@ export default function ByElectionBand() {
                     ? "Counting under way"
                     : "Results"}
               </Flag>
-              <h2 className="font-display text-[2rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]">
+              <h2 className="font-display text-[2rem] leading-none tracking-[-0.02em] sm:text-[2.4rem]">
                 Election countdown
               </h2>
             </div>

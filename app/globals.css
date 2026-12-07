@@ -510,3 +510,103 @@ p { text-wrap: pretty; }
     transition-delay: 0ms !important;
   }
 }
+
+/* ── Front page, v1.2 ──────────────────────────────────────────────────────
+   The front page is held to a frame rather than the whole width of the
+   screen. Run edge to edge on a laptop, every band had a long gap in the
+   middle of it, and on a desktop monitor the gaps were the page.
+   ------------------------------------------------------------------------ */
+.frame {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 2.6vw, 3rem);
+}
+
+/* A sheet: the one panel shape on the front page, for blocks that carry their
+   own ground (a photograph, navy). Inset from the edges with round corners,
+   so moving from parchment to navy is a shape on the page rather than a hard
+   line drawn across the whole screen. */
+.sheet {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .sheet { border-radius: 2rem; }
+}
+
+/* The Race for No.10 on a wide screen: one pane of dark glass over the
+   photograph, so six rows read as one table rather than floating type. */
+@media (min-width: 1024px) {
+  .race-panel {
+    border-radius: 2rem;
+    padding: 1.6rem 1.75rem 1.4rem;
+    background: rgba(10, 20, 38, 0.58);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.2),
+      0 0 0 0.5px rgba(255, 255, 255, 0.12),
+      0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-transparency: reduce) {
+  .race-panel {
+    background: var(--ink);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* The reader's own party, marked in the Race for No.10 once they have said
+   who they would vote for. The profile lives on the device, so the server
+   renders every row the same and ProfileMarks sets data-my-party on <html>. */
+.mine-tag { display: none; }
+html[data-my-party="labour"] [data-race-party="labour"] .mine-tag,
+html[data-my-party="conservative"] [data-race-party="conservative"] .mine-tag,
+html[data-my-party="reform"] [data-race-party="reform"] .mine-tag,
+html[data-my-party="liberal-democrats"] [data-race-party="liberal-democrats"] .mine-tag,
+html[data-my-party="green"] [data-race-party="green"] .mine-tag,
+html[data-my-party="restore-britain"] [data-race-party="restore-britain"] .mine-tag {
+  display: inline-flex;
+}
+
+/* Onboarding: each question slides in from the side it is coming from. */
+@media (prefers-reduced-motion: no-preference) {
+  .step-in { animation: v-step 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .step-back { animation: v-step-back 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .sheet-up { animation: v-sheet 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-in, .step-back, .sheet-up { animation: v-dissolve 0.3s ease-out both !important; }
+}
+@keyframes v-step {
+  from { opacity: 0; transform: translateX(1.5rem); filter: blur(4px); }
+}
+@keyframes v-step-back {
+  from { opacity: 0; transform: translateX(-1.5rem); filter: blur(4px); }
+}
+@keyframes v-sheet {
+  from { opacity: 0; transform: translateY(2rem) scale(0.98); }
+}
+
+/* A choice that stays chosen: party buttons and issue chips in onboarding. */
+.choice {
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 120ms ease-out;
+  box-shadow: inset 0 0 0 1.5px var(--rule-strong);
+}
+.choice:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.choice:active { transform: scale(0.97); }
+.choice[aria-pressed="true"],
+.choice[aria-checked="true"] {
+  background: var(--ink);
+  color: var(--paper-raised);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}

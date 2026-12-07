@@ -13,9 +13,12 @@ import { onDark } from "@/lib/colour";
  * standings are on the first screen a reader sees.
  *
  * It is the page's first element, so the header floats over the photograph
- * (see `.page-hero` in globals.css). On a wide screen it fills the window
- * exactly, so the first view is the photograph and the standings and nothing
- * else; a sliver of the white section below read as unfinished.
+ * (see `.page-hero` in globals.css). On a wide screen the line and the
+ * standings sit level with each other in the middle of the picture, the
+ * standings on a pane of glass, and the six figures below overlap the foot of
+ * the photograph: the whole first screen is the headline numbers. It used to
+ * fill the window with the type pinned to the bottom, which left the top half
+ * of a laptop screen as dark brickwork.
  *
  * Arrival, pure CSS: the photograph settles, the line rises out of a blur,
  * then each party arrives 70ms behind the one above and draws its own bar.
@@ -41,7 +44,7 @@ export default function HeroRace() {
   return (
     <section
       id="polls"
-      className="page-hero relative isolate overflow-hidden bg-ink text-white [--rise-blur:12px] lg:flex lg:min-h-svh lg:items-end"
+      className="page-hero relative isolate overflow-hidden bg-ink text-white [--rise-blur:12px] lg:rounded-b-[3rem]"
     >
       {photo ? (
         <div className="absolute inset-x-0 top-0 h-[min(46svh,26rem)] lg:inset-0 lg:h-auto">
@@ -62,25 +65,39 @@ export default function HeroRace() {
                 "linear-gradient(to bottom, rgba(8,16,32,0.6) 0%, rgba(8,16,32,0.12) 22%, rgba(15,31,56,0.55) 58%, var(--ink) 100%)",
             }}
           />
+          {/* Wide screen: deep on the left where the line sits, lighter to
+              the right where the standings carry their own glass, so more of
+              the door shows than the old top-to-bottom wash allowed. */}
           <div
             className="absolute inset-0 hidden lg:block"
             style={{
               background:
-                "linear-gradient(to bottom, rgba(8,16,32,0.55) 0%, rgba(8,16,32,0.05) 15%, rgba(8,16,32,0.4) 32%, rgba(8,16,32,0.84) 52%, rgba(8,16,32,0.94) 78%)",
+                "linear-gradient(90deg, rgba(8,16,32,0.9) 0%, rgba(8,16,32,0.72) 34%, rgba(8,16,32,0.34) 64%, rgba(8,16,32,0.42) 100%), linear-gradient(to bottom, rgba(8,16,32,0.6) 0%, rgba(8,16,32,0) 22%, rgba(8,16,32,0) 66%, rgba(8,16,32,0.7) 100%)",
             }}
           />
         </div>
       ) : null}
 
-      <div className="shell relative w-full pb-12 lg:pb-12 lg:pt-36">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end lg:gap-[clamp(2rem,5vw,5rem)]">
-          <div className="flex min-h-[min(46svh,26rem)] flex-col justify-end pb-2 pt-28 lg:block lg:min-h-0 lg:pb-12 lg:pt-0">
+      {/* The foot is deep on a wide screen because the six figures overlap
+          it (KeyIndicators pulls itself up over the photograph). */}
+      <div className="frame relative w-full pb-12 lg:pb-[8.5rem] lg:pt-[8.25rem]">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:items-center lg:gap-[clamp(2.5rem,5vw,5.5rem)]">
+          <div className="flex min-h-[min(46svh,26rem)] flex-col justify-end pb-2 pt-28 lg:block lg:min-h-0 lg:pb-0 lg:pt-0">
             <h1
-              className="rise text-balance font-display text-[2.6rem] leading-[1.02] tracking-[-0.025em] sm:text-[3.4rem] lg:text-[clamp(3.6rem,4.9vw,5.4rem)] lg:leading-[0.98]"
+              className="rise text-balance font-display text-[2.6rem] leading-[1.02] tracking-[-0.025em] sm:text-[3.4rem] lg:text-[clamp(3rem,3.85vw,4.1rem)] lg:leading-[1.02]"
               style={{ animationDelay: "0.2s" }}
             >
               All In One Hub For British Politics, From Both Sides.
             </h1>
+            {/* The mission, where the front page used to give it a band of
+                its own: said before any number, in one sentence. */}
+            <p
+              className="rise mt-5 hidden max-w-[34rem] text-[1.2rem] leading-relaxed text-white/85 lg:block"
+              style={{ animationDelay: "0.3s" }}
+            >
+              Our mission: give British people the knowledge to vote with confidence, and the
+              power to change the nation they love for the better.
+            </p>
             <div className="rise mt-8 hidden flex-wrap gap-3.5 lg:flex" style={{ animationDelay: "0.4s" }}>
               <Link href="/compare" className="pill pill-light">
                 Where they stand
@@ -91,19 +108,24 @@ export default function HeroRace() {
             </div>
           </div>
 
-          <div>
+          <div className="race-panel">
             <h2 className="rise kicker kicker-light" style={{ animationDelay: "0.3s" }}>
               The Race for No.10
             </h2>
-            <ol className="mt-3 lg:mt-3">
+            <ol className="mt-3 lg:mt-2">
               {pollAverage.map((entry, index) => {
                 const party = partyBySlug[entry.party];
                 const delay = 0.45 + index * 0.08;
                 return (
-                  <li key={entry.party} className="rise" style={{ animationDelay: `${delay}s` }}>
+                  <li
+                    key={entry.party}
+                    data-race-party={party.slug}
+                    className="rise"
+                    style={{ animationDelay: `${delay}s` }}
+                  >
                     <Link
                       href={`/parties/${party.slug}`}
-                      className="tap -mx-2.5 grid min-h-[3.5rem] grid-cols-[2.75rem_minmax(6.5rem,10rem)_minmax(0,1fr)_3.6rem] items-center gap-3 rounded-2xl px-2.5 hover:bg-white/[0.08] active:bg-white/[0.08] sm:min-h-[3.9rem] sm:gap-4 lg:min-h-[3.6rem]"
+                      className="tap -mx-2.5 grid min-h-[3.5rem] grid-cols-[2.75rem_minmax(6.5rem,10rem)_minmax(0,1fr)_3.6rem] items-center gap-3 rounded-2xl px-2.5 hover:bg-white/[0.08] active:bg-white/[0.08] sm:min-h-[3.9rem] sm:gap-4 lg:min-h-[3.3rem] lg:grid-cols-[2.5rem_minmax(6rem,9.5rem)_minmax(0,1fr)_3.3rem]"
                     >
                       <Portrait
                         slug={party.leader.slug}
@@ -114,8 +136,14 @@ export default function HeroRace() {
                         className="sm:scale-110"
                       />
                       <span className="flex min-w-0 flex-col gap-0.5">
-                        <span className="truncate font-display text-[1.25rem] font-bold leading-tight sm:text-[1.3rem]">
-                          {party.shortName}
+                        <span className="flex min-w-0 items-center gap-2">
+                          <span className="truncate font-display text-[1.25rem] font-bold leading-tight sm:text-[1.3rem] lg:text-[1.2rem]">
+                            {party.shortName}
+                          </span>
+                          {/* Shown only to a reader who picked this party; see .mine-tag. */}
+                          <span className="mine-tag shrink-0 rounded-full bg-white px-1.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-ink">
+                            You
+                          </span>
                         </span>
                         <span className="truncate text-[0.9rem] text-white/80 lg:text-[0.82rem] lg:text-white/75">{party.leader.name}</span>
                       </span>
@@ -130,7 +158,7 @@ export default function HeroRace() {
                           }}
                         />
                       </span>
-                      <span className="text-right font-display text-[1.6rem] font-bold leading-none tabular sm:text-[1.95rem]">
+                      <span className="text-right font-display text-[1.6rem] font-bold leading-none tabular sm:text-[1.95rem] lg:text-[1.7rem]">
                         {entry.pct.toFixed(1)}
                       </span>
                     </Link>
@@ -139,7 +167,7 @@ export default function HeroRace() {
               })}
             </ol>
 
-            <p className="rise mt-4 text-[0.9rem] leading-relaxed text-white/80" style={{ animationDelay: "0.95s" }}>
+            <p className="rise mt-4 text-[0.9rem] leading-relaxed text-white/80 lg:mt-3 lg:border-t lg:border-white/15 lg:pt-3 lg:text-[0.82rem]" style={{ animationDelay: "0.95s" }}>
               Rolling average of published British Polling Council polls, in per cent.{" "}
               <a
                 href={POLL_AVERAGE_SOURCE.url}
@@ -161,7 +189,7 @@ export default function HeroRace() {
             </div>
 
             {photo ? (
-              <p className="mt-6 text-[0.75rem] text-white/60 lg:mt-2 lg:text-right lg:text-white/70">
+              <p className="mt-6 text-[0.75rem] text-white/60 lg:mt-1.5 lg:text-white/60">
                 Photo: {credit(photo)}
               </p>
             ) : null}

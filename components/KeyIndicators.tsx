@@ -106,36 +106,41 @@ export default function KeyIndicators({ today }: { today: string }) {
   ];
 
   return (
-    <section aria-labelledby="key-indicators" className="shell py-14 sm:py-16">
-      <h2 id="key-indicators" className="kicker">
+    <section
+      aria-labelledby="key-indicators"
+      className="frame relative z-10 py-14 sm:py-16 lg:-mt-[6.25rem] lg:pb-6 lg:pt-0"
+    >
+      <h2 id="key-indicators" className="kicker lg:sr-only">
         At a glance
       </h2>
-      {/* The rule colour shows through the 1px gaps, drawing the hairlines
-          between cells without a box round any of them. On a phone each
-          figure is a row, its label on the left and the figure on the right:
-          two columns of long labels at that width wrapped into a crush. */}
-      <Reveal className="mt-5 grid grid-cols-1 gap-px border-y border-rule-strong bg-[color:var(--rule)] sm:grid-cols-2 lg:grid-cols-3">
+      {/* Phone and tablet: the rule colour shows through 1px gaps, drawing
+          the hairlines between cells without a box round any of them; on a
+          phone each figure is a row, label left and figure right. Wide
+          screen: one row of six on a raised sheet that overlaps the foot of
+          the opening photograph, so every headline number is on the first
+          screen. */}
+      <Reveal className="mt-5 grid grid-cols-1 gap-px border-y border-rule-strong bg-[color:var(--rule)] sm:grid-cols-2 md:grid-cols-3 lg:mt-0 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-[color:var(--rule)] lg:rounded-[2rem] lg:border-0 lg:bg-[color:var(--paper-raised)] lg:px-2 lg:py-2 lg:shadow-[0_1px_0_rgba(15,31,56,0.04),0_28px_60px_-28px_rgba(15,31,56,0.45)]">
         {cells.map((cell) => (
-          <div key={cell.label} className="reveal-item bg-[color:var(--paper)]">
+          <div key={cell.label} className="reveal-item bg-[color:var(--paper)] lg:bg-transparent">
             <Link
               href={cell.href}
-              className="tap group grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 px-1 py-5 hover:bg-[color:var(--paper-sunk)]/60 sm:flex sm:flex-col sm:items-stretch sm:gap-2 sm:px-6 sm:pb-7 sm:pt-7 lg:px-8"
+              className="tap group grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 px-1 py-5 hover:bg-[color:var(--paper-sunk)]/60 sm:flex sm:flex-col sm:items-stretch sm:gap-2 sm:px-6 sm:pb-7 sm:pt-7 lg:gap-1.5 lg:rounded-[1.5rem] lg:px-5 lg:pb-5 lg:pt-5"
             >
-              <span className="kicker kicker-muted col-start-1 row-start-1 text-[0.74rem] leading-snug sm:text-[0.8rem]">{cell.label}</span>
-              <span className="col-start-2 row-span-3 row-start-1 flex items-baseline gap-1.5 justify-self-end sm:mt-1 sm:justify-self-auto">
+              <span className="kicker kicker-muted col-start-1 row-start-1 text-[0.74rem] leading-snug sm:text-[0.8rem] lg:min-h-[2.1rem] lg:text-[0.68rem]">{cell.label}</span>
+              <span className="col-start-2 row-span-3 row-start-1 flex items-baseline gap-1.5 justify-self-end sm:mt-1 sm:justify-self-auto lg:mt-0">
                 <span
-                  className={`font-display text-[2.5rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[3.4rem] lg:text-[4rem] ${
+                  className={`font-display text-[2.5rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[3.4rem] lg:text-[2.6rem] ${
                     cell.accent ? "text-oxblood" : ""
                   }`}
                 >
                   {cell.value}
                 </span>
                 {cell.suffix ? (
-                  <span className="font-display text-base font-bold text-ink-faint sm:text-xl">{cell.suffix}</span>
+                  <span className="font-display text-base font-bold text-ink-faint sm:text-xl lg:text-base">{cell.suffix}</span>
                 ) : null}
               </span>
-              <span className="col-start-1 text-[0.98rem] leading-snug text-ink-soft sm:text-[1.08rem]">{cell.note}</span>
-              <span className="col-start-1 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-faint sm:mt-auto sm:pt-2.5 sm:text-[0.75rem]">
+              <span className="col-start-1 text-[0.98rem] leading-snug text-ink-soft sm:text-[1.08rem] lg:text-[0.88rem]">{cell.note}</span>
+              <span className="col-start-1 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-faint sm:mt-auto sm:pt-2.5 sm:text-[0.75rem] lg:pt-2 lg:text-[0.62rem]">
                 {cell.tag}
               </span>
             </Link>

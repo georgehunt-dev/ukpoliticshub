@@ -11,7 +11,10 @@ function daysUntil(iso: string, from: Date): number {
   return Math.max(0, Math.round((target.getTime() - start) / 86_400_000));
 }
 
-/** Countdown band over Westminster. The full calendar lives at /elections. */
+/**
+ * The countdowns over Westminster at dusk, on an inset sheet that closes the
+ * front page. The full calendar lives at /elections.
+ */
 export default function ElectionsStrip({ today }: { today: string }) {
   const now = new Date(`${today}T00:00:00Z`);
   const photo = getPhoto("westminster");
@@ -22,7 +25,8 @@ export default function ElectionsStrip({ today }: { today: string }) {
   ].filter(Boolean) as typeof upcomingElections;
 
   return (
-    <section id="elections" className="relative isolate scroll-mt-20 bg-ink text-[color:var(--paper)]">
+    <section id="elections" className="frame scroll-mt-28 pb-16 lg:pb-20">
+      <div className="sheet bg-ink text-[color:var(--paper)]">
       {photo ? (
         <>
           <Image
@@ -30,11 +34,11 @@ export default function ElectionsStrip({ today }: { today: string }) {
             alt="The Palace of Westminster and Elizabeth Tower at dusk, from across the Thames"
             fill
             sizes="100vw"
-            className="object-cover"
+            className="-z-10 object-cover"
             style={{ objectPosition: photo.position }}
           />
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 -z-10"
             style={{
               background:
                 "linear-gradient(to bottom, rgba(8,16,32,0.35) 0%, rgba(8,16,32,0.55) 35%, rgba(8,16,32,0.9) 100%)",
@@ -44,13 +48,13 @@ export default function ElectionsStrip({ today }: { today: string }) {
       ) : null}
 
       <Link href="/elections" className="group relative block">
-        <Reveal className="reveal-kids shell pb-12 pt-40 sm:pb-14 sm:pt-56">
+        <Reveal className="reveal-kids px-6 pb-10 pt-32 sm:px-10 sm:pb-12 sm:pt-40 lg:px-12 lg:pt-44">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="kicker kicker-light">
                 The calendar
               </p>
-              <h2 className="mt-3 font-display text-[2.6rem] leading-none tracking-[-0.025em] sm:text-6xl lg:text-[5rem]">
+              <h2 className="mt-3 font-display text-[2.6rem] leading-none tracking-[-0.025em] sm:text-[3.2rem] lg:text-[3.6rem]">
                 Upcoming elections
               </h2>
             </div>
@@ -65,7 +69,7 @@ export default function ElectionsStrip({ today }: { today: string }) {
           <ul className="mt-10 grid gap-8 border-t border-white/25 pt-7 sm:grid-cols-3">
             {shown.map((election) => (
               <li key={election.name + election.date}>
-                <p className="font-display text-5xl font-bold leading-none tabular sm:text-6xl">
+                <p className="font-display text-5xl font-bold leading-none tabular sm:text-[3.4rem]">
                   {daysUntil(election.date, now).toLocaleString("en-GB")}
                   <span className="ml-2 font-body text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[color:var(--paper)]/60">
                     days
@@ -84,10 +88,11 @@ export default function ElectionsStrip({ today }: { today: string }) {
       </Link>
 
       {photo ? (
-        <span className="absolute bottom-3 right-[clamp(1.25rem,2.6vw,3.5rem)] text-[0.75rem] text-[color:var(--paper)]/70">
+        <span className="absolute right-6 top-5 text-[0.75rem] text-[color:var(--paper)]/70 sm:right-10 lg:right-12">
           Photo: {credit(photo)}
         </span>
       ) : null}
+      </div>
     </section>
   );
 }
