@@ -59,7 +59,7 @@ export default function Reveal({
     observer.observe(node);
 
     /**
-     * Show it anyway after a moment, whatever the observer did.
+     * Show it anyway after a moment if it is on screen or already above it.
      *
      * The hidden start state means one missed callback is not a missing
      * animation, it is missing content, and there are ways to miss one. A page
@@ -68,13 +68,17 @@ export default function Reveal({
      * further one ever comes because nothing moves. The whole of /mission sits
      * behind these.
      *
-     * Two and a half seconds is long enough that anyone scrolling normally
-     * sees the reveal as intended, and short enough that anyone who would
-     * otherwise have seen nothing does not notice they were rescued.
+     * Only those groups are rescued. This used to show every group on the
+     * page after the delay, which meant anything below the fold had quietly
+     * appeared before the reader scrolled to it and the reveals never played.
+     * A group still below the screen is left to the observer, which will see
+     * it come in.
      */
     const failsafe = window.setTimeout(() => {
-      show();
-      observer.disconnect();
+      if (node.getBoundingClientRect().top < window.innerHeight) {
+        show();
+        observer.disconnect();
+      }
     }, 2500);
 
     return () => {
