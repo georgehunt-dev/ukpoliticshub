@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { outletById, outlets } from "@/data/news";
 import { withArticle } from "@/lib/outlet-coverage";
 import { leanOf, LEAN_LABEL } from "@/lib/subjects";
-import { CARD, GOLD, HeaderPill, INK, SANS, SERIF, cardFonts, markUrl } from "@/lib/og";
+import { CARD, GOLD, HeaderPill, INK, SANS, SERIF, cardFonts, faintFlagUrl, markUrl } from "@/lib/og";
 
 /**
  * The card shown when an outlet page is shared.
@@ -68,6 +68,7 @@ export default async function OutletCard({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
+          position: "relative",
           width: "100%",
           height: "100%",
           padding: "46px 56px 48px",
@@ -78,6 +79,14 @@ export default async function OutletCard({
             "radial-gradient(circle at 88% 0%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 55%)",
         }}
       >
+        {/* The faint flag the front page's navy sheets carry. */}
+        <img
+          src={faintFlagUrl()}
+          alt=""
+          width={CARD.width}
+          height={CARD.height}
+          style={{ position: "absolute", top: 0, left: 0 }}
+        />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <HeaderPill mark={mark} />
           <div style={{ display: "flex", fontSize: 20, fontWeight: 600, color: "rgba(255,255,255,0.7)" }}>

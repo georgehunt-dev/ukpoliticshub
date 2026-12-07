@@ -3,6 +3,7 @@ import path from "node:path";
 import { getPhoto, credit, type PhotoSlug } from "@/lib/photos";
 import { getPortrait } from "@/lib/portraits";
 import cropData from "@/data/generated/portrait-crops.json";
+import { faintFlagSvg } from "@/components/FaintFlag";
 
 /**
  * Shared pieces for the share cards (app/opengraph-image.tsx and the
@@ -60,6 +61,12 @@ export async function cardFonts(text: string): Promise<Font[]> {
 async function dataUrl(publicPath: string, type: string): Promise<string> {
   const file = await readFile(path.join(process.cwd(), "public", publicPath));
   return `data:${type};base64,${file.toString("base64")}`;
+}
+
+/** The faint pale-blue Union Flag from components/FaintFlag.tsx, card-sized. */
+export function faintFlagUrl(opacity = 0.06): string {
+  const svg = faintFlagSvg(CARD.width, CARD.height, opacity);
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }
 
 /** The hub, from the same file the favicon is made from. */

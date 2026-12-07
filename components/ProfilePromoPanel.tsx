@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import FaintFlag from "@/components/FaintFlag";
 import Reveal from "@/components/Reveal";
 import type { AreaOption, PartyOption } from "@/components/party-options";
 import { isParty, openOnboarding, useProfile, VOTE_WORDS } from "@/lib/profile";
@@ -67,17 +68,7 @@ export default function ProfilePromoPanel({
   return (
     <section aria-labelledby="profile-promo" className="frame py-10 lg:py-14">
       <div className="sheet bg-ink text-white">
-        {/* A faint Union Flag saltire behind the question, drawn rather than
-            photographed so it never competes with the faces. */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 600 300"
-          preserveAspectRatio="xMidYMid slice"
-          className="absolute inset-0 -z-10 h-full w-full opacity-[0.07]"
-        >
-          <path d="M0 0L600 300M600 0L0 300" stroke="#fff" strokeWidth="60" />
-          <path d="M300 0V300M0 150H600" stroke="#fff" strokeWidth="90" />
-        </svg>
+        <FaintFlag />
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10"

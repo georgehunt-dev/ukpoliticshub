@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FaintFlag from "@/components/FaintFlag";
 import Reveal from "@/components/Reveal";
 import ElectionCountdown from "@/components/ElectionCountdown";
 import { type BandState, bandState, candidateCount, londonToday } from "@/lib/byelections";
@@ -59,6 +60,7 @@ export default function ByElectionBand() {
   return (
     <section className="frame pt-2 lg:pt-8">
       <div className="sheet bg-ink px-6 py-10 text-[color:var(--paper)] sm:px-10 sm:py-12 lg:px-12">
+        <FaintFlag />
         <Reveal className="reveal-kids grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-12">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
