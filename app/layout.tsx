@@ -41,6 +41,11 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_GB",
   },
+  /* Google Search Console ownership, for the https://ukpoliticshub.com/
+     property. Remove it and the site drops out of Search Console. */
+  verification: {
+    google: "VallZIRschu-imf8YYP-R527qsqUC5FlFVva6OQxxFU",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
