@@ -79,13 +79,13 @@ export default async function FrontPageNews() {
 
   return (
     <section id="news" className="scroll-mt-24">
-      <div className="rule-gold flex flex-wrap items-end justify-between gap-x-8 gap-y-4 pt-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-rule-strong pt-6">
         <div className="min-w-0">
-          <p className="eyebrow">The papers</p>
-          <h2 className="mt-1 font-display text-3xl leading-tight sm:text-4xl">
+          <p className="kicker">The papers</p>
+          <h2 className="mt-2 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3rem]">
             {best ? "The same story, from both sides" : "Today, from left and right"}
           </h2>
-          <p className="measure mt-2 text-[0.92rem] leading-relaxed text-ink-soft">
+          <p className="measure mt-3 text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.15rem]">
             {best
               ? "One event, as the left and the right each worded it. Every masthead is marked for where it sits."
               : `Every headline from ${countInWords(FEED_COUNT)} politics feeds, marked for where each masthead sits.`}
@@ -97,7 +97,7 @@ export default async function FrontPageNews() {
             end of a heading is not an instruction. */}
         <Link
           href="/news"
-          className="group inline-flex shrink-0 items-center gap-2.5 border-2 border-ink bg-ink px-5 py-3 font-body text-[0.78rem] font-bold uppercase tracking-[0.14em] text-[color:var(--paper)] transition-colors hover:bg-[color:var(--paper)] hover:text-ink"
+          className="group pill pill-ink shrink-0"
         >
           Explore the news desk
           <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">

@@ -24,59 +24,12 @@ const today = () => new Date().toISOString().slice(0, 10);
 export default function Home() {
   return (
     <>
-      {/* What the site is, said once, before anything else. It spans both
-          columns because it is a claim about the whole page: the polls on the
-          left and the morning email on the right are two examples of it, not
-          the subject of it. The room for it comes from the race panel, which
-          gave up three stacked lines above its title to pay for this. */}
-      {/* The opening screen, sized to end where the fold does.
+      {/* The opening screen: No.10 full bleed, the site's one line, and the
+          Race for No.10 beside it, so the standings are on the first screen.
+          First on the page, so the header floats over the photograph. */}
+      <HeroRace />
 
-          On a wide screen this block claims the viewport minus the header, so
-          the indicator tiles below start below the fold rather than peeking
-          through: a strip of half-visible boxes reads as an accident. It is a
-          minimum, never a maximum, so a short window simply scrolls and
-          nothing is ever clipped. Below lg the columns stack and the content
-          is far taller than any minimum, which makes this inert. */}
-      <section className="lg:flex lg:min-h-[calc(100dvh-9rem)] lg:flex-col">
-        <div className="shell pt-4">
-          {/* One line from lg up, which is what it is: a single claim, not two
-              halves. The size is tied to the viewport rather than stepped,
-              because the line has to fit the shell at every width between the
-              breakpoints, not just at them.
-
-              3.95vw is the widest that fits. The string measures 22.6x its own
-              font size in Times, and the shell leaves about 94.8% of the
-              viewport after its padding, so 94.8 / 22.6 = 4.19vw is the
-              ceiling; the rest is headroom for a fallback serif with wider
-              metrics. The 5rem cap only bites past about 1900px, where the line would
-              otherwise keep growing with the monitor. Deliberately no `whitespace-nowrap`: if a substituted
-              font does run wider, the line should wrap rather than push a
-              horizontal scrollbar onto the front page.
-
-              Below lg it wraps, because one line cannot be read on a phone at
-              any size that would fit it. */}
-          <h1 className="hero-title font-display text-[2.05rem] leading-[1.06] tracking-tight sm:text-[2.6rem] lg:text-[min(3.95vw,5rem)] lg:leading-[1.02]">
-            All In One Hub For British Politics, From Both Sides.
-          </h1>
-        </div>
-
-        {/* The front page's lead: the race on the left, the morning email on
-            the right. On a phone the email lands directly under the race,
-            which is the natural next beat rather than a footer afterthought.
-
-            Tight top padding on purpose: the line above is this block's own
-            heading, so the usual gap would read as a gap between two
-            unrelated things. */}
-        <div className="shell pb-6 pt-3 lg:flex lg:flex-1 lg:flex-col">
-          <div className="grid gap-6 lg:min-h-0 lg:flex-1 lg:grid-cols-[1.62fr_1fr] lg:items-stretch lg:gap-8">
-            <HeroRace />
-            <MorningEmail />
-          </div>
-        </div>
-      </section>
-
-      {/* What the site stands for, before it starts handing over numbers.
-          Below the fold, so the opening screen is unaffected. */}
+      {/* What the site stands for, before it starts handing over numbers. */}
       <MissionBand />
 
       {/* Renders nothing at all unless a poll is close or has just been held,
@@ -84,10 +37,11 @@ export default function Home() {
       <ByElectionBand />
 
       <KeyIndicators today={today()} />
+      <MorningEmail />
       <StartHere />
       <ConstituencyBand />
 
-      <div className="shell space-y-14 py-12">
+      <div className="shell space-y-16 py-16">
         <Suspense fallback={<NewsSkeleton />}>
           <FrontPageNews />
         </Suspense>
@@ -118,8 +72,8 @@ const SECTIONS: {
     title: "The polls themselves",
     blurb:
       "The polls inside the rolling average, with fieldwork dates and a link to each pollster's own write-up.",
-    photo: "polling-station",
-    alt: "A polling station sign outside a British polling place",
+    photo: "election-count",
+    alt: "Sealed ballot boxes waiting to be opened at a general election count",
   },
   {
     href: "/immigration",
@@ -185,7 +139,7 @@ function GoDeeper() {
             <li key={section.href} className="border-b border-rule last:border-b-0">
               <Link
                 href={section.href}
-                className="group flex items-center gap-4 py-4 transition-colors hover:bg-[color:var(--paper-sunk)]/55 sm:gap-6 sm:py-5"
+                className="group flex items-center gap-4 py-5 transition-colors hover:bg-[color:var(--paper-sunk)]/55 sm:gap-7 sm:py-6"
               >
                 {photo ? (
                   <span className="relative h-20 w-20 shrink-0 overflow-hidden bg-ink sm:h-24 sm:w-36 lg:h-28 lg:w-48">
@@ -197,7 +151,7 @@ function GoDeeper() {
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       style={{
                         objectPosition: photo.position,
-                        // Matches SectionImage: these are overcast British
+                        // These are overcast British
                         // exteriors and read muddy without a small lift.
                         filter: "brightness(1.18) contrast(0.97) saturate(1.06)",
                       }}
@@ -206,10 +160,10 @@ function GoDeeper() {
                 ) : null}
 
                 <span className="min-w-0 flex-1">
-                  <span className="block font-display text-xl leading-tight group-hover:text-oxblood sm:text-2xl">
+                  <span className="block font-display text-[1.35rem] leading-tight group-hover:text-oxblood sm:text-[1.75rem]">
                     {section.title}
                   </span>
-                  <span className="mt-1 block max-w-2xl text-[0.92rem] leading-relaxed text-ink-soft">
+                  <span className="mt-1.5 block max-w-2xl text-[0.98rem] leading-relaxed text-ink-soft sm:text-[1.05rem]">
                     {section.blurb}
                   </span>
                 </span>

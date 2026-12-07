@@ -14,19 +14,19 @@ const fmt = new Intl.NumberFormat("en-GB");
  */
 export default function ConstituencyBand() {
   return (
-    <section className="border-y border-rule bg-[color:var(--paper-sunk)]/60">
-      <div className="shell grid gap-6 py-10 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-12">
+    <section className="border-y border-rule bg-[color:var(--paper-raised)]">
+      <div className="shell grid gap-8 py-14 sm:py-16 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-[clamp(2rem,5vw,5.5rem)]">
         <div>
-          <p className="eyebrow">Your area</p>
-          <h2 className="mt-1 font-display text-3xl leading-tight sm:text-4xl">
+          <p className="kicker">Your area</p>
+          <h2 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3rem]">
             Who represents you?
           </h2>
-          <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-ink-soft">
+          <p className="mt-4 max-w-xl text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.15rem]">
             All 650 seats: your MP, how they won, the full result with every candidate on the
             ballot, and how safely the seat is held. Enter a postcode, your town, or the
             constituency name.
           </p>
-          <p className="mt-3 text-[0.82rem] text-ink-soft">
+          <p className="mt-3 text-[0.95rem] text-ink-soft">
             Or{" "}
             <Link href="/constituencies/all" className="link-underline font-semibold">
               browse all 650
@@ -35,9 +35,9 @@ export default function ConstituencyBand() {
           </p>
         </div>
 
-        <div className="border border-rule bg-[color:var(--paper-raised)] p-5">
+        <div>
           <SeatSearch placeholder="Postcode, town, or constituency" />
-          <p className="mt-2.5 text-[0.75rem] leading-snug text-ink-faint">
+          <p className="mt-3 pl-4 text-[0.85rem] leading-snug text-ink-faint">
             {fmt.format(PLACE_COUNT)} towns and villages mapped to the 2024 boundaries.
           </p>
         </div>

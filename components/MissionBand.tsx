@@ -5,49 +5,45 @@ import SupportLink from "@/components/SupportLink";
 /**
  * The first thing a reader meets after the opening screen.
  *
- * Placed above the indicator tiles on purpose: a site whose whole pitch is
+ * Placed above the indicators on purpose: a site whose whole pitch is
  * even-handedness should say what it stands for before it starts handing over
- * numbers, not three screens later. It sits below the fold, so it costs the
- * opening screen nothing.
+ * numbers, not three screens later.
  *
- * Kept to one line and four words. The page itself carries the argument; this
- * is a door, and a door that argues is a wall.
+ * One sentence and four words. The page itself carries the argument; this is
+ * a door, and a door that argues is a wall.
  */
 
 const VALUES = ["Neutrality", "Palatability", "Knowledge", "Democracy"];
 
 export default function MissionBand() {
   return (
-    <section aria-label="Our mission" className="border-y border-rule bg-[color:var(--paper-raised)]">
-      <Reveal className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-5">
+    <section aria-labelledby="mission-band" className="border-b border-rule bg-[color:var(--paper-raised)]">
+      <Reveal className="shell grid gap-8 py-14 sm:py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-[clamp(2rem,5vw,5.5rem)] lg:py-[4.75rem]">
         <div className="reveal-item min-w-0">
-          <p className="eyebrow">Our mission</p>
-          <p className="measure mt-1.5 font-display text-[1.15rem] leading-snug sm:text-[1.4rem]">
+          <h2 id="mission-band" className="kicker">
+            Our mission
+          </h2>
+          <p className="mt-3.5 text-balance font-display text-[1.75rem] font-bold leading-[1.15] tracking-[-0.015em] sm:text-[2.3rem] lg:text-[clamp(2.1rem,3.1vw,2.9rem)] lg:leading-[1.12]">
             Give British people the knowledge to vote with confidence, and the power to change
             the nation they love for the better.
           </p>
         </div>
 
-        <div className="reveal-item flex flex-wrap items-center gap-x-6 gap-y-2">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1">
+        <div className="reveal-item flex flex-col items-start gap-6">
+          <ul aria-label="Our values" className="grid grid-cols-[repeat(2,max-content)] gap-x-8 gap-y-2">
             {VALUES.map((value) => (
-              <li
-                key={value}
-                className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-faint"
-              >
+              <li key={value} className="kicker kicker-muted">
                 {value}
               </li>
             ))}
           </ul>
 
-          <Link
-            href="/mission"
-            className="shrink-0 border border-ink px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-ink hover:text-[color:var(--paper)]"
-          >
-            What we stand for →
-          </Link>
-
-          <SupportLink variant="quiet">Buy us a coffee</SupportLink>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link href="/mission" className="pill pill-ink">
+              What we stand for
+            </Link>
+            <SupportLink variant="quiet">Buy us a coffee</SupportLink>
+          </div>
         </div>
       </Reveal>
     </section>

@@ -18,48 +18,50 @@ export default function AssessmentCard({ assessment }: { assessment: Assessment 
   const isThreat = assessment.kind === "threat";
 
   return (
-    <article id={assessment.slug} className="panel scroll-mt-24">
-      <header className="border-b border-rule px-5 py-4 sm:px-6">
+    <article id={assessment.slug} className="scroll-mt-24 border-t border-rule-strong">
+      <header className="border-b border-rule pb-8 pt-6">
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
-            <p className="eyebrow">
+            <p className="kicker">
               {isThreat ? "Pressure on the UK" : "What the UK can rely on"}
             </p>
-            <h3 className="mt-1 font-display text-3xl leading-none">{assessment.name}</h3>
+            <h2 className="mt-2 font-display text-[2rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]">
+              The working
+            </h2>
           </div>
 
           <div className="flex items-baseline gap-2.5">
             <span
-              className={`font-display text-5xl font-bold leading-none tabular ${
+              className={`font-display text-[4.5rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[5.5rem] ${
                 isThreat && score >= 60 ? "text-oxblood" : ""
               }`}
             >
               {score}
             </span>
-            <span className="font-display text-lg text-ink-faint">/100</span>
+            <span className="font-display text-2xl text-ink-faint">/100</span>
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="border border-ink/25 bg-ink/[0.05] px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.14em]">
             {band.label}
           </span>
-          <span className="text-[0.78rem] text-ink-soft">{band.note}</span>
+          <span className="text-[0.95rem] text-ink-soft">{band.note}</span>
           <OurAssessment className="ml-auto" />
         </div>
 
-        <p className="measure mt-3 text-[0.92rem] leading-relaxed text-ink-soft">
+        <p className="measure mt-4 text-[1.1rem] leading-relaxed text-ink-soft">
           {assessment.standfirst}
         </p>
       </header>
 
       {assessment.official ? (
-        <div className="border-b border-rule bg-[color:var(--paper-sunk)]/60 px-5 py-3.5 sm:px-6">
+        <div className="border-b border-rule py-6">
           <div className="flex flex-wrap items-center gap-2">
             <OfficialFigure />
-            <p className="text-[0.78rem] font-semibold">{assessment.official.label}</p>
+            <p className="text-[0.95rem] font-semibold">{assessment.official.label}</p>
           </div>
-          <p className="measure mt-1.5 text-[0.84rem] leading-relaxed text-ink-soft">
+          <p className="measure mt-2 text-[1rem] leading-relaxed text-ink-soft">
             {assessment.official.detail}
           </p>
           <div className="mt-1.5">
@@ -70,19 +72,19 @@ export default function AssessmentCard({ assessment }: { assessment: Assessment 
 
       <ol className="divide-y divide-rule">
         {assessment.factors.map((factor) => (
-          <li key={factor.name} className="px-5 py-4 sm:px-6">
+          <li key={factor.name} className="py-7">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <p className="font-display text-lg leading-tight">{factor.name}</p>
-              <p className="shrink-0 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
+              <p className="font-display text-[1.45rem] leading-tight">{factor.name}</p>
+              <p className="shrink-0 text-[0.78rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
                 <span className="text-ink">{factor.score}</span>/100 · {factor.weight}% weight
               </p>
             </div>
 
             {/* The bar is the factor's own score; the tint below it is how much
                 of the composite this factor is allowed to move. */}
-            <div className="mt-2 h-[3px] w-full bg-ink/[0.08]">
+            <div className="mt-3 h-1.5 w-full rounded-full bg-ink/[0.08]">
               <div
-                className="h-full"
+                className="h-full rounded-full"
                 style={{
                   width: `${factor.score}%`,
                   background: factor.score >= 60 ? "var(--oxblood)" : "var(--ink-soft)",
@@ -90,11 +92,11 @@ export default function AssessmentCard({ assessment }: { assessment: Assessment 
               />
             </div>
 
-            <p className="measure mt-2.5 text-[0.88rem] leading-relaxed text-ink-soft">
+            <p className="measure mt-3 text-[1rem] leading-relaxed text-ink-soft">
               {factor.evidence}
             </p>
 
-            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+            <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1">
               {factor.sources.map((source) => (
                 <li key={source.url}>
                   <Cite source={source} />
@@ -106,9 +108,9 @@ export default function AssessmentCard({ assessment }: { assessment: Assessment 
       </ol>
 
       {assessment.dispute ? (
-        <div className="border-t border-rule px-5 py-3.5 sm:px-6">
-          <p className="eyebrow mb-1">Disputed</p>
-          <p className="measure text-[0.86rem] leading-relaxed text-ink-soft">
+        <div className="border-t border-rule py-6">
+          <p className="kicker mb-2">Disputed</p>
+          <p className="measure text-[1rem] leading-relaxed text-ink-soft">
             {assessment.dispute.text}
           </p>
           {assessment.dispute.source ? (
@@ -119,7 +121,7 @@ export default function AssessmentCard({ assessment }: { assessment: Assessment 
         </div>
       ) : null}
 
-      <footer className="border-t border-rule px-5 py-2.5 text-[0.72rem] text-ink-faint sm:px-6">
+      <footer className="border-t border-rule py-3 text-[0.85rem] text-ink-faint">
         Assessed {formatDate(assessment.assessedOn)} · weights sum to 100
       </footer>
     </article>

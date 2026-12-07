@@ -25,19 +25,19 @@ export default function StartHere() {
   }));
 
   return (
-    <section aria-label="Start here" className="border-b border-rule bg-[color:var(--paper-sunk)]/45">
-      <div className="shell py-7">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+    <section aria-label="Start here">
+      <div className="shell py-14 sm:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-t border-rule-strong pt-6">
           <div>
-            <p className="eyebrow">New to this?</p>
-            <h2 className="mt-1 font-display text-2xl leading-tight sm:text-3xl">
+            <p className="kicker">New to this?</p>
+            <h2 className="mt-2 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3rem]">
               The whole spectrum, left to right
             </h2>
           </div>
           <OurAssessment />
         </div>
 
-        <p className="measure mt-2.5 text-[0.9rem] leading-relaxed text-ink-soft">
+        <p className="measure mt-3 text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.15rem]">
           Broadly, the left favours more state spending and looser immigration rules; the right
           favours lower taxes and tighter ones. Each column says where a party sits and what that
           means in practice,{" "}

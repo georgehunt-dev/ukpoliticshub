@@ -1,71 +1,75 @@
 import Link from "next/link";
-import Image from "next/image";
-import { LogoLockup } from "@/components/Logo";
-import { credit, getPhoto } from "@/lib/photos";
 
+const SECTIONS = [
+  { href: "/polls", label: "The Race for No.10" },
+  { href: "/immigration", label: "Channel crossings" },
+  { href: "/threat", label: "Threat levels" },
+  { href: "/prime-minister", label: "The Prime Minister" },
+  { href: "/news", label: "News by topic" },
+  { href: "/parties", label: "The parties" },
+  { href: "/elections", label: "Elections" },
+];
+
+const ABOUT = [
+  { href: "/mission", label: "Our mission" },
+  { href: "/how-we-work", label: "How we work" },
+  { href: "/how-we-work#bias", label: "How we rate outlets" },
+  { href: "/how-we-work#russia", label: "The Russia assessment" },
+  { href: "/colophon", label: "Image credits" },
+  { href: "/privacy", label: "Privacy & cookies" },
+];
+
+/**
+ * The foot of every page: the name, the standing disclaimers, and the index.
+ * Hairlines rather than boxes. On a phone it keeps clear of the tab bar.
+ */
 export default function SiteFooter() {
-  const skyline = getPhoto("london");
-
   return (
-    <footer className="mt-16 border-t border-rule bg-[color:var(--paper-raised)]">
-      {/* A thin band of the Thames at sunset, closing the page */}
-      {skyline ? (
-        <div className="relative h-28 w-full overflow-hidden sm:h-36">
-          <Image
-            src={skyline.file}
-            alt="The Thames and the London skyline at sunset"
-            fill
-            sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: skyline.position }}
-          />
-          <span className="absolute right-2 top-2 text-[0.6rem] text-white/55">
-            {credit(skyline)}
-          </span>
-        </div>
-      ) : null}
-      <div className="shell py-10">
-        <div className="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="mt-20 border-t border-rule-strong">
+      <div className="shell pb-32 pt-12 lg:pb-14 lg:pt-14">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
-            <LogoLockup size={34} showDomain />
-            <p className="mt-3 max-w-sm text-[0.85rem] leading-relaxed text-ink-soft">
+            <Link href="/" className="font-display text-[1.75rem] font-bold leading-none tracking-[-0.01em]">
+              ukpolitics<span className="text-oxblood">hub</span>
+            </Link>
+            <p className="mt-4 max-w-sm text-[1rem] leading-relaxed text-ink-soft">
               Up-to-date information from both sides of the political spectrum about the United
               Kingdom.
             </p>
-            <p className="mt-4 border border-ink/25 bg-[color:var(--paper-sunk)] px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.1em]">
-              Not endorsed by or affiliated with any political party
-            </p>
+            <p className="kicker kicker-ink mt-5">Not endorsed by or affiliated with any political party</p>
           </div>
 
           <nav aria-label="Footer">
-            <p className="eyebrow mb-2.5">Sections</p>
-            <ul className="space-y-1.5 text-[0.85rem]">
-              <li><Link href="/#polls" className="link-underline text-ink-soft">The Race for No.10</Link></li>
-              <li><Link href="/#immigration" className="link-underline text-ink-soft">Channel crossings</Link></li>
-              <li><Link href="/#threat" className="link-underline text-ink-soft">Threat levels</Link></li>
-              <li><Link href="/news" className="link-underline text-ink-soft">News by topic</Link></li>
-              <li><Link href="/parties" className="link-underline text-ink-soft">The parties</Link></li>
-              <li><Link href="/elections" className="link-underline text-ink-soft">Elections</Link></li>
+            <p className="eyebrow mb-3">Sections</p>
+            <ul className="space-y-2 text-[0.98rem]">
+              {SECTIONS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="link-underline text-ink-soft">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
 
           <div>
-            <p className="eyebrow mb-2.5">About</p>
-            <ul className="space-y-1.5 text-[0.85rem]">
-              <li><Link href="/mission" className="link-underline text-ink-soft">Our mission</Link></li>
-              <li><Link href="/how-we-work" className="link-underline text-ink-soft">How we work</Link></li>
-              <li><Link href="/how-we-work#bias" className="link-underline text-ink-soft">How we rate outlets</Link></li>
-              <li><Link href="/how-we-work#russia" className="link-underline text-ink-soft">The Russia assessment</Link></li>
-              <li><Link href="/colophon" className="link-underline text-ink-soft">Image credits</Link></li>
-              <li><Link href="/privacy" className="link-underline text-ink-soft">Privacy &amp; cookies</Link></li>
+            <p className="eyebrow mb-3">About</p>
+            <ul className="space-y-2 text-[0.98rem]">
+              {ABOUT.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="link-underline text-ink-soft">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        <div className="measure mt-8 border-t border-rule pt-5 text-[0.75rem] leading-relaxed text-ink-faint">
+        <div className="measure mt-10 border-t border-rule pt-6 text-[0.82rem] leading-relaxed text-ink-faint">
           <p>
             Photographs and portraits are from Wikimedia Commons and remain under their original
-            licences: full credits at{" "}
+            licences: each photograph is credited on the picture, with full credits at{" "}
             <Link href="/colophon" className="link-underline">the colophon</Link>. Party crests and
             outlet name-marks on this site are our own work, not the parties&rsquo; or
             publishers&rsquo; official logos, which are trademarks and are not reproduced here.

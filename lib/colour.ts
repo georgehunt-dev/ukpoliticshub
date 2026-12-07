@@ -73,3 +73,15 @@ export function bandColour(hex: string): string {
   const amount = l > 0.35 ? 0.86 : l > 0.15 ? 0.82 : 0.7;
   return darken(hex, amount);
 }
+
+/**
+ * The version of a party colour safe to draw on white, the mirror of
+ * `onDark`. Reform's teal and the Lib Dems' amber all but vanish on a white
+ * badge, so light colours are taken toward ink until they read; dark ones are
+ * returned untouched.
+ */
+export function onLight(hex: string): string {
+  const l = luminance(hex);
+  if (l <= 0.2) return hex;
+  return darken(hex, l > 0.4 ? 0.4 : 0.35);
+}

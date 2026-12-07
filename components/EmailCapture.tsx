@@ -34,13 +34,15 @@ export default function EmailCapture({
 
   return (
     <section
-      className={`border-t-2 border-oxblood bg-[color:var(--paper-raised)] px-5 py-5 ${className}`}
+      className={`border-t border-rule-strong pt-7 ${className}`}
     >
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <div className="min-w-0 flex-1">
-          <p className="eyebrow">One email each morning</p>
-          <h2 className="mt-1 font-display text-xl leading-tight sm:text-2xl">{heading}</h2>
-          <p className="measure mt-1.5 text-[0.86rem] leading-relaxed text-ink-soft">{blurb}</p>
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+        <div className="min-w-0 flex-1 basis-[22rem]">
+          <p className="kicker">One email each morning</p>
+          <h2 className="mt-2 text-balance font-display text-[1.75rem] leading-[1.1] tracking-[-0.015em] sm:text-[2.1rem]">
+            {heading}
+          </h2>
+          <p className="measure mt-2.5 text-[1.02rem] leading-relaxed text-ink-soft">{blurb}</p>
         </div>
 
         <form
@@ -48,7 +50,7 @@ export default function EmailCapture({
             event.preventDefault();
             openSignupPrompt({ email: email.trim() || undefined, reason, constituency });
           }}
-          className="flex w-full min-w-[16rem] max-w-md flex-1 shrink-0"
+          className="flex w-full min-w-[16rem] max-w-md flex-1 shrink-0 gap-2 rounded-full bg-[color:var(--paper-sunk)] p-1.5"
         >
           <label htmlFor={`capture-${reason ?? "general"}`} className="sr-only">
             Email address
@@ -60,18 +62,15 @@ export default function EmailCapture({
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@example.co.uk"
             autoComplete="email"
-            className="min-w-0 flex-1 border border-r-0 border-rule bg-[color:var(--paper)] px-3 py-2.5 font-body text-[0.88rem] placeholder:text-ink-faint focus:border-ink focus:outline-none"
+            className="min-h-11 min-w-0 flex-1 rounded-full bg-transparent px-4 font-body text-base placeholder:text-ink-faint focus:outline-none"
           />
-          <button
-            type="submit"
-            className="shrink-0 border border-oxblood bg-oxblood px-4 py-2.5 font-body text-[0.7rem] font-bold uppercase tracking-[0.13em] text-[color:var(--paper)] transition-opacity hover:opacity-90"
-          >
+          <button type="submit" className="pill pill-ink pill-sm shrink-0">
             Sign up
           </button>
         </form>
       </div>
 
-      <p className="mt-2.5 text-[0.68rem] leading-snug text-ink-faint">
+      <p className="mt-3 text-[0.82rem] leading-snug text-ink-faint">
         We&rsquo;ll ask for your constituency and year of birth next. Both optional, and the year
         only so we know readers are 13 or over.
       </p>

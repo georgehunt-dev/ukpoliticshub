@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SectionHeading } from "@/components/ui";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Privacy and cookies",
@@ -10,18 +10,19 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-11">
-      <SectionHeading
-        as="h1"
+    <>
+      <PageHero
+        size="compact"
         eyebrow="Data"
         title="Privacy and cookies"
         standfirst="Short, because there is not much to tell. This site collects very little and sells nothing."
       />
 
-      <div className="mt-8 space-y-8">
+      <div className="shell py-14 sm:py-16">
+      <div className="max-w-3xl space-y-12">
         <section>
-          <h2 className="font-display text-2xl">What we always collect</h2>
-          <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">What we always collect</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             Visit counts, which pages are read, roughly where in the world readers are, and which
             site referred them. This runs through Vercel Analytics, which is{" "}
             <strong className="font-semibold text-ink">cookieless</strong>: it stores nothing on your
@@ -32,14 +33,14 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl">What we collect only if you agree</h2>
-          <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">What we collect only if you agree</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             Google Analytics, which gives us a more detailed picture of how people move through the
             site. It <strong className="font-semibold text-ink">does</strong> set a cookie, which is
             why we ask first. If you decline, the Google script is never loaded and no Google cookie
             is ever written. It is not loaded and then switched off, it is simply not fetched.
           </p>
-          <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             Your choice is remembered in your browser&rsquo;s local storage under{" "}
             <code className="bg-[color:var(--paper-sunk)] px-1 py-0.5 text-[0.85rem]">
               ukph-consent
@@ -49,8 +50,8 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl">What we do not do</h2>
-          <ul className="mt-2.5 space-y-2 text-[0.95rem] leading-relaxed text-ink-soft">
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">What we do not do</h2>
+          <ul className="mt-4 space-y-2.5 text-[1.05rem] leading-relaxed text-ink-soft">
             {[
               "No advertising, and no advertising trackers.",
               "No selling or sharing of data with third parties.",
@@ -58,7 +59,7 @@ export default function PrivacyPage() {
               "No advertising profile built from what you read.",
             ].map((item) => (
               <li key={item} className="flex gap-2.5">
-                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-oxblood" />
+                <span aria-hidden="true" className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-oxblood" />
                 {item}
               </li>
             ))}
@@ -66,15 +67,15 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl">If you sign up for the email</h2>
-          <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">If you sign up for the email</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             We ask for one thing: your email address. It is passed straight to the mailing provider
             that sends the newsletter and is{" "}
             <strong className="font-semibold text-ink">not stored on this site</strong>, so there is
             no subscriber list here to lose. It is used for the daily email and nothing else, never
             sold, never shared, never used to build an advertising profile.
           </p>
-          <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             Every issue carries a one-click unsubscribe, which takes effect immediately and removes
             your address from the provider. You can also email us to be removed. Under UK GDPR the
             lawful basis is your consent, given by submitting the form, and you may withdraw it at
@@ -83,8 +84,8 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl">Links to other sites</h2>
-          <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Links to other sites</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             The news section links out to publishers&rsquo; own websites. Once you follow one of
             those links you are on their site, under their privacy policy, not ours. We do not host
             or alter their articles.
@@ -92,8 +93,8 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl">Your rights</h2>
-          <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Your rights</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             Under UK GDPR you can ask what personal data an organisation holds about you and request
             its deletion. In our case the honest answer is that we hold none that identifies you: the
             always-on analytics are aggregate and cookieless, and the optional analytics are Google&rsquo;s
@@ -103,8 +104,8 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl">Changes</h2>
-          <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Changes</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             If this site ever starts collecting something it does not collect today, this page
             changes first, and it will say what and why.
             See also{" "}
@@ -115,6 +116,7 @@ export default function PrivacyPage() {
           </p>
         </section>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

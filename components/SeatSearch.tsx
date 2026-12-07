@@ -128,7 +128,7 @@ export default function SeatSearch({
     <div>
       <form
         onSubmit={submit}
-        className="flex border-[1.5px] border-ink bg-[color:var(--paper-raised)]"
+        className="flex items-center gap-2 rounded-full bg-[color:var(--paper-raised)] p-1.5 shadow-[inset_0_0_0_1.5px_var(--ink)]"
       >
         <label htmlFor={inputId} className="sr-only">
           Postcode, town, or constituency
@@ -141,11 +141,11 @@ export default function SeatSearch({
           autoFocus={autoFocus}
           autoComplete="off"
           spellCheck={false}
-          className="min-w-0 flex-1 bg-transparent px-4 py-3.5 text-base text-ink outline-none placeholder:text-ink-faint"
+          className="min-w-0 flex-1 rounded-full bg-transparent px-4 py-2.5 text-[1.05rem] text-ink outline-none placeholder:text-ink-faint"
         />
         <button
           type="submit"
-          className="shrink-0 bg-ink px-6 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[color:var(--paper)]"
+          className="pill pill-ink pill-sm shrink-0"
         >
           Find
         </button>

@@ -19,14 +19,14 @@ const fmt = new Intl.NumberFormat("en-GB");
 function NationalCell({ share, national }: { share: number; national: number | undefined }) {
   if (national == null) {
     return (
-      <td className="py-2.5 pl-3 text-right text-[0.8rem] text-ink-faint tabular-nums" title="Did not stand nationally">
+      <td className="py-3.5 pl-3 text-right text-[0.8rem] text-ink-faint tabular-nums" title="Did not stand nationally">
         —
       </td>
     );
   }
   const delta = share - national;
   return (
-    <td className="py-2.5 pl-3 text-right text-[0.8rem] tabular-nums">
+    <td className="py-3.5 pl-3 text-right text-[0.8rem] tabular-nums">
       <span className={delta >= 0 ? "text-ink-soft" : "text-[color:var(--oxblood)]"}>
         {delta >= 0 ? "+" : ""}
         {delta.toFixed(1)}
@@ -59,7 +59,7 @@ export default function ConstituencyResult({
         {label} result, every candidate by votes received
       </caption>
       <thead>
-        <tr className="border-b border-ink/25">
+        <tr className="border-b border-rule-strong">
           {[...["Candidate", "Party", "Votes", "Share"], ...(nationalShare ? ["vs UK"] : [])].map(
             (heading, i) => (
               <th
@@ -79,36 +79,36 @@ export default function ConstituencyResult({
         {candidates.map((candidate, i) => {
           const share = (candidate.votes / total) * 100;
           return (
-            <tr key={`${candidate.name}-${i}`} className="border-b border-rule/70 align-baseline">
-              <td className="py-2.5 pr-3">
-                <span className={i === 0 ? "font-semibold" : ""}>{candidate.name}</span>
+            <tr key={`${candidate.name}-${i}`} className="border-b border-rule align-baseline">
+              <td className="py-3.5 pr-3">
+                <span className={`font-display text-[1.08rem] ${i === 0 ? "font-bold" : "font-normal"}`}>{candidate.name}</span>
                 {i === 0 ? (
                   <span className="ml-2 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-oxblood">
                     Elected
                   </span>
                 ) : null}
               </td>
-              <td className="py-2.5 pr-3 text-[0.88rem] text-ink-soft">
+              <td className="py-3.5 pr-3 text-[0.88rem] text-ink-soft">
                 <span className="flex items-center gap-2">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-2.5 w-2.5 shrink-0 border border-ink/20"
+                    className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
                     style={{ background: candidate.colour ?? "transparent" }}
                   />
                   {candidate.party}
                 </span>
               </td>
-              <td className="py-2.5 pr-3 text-right font-body tabular-nums">
+              <td className="py-3.5 pr-3 text-right font-body tabular-nums">
                 {fmt.format(candidate.votes)}
               </td>
-              <td className="w-[34%] py-2.5 text-right">
+              <td className="w-[34%] py-3.5 text-right">
                 <span className="flex items-center justify-end gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="hidden h-2.5 flex-1 bg-ink/[0.06] sm:block"
+                    className="hidden h-1.5 flex-1 overflow-hidden rounded-full bg-ink/[0.08] sm:block"
                   >
                     <span
-                      className="block h-full"
+                      className="block h-full rounded-full"
                       style={{
                         width: `${(candidate.votes / top) * 100}%`,
                         background: candidate.colour ?? "var(--ink-soft)",

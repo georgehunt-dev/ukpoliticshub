@@ -36,24 +36,24 @@ export default function ElectionsStrip({ today }: { today: string }) {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(to right, rgba(8,16,30,0.94) 0%, rgba(8,16,30,0.82) 55%, rgba(8,16,30,0.62) 100%)",
+                "linear-gradient(to bottom, rgba(8,16,32,0.35) 0%, rgba(8,16,32,0.55) 35%, rgba(8,16,32,0.9) 100%)",
             }}
           />
         </>
       ) : null}
 
       <Link href="/elections" className="group relative block">
-        <div className="shell py-9">
+        <div className="shell pb-12 pt-40 sm:pb-14 sm:pt-56">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-[color:var(--paper)]/70">
+              <p className="kicker kicker-light">
                 The calendar
               </p>
-              <h2 className="mt-1.5 font-display text-4xl leading-none sm:text-5xl">
+              <h2 className="mt-3 font-display text-[2.6rem] leading-none tracking-[-0.025em] sm:text-6xl lg:text-[5rem]">
                 Upcoming elections
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-[color:var(--paper)]/85">
+            <span className="pill pill-ghost pill-sm">
               Full calendar
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
                 →
@@ -61,17 +61,17 @@ export default function ElectionsStrip({ today }: { today: string }) {
             </span>
           </div>
 
-          <ul className="mt-7 grid gap-8 sm:grid-cols-3">
+          <ul className="mt-10 grid gap-8 border-t border-white/25 pt-7 sm:grid-cols-3">
             {shown.map((election) => (
               <li key={election.name + election.date}>
-                <p className="font-display text-4xl font-bold leading-none tabular sm:text-5xl">
+                <p className="font-display text-5xl font-bold leading-none tabular sm:text-6xl">
                   {daysUntil(election.date, now).toLocaleString("en-GB")}
                   <span className="ml-2 font-body text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[color:var(--paper)]/60">
                     days
                   </span>
                 </p>
-                <p className="mt-2 text-[0.95rem] font-semibold leading-tight">{election.name}</p>
-                <p className="text-[0.8rem] text-[color:var(--paper)]/65">
+                <p className="mt-3 font-display text-[1.25rem] font-bold leading-tight">{election.name}</p>
+                <p className="mt-0.5 text-[0.92rem] text-[color:var(--paper)]/75">
                   {formatDate(election.date)}
                   {election.certainty === "deadline" ? " · latest possible" : ""}
                   {election.certainty === "expected" ? " · expected" : ""}
@@ -83,8 +83,8 @@ export default function ElectionsStrip({ today }: { today: string }) {
       </Link>
 
       {photo ? (
-        <span className="absolute right-2 top-2 text-[0.6rem] text-[color:var(--paper)]/40">
-          {credit(photo)}
+        <span className="absolute bottom-3 right-[clamp(1.25rem,2.6vw,3.5rem)] text-[0.75rem] text-[color:var(--paper)]/70">
+          Photo: {credit(photo)}
         </span>
       ) : null}
     </section>

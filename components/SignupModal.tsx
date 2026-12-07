@@ -170,7 +170,7 @@ export default function SignupModal() {
   if (!visible) return null;
 
   const field =
-    "w-full border border-rule bg-[color:var(--paper)] px-3 py-2.5 font-body text-sm " +
+    "w-full rounded-xl border border-rule bg-[color:var(--paper)] px-3.5 py-2.5 font-body text-base " +
     "placeholder:text-ink-faint focus:border-ink focus:outline-none";
   const label = "block text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-soft";
 
@@ -188,7 +188,7 @@ export default function SignupModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="signup-heading"
-        className="relative w-full max-w-md border border-rule bg-[color:var(--paper-raised)] shadow-[0_20px_60px_-20px_rgba(15,31,56,0.6)] sm:w-[min(28rem,92vw)]"
+        className="relative w-full max-w-md rounded-t-[1.6rem] bg-[color:var(--paper-raised)] shadow-[0_20px_60px_-20px_rgba(15,31,56,0.6)] sm:w-[min(28rem,92vw)] sm:rounded-[1.6rem]"
       >
         {state.status === "done" ? (
           <div className="px-6 py-8 text-center">
@@ -203,7 +203,7 @@ export default function SignupModal() {
             <button
               type="button"
               onClick={() => close("subscribed")}
-              className="mt-6 w-full border border-ink bg-ink px-5 py-2.5 font-body text-[0.78rem] font-bold uppercase tracking-[0.12em] text-[color:var(--paper)]"
+              className="pill pill-ink mt-6 w-full"
             >
               Back to the site
             </button>
@@ -315,14 +315,14 @@ export default function SignupModal() {
               <button
                 type="button"
                 onClick={() => close("dismissed")}
-                className="border border-rule px-5 py-2.5 font-body text-[0.78rem] font-bold uppercase tracking-[0.12em] text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                className="pill pill-outline pill-sm"
               >
                 No thanks
               </button>
               <button
                 type="submit"
                 disabled={state.status === "sending"}
-                className="border border-ink bg-ink px-5 py-2.5 font-body text-[0.78rem] font-bold uppercase tracking-[0.12em] text-[color:var(--paper)] transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+                className="pill pill-ink pill-sm disabled:cursor-wait disabled:opacity-60"
               >
                 {state.status === "sending" ? "Adding…" : "Sign up"}
               </button>

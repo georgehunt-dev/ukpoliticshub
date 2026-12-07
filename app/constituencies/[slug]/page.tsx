@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ConstituencyResult from "@/components/ConstituencyResult";
 import EmailCapture from "@/components/EmailCapture";
+import PageHero from "@/components/PageHero";
+import PlaceHero from "@/components/PlaceHero";
+import Portrait from "@/components/Portrait";
 import SafetyMeter from "@/components/SafetyMeter";
 import SignupPromptButton from "@/components/SignupPromptButton";
 import { ConstituencyStructuredData } from "@/components/StructuredData";
-import { MoreLink, OfficialFigure, SectionHeading } from "@/components/ui";
+import { OfficialFigure, SectionHeading } from "@/components/ui";
+import { getParty } from "@/data/parties";
 import {
   CONSTITUENCIES,
   CONSTITUENCY_SOURCE,
@@ -19,6 +22,8 @@ import {
   safetyOf,
 } from "@/lib/constituencies";
 import { credit, getPhoto } from "@/lib/photos";
+import { getPortrait } from "@/lib/portraits";
+import type { PartySlug } from "@/lib/types";
 import { headlinePlaces, PLACE_SOURCE } from "@/lib/places";
 import { seatPhoto, seatPhotoCredit } from "@/lib/seat-photos";
 import { NATIONAL, seatContext } from "@/lib/seat-context";
@@ -51,10 +56,12 @@ const fmt = new Intl.NumberFormat("en-GB");
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="border-t-2 border-ink pt-2.5">
-      <p className="text-[0.66rem] font-bold uppercase tracking-[0.14em] text-ink-faint">{label}</p>
-      <p className="mt-1 font-display text-2xl leading-none sm:text-[1.75rem]">{value}</p>
-      {note ? <p className="mt-1.5 text-[0.75rem] leading-snug text-ink-soft">{note}</p> : null}
+    <div className="border-t border-rule-strong pt-4">
+      <p className="text-[0.75rem] font-bold uppercase tracking-[0.14em] text-ink-faint">{label}</p>
+      <p className="mt-2 font-display text-[2.6rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[3rem]">
+        {value}
+      </p>
+      {note ? <p className="mt-2 text-[0.9rem] leading-snug text-ink-soft">{note}</p> : null}
     </div>
   );
 }
@@ -78,10 +85,10 @@ function Result({
   const turnoutDelta =
     compareToNation && result.turnoutPct != null ? result.turnoutPct - NATIONAL.turnoutPct : null;
   return (
-    <section className="mt-10">
+    <section className="mt-16">
       <SectionHeading eyebrow={label} title={title} standfirst={standfirst} />
 
-      <div className="mt-5 grid gap-5 sm:grid-cols-3">
+      <div className="mt-7 grid gap-6 sm:grid-cols-3 sm:gap-8">
         <Stat
           label="Majority"
           value={result.majority != null ? fmt.format(result.majority) : "—"}
@@ -115,7 +122,7 @@ function Result({
         <OfficialFigure />
       </div>
 
-      <div className="mt-6 overflow-x-auto">
+      <div className="mt-8 overflow-x-auto">
         <ConstituencyResult
           candidates={result.candidates}
           label={label}
@@ -124,10 +131,31 @@ function Result({
       </div>
 
       {footnote ? (
-        <p className="mt-4 text-[0.82rem] leading-relaxed text-ink-soft">{footnote}</p>
+        <p className="measure mt-5 text-[0.92rem] leading-relaxed text-ink-soft">{footnote}</p>
       ) : null}
     </section>
   );
+}
+
+/** The MP's party as one of the six the site covers, for the crest badge. */
+const PARTY_SLUG: Record<string, PartySlug> = {
+  Labour: "labour",
+  "Labour (Co-op)": "labour",
+  Conservative: "conservative",
+  "Reform UK": "reform",
+  "Liberal Democrat": "liberal-democrats",
+  "Green Party": "green",
+  "Restore Britain": "restore-britain",
+};
+
+function personSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/^(sir|dame|dr|rt hon)\s+/, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 export default async function ConstituencyPage({ params }: PageProps<"/constituencies/[slug]">) {
@@ -149,8 +177,73 @@ export default async function ConstituencyPage({ params }: PageProps<"/constitue
   const context = election ? seatContext(election) : null;
   const places = headlinePlaces(seat.slug);
 
+  const mpPartySlug = seat.mp?.party ? PARTY_SLUG[seat.mp.party] : undefined;
+  const mpParty = mpPartySlug ? getParty(mpPartySlug) : undefined;
+  const mpPortraitSlug = seat.mp ? personSlug(seat.mp.name) : undefined;
+  const mpHasPortrait = mpPortraitSlug ? Boolean(getPortrait(mpPortraitSlug)) : false;
+
+  const eyebrow = `${seat.nation} · Constituency`;
+  const standfirst = places.length ? (
+    <>
+      Covers{" "}
+      {places
+        .slice(0, 4)
+        .map((place) => place.name)
+        .join(" · ")}
+      {places.length > 4 ? " and more" : ""}
+    </>
+  ) : seat.mp ? (
+    <>
+      Represented by {seat.mp.name}
+      {seat.mp.party ? ` (${seat.mp.party})` : ""}
+    </>
+  ) : undefined;
+
   return (
-    <div>
+    <>
+      {/* A photograph of a named town in this seat, captioned as that town.
+          There is still no such thing as a photograph of a whole constituency,
+          so the caption never claims one. It says which place is shown and
+          that it is not the whole seat. Where we hold nothing for a seat, the
+          nation photograph stands in and the page says so. */}
+      {local ? (
+        <PlaceHero
+          src={local.file}
+          alt={`${local.shows}, in the ${seat.name} constituency`}
+          eyebrow={eyebrow}
+          title={seat.name}
+          standfirst={standfirst}
+          caption={
+            <>
+              {/* Where the town shares the seat's name, "not the whole of
+                  Basingstoke" under a picture of Basingstoke reads as nonsense.
+                  Same point, said the other way round. */}
+              {seat.name.toLowerCase().includes(local.shows.toLowerCase()) ? (
+                <>
+                  Photograph shows {local.shows}. The constituency reaches beyond the{" "}
+                  {local.placeType.toLowerCase()} itself.
+                </>
+              ) : (
+                <>
+                  Photograph shows {local.shows}, a {local.placeType.toLowerCase()} in this
+                  constituency, not the whole of {seat.name}.
+                </>
+              )}{" "}
+              Photo: {seatPhotoCredit(local)}
+            </>
+          }
+        />
+      ) : (
+        <PageHero
+          photo={photoForNation(seat.nation)}
+          alt={photo?.description ?? `Landscape in ${seat.nation}.`}
+          size="compact"
+          eyebrow={eyebrow}
+          title={seat.name}
+          standfirst={standfirst}
+        />
+      )}
+
       <ConstituencyStructuredData
         name={seat.name}
         slug={seat.slug}
@@ -159,155 +252,90 @@ export default async function ConstituencyPage({ params }: PageProps<"/constitue
         places={places.map((place) => place.name)}
       />
 
-      {/* A photograph of a named town in this seat, captioned as that town.
-          There is still no such thing as a photograph of a whole constituency,
-          so the caption never claims one. It says which place is shown and
-          that it is not the whole seat. Where we hold nothing for a seat, the
-          nation photograph stands in and says so instead. */}
-      <div className="relative isolate flex h-56 items-end overflow-hidden bg-ink sm:h-72">
-        {photo ? (
-          <>
-            <Image
-              src={local ? local.file : photo.file}
-              alt={
-                local
-                  ? `${local.shows}, in the ${seat.name} constituency`
-                  : (photo.description ?? `Landscape in ${seat.nation}.`)
-              }
-              fill
-              priority
-              sizes="(max-width: 1100px) 100vw, 1100px"
-              className="object-cover"
-              style={{
-                objectPosition: local ? "50% 50%" : photo.position,
-                filter: "brightness(1.28) contrast(0.96) saturate(1.08)",
-              }}
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(105deg, rgba(8,16,30,0.9) 0%, rgba(8,16,30,0.74) 34%, rgba(8,16,30,0.34) 60%, rgba(8,16,30,0.1) 100%)",
-              }}
-            />
-          </>
-        ) : null}
-
-        <div
-          className="relative w-full max-w-3xl px-5 py-5 text-[color:var(--paper)] sm:px-7 sm:py-6"
-          style={{ textShadow: "0 1px 12px rgba(8,16,30,0.75)" }}
-        >
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-[color:var(--paper)]/70">
-            {seat.nation} · Constituency
-          </p>
-          <h1 className="mt-1.5 font-display text-3xl leading-none sm:text-5xl">{seat.name}</h1>
-          {places.length ? (
-            <p className="mt-2.5 text-[0.9rem] leading-relaxed text-[color:var(--paper)]/85">
-              Covers{" "}
-              {places
-                .slice(0, 4)
-                .map((place) => place.name)
-                .join(" · ")}
-              {places.length > 4 ? " and more" : ""}
-            </p>
-          ) : seat.mp ? (
-            <p className="mt-2.5 text-[0.9rem] leading-relaxed text-[color:var(--paper)]/85">
-              Represented by {seat.mp.name}
-              {seat.mp.party ? ` (${seat.mp.party})` : ""}
+      <div className="shell py-14 sm:py-16">
+        <div>
+          {!local ? (
+            <p className="mb-8 text-[0.85rem] leading-snug text-ink-faint">
+              Photograph shows {seat.nation}, not {seat.name}. We don&rsquo;t hold a picture of a
+              place in this seat.
             </p>
           ) : null}
-        </div>
 
-        {photo ? (
-          <span
-            className="absolute right-2 top-2 text-[0.6rem] text-[color:var(--paper)]/70"
-            style={{ textShadow: "0 1px 4px rgba(8,16,30,0.9)" }}
-          >
-            {local ? seatPhotoCredit(local) : credit(photo)}
-          </span>
-        ) : null}
-      </div>
-
-      <div className="mx-auto max-w-3xl px-5 py-8 sm:px-7 sm:py-10">
-        <p className="text-[0.75rem] leading-snug text-ink-faint">
-          {local ? (
-            /* Where the town shares the seat's name, "not the whole of
-               Basingstoke" under a picture of Basingstoke reads as nonsense.
-               Same point, said the other way round. */
-            seat.name.toLowerCase().includes(local.shows.toLowerCase()) ? (
-              <>
-                Photograph shows {local.shows}. The constituency reaches beyond the{" "}
-                {local.placeType.toLowerCase()} itself.
-              </>
-            ) : (
-              <>
-                Photograph shows {local.shows}, a {local.placeType.toLowerCase()} in this
-                constituency, not the whole of {seat.name}.
-              </>
-            )
-          ) : (
-            <>
-              Photograph shows {seat.nation}, not {seat.name}. We don&rsquo;t hold a picture of
-              a place in this seat.
-            </>
-          )}
-        </p>
-
-        {/* ── The answer ─────────────────────────────────────────────────── */}
-        {/* Readers arrive asking two things: who represents me, and is this
-            seat safe. Both are answered here in words before any table. */}
-        {seat.mp ? (
-          <section className="mt-6 border border-rule bg-[color:var(--paper-raised)] p-5 sm:p-6">
-            <p className="eyebrow">Your member of parliament</p>
-            <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <h2 className="font-display text-3xl leading-none">{seat.mp.name}</h2>
-              {seat.mp.party ? (
-                <span className="flex items-center gap-2 text-[0.9rem] text-ink-soft">
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-3 w-3 border border-ink/20"
-                    style={{ background: seat.mp.partyColour ?? "transparent" }}
+          {/* ── The answer ─────────────────────────────────────────────── */}
+          {/* Readers arrive asking two things: who represents me, and is this
+              seat safe. Both are answered here in words before any table. */}
+          {seat.mp ? (
+            <section className="border-t border-rule-strong pt-6">
+              <p className="kicker">Your member of parliament</p>
+              <div className="mt-4 flex items-center gap-5 sm:gap-6">
+                {mpHasPortrait && mpPortraitSlug ? (
+                  <Portrait
+                    slug={mpPortraitSlug}
+                    name={seat.mp.name}
+                    size="lg"
+                    party={mpPartySlug}
+                    accent={mpParty?.colour ?? seat.mp.partyColour ?? undefined}
                   />
-                  {seat.mp.party}
-                </span>
+                ) : null}
+                <div className="min-w-0">
+                  <h2 className="font-display text-[2.25rem] leading-[1.02] tracking-[-0.02em] sm:text-[3rem]">
+                    {seat.mp.name}
+                  </h2>
+                  {seat.mp.party ? (
+                    <p className="mt-2 flex items-center gap-2 text-[1rem] text-ink-soft">
+                      <span
+                        aria-hidden="true"
+                        className="inline-block h-3 w-3 rounded-full"
+                        style={{ background: seat.mp.partyColour ?? "transparent" }}
+                      />
+                      {mpPartySlug ? (
+                        <Link href={`/parties/${mpPartySlug}`} className="link-underline">
+                          {seat.mp.party}
+                        </Link>
+                      ) : (
+                        seat.mp.party
+                      )}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+
+              {context ? (
+                <p className="mt-6 max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.15rem]">
+                  {context.winner} won {seat.name} at the {electionLabel(election!)} with a
+                  majority of <b className="text-ink">{fmt.format(context.majority)} votes</b>, or{" "}
+                  {context.majorityPct.toFixed(1)} points.
+                  {context.challenger ? (
+                    <>
+                      {" "}
+                      A swing of{" "}
+                      <b className="text-ink">{context.swingToLose.toFixed(1)} points</b> to{" "}
+                      {context.challenger} would take it.
+                    </>
+                  ) : null}{" "}
+                  That makes it safer than {fmt.format(context.saferThan)} of the{" "}
+                  {fmt.format(context.totalRanked)} seats with a published margin, and less safe
+                  than the other {fmt.format(context.totalRanked - context.saferThan)}.
+                </p>
               ) : null}
-            </div>
 
-            {context ? (
-              <p className="mt-4 max-w-2xl text-[1rem] leading-relaxed text-ink-soft">
-                {context.winner} won {seat.name} at the {electionLabel(election!)} with a majority
-                of <b className="text-ink">{fmt.format(context.majority)} votes</b>, or{" "}
-                {context.majorityPct.toFixed(1)} points.
-                {context.challenger ? (
-                  <>
-                    {" "}
-                    A swing of{" "}
-                    <b className="text-ink">{context.swingToLose.toFixed(1)} points</b> to{" "}
-                    {context.challenger} would take it.
-                  </>
-                ) : null}{" "}
-                That makes it safer than {fmt.format(context.saferThan)} of the{" "}
-                {fmt.format(context.totalRanked)} seats with a published margin, and less safe than
-                the other {fmt.format(context.totalRanked - context.saferThan)}.
-              </p>
-            ) : null}
+              {seat.mp.memberId ? (
+                <p className="mt-4">
+                  <a
+                    href={`https://members.parliament.uk/member/${seat.mp.memberId}/contact`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline font-body text-[0.98rem] font-medium text-ink-soft"
+                  >
+                    Contact them, and see their voting record, on Parliament&rsquo;s site
+                  </a>
+                </p>
+              ) : null}
+            </section>
+          ) : null}
 
-            {seat.mp.memberId ? (
-              <p className="mt-3">
-                <a
-                  href={`https://members.parliament.uk/member/${seat.mp.memberId}/contact`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline font-body text-[0.86rem] font-medium text-ink-soft"
-                >
-                  Contact them, and see their voting record, on Parliament&rsquo;s site
-                </a>
-              </p>
-            ) : null}
-          </section>
-        ) : null}
-
-        {context ? <SafetyMeter context={context} label={safety.label} /> : null}
+          {context ? <SafetyMeter context={context} label={safety.label} /> : null}
+        </div>
 
         {/* ── The results ────────────────────────────────────────────────── */}
         {/* Where a by-election has been held it comes first: it is both the
@@ -345,27 +373,24 @@ export default async function ConstituencyPage({ params }: PageProps<"/constitue
             }
           />
         ) : (
-          <p className="mt-10 text-[0.95rem] leading-relaxed text-ink-soft">
+          <p className="mt-16 text-[1.05rem] leading-relaxed text-ink-soft">
             We don&rsquo;t hold a published 2024 general election result for this seat.
           </p>
         )}
 
         {/* ── Local news, honestly labelled ──────────────────────────────── */}
-        <section className="mt-10 border border-dashed border-rule p-5 sm:p-6">
-          <p className="eyebrow">Coming soon</p>
-          <h2 className="mt-1.5 font-display text-2xl leading-tight">
+        <section className="mt-16 border-t border-rule-strong pt-6">
+          <p className="kicker">Coming soon</p>
+          <h2 className="mt-2 font-display text-[1.9rem] leading-tight tracking-[-0.02em] sm:text-[2.4rem]">
             Local news for {seat.name}
           </h2>
-          <p className="mt-2 max-w-2xl text-[0.92rem] leading-relaxed text-ink-soft">
+          <p className="measure mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
             We&rsquo;re working on pulling local reporting into each seat page, from across the
             spectrum and sourced the same way as everything else here. It isn&rsquo;t built yet,
             and we&rsquo;d rather say so than fill the space.
           </p>
-          <p className="mt-3">
-            <SignupPromptButton
-              constituency={seat.name}
-              reason={`Local news for ${seat.name}`}
-            >
+          <p className="mt-4">
+            <SignupPromptButton constituency={seat.name} reason={`Local news for ${seat.name}`}>
               Get told when it lands
             </SignupPromptButton>
           </p>
@@ -373,37 +398,39 @@ export default async function ConstituencyPage({ params }: PageProps<"/constitue
 
         {/* ── Onward ─────────────────────────────────────────────────────── */}
         {nearby.length ? (
-          <section className="mt-10 border-t border-rule pt-5">
+          <section className="mt-16 border-t border-rule pt-6">
             <p className="eyebrow">Nearby in the list</p>
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
               {nearby.map((other) => (
                 <li key={other.slug}>
                   <Link
                     href={`/constituencies/${other.slug}`}
-                    className="link-underline text-[0.9rem] text-ink-soft"
+                    className="link-underline font-display text-[1.1rem] text-ink-soft"
                   >
                     {other.name}
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-4">
-              <MoreLink href="/constituencies">Look up another constituency</MoreLink>
+            <p className="mt-6">
+              <Link href="/constituencies" className="pill pill-outline pill-sm">
+                Look up another constituency
+              </Link>
             </p>
           </section>
         ) : null}
 
         <EmailCapture
-          className="mt-10"
+          className="mt-14"
           heading={`The morning email, and ${seat.name} when it lands`}
           blurb="One email each morning on where Britain stands, and local news for your seat as soon as we build it."
           reason={`Local news for ${seat.name}`}
           constituency={seat.name}
         />
 
-        <footer className="mt-10 border-t border-rule pt-4">
+        <footer className="mt-14 border-t border-rule pt-6">
           <p className="eyebrow mb-2">Source</p>
-          <p className="text-[0.86rem] leading-relaxed text-ink-soft">
+          <p className="measure text-[0.95rem] leading-relaxed text-ink-soft">
             The sitting member and the full 2024 result come from the{" "}
             <a
               href={CONSTITUENCY_SOURCE.url}
@@ -431,7 +458,20 @@ export default async function ConstituencyPage({ params }: PageProps<"/constitue
               </>
             ) : null}
             Photograph:{" "}
-            {photo ? (
+            {local ? (
+              local.descriptionUrl ? (
+                <a
+                  href={local.descriptionUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline font-medium"
+                >
+                  {seatPhotoCredit(local)}
+                </a>
+              ) : (
+                seatPhotoCredit(local)
+              )
+            ) : photo ? (
               <a
                 href={photo.descriptionUrl ?? "#"}
                 target="_blank"
@@ -447,6 +487,6 @@ export default async function ConstituencyPage({ params }: PageProps<"/constitue
           </p>
         </footer>
       </div>
-    </div>
+    </>
   );
 }

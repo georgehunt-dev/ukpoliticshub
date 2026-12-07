@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BiasScale from "@/components/BiasScale";
+import PageHero from "@/components/PageHero";
 import { SectionHeading } from "@/components/ui";
 import { countInWords, outlets, uncarriedOutlets } from "@/data/news";
 import { parties } from "@/data/parties";
@@ -13,20 +14,39 @@ export const metadata: Metadata = {
     "How ukpoliticshub rates news outlets, places parties on the left–right spectrum, reports polling, and builds its state threat and alliance assessments, including what each method cannot tell you.",
 };
 
+const CONTENTS = [
+  { id: "independence", label: "Independence" },
+  { id: "polls", label: "Polling" },
+  { id: "bias", label: "How we rate news outlets" },
+  { id: "spectrum", label: "Placing parties" },
+  { id: "russia", label: "The state assessments" },
+  { id: "ask", label: "The search bar" },
+  { id: "corrections", label: "Corrections" },
+];
+
 export default function MethodologyPage() {
   return (
-    <div className="mx-auto max-w-4xl px-5 py-11">
-      <SectionHeading
-        as="h1"
+    <>
+      <PageHero
+        photo="justice"
+        alt="The Royal Courts of Justice on the Strand"
         eyebrow="How this site works"
         title="Methodology"
-        standfirst="A site that promises both sides has to show its workings. This page sets out how every judgement on ukpoliticshub is made, and, just as importantly, what each method cannot tell you."
+        standfirst="A site that promises both sides has to show its workings."
       />
 
+      <div className="shell py-14 sm:py-16">
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16 xl:gap-24">
+      <div className="min-w-0 max-w-4xl">
+      <p className="text-[1.15rem] leading-relaxed text-ink-soft sm:text-[1.25rem]">
+        This page sets out how every judgement on ukpoliticshub is made, and, just as
+        importantly, what each method cannot tell you.
+      </p>
+
       {/* ── Independence ────────────────────────────────────────────────── */}
-      <section className="panel mt-8 p-6 sm:p-7">
-        <h2 className="font-display text-2xl">Independence</h2>
-        <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">
+      <section id="independence" className="mt-14">
+        <SectionHeading title="Independence" />
+        <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">
           ukpoliticshub is not endorsed by, affiliated with, funded by or connected to any
           political party, campaign or candidate. No party has any editorial input. Where we publish
           a judgement of our own rather than a sourced fact, it is flagged{" "}
@@ -36,9 +56,9 @@ export default function MethodologyPage() {
       </section>
 
       {/* ── Polling ─────────────────────────────────────────────────────── */}
-      <section id="polls" className="mt-12 scroll-mt-24">
-        <h2 className="font-display text-3xl">Polling</h2>
-        <div className="mt-4 space-y-3.5 text-[0.95rem] leading-relaxed text-ink-soft">
+      <section id="polls" className="mt-16">
+        <SectionHeading title="Polling" />
+        <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
           <p>
             The Race for No.10 reports an existing published rolling average of British Polling
             Council members&rsquo; voting-intention polls, rather than computing an average of our
@@ -64,9 +84,9 @@ export default function MethodologyPage() {
       </section>
 
       {/* ── Outlet bias ─────────────────────────────────────────────────── */}
-      <section id="bias" className="mt-12 scroll-mt-24">
-        <h2 className="font-display text-3xl">How we rate news outlets</h2>
-        <div className="mt-4 space-y-3.5 text-[0.95rem] leading-relaxed text-ink-soft">
+      <section id="bias" className="mt-16">
+        <SectionHeading title="How we rate news outlets" />
+        <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
           <p>
             Each masthead carries a fixed position on a −10 (left) to +10 (right) scale. The rating
             describes the outlet, not the individual article, and it does not change from story to
@@ -105,16 +125,16 @@ export default function MethodologyPage() {
           </p>
         </div>
 
-        <div className="panel mt-6 divide-y divide-[color:var(--rule)]">
+        <div className="panel mt-8 divide-y divide-[color:var(--rule)]">
           {[...outlets]
             .sort((a, b) => a.bias - b.bias)
             .map((outlet) => (
-              <div key={outlet.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3">
+              <div key={outlet.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 py-3.5">
                 <a
                   href={outlet.homepage}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-underline w-44 shrink-0 text-sm font-semibold"
+                  className="link-underline w-44 shrink-0 text-[0.98rem] font-semibold"
                 >
                   {outlet.name}
                 </a>
@@ -129,9 +149,9 @@ export default function MethodologyPage() {
       </section>
 
       {/* ── Spectrum ────────────────────────────────────────────────────── */}
-      <section id="spectrum" className="mt-12 scroll-mt-24">
-        <h2 className="font-display text-3xl">Placing parties on the spectrum</h2>
-        <div className="mt-4 space-y-3.5 text-[0.95rem] leading-relaxed text-ink-soft">
+      <section id="spectrum" className="mt-16">
+        <SectionHeading title="Placing parties on the spectrum" />
+        <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
           <p>
             Party positions use the same −10 to +10 axis, as a composite of economic and social
             policy. These are editorial judgements informed by published academic classification,
@@ -152,14 +172,14 @@ export default function MethodologyPage() {
           </p>
         </div>
 
-        <ul className="panel mt-6 divide-y divide-[color:var(--rule)]">
+        <ul className="panel mt-8 divide-y divide-[color:var(--rule)]">
           {[...parties]
             .sort((a, b) => a.spectrum - b.spectrum)
             .map((party) => (
-              <li key={party.slug} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-3">
+              <li key={party.slug} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3.5">
                 <Link
                   href={`/parties/${party.slug}`}
-                  className="link-underline w-32 shrink-0 text-sm font-semibold"
+                  className="link-underline w-32 shrink-0 text-[0.98rem] font-semibold"
                 >
                   {party.shortName}
                 </Link>
@@ -170,7 +190,7 @@ export default function MethodologyPage() {
                   {party.spectrum > 0 ? "+" : ""}
                   {party.spectrum}
                 </span>
-                <span className="min-w-0 flex-1 text-[0.85rem] leading-snug text-ink-soft">
+                <span className="min-w-0 flex-1 text-[0.95rem] leading-snug text-ink-soft">
                   {party.spectrumNote}
                 </span>
               </li>
@@ -179,9 +199,9 @@ export default function MethodologyPage() {
       </section>
 
       {/* ── Russia ──────────────────────────────────────────────────────── */}
-      <section id="russia" className="mt-12 scroll-mt-24">
-        <h2 className="font-display text-3xl">The state assessments</h2>
-        <div className="mt-4 space-y-3.5 text-[0.95rem] leading-relaxed text-ink-soft">
+      <section id="russia" className="mt-16">
+        <SectionHeading title="The state assessments" />
+        <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
           <p>
             We publish six of these. Three measure{" "}
             <em>sustained state-level pressure on the United Kingdom</em>: Russia, currently{" "}
@@ -222,13 +242,13 @@ export default function MethodologyPage() {
           <p>The six questions and the weights every threat assessment carries:</p>
         </div>
 
-        <ul className="panel mt-5 divide-y divide-[color:var(--rule)]">
+        <ul className="panel mt-8 divide-y divide-[color:var(--rule)]">
           {russiaFactors.map((factor) => (
-            <li key={factor.name} className="flex items-baseline gap-4 px-5 py-3">
+            <li key={factor.name} className="flex items-baseline gap-4 py-3.5">
               <span className="w-12 shrink-0 font-display text-lg font-bold tabular">
                 {factor.weight}%
               </span>
-              <span className="min-w-0 flex-1 text-[0.9rem]">{factor.name}</span>
+              <span className="min-w-0 flex-1 text-[1rem]">{factor.name}</span>
               <span className="shrink-0 font-display text-lg font-bold tabular text-ink-soft">
                 {factor.score}
               </span>
@@ -236,11 +256,11 @@ export default function MethodologyPage() {
           ))}
         </ul>
 
-        <div className="panel mt-5 p-5">
-          <p className="eyebrow mb-3">All six assessments, as they currently stand</p>
+        <div className="panel mt-8 py-5">
+          <p className="kicker mb-4">All six assessments, as they currently stand</p>
           <ul className="space-y-1.5">
             {assessments.map((a) => (
-              <li key={a.slug} className="flex flex-wrap items-baseline gap-x-3 text-[0.85rem]">
+              <li key={a.slug} className="flex flex-wrap items-baseline gap-x-3 text-[0.95rem]">
                 <span className="w-10 shrink-0 font-display text-lg font-bold tabular">
                   {scoreOf(a)}
                 </span>
@@ -256,11 +276,11 @@ export default function MethodologyPage() {
           </ul>
         </div>
 
-        <div className="panel mt-5 p-5">
-          <p className="eyebrow mb-3">Threat bands</p>
+        <div className="panel mt-8 py-5">
+          <p className="kicker mb-4">Threat bands</p>
           <ul className="space-y-1.5">
             {RUSSIA_BANDS.map((band) => (
-              <li key={band.label} className="flex flex-wrap items-baseline gap-x-3 text-[0.85rem]">
+              <li key={band.label} className="flex flex-wrap items-baseline gap-x-3 text-[0.95rem]">
                 <span className="w-16 shrink-0 font-semibold tabular">
                   {band.min}–{band.max}
                 </span>
@@ -271,11 +291,11 @@ export default function MethodologyPage() {
           </ul>
         </div>
 
-        <div className="panel mt-5 p-5">
-          <p className="eyebrow mb-3">Alliance bands</p>
+        <div className="panel mt-8 py-5">
+          <p className="kicker mb-4">Alliance bands</p>
           <ul className="space-y-1.5">
             {PARTNERSHIP_BANDS.map((band) => (
-              <li key={band.label} className="flex flex-wrap items-baseline gap-x-3 text-[0.85rem]">
+              <li key={band.label} className="flex flex-wrap items-baseline gap-x-3 text-[0.95rem]">
                 <span className="w-16 shrink-0 font-semibold tabular">
                   {band.min}&ndash;{band.max}
                 </span>
@@ -286,8 +306,8 @@ export default function MethodologyPage() {
           </ul>
         </div>
 
-        <div className="mt-5 border-l-4 border-oxblood bg-oxblood/[0.05] p-5">
-          <p className="text-[0.9rem] leading-relaxed text-ink-soft">
+        <div className="mt-8 border-l-[3px] border-oxblood pl-5">
+          <p className="text-[1rem] leading-relaxed text-ink-soft">
             <strong className="font-semibold text-oxblood">
               This is our assessment, and nobody else&rsquo;s.
             </strong>{" "}
@@ -302,15 +322,15 @@ export default function MethodologyPage() {
       </section>
 
       {/* ── The ask bar ─────────────────────────────────────────────────── */}
-      <section id="ask" className="mt-12 scroll-mt-40">
-        <h2 className="font-display text-3xl">The search bar, and what answers it</h2>
-        <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-soft">
+      <section id="ask" className="mt-16">
+        <SectionHeading title="The search bar, and what answers it" />
+        <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">
           The bar at the top of every page answers questions using AI. It is worth being precise
           about what that does and does not mean here, because the phrase covers a lot of very
           different things.
         </p>
 
-        <div className="mt-5 space-y-4 text-[0.95rem] leading-relaxed text-ink-soft">
+        <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
           <p>
             <span className="font-semibold text-ink">It only reads our own pages.</span> Answers
             are assembled from the sourced pages already published on this site: the polling
@@ -339,15 +359,34 @@ export default function MethodologyPage() {
       </section>
 
       {/* ── Corrections ─────────────────────────────────────────────────── */}
-      <section className="mt-12">
-        <h2 className="font-display text-3xl">Corrections</h2>
-        <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-soft">
+      <section id="corrections" className="mt-16">
+        <SectionHeading title="Corrections" />
+        <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">
           If a figure here is wrong or out of date, we want to fix it rather than defend it. Every
           number on this site carries a link to its source precisely so that errors are easy to
           catch. Sourced data is refreshed on a rolling basis and each section states the date it
           was last assessed.
         </p>
       </section>
-    </div>
+      </div>
+
+      {/* On a wide screen, the page's sections stay in reach down the side. */}
+      <nav aria-label="On this page" className="hidden lg:block">
+        <div className="sticky top-28 border-t border-rule-strong pt-5">
+          <p className="kicker">On this page</p>
+          <ul className="mt-4 space-y-2.5 text-[0.98rem]">
+            {CONTENTS.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="link-underline text-ink-soft">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+      </div>
+      </div>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import { OurAssessment, SectionHeading } from "@/components/ui";
 import { type Assessment, bandOf, partnerships, scoreOf, threats } from "@/data/states";
 import { getPhoto } from "@/lib/photos";
@@ -24,54 +25,44 @@ function Card({ assessment, highIsBad }: { assessment: Assessment; highIsBad: bo
   const alarming = highIsBad && score >= 60;
 
   return (
-    <li>
-      <Link
-        href={`/threat/${assessment.slug}`}
-        className="group flex h-full flex-col border border-rule bg-[color:var(--paper-raised)] transition-colors hover:border-ink"
-      >
-        <span className="relative block h-32 overflow-hidden bg-ink sm:h-36">
+    <li className="reveal-item">
+      <Link href={`/threat/${assessment.slug}`} className="group flex h-full flex-col">
+        <span className="relative block h-56 overflow-hidden bg-ink sm:h-64">
           {photo ? (
             <Image
               src={photo.file}
               alt={assessment.photoAlt}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               style={{ objectPosition: photo.position }}
             />
           ) : null}
           <span
-            className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 px-3 py-2"
+            className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(to top, rgba(8,16,30,0.85) 0%, rgba(8,16,30,0) 100%)",
+                "linear-gradient(to bottom, rgba(8,16,32,0) 35%, rgba(8,16,32,0.88) 100%)",
             }}
-          >
-            <span
-              className="font-display text-2xl leading-none text-[color:var(--paper)]"
-              style={{ textShadow: "0 1px 8px rgba(8,16,30,0.8)" }}
-            >
+          />
+          <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 px-5 pb-4">
+            <span className="font-display text-[1.9rem] leading-none text-white">
               {assessment.name}
             </span>
             <span
-              className={`font-display text-3xl font-bold leading-none tabular ${
-                alarming ? "text-[#ff8d9e]" : "text-[color:var(--paper)]"
+              className={`font-display text-[2.6rem] font-bold leading-none tabular ${
+                alarming ? "text-[#ff8d9e]" : "text-white"
               }`}
-              style={{ textShadow: "0 1px 8px rgba(8,16,30,0.8)" }}
             >
               {score}
             </span>
           </span>
         </span>
 
-        <span className="flex flex-1 flex-col px-3.5 py-3">
-          <span className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-faint">
-            {band.label}
-          </span>
-          <span className="mt-1 text-[0.83rem] leading-snug text-ink-soft">
-            {assessment.summary}
-          </span>
-          <span className="mt-auto pt-2.5 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-oxblood">
+        <span className="flex flex-1 flex-col pt-4">
+          <span className="kicker">{band.label}</span>
+          <span className="mt-1.5 text-[1rem] leading-relaxed text-ink-soft">{assessment.summary}</span>
+          <span className="mt-auto pt-3 text-[0.78rem] font-bold uppercase tracking-[0.12em] text-oxblood group-hover:underline">
             The working &rsaquo;
           </span>
         </span>
@@ -90,25 +81,29 @@ export default function StatesOverview() {
           standfirst="Our own weighted assessments, not government figures. Higher is worse, and scored conservatively: documented grey-zone activity is not a warning of imminent attack. Open any one for the full working."
           action={<OurAssessment />}
         />
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="mt-8">
+          <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {threats.map((assessment) => (
             <Card key={assessment.slug} assessment={assessment} highIsBad />
           ))}
-        </ul>
+          </ul>
+        </Reveal>
       </section>
 
-      <section className="mt-9">
+      <section className="mt-16">
         <SectionHeading
           eyebrow="What the UK can rely on"
           title="Alliances"
           standfirst="Higher is better. Treaty commitments and institutional ties score above political warmth, because they survive a change of government."
           action={<OurAssessment />}
         />
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="mt-8">
+          <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {partnerships.map((assessment) => (
             <Card key={assessment.slug} assessment={assessment} highIsBad={false} />
           ))}
-        </ul>
+          </ul>
+        </Reveal>
       </section>
     </div>
   );

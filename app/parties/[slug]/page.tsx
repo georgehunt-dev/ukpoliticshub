@@ -36,7 +36,7 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
     <article>
       <PartyHeader party={party} polling={polling?.pct} />
 
-      <div className="shell space-y-12 py-11">
+      <div className="shell space-y-20 py-16 sm:space-y-24">
         {/* ── Spectrum ─────────────────────────────────────────────────── */}
         <section>
           <SectionHeading
@@ -44,10 +44,10 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
             title="Position on the spectrum"
             standfirst={party.spectrumNote}
           />
-          <div className="panel mt-5 px-5 py-7 sm:px-8">
+          <div className="mt-8">
             <SpectrumBar value={party.spectrum} colour={party.colour} label={party.shortName} />
           </div>
-          <p className="mt-3 text-[0.78rem] text-ink-faint">
+          <p className="mt-4 text-[0.88rem] text-ink-faint">
             Spectrum positions are editorial judgements, not measurements.{" "}
             <Link href="/how-we-work#spectrum" className="link-underline">
               How we place parties
@@ -60,8 +60,8 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
         <section id="leader" className="scroll-mt-24">
           <SectionHeading eyebrow="Leadership" title="The leader" />
 
-          <div className="panel mt-5">
-            <div className="flex flex-col gap-6 px-5 py-7 sm:flex-row sm:px-8">
+          <div className="mt-8">
+            <div className="flex flex-col gap-8 sm:flex-row">
               <Portrait
                 slug={party.leader.slug}
                 name={party.leader.name}
@@ -70,7 +70,7 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
                 className="self-start"
               />
               <div className="min-w-0 flex-1">
-                <h3 className="font-display text-3xl leading-tight sm:text-4xl">
+                <h3 className="font-display text-[2.2rem] leading-tight tracking-[-0.015em] sm:text-[2.8rem]">
                   {party.leader.name}
                 </h3>
                 <p className="mt-1 text-sm font-semibold uppercase tracking-[0.08em] text-ink-soft">
@@ -79,28 +79,28 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
                 </p>
 
                 {party.leader.background ? (
-                  <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-soft">
+                  <p className="mt-4 max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft">
                     {party.leader.background}
                   </p>
                 ) : null}
 
-                <div className="mt-5 grid gap-px bg-[color:var(--rule)] sm:grid-cols-2">
+                <div className="mt-6 grid gap-x-10 border-t border-rule sm:grid-cols-2">
                   {party.leader.credibility ? (
-                    <div className="bg-[color:var(--paper-raised)] py-3 pr-4 sm:pl-4">
-                      <p className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-ink-faint">
+                    <div className="py-4">
+                      <p className="kicker kicker-muted text-[0.72rem]">
                         Track record
                       </p>
-                      <p className="mt-1.5 text-[0.85rem] leading-relaxed text-ink-soft">
+                      <p className="mt-2 text-[0.98rem] leading-relaxed text-ink-soft">
                         {party.leader.credibility}
                       </p>
                     </div>
                   ) : null}
                   {party.leader.concerns ? (
-                    <div className="bg-[color:var(--paper-raised)] py-3 pr-4 sm:pl-4">
-                      <p className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-oxblood">
+                    <div className="py-4">
+                      <p className="kicker text-[0.72rem]">
                         Questions raised
                       </p>
-                      <p className="mt-1.5 text-[0.85rem] leading-relaxed text-ink-soft">
+                      <p className="mt-2 text-[0.98rem] leading-relaxed text-ink-soft">
                         {party.leader.concerns}
                       </p>
                     </div>
@@ -114,7 +114,7 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
             </div>
 
             {party.deputy ? (
-              <div className="flex items-center gap-4 border-t border-rule px-5 py-4 sm:px-8">
+              <div className="mt-8 flex items-center gap-5 border-t border-rule pt-6">
                 <Portrait
                   slug={party.deputy.slug}
                   name={party.deputy.name}
@@ -123,7 +123,7 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
                 />
                 <div className="min-w-0">
                   <p className="eyebrow">Second in command</p>
-                  <p className="mt-0.5 font-display text-xl">{party.deputy.name}</p>
+                  <p className="mt-1 font-display text-[1.5rem] leading-tight">{party.deputy.name}</p>
                   <p className="text-sm text-ink-soft">
                     {party.deputy.role}
                     {party.deputy.seat ? ` · ${party.deputy.seat}` : ""}
@@ -149,29 +149,29 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
             standfirst="What the party can point to, and what is fairly put against it. Both columns are drawn from documented, attributable material, never from our own opinion of the party."
           />
 
-          <div className="mt-5 grid gap-4 lg:grid-cols-2">
-            <div className="panel p-5 sm:p-6">
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#1d4f91]">
+          <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+            <div className="border-t-2 border-[#1d4f91] pt-5">
+              <p className="kicker" style={{ color: "#1d4f91" }}>
                 What they can credibly claim
               </p>
-              <ul className="mt-3 space-y-3">
+              <ul className="mt-4 space-y-3.5">
                 {party.credibility.map((item) => (
-                  <li key={item} className="flex gap-2.5 text-[0.9rem] leading-relaxed text-ink-soft">
-                    <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#1d4f91]" />
+                  <li key={item} className="flex gap-3 text-[1rem] leading-relaxed text-ink-soft">
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1d4f91]" />
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="panel p-5 sm:p-6">
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-oxblood">
+            <div className="border-t-2 border-oxblood pt-5">
+              <p className="kicker">
                 Concerns and open questions
               </p>
-              <ul className="mt-3 space-y-3">
+              <ul className="mt-4 space-y-3.5">
                 {party.concerns.map((item) => (
-                  <li key={item} className="flex gap-2.5 text-[0.9rem] leading-relaxed text-ink-soft">
-                    <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-oxblood" />
+                  <li key={item} className="flex gap-3 text-[1rem] leading-relaxed text-ink-soft">
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-oxblood" />
                     {item}
                   </li>
                 ))}
@@ -192,18 +192,13 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
                   : undefined
               }
             />
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
               {party.frontbench.map((person) => (
-                <li key={person.slug} className="panel flex gap-3.5 p-4">
-                  <Portrait
-                    slug={person.slug}
-                    name={person.name}
-                    size="md"
-                    accent={party.colour}
-                  />
+                <li key={person.slug} className="flex gap-4 border-t border-rule py-5">
+                  <Portrait slug={person.slug} name={person.name} size="md" />
                   <div className="min-w-0">
-                    <p className="font-display text-lg leading-tight">{person.name}</p>
-                    <p className="mt-0.5 text-[0.8rem] font-semibold leading-snug text-ink-soft">
+                    <p className="font-display text-[1.3rem] leading-tight">{person.name}</p>
+                    <p className="mt-1 text-[0.92rem] font-semibold leading-snug text-ink-soft">
                       {person.role}
                     </p>
                     {person.seat ? (
@@ -225,16 +220,16 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
         {party.recentNews.length ? (
           <section>
             <SectionHeading eyebrow="In the news" title="Recent developments" />
-            <ul className="panel mt-5 divide-y divide-[color:var(--rule)]">
+            <ul className="mt-8 divide-y divide-[color:var(--rule)] border-y border-rule-strong">
               {/* Newest first, whatever order the data file lists them in. */}
               {[...party.recentNews]
                 .sort((a, b) => b.date.localeCompare(a.date))
                 .map((item) => (
-                <li key={item.headline} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-4">
+                <li key={item.headline} className="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-5">
                   <span className="w-28 shrink-0 text-[0.78rem] font-semibold uppercase tracking-[0.06em] text-ink-faint">
                     {formatDate(item.date)}
                   </span>
-                  <p className="min-w-0 flex-1 font-display text-lg leading-snug">
+                  <p className="min-w-0 flex-1 font-display text-[1.3rem] leading-snug">
                     {item.headline}
                   </p>
                   <span className="text-[0.75rem]">

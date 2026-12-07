@@ -52,11 +52,13 @@ html {
    * rendering, so a reader who clicked a link half way down a page landed part
    * way down the next one, with the sticky header covering what they landed on.
    *
-   * scroll-padding-top keeps in-page anchors clear of that header, which is
-   * about 155px once the ask bar is counted. Without it, jumping to #threat
-   * put the heading underneath the bar.
+   * scroll-padding-top keeps in-page anchors clear of the floating header,
+   * which is a pill about 80px from the top of the window.
    */
-  scroll-padding-top: 10.5rem;
+  scroll-padding-top: 6.5rem;
+  /* Wide photographs break out of the shell with negative margins; a
+     scrollbar's width must never turn that into a sideways scroll. */
+  overflow-x: clip;
 }
 
 body {
@@ -110,8 +112,9 @@ h1, h2, h3, h4, h5, h6, .font-display {
   color: var(--ink-faint);
 }
 
+/* Was a gold rule; the site now separates sections with one ink hairline. */
 .rule-gold {
-  border-top: 1px solid var(--gold);
+  border-top: 1px solid var(--rule-strong);
 }
 
 /* Double rule: the masthead separator on a printed front page. */
@@ -125,13 +128,14 @@ h1, h2, h3, h4, h5, h6, .font-display {
     0 8px 24px -12px rgba(15, 31, 56, 0.18);
 }
 
-/* Panel: the recurring bordered card used for every section block. */
+/* Panel: the recurring section block. It used to be a bordered card; the
+   site no longer boxes its sections, so a panel is now a hairline over the
+   block with the block's own padding kept at the top and bottom only, so its
+   text lines up with the headings around it. */
 .panel {
-  background-color: var(--paper-raised);
-  border: 1px solid var(--rule);
-  box-shadow:
-    0 1px 2px rgba(15, 31, 56, 0.05),
-    0 12px 28px -20px rgba(15, 31, 56, 0.25);
+  border-top: 1px solid var(--rule-strong);
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
 
 .link-underline {
@@ -148,51 +152,21 @@ h1, h2, h3, h4, h5, h6, .font-display {
 }
 
 /* ── Section image wash ────────────────────────────────────────────────────
-   The photographic bands have to be dark enough under the type to stay
-   legible and light enough elsewhere to still read as photographs. That is
-   two different problems at two different widths.
-
-   Wide: there is room to seat the type on the left and let the picture win on
-   the right, so the wash runs diagonally.
-
-   Narrow: the band is barely wider than the headline, so that same diagonal
-   covers the entire frame and the photograph disappears. A phone gets a
-   bottom-anchored scrim instead, darkening only the strip the words sit on
-   and leaving the top third of the picture alone. */
+   A photographic band inside a page: dark at the top corner for the credit,
+   clear through the middle so it reads as a photograph, deep at the foot
+   where the title sits. */
 .section-wash {
-  background:
-    /* short guard so the credit line survives a bright top corner */
-    linear-gradient(to bottom, rgba(8, 16, 30, 0.52) 0%, rgba(8, 16, 30, 0) 20%),
-    linear-gradient(
-      to top,
-      rgba(8, 16, 30, 0.9) 0%,
-      rgba(8, 16, 30, 0.76) 40%,
-      rgba(8, 16, 30, 0.34) 70%,
-      rgba(8, 16, 30, 0.04) 100%
-    );
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 16, 32, 0.45) 0%,
+    rgba(8, 16, 32, 0.05) 22%,
+    rgba(8, 16, 32, 0.3) 48%,
+    rgba(8, 16, 32, 0.88) 100%
+  );
 }
 
-/* The shallow foot is folded into the scrim above, so it is only needed once
-   the diagonal takes over. */
 .section-wash-foot {
   display: none;
-}
-
-@media (min-width: 640px) {
-  .section-wash {
-    background: linear-gradient(
-      105deg,
-      rgba(8, 16, 30, 0.88) 0%,
-      rgba(8, 16, 30, 0.72) 34%,
-      rgba(8, 16, 30, 0.32) 58%,
-      rgba(8, 16, 30, 0.08) 100%
-    );
-  }
-
-  .section-wash-foot {
-    display: block;
-    background: linear-gradient(to top, rgba(8, 16, 30, 0.55) 0%, rgba(8, 16, 30, 0) 100%);
-  }
 }
 
 /* Numerals: tabular so poll percentages and vote counts align in columns. */
@@ -203,9 +177,9 @@ h1, h2, h3, h4, h5, h6, .font-display {
 
 /* Scroll reveal, driven by components/Reveal.tsx.
 
-   Two movements, both slight: the 2px rule over each column wipes in from the
-   left the way a printed rule is laid down, and the text under it settles up
-   into place. Nothing scales, spins or bounces. The rule leads by a beat so
+   Two movements: the 2px rule over each column wipes in from the left the
+   way a printed rule is laid down, and the text under it rises out of a soft
+   blur into focus. Nothing scales, spins or bounces. The rule leads by a beat so
    the eye follows it across the row.
 
    Items stagger by position rather than by a per-item observer. Six steps is
@@ -214,14 +188,18 @@ h1, h2, h3, h4, h5, h6, .font-display {
 [data-reveal] .reveal-item {
   opacity: 1;
   transform: none;
+  filter: none;
   transition:
-    opacity 520ms cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 1s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Out of focus and a little low, then sharpening as it rises into place. */
 [data-reveal="out"] .reveal-item {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(26px);
+  filter: blur(12px);
 }
 
 [data-reveal] .reveal-rule::before {
@@ -260,112 +238,162 @@ h1, h2, h3, h4, h5, h6, .font-display {
   transition-delay: 550ms;
 }
 
-/* The opening screen, composed once on load.
+/* The opening of every page, composed once on load.
 
-   Unlike the scroll reveal above this runs on arrival, so it is pure CSS with
-   no observer and no JavaScript: a crawler and a reader with scripts off both
-   get the finished screen, because every rule here ends at the visible state
-   and `both` holds it there.
+   Pure CSS, no observer and no JavaScript, so a crawler and a reader with
+   scripts off both get the finished page: every rule ends at the visible
+   state and `both` holds it there.
 
-   The order is the order the panel means. The headline settles, the rule over
-   the standings wipes across, then each party arrives and draws its own bar,
-   70ms behind the one above it. The figures land last, once the bars that
-   explain them have stopped moving. About 1.6s end to end.
+   The photograph settles from a touch of blur and scale; the words rise out
+   of a soft blur in reading order (label, title, standfirst, actions), each
+   about 100ms behind the one before; on the front page each party's bar then
+   draws from the left. Delays are set inline where they are used.
 
-   Only the bars move as a chart. The percentages fade but never count up:
-   on a site whose whole claim is that every figure is checkable, a number
-   spinning to its value reads as decoration rather than as data.
+   The poll figures never count up. On a site whose whole claim is that every
+   figure is checkable, a number spinning to its value reads as decoration.
 
-   Scoped to `no-preference` rather than left to the reduce override at the
-   foot of this file. That override zeroes the duration, which still leans on
-   the animation running at all to reach the visible state; declaring nothing
-   means a reader who asked for no motion, or any engine that never runs the
-   keyframes, simply gets the finished screen. */
+   Scoped to `no-preference`, so a reader who asked for no motion, or any
+   engine that never runs the keyframes, simply gets the finished screen. */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes hero-rise {
-    from { opacity: 0; transform: translateY(9px); }
-    to { opacity: 1; transform: none; }
+  @keyframes v-rise {
+    from { opacity: 0; transform: translateY(22px); filter: blur(12px); }
+    to { opacity: 1; transform: none; filter: none; }
   }
 
-  @keyframes hero-fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  @keyframes v-settle {
+    from { transform: scale(1.05); filter: blur(3px); }
+    to { transform: none; filter: none; }
   }
 
-  @keyframes hero-draw {
+  @keyframes v-grow {
     from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+    to { transform: none; }
   }
 
-  .hero-title,
-  .hero-panel-title,
-  .hero-aside {
-    animation: hero-rise 0.42s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-  }
-
-  .hero-panel-title { animation-delay: 0.2s; }
-  .hero-aside { animation-delay: 0.5s; }
-
-  /* The hairline over the standings, laid down left to right.
-
-     This replaces the list's own top border rather than sitting over it: an
-     extra line at a brighter value would still be there once the animation
-     finished, quietly restyling the panel. Same colour, same place, so the
-     settled state is exactly what it was. */
-  .hero-rule {
-    position: relative;
-  }
-
-  .hero-rule::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.2);
-    transform-origin: left;
-    animation: hero-draw 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) 0.34s both;
-  }
-
-  .hero-row {
-    animation: hero-rise 0.38s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-  }
-
-  .hero-bar {
-    transform-origin: left;
-    animation: hero-draw 0.56s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-  }
-
-  .hero-pct {
-    animation: hero-fade 0.3s linear both;
-  }
-
-  .hero-row:nth-child(1) { animation-delay: 0.44s; }
-  .hero-row:nth-child(2) { animation-delay: 0.51s; }
-  .hero-row:nth-child(3) { animation-delay: 0.58s; }
-  .hero-row:nth-child(4) { animation-delay: 0.65s; }
-  .hero-row:nth-child(5) { animation-delay: 0.72s; }
-  .hero-row:nth-child(n + 6) { animation-delay: 0.79s; }
-
-  .hero-row:nth-child(1) .hero-bar { animation-delay: 0.5s; }
-  .hero-row:nth-child(2) .hero-bar { animation-delay: 0.57s; }
-  .hero-row:nth-child(3) .hero-bar { animation-delay: 0.64s; }
-  .hero-row:nth-child(4) .hero-bar { animation-delay: 0.71s; }
-  .hero-row:nth-child(5) .hero-bar { animation-delay: 0.78s; }
-  .hero-row:nth-child(n + 6) .hero-bar { animation-delay: 0.85s; }
-
-  .hero-row:nth-child(1) .hero-pct { animation-delay: 0.92s; }
-  .hero-row:nth-child(2) .hero-pct { animation-delay: 0.99s; }
-  .hero-row:nth-child(3) .hero-pct { animation-delay: 1.06s; }
-  .hero-row:nth-child(4) .hero-pct { animation-delay: 1.13s; }
-  .hero-row:nth-child(5) .hero-pct { animation-delay: 1.2s; }
-  .hero-row:nth-child(n + 6) .hero-pct { animation-delay: 1.27s; }
-
-  .hero-foot {
-    animation: hero-fade 0.4s linear 1.32s both;
+  .rise { animation: v-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .settle { animation: v-settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .bar-grow {
+    transform-origin: left center;
+    animation: v-grow 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 }
+
+/* ── Photography, glass and the floating header ─────────────────────────────
+   Most pages open on a full-bleed photograph (components/PageHero.tsx) with
+   the header floating over it as a pill of dark glass. A page that opens on
+   anything else is pushed down clear of the pill instead. */
+main#main {
+  padding-top: 6rem;
+}
+
+/* Also when the page wraps itself in an <article> or similar. */
+main#main:has(> .page-hero:first-child),
+main#main:has(> :first-child > .page-hero:first-child) {
+  padding-top: 0;
+}
+
+/* A little shade behind every title set on a photograph, for the bright ones. */
+.page-hero h1,
+.page-hero .kicker-light {
+  text-shadow: 0 2px 22px rgba(8, 16, 32, 0.45);
+}
+
+/* Dark glass for the header and the phone's tab bar. Dense enough that white
+   type on it passes contrast over parchment as well as over a photograph. */
+.glass-d {
+  background: rgba(15, 31, 56, 0.66);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12),
+    0 14px 36px -14px rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-d {
+    background: var(--ink);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Over every opening photograph: dark at the very top so the header reads,
+   clear through the middle so the picture does, then deep at the foot where
+   the type sits. */
+.hero-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 16, 32, 0.6) 0%,
+    rgba(8, 16, 32, 0.14) 18%,
+    rgba(8, 16, 32, 0.46) 36%,
+    rgba(8, 16, 32, 0.86) 62%,
+    rgba(8, 16, 32, 0.95) 100%
+  );
+}
+
+/* The small capitals over a title, on a photograph or on parchment. */
+.kicker {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.kicker-light {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Unlayered, like .kicker, so they win over it; a text-* utility would not. */
+.kicker-ink { color: var(--ink); }
+.kicker-muted { color: var(--ink-soft); }
+
+/* Buttons are pills: the one rounded shape on the site, kept for things you
+   press so they never read as panels. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 120ms ease-out;
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.pill-sm {
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  font-size: 0.95rem;
+}
+
+.pill-light { background: var(--paper-raised); color: var(--ink); }
+.pill-light:hover { background: #fff; }
+.pill-ghost { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.9); color: #fff; }
+.pill-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.pill-ink { background: var(--ink); color: var(--paper-raised); }
+.pill-ink:hover { background: #1c3157; }
+.pill-outline { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+.pill-outline:hover { background: var(--ink); color: var(--paper-raised); }
+
+.text-balance { text-wrap: balance; }
+p { text-wrap: pretty; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import PartyEmblem from "@/components/PartyEmblem";
+import PageHero from "@/components/PageHero";
 import Portrait from "@/components/Portrait";
+import Reveal from "@/components/Reveal";
 import SpectrumBar from "@/components/SpectrumBar";
-import { SectionHeading } from "@/components/ui";
 import { parties } from "@/data/parties";
 import { pollAverage } from "@/data/polls";
 
@@ -20,73 +20,78 @@ export default function PartiesPage() {
   );
 
   return (
-    <div className="shell py-11">
-      <SectionHeading
-        as="h1"
+    <>
+      <PageHero
+        photo="westminster"
+        alt="The Palace of Westminster seen across the Thames"
+        position="62% 45%"
         eyebrow="Who they are"
         title="The six parties"
         standfirst="Ordered by current polling average. Each dossier covers leadership, stated policy, where the party sits on the spectrum, what it can credibly claim, and what is fairly held against it."
+        actions={
+          <Link href="/compare" className="pill pill-light">
+            Compare them side by side
+          </Link>
+        }
       />
 
-      {/* All six on one axis */}
-      <div className="panel mt-7 px-5 py-7 sm:px-8">
-        <p className="eyebrow mb-4">The spectrum at a glance</p>
-        <SpectrumBar />
-      </div>
+      <div className="shell py-14 sm:py-16">
+        {/* All six on one axis */}
+        <section className="border-t border-rule-strong pt-6">
+          <p className="kicker mb-5">The spectrum at a glance</p>
+          <SpectrumBar />
+        </section>
 
-      <ul className="mt-8 space-y-4">
-        {ordered.map((party) => (
-          <li key={party.slug}>
-            <Link
-              href={`/parties/${party.slug}`}
-              className="panel group flex flex-col gap-5 p-5 transition-colors hover:bg-[color:var(--paper-sunk)]/55 sm:flex-row sm:p-6"
-              style={{ borderLeft: `5px solid ${party.colour}` }}
-            >
-              <Portrait
-                slug={party.leader.slug}
-                name={party.leader.name}
-                size="lg"
-                accent={party.colour}
-                className="self-start"
-              />
+        <Reveal className="mt-14 border-t border-rule-strong">
+          {ordered.map((party) => (
+            <div key={party.slug} className="reveal-item border-b border-rule">
+              <Link
+                href={`/parties/${party.slug}`}
+                className="group grid gap-5 py-7 transition-colors hover:bg-[color:var(--paper-sunk)]/45 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:py-8"
+              >
+                <Portrait
+                  slug={party.leader.slug}
+                  name={party.leader.name}
+                  size="lg"
+                  party={party.slug}
+                  accent={party.colour}
+                />
 
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2.5">
-                  <PartyEmblem slug={party.slug} colour={party.colour} size={26} />
-                  <h2 className="font-display text-2xl leading-tight group-hover:text-oxblood sm:text-3xl">
+                <div className="min-w-0">
+                  <h2 className="font-display text-[1.9rem] leading-[1.05] tracking-[-0.015em] group-hover:text-oxblood sm:text-[2.4rem]">
                     {party.name}
                   </h2>
+                  <p className="mt-1.5 text-[1rem] text-ink-soft">
+                    <strong className="font-semibold text-ink">{party.leader.name}</strong>,{" "}
+                    {party.leader.role}
+                  </p>
+                  <p className="mt-3 max-w-3xl text-[1.02rem] leading-relaxed text-ink-soft">
+                    {party.summary}
+                  </p>
+                  <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[0.85rem] text-ink-faint">
+                    <span>{party.mps}</span>
+                    {party.membership ? <span>{party.membership} members</span> : null}
+                    <span>Founded {party.founded}</span>
+                  </p>
                 </div>
 
-                <p className="mt-1.5 text-sm text-ink-soft">
-                  <strong className="font-semibold text-ink">{party.leader.name}</strong> ·{" "}
-                  {party.leader.role}
-                </p>
-
-                <p className="mt-3 max-w-3xl text-[0.9rem] leading-relaxed text-ink-soft">
-                  {party.summary}
-                </p>
-
-                <div className="mt-3.5 flex flex-wrap gap-x-5 gap-y-1 text-[0.75rem] text-ink-faint">
-                  <span>{party.mps}</span>
-                  {party.membership ? <span>{party.membership} members</span> : null}
-                  <span>Founded {party.founded}</span>
+                <div className="sm:text-right">
+                  <p className="kicker kicker-muted">Polling</p>
+                  <p className="mt-1 font-display text-[3rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[3.6rem]">
+                    {(pollBySlug[party.slug] ?? 0).toFixed(1)}
+                    <span className="text-[1.4rem] text-ink-faint">%</span>
+                  </p>
+                  <span
+                    aria-hidden="true"
+                    className="mt-3 block h-1.5 w-24 rounded-full sm:ml-auto"
+                    style={{ backgroundColor: party.colour }}
+                  />
                 </div>
-              </div>
-
-              <div className="shrink-0 self-start border border-rule bg-[color:var(--paper-sunk)]/60 px-4 py-3 text-center">
-                <p className="eyebrow">Polling</p>
-                <p
-                  className="mt-0.5 font-display text-3xl font-bold leading-none tabular"
-                  style={{ color: party.colour }}
-                >
-                  {(pollBySlug[party.slug] ?? 0).toFixed(1)}%
-                </p>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+              </Link>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </>
   );
 }

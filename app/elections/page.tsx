@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import EmailCapture from "@/components/EmailCapture";
+import PageHero from "@/components/PageHero";
 import Portrait from "@/components/Portrait";
-import SectionImage from "@/components/SectionImage";
+import Reveal from "@/components/Reveal";
 import { Cite, SectionHeading, formatDate } from "@/components/ui";
 import { recentResults, upcomingElections } from "@/data/elections";
 import { getPhoto, type PhotoSlug } from "@/lib/photos";
 import type { ElectionEvent } from "@/lib/types";
 
-/** A square photographic plate, sized and ruled to match Portrait. */
+/** A round photographic plate, sized and ruled to match Portrait. */
 function ResultPhoto({ slug, alt }: { slug: PhotoSlug; alt: string }) {
   const photo = getPhoto(slug);
   if (!photo) return null;
 
   return (
-    <div className="relative h-28 w-28 shrink-0 overflow-hidden bg-paper-sunk">
+    <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full bg-paper-sunk">
       <Image
         src={photo.file}
         alt={alt}
@@ -24,7 +26,7 @@ function ResultPhoto({ slug, alt }: { slug: PhotoSlug; alt: string }) {
         className="h-full w-full object-cover"
         style={{ objectPosition: photo.position }}
       />
-      <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[color:var(--rule)]" />
+      <span className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-[color:var(--rule)]" />
     </div>
   );
 }
@@ -101,175 +103,166 @@ export default function ElectionsPage() {
   const pollingDays = byPollingDay(upcomingElections);
 
   return (
-    <div className="shell py-11">
-      <SectionImage
-        as="h1"
+    <>
+      <PageHero
         photo="election-count"
+        alt="Sealed ballot boxes waiting to be opened at a general election count"
+        eyebrow="Elections"
         title="Upcoming elections"
-        titleClassName="text-4xl sm:text-6xl lg:text-7xl"
-        standfirst={
+        standfirst="What is scheduled, what is only a deadline, and what is merely expected. The difference matters, so it is stated on every entry."
+        actions={
           <>
-            <span className="block">
-              What is scheduled, what is only a deadline, and what is merely expected.
-            </span>
-            <span className="block">
-              The difference matters, so it is stated on every entry.
-            </span>
+            <Link href="/elections/by-elections" className="pill pill-light">
+              Council by-elections
+            </Link>
+            <Link href="/constituencies" className="pill pill-ghost">
+              Find your constituency
+            </Link>
           </>
         }
-        alt="Sealed ballot boxes waiting to be opened at a general election count"
-        height="h-52 sm:h-72"
       />
 
-      <p className="mt-7 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-faint">
-        {pollingDays.length === 1
-          ? "One polling day left in this Parliament"
-          : `${pollingDays.length} polling days left in this Parliament`}{" "}
-        · Nearest first
-      </p>
+      <div className="shell py-14 sm:py-16">
+        <p className="kicker">
+          {pollingDays.length === 1
+            ? "One polling day left in this Parliament"
+            : `${pollingDays.length} polling days left in this Parliament`}
+          , nearest first
+        </p>
 
-      <ol className="mt-3 border-t-2 border-ink">
-        {pollingDays.map(({ date, events }) => {
-          const when = parts(date);
-          const away = daysUntil(date);
+        <ol className="mt-5 border-t border-rule-strong">
+          {pollingDays.map(({ date, events }) => {
+            const when = parts(date);
+            const away = daysUntil(date);
 
-          return (
-            <li
-              key={date}
-              /* Narrow: date and countdown share the top row, detail underneath.
-                 Wide: all three sit on one line. */
-              className="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-7 gap-y-5 border-b border-rule py-6 lg:grid-cols-[7rem_minmax(0,1fr)_auto]"
-            >
-              {/* The torn-off date block. A fixed square, and self-start so a
-                  card carrying two contests does not stretch it into a column. */}
-              <div className="col-start-1 row-start-1 flex h-28 w-28 flex-col items-center justify-center self-start border border-ink bg-[color:var(--paper-raised)] text-center">
-                <span className="block font-display text-[2.6rem] font-bold leading-[0.85] tabular">
-                  {when.day}
-                </span>
-                <span className="mt-1.5 block text-[0.68rem] font-bold uppercase tracking-[0.2em]">
-                  {when.month}
-                </span>
-                <span className="mt-0.5 block text-[0.62rem] tracking-[0.16em] text-ink-faint">
-                  {when.year}
-                </span>
-              </div>
-
-              {/* What is actually being voted on, with the detail and the source. */}
-              <div className="col-span-2 row-start-2 min-w-0 lg:col-span-1 lg:col-start-2 lg:row-start-1">
-                <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ink-faint">
-                  {when.weekday}
-                  {when.weekday !== "Thursday" ? (
-                    <span className="font-normal normal-case tracking-normal text-ink-faint">
-                      , not a Thursday, which is the tell that this is a backstop rather than a plan
-                    </span>
-                  ) : null}
-                </p>
-
-                <ul className="mt-2.5">
-                  {events.map((event) => (
-                    <li
-                      key={event.name}
-                      className="py-3 first:pt-0 [&+li]:border-t [&+li]:border-rule"
-                    >
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h2 className="font-display text-xl leading-tight sm:text-2xl">
-                          {event.name}
-                        </h2>
-                        <span
-                          className={`text-[0.6rem] font-bold uppercase tracking-[0.13em] ${
-                            CERTAINTY_CLASS[event.certainty] ?? "text-ink-soft"
-                          }`}
-                        >
-                          {CERTAINTY_LABEL[event.certainty]}
-                        </span>
-                      </div>
-                      <p className="mt-1.5 max-w-3xl text-[0.9rem] leading-relaxed text-ink-soft">
-                        {event.detail}
-                      </p>
-                      <p className="mt-2 text-[0.75rem]">
-                        <Cite source={event.source} />
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* The countdown, which is what most people came for: boxed to
-                  match the date plate at the other end of the row. */}
-              <div className="col-start-2 row-start-1 flex h-28 w-36 flex-col items-center justify-center self-start justify-self-end border border-ink bg-[color:var(--paper-raised)] text-center lg:col-start-3">
-                <span className="block font-display text-[2.4rem] font-bold leading-[0.85] tabular">
-                  {away.toLocaleString("en-GB")}
-                </span>
-                <span className="mt-1.5 block text-[0.62rem] font-bold uppercase tracking-[0.16em] text-ink-faint">
-                  days away
-                </span>
-                <span className="mt-0.5 block text-[0.7rem] text-[color:var(--oxblood)]">
-                  {roughly(away)}
-                </span>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-
-      <div className="mt-14">
-        <SectionHeading
-          title="Contests that shaped this Parliament"
-          standfirst="By-elections and scheduled contests since 2024: the only real-world tests of the polling picture."
-        />
-
-        <ol className="panel mt-6 divide-y divide-[color:var(--rule)]">
-          {recentResults.map((result) => (
-            <li
-              key={result.name}
-              className="flex flex-col gap-4 px-5 py-5 sm:flex-row sm:gap-6 sm:px-7"
-            >
-              <figure className="m-0 shrink-0 sm:w-32">
-                {result.image.kind === "portrait" ? (
-                  <Portrait
-                    slug={result.image.slug}
-                    name={result.image.name}
-                    size="lg"
-                    className="h-28 w-28"
-                  />
-                ) : (
-                  <ResultPhoto slug={result.image.slug} alt={result.image.alt} />
-                )}
-                <figcaption className="mt-1.5 max-w-28 text-[0.65rem] leading-snug text-ink-faint">
-                  {result.image.caption}
-                </figcaption>
-              </figure>
-
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="text-[0.75rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
-                    {formatDate(result.date)}
+            return (
+              <li
+                key={date}
+                /* Narrow: date and countdown share the top row, detail underneath.
+                   Wide: all three sit on one line. */
+                className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-8 gap-y-6 border-b border-rule py-9 lg:grid-cols-[9rem_minmax(0,1fr)_12rem] lg:gap-x-12"
+              >
+                {/* The date, set large in Times rather than boxed. */}
+                <div className="col-start-1 row-start-1 self-start">
+                  <span className="block font-display text-[4rem] font-bold leading-[0.85] tracking-[-0.02em] tabular sm:text-[4.5rem]">
+                    {when.day}
                   </span>
-                  <h3 className="font-display text-xl leading-snug sm:text-2xl">
-                    {result.headline}
-                  </h3>
+                  <span className="mt-2 block text-[0.78rem] font-bold uppercase tracking-[0.18em]">
+                    {when.month} {when.year}
+                  </span>
                 </div>
-                <p className="mt-0.5 text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-ink-soft">
-                  {result.name}
-                </p>
-                <p className="mt-2.5 max-w-3xl text-[0.9rem] leading-relaxed text-ink-soft">
-                  {result.detail}
-                </p>
-                <p className="mt-2.5 text-[0.75rem]">
-                  <Cite source={result.source} />
-                </p>
-              </div>
-            </li>
-          ))}
+
+                {/* What is actually being voted on, with the detail and the source. */}
+                <div className="col-span-2 row-start-2 min-w-0 lg:col-span-1 lg:col-start-2 lg:row-start-1">
+                  <p className="text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ink-faint">
+                    {when.weekday}
+                    {when.weekday !== "Thursday" ? (
+                      <span className="font-normal normal-case tracking-normal text-ink-faint">
+                        , not a Thursday, which is the tell that this is a backstop rather than a plan
+                      </span>
+                    ) : null}
+                  </p>
+
+                  <ul className="mt-3">
+                    {events.map((event) => (
+                      <li
+                        key={event.name}
+                        className="py-4 first:pt-0 [&+li]:border-t [&+li]:border-rule"
+                      >
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                          <h2 className="font-display text-2xl leading-tight tracking-[-0.01em] sm:text-[2rem]">
+                            {event.name}
+                          </h2>
+                          <span
+                            className={`text-[0.7rem] font-bold uppercase tracking-[0.14em] ${
+                              CERTAINTY_CLASS[event.certainty] ?? "text-ink-soft"
+                            }`}
+                          >
+                            {CERTAINTY_LABEL[event.certainty]}
+                          </span>
+                        </div>
+                        <p className="mt-2 max-w-3xl text-[1rem] leading-relaxed text-ink-soft sm:text-[1.05rem]">
+                          {event.detail}
+                        </p>
+                        <p className="mt-2.5 text-[0.8rem]">
+                          <Cite source={event.source} />
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* The countdown, which is what most people came for. */}
+                <div className="col-start-2 row-start-1 self-start text-right lg:col-start-3">
+                  <span className="block font-display text-[3.25rem] font-bold leading-[0.85] tracking-[-0.02em] tabular sm:text-[4rem]">
+                    {away.toLocaleString("en-GB")}
+                  </span>
+                  <span className="mt-2 block text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ink-faint">
+                    days away
+                  </span>
+                  <span className="mt-1 block text-[0.9rem] text-[color:var(--oxblood)]">
+                    {roughly(away)}
+                  </span>
+                </div>
+              </li>
+            );
+          })}
         </ol>
 
-        <EmailCapture
-          className="mt-8"
-          reason="Elections and polling"
-          heading="Know the moment the numbers move"
-          blurb="The rolling poll average, by-elections as they are called, and what the results mean locally and nationally, in one email each morning."
-        />
+        <section className="mt-16">
+          <SectionHeading
+            title="Contests that shaped this Parliament"
+            standfirst="By-elections and scheduled contests since 2024: the only real-world tests of the polling picture."
+          />
+
+          <Reveal>
+            <ol className="mt-4 divide-y divide-[color:var(--rule)]">
+              {recentResults.map((result) => (
+                <li
+                  key={result.name}
+                  className="reveal-item flex flex-col gap-5 py-8 sm:flex-row sm:gap-8"
+                >
+                  <figure className="m-0 shrink-0 sm:w-32">
+                    {result.image.kind === "portrait" ? (
+                      <Portrait slug={result.image.slug} name={result.image.name} size="lg" />
+                    ) : (
+                      <ResultPhoto slug={result.image.slug} alt={result.image.alt} />
+                    )}
+                    <figcaption className="mt-2 max-w-32 text-[0.72rem] leading-snug text-ink-faint">
+                      {result.image.caption}
+                    </figcaption>
+                  </figure>
+
+                  <div className="min-w-0">
+                    <p className="text-[0.78rem] font-bold uppercase tracking-[0.14em] text-ink-faint">
+                      {formatDate(result.date)}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-2xl leading-snug tracking-[-0.01em] sm:text-[1.9rem]">
+                      {result.headline}
+                    </h3>
+                    <p className="mt-1 text-[0.85rem] font-semibold uppercase tracking-[0.06em] text-ink-soft">
+                      {result.name}
+                    </p>
+                    <p className="mt-3 max-w-3xl text-[1rem] leading-relaxed text-ink-soft sm:text-[1.05rem]">
+                      {result.detail}
+                    </p>
+                    <p className="mt-3 text-[0.8rem]">
+                      <Cite source={result.source} />
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+
+          <EmailCapture
+            className="mt-12"
+            reason="Elections and polling"
+            heading="Know the moment the numbers move"
+            blurb="The rolling poll average, by-elections as they are called, and what the results mean locally and nationally, in one email each morning."
+          />
+        </section>
       </div>
-    </div>
+    </>
   );
 }

@@ -22,9 +22,9 @@ function Column({
   accent: string;
 }) {
   return (
-    <div className="px-4 py-3.5 sm:px-5">
+    <div className="py-4 sm:px-6 sm:first:pl-0 sm:last:pr-0">
       <p
-        className="text-[0.6rem] font-bold uppercase tracking-[0.14em]"
+        className="text-[0.74rem] font-bold uppercase tracking-[0.12em]"
         style={{ color: accent }}
       >
         {heading}
@@ -36,7 +36,7 @@ function Column({
           ))}
         </ul>
       ) : (
-        <p className="mt-2.5 border border-dashed border-rule px-3 py-2.5 text-[0.82rem] italic leading-relaxed text-ink-faint">
+        <p className="mt-3 border-l-2 border-rule pl-3 text-[0.92rem] italic leading-relaxed text-ink-faint">
           Our system was unable to detect coverage from this side of the political spectrum on
           this subject.
         </p>
@@ -63,37 +63,37 @@ export default function Storyline({
   const total = storyline.stories.length;
 
   return (
-    <article className="mt-4 border border-rule bg-[color:var(--paper-raised)]">
-      <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-rule px-4 py-3 sm:px-5">
+    <article className="mt-6 border-t border-rule-strong">
+      <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-rule py-4">
         <div className="min-w-0">
-          <p className="text-[0.63rem] font-bold uppercase tracking-[0.14em] text-ink-faint">
+          <p className="text-[0.74rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
             {formatDate(storyline.latest.slice(0, 10))}
           </p>
           {/* A shared phrase belongs to no masthead and is set as a title. A
               borrowed headline is set in quotes and credited, so the reader
               can see whose words they are rather than taking them as ours. */}
           {title ? (
-            <h3 className="mt-0.5 font-display text-xl leading-tight sm:text-[1.35rem]">
+            <h3 className="mt-1 font-display text-[1.4rem] leading-tight sm:text-[1.65rem]">
               {title.kind === "shared" ? (
                 title.text
               ) : (
                 <>
                   &ldquo;{title.text}&rdquo;{" "}
-                  <span className="font-body text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
+                  <span className="font-body text-[0.74rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
                     {title.outletName}&rsquo;s wording
                   </span>
                 </>
               )}
             </h3>
           ) : (
-            <p className="mt-0.5 font-display text-lg leading-tight text-ink-soft">
+            <p className="mt-1 font-display text-[1.3rem] leading-tight text-ink-soft">
               One story, {storyline.stories.length} mastheads
             </p>
           )}
         </div>
 
         <div className="flex items-center gap-2.5">
-          <span aria-hidden="true" className="flex h-[7px] w-28 bg-ink/[0.08]">
+          <span aria-hidden="true" className="flex h-[7px] w-28 overflow-hidden rounded-full bg-ink/[0.08]">
             <span style={{ width: `${(storyline.left / total) * 100}%`, background: "#2b4a7a" }} />
             <span
               style={{ width: `${(storyline.centre / total) * 100}%`, background: "var(--ink-faint)" }}
@@ -102,7 +102,7 @@ export default function Storyline({
               style={{ width: `${(storyline.right / total) * 100}%`, background: "var(--oxblood)" }}
             />
           </span>
-          <span className="whitespace-nowrap text-[0.62rem] uppercase tracking-[0.1em] text-ink-faint">
+          <span className="whitespace-nowrap text-[0.74rem] uppercase tracking-[0.1em] text-ink-faint">
             {total} outlets
           </span>
         </div>

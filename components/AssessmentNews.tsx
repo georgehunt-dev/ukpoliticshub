@@ -35,18 +35,19 @@ export default async function AssessmentNews({
   const newer = stories.filter((story) => new Date(story.publishedAt) > assessed).length;
 
   return (
-    <section className="mt-12 border-t border-rule pt-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h2 className="font-display text-2xl leading-tight sm:text-3xl">
+    <section className="mt-16 border-t border-rule-strong pt-6">
+      <p className="kicker">Live coverage</p>
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 className="font-display text-[2rem] leading-[1.04] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3rem]">
           {name} in the news
         </h2>
-        <p className="text-[0.75rem] text-ink-faint">
+        <p className="text-[0.88rem] text-ink-faint">
           {coverage.stories.length} {coverage.stories.length === 1 ? "story" : "stories"} in the
           feeds we read
         </p>
       </div>
 
-      <p className="measure mt-2.5 text-[0.9rem] leading-relaxed text-ink-soft">
+      <p className="measure mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
         These update on their own. The assessment above does not. It was last reviewed on{" "}
         {formatDate(assessedOn)},
         and only changes when someone changes it.
@@ -61,9 +62,9 @@ export default async function AssessmentNews({
         ) : null}
       </p>
 
-      <ul className="mt-5 divide-y divide-[color:var(--rule)] border-y border-rule">
+      <ul className="mt-6 divide-y divide-[color:var(--rule)] border-y border-rule">
         {stories.map((story) => (
-          <li key={story.url} className="py-3">
+          <li key={story.url} className="py-4">
             <a
               href={story.url}
               target="_blank"
@@ -81,7 +82,7 @@ export default async function AssessmentNews({
                   })}
                 </span>
               </span>
-              <span className="mt-0.5 block text-[0.95rem] leading-snug text-ink group-hover:underline">
+              <span className="mt-1 block font-display text-[1.2rem] leading-snug text-ink group-hover:underline">
                 {story.title}
               </span>
             </a>
@@ -89,7 +90,7 @@ export default async function AssessmentNews({
         ))}
       </ul>
 
-      <p className="mt-3 text-[0.75rem] leading-snug text-ink-faint">
+      <p className="mt-3 text-[0.85rem] leading-snug text-ink-faint">
         Headlines are the publishers&rsquo; own and link to their reporting. We do not rewrite them,
         and their presence here is not our endorsement of the framing.{" "}
         <Link href={`/news/${subject.slug}`} className="link-underline">

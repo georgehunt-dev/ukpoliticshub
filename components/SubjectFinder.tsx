@@ -48,7 +48,7 @@ export default function SubjectFinder({ subjects }: { subjects: FinderSubject[] 
           const target = matches[active];
           if (target) router.push(`/news/${target.slug}`);
         }}
-        className="flex items-stretch border-[1.5px] border-ink bg-[color:var(--paper-raised)]"
+        className="flex h-14 items-center gap-2 rounded-full bg-[color:var(--paper-raised)] pl-5 pr-1.5 shadow-[inset_0_0_0_1.5px_var(--ink)]"
       >
         <label htmlFor="subject-find" className="sr-only">
           Find a person, party or issue
@@ -78,11 +78,11 @@ export default function SubjectFinder({ subjects }: { subjects: FinderSubject[] 
             }
           }}
           placeholder="A person, a party or an issue: try Nigel Farage"
-          className="min-w-0 flex-1 bg-transparent px-3.5 py-3 font-body text-[0.92rem] placeholder:text-ink-faint focus:outline-none"
+          className="h-12 min-w-0 flex-1 bg-transparent font-body text-[1.05rem] placeholder:text-ink-faint focus:outline-none"
         />
         <button
           type="submit"
-          className="shrink-0 bg-ink px-5 font-body text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[color:var(--paper)]"
+          className="pill pill-ink pill-sm shrink-0"
         >
           Find
         </button>
@@ -92,19 +92,19 @@ export default function SubjectFinder({ subjects }: { subjects: FinderSubject[] 
         <ul
           id="subject-matches"
           role="listbox"
-          className="absolute inset-x-0 top-full z-30 mt-1 max-h-80 overflow-y-auto border border-rule bg-[color:var(--paper-raised)] shadow-[0_18px_44px_-22px_rgba(15,31,56,0.55)]"
+          className="absolute inset-x-0 top-full z-30 mt-2 max-h-80 overflow-y-auto rounded-[1.25rem] bg-[color:var(--paper-raised)] p-1.5 shadow-[0_24px_60px_-20px_rgba(8,16,32,0.5),0_0_0_1px_rgba(15,31,56,0.08)]"
         >
           {matches.map((subject, i) => (
             <li key={subject.slug} role="option" aria-selected={i === active}>
               <Link
                 href={`/news/${subject.slug}`}
                 onMouseEnter={() => setActive(i)}
-                className={`flex items-baseline justify-between gap-3 px-3.5 py-2.5 ${
+                className={`flex items-baseline justify-between gap-3 rounded-xl px-3.5 py-2.5 ${
                   i === active ? "bg-ink text-[color:var(--paper)]" : "text-ink"
                 }`}
               >
-                <span className="font-body text-[0.92rem]">{subject.name}</span>
-                <span className="shrink-0 text-[0.7rem] opacity-70">
+                <span className="font-body text-[1rem]">{subject.name}</span>
+                <span className="shrink-0 text-[0.78rem] opacity-70">
                   {subject.role} · {subject.count}
                 </span>
               </Link>

@@ -1,16 +1,20 @@
+import Image from "next/image";
 import Link from "next/link";
-import PartyEmblem from "@/components/PartyEmblem";
 import Portrait from "@/components/Portrait";
-import { bandColour, onDark } from "@/lib/colour";
+import { onDark } from "@/lib/colour";
+import { credit, getPhoto } from "@/lib/photos";
 import type { Party } from "@/lib/types";
 
 /**
- * The top of a party page: leader and party name together on a band in the
- * party's own colour, with the numbers a reader wants immediately.
+ * The top of a party page: the Palace of Westminster full bleed, the leader's
+ * face with the party crest, the party's name large in Times, and the numbers
+ * a reader wants immediately.
  *
- * The band is a heavily inked tint rather than the raw brand colour: see
- * bandColour, so all six read consistently instead of Liberal Democrat amber
- * glaring and Restore Britain navy disappearing.
+ * Every party gets the same photograph on purpose. A different picture per
+ * party would be an editorial choice about each of them; one building they
+ * all sit in is not.
+ *
+ * It is the page's first element, so the header floats over the photograph.
  */
 export default function PartyHeader({
   party,
@@ -19,7 +23,7 @@ export default function PartyHeader({
   party: Party;
   polling?: number;
 }) {
-  const band = bandColour(party.colour);
+  const photo = getPhoto("westminster");
   const accent = onDark(party.colour);
 
   const facts = [
@@ -30,85 +34,99 @@ export default function PartyHeader({
   ];
 
   return (
-    <header className="relative isolate text-[color:var(--paper)]" style={{ backgroundColor: band }}>
-      {/* The true brand colour, used as a rule rather than a field */}
-      <div className="h-1.5 w-full" style={{ backgroundColor: party.colour }} />
-
-      <div className="shell py-9 sm:py-11">
+    <header className="page-hero relative isolate overflow-hidden bg-ink text-white">
+      {photo ? (
+        <>
+          <Image
+            src={photo.file}
+            alt="The Palace of Westminster seen across the Thames"
+            fill
+            priority
+            sizes="100vw"
+            className="settle object-cover"
+            style={{ objectPosition: "70% 45%" }}
+          />
+          <div className="hero-scrim absolute inset-0" />
+        </>
+      ) : null}
+      {/* The party's own colour, as a rule along the top edge of the foot. */}
+      <div className="shell relative pb-10 pt-28 sm:pt-44 lg:pb-12 lg:pt-56">
         <Link
           href="/parties"
-          className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[color:var(--paper)]/60 transition-colors hover:text-[color:var(--paper)]"
+          className="rise inline-flex min-h-11 items-center text-[0.9rem] font-semibold text-white/80 transition-colors hover:text-white"
+          style={{ animationDelay: "0.1s" }}
         >
           ← All parties
         </Link>
 
-        <div className="mt-6 flex flex-col gap-7 sm:flex-row sm:items-end">
-          {/* Leader */}
-          <div className="flex shrink-0 items-end gap-4">
+        <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-8">
             <Portrait
               slug={party.leader.slug}
               name={party.leader.name}
               size="xl"
-              accent={accent}
+              party={party.slug}
+              accent={party.colour}
+              className="rise"
             />
-            <div className="pb-1 sm:hidden">
-              <p className="font-display text-2xl leading-tight">{party.leader.name}</p>
-              <p className="text-[0.8rem] text-[color:var(--paper)]/65">{party.leader.role}</p>
-            </div>
-          </div>
-
-          {/* Party */}
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-3">
-              <PartyEmblem slug={party.slug} colour={accent} size={30} className="shrink-0" />
-              <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-[color:var(--paper)]/65">
+            <div className="min-w-0">
+              <p className="rise kicker kicker-light" style={{ animationDelay: "0.15s" }}>
                 {party.ideology[0]}
               </p>
+              <h1
+                className="rise mt-3 text-balance font-display text-[2.7rem] leading-[0.98] tracking-[-0.025em] sm:text-6xl lg:text-[5.25rem]"
+                style={{ animationDelay: "0.25s" }}
+              >
+                {party.name}
+              </h1>
+              <p className="rise mt-3 text-[1.1rem] text-white/90 sm:text-[1.25rem]" style={{ animationDelay: "0.35s" }}>
+                Led by <strong className="font-semibold text-white">{party.leader.name}</strong>
+                {party.leader.seat ? <span className="text-white/75">, {party.leader.seat}</span> : null}
+              </p>
             </div>
-
-            <h1 className="mt-2.5 font-display text-4xl leading-[0.98] sm:text-6xl">{party.name}</h1>
-
-            <p className="mt-3 hidden text-[1.05rem] sm:block">
-              Led by{" "}
-              <strong className="font-semibold">{party.leader.name}</strong>
-              <span className="text-[color:var(--paper)]/65">
-                {party.leader.seat ? ` · ${party.leader.seat}` : ""}
-              </span>
-            </p>
           </div>
 
-          {/* Polling */}
           {polling != null ? (
-            <div className="shrink-0 self-start border border-white/25 px-5 py-4 text-center sm:self-end">
-              <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-[color:var(--paper)]/60">
-                Polling average
+            <div className="rise lg:text-right" style={{ animationDelay: "0.4s" }}>
+              <p className="kicker kicker-light">Polling average</p>
+              <p className="mt-2 font-display text-[4rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[5rem]">
+                {polling.toFixed(1)}
+                <span className="text-[2rem] text-white/75">%</span>
               </p>
-              <p
-                className="mt-1 font-display text-5xl font-bold leading-none tabular"
-                style={{ color: accent }}
-              >
-                {polling.toFixed(1)}%
-              </p>
+              <span
+                aria-hidden="true"
+                className="mt-3 block h-1.5 w-28 rounded-full lg:ml-auto"
+                style={{ backgroundColor: accent }}
+              />
             </div>
           ) : null}
         </div>
 
-        {/* Summary */}
-        <p className="mt-7 max-w-4xl text-[1rem] leading-relaxed text-[color:var(--paper)]/85">
+        <p className="rise mt-8 max-w-4xl text-[1.05rem] leading-relaxed text-white/90 sm:text-[1.2rem]" style={{ animationDelay: "0.45s" }}>
           {party.summary}
         </p>
 
-        {/* Facts */}
-        <dl className="mt-7 grid gap-px border-t border-white/20 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rise mt-7 flex flex-wrap gap-3" style={{ animationDelay: "0.5s" }}>
+          <Link href="/compare" className="pill pill-light">
+            Compare with the others
+          </Link>
+          <Link href="#policies" className="pill pill-ghost">
+            Where they stand
+          </Link>
+        </div>
+
+        <dl className="rise mt-9 grid grid-cols-2 gap-x-6 border-t border-white/25 lg:grid-cols-4" style={{ animationDelay: "0.55s" }}>
           {facts.map((fact) => (
-            <div key={fact.label} className="border-b border-white/10 py-3 pr-6">
-              <dt className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-[color:var(--paper)]/55">
-                {fact.label}
-              </dt>
-              <dd className="mt-1 text-[0.92rem] font-semibold leading-snug">{fact.value}</dd>
+            <div key={fact.label} className="border-b border-white/15 py-4 pr-4 lg:border-b-0">
+              <dt className="kicker kicker-light text-[0.72rem]">{fact.label}</dt>
+              <dd className="mt-1.5 font-display text-[1.2rem] font-bold leading-snug sm:text-[1.35rem]">{fact.value}</dd>
             </div>
           ))}
         </dl>
+
+        {photo ? (
+          <p className="mt-6 text-right text-[0.78rem] text-white/75">Photo: {credit(photo)}</p>
+        ) : null}
       </div>
     </header>
   );

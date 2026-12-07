@@ -11,7 +11,7 @@
 export const SUPPORT_URL = "https://buymeacoffee.com/ukpoliticshub";
 
 export default function SupportLink({
-  /** "button" for the bordered call to action, "quiet" to sit beside one. */
+  /** "button" for the outlined pill, "quiet" to sit beside one. */
   variant = "button",
   children = "Buy us a coffee",
   className = "",
@@ -22,8 +22,8 @@ export default function SupportLink({
 }) {
   const base =
     variant === "button"
-      ? "inline-block shrink-0 border border-ink px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-ink hover:text-[color:var(--paper)]"
-      : "link-underline shrink-0 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink-faint transition-colors hover:text-oxblood";
+      ? "pill pill-outline shrink-0"
+      : "link-underline shrink-0 text-[0.95rem] font-semibold text-ink-soft transition-colors hover:text-oxblood";
 
   return (
     <a

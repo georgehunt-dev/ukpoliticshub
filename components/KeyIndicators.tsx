@@ -1,20 +1,22 @@
-import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 import { primeMinisterRatings } from "@/data/government";
 import { upcomingElections } from "@/data/elections";
 import { officialTerrorismThreat, russiaBand, russiaScore } from "@/data/threat";
 import { pollAverage } from "@/data/polls";
 import { crossingsYearToDate, IMMIGRATION_AS_OF } from "@/data/immigration";
 import { partyBySlug } from "@/data/parties";
-import { getPhoto, type PhotoSlug } from "@/lib/photos";
 
 /**
- * The at-a-glance strip: the six numbers a reader came for, each with a
- * picture so the row is scannable rather than read.
+ * At a glance: the six numbers a reader came for, set large in Times on
+ * hairlines, three across on a wide screen and two on a phone.
  *
- * Six, not five. The tiles fall into two columns on a phone, and five leaves a
- * hole in the bottom row; the sixth: how long until the next general election:
- * closes it and is the only one of the six that never goes stale.
+ * Six, not five. Two columns of five leave a hole in the bottom row; the
+ * sixth (how long until the next general election) closes it and is the only
+ * one of the six that never goes stale.
+ *
+ * No thumbnails. Each cell used to carry a 44px photograph; at that size they
+ * read as noise, and the number is the picture.
  */
 export default function KeyIndicators({ today }: { today: string }) {
   const generalElection = upcomingElections.find((e) => e.certainty === "deadline");
@@ -48,8 +50,6 @@ export default function KeyIndicators({ today }: { today: string }) {
     suffix?: string;
     note: string;
     tag: string;
-    photo: PhotoSlug;
-    alt: string;
     accent?: boolean;
   }[] = [
     {
@@ -60,8 +60,6 @@ export default function KeyIndicators({ today }: { today: string }) {
       // leave the old meaning printed underneath it.
       note: officialTerrorismThreat.meaning.replace(/^./, (c) => c.toUpperCase()),
       tag: "Official",
-      photo: "justice",
-      alt: "The Royal Courts of Justice",
       accent: true,
     },
     {
@@ -71,8 +69,6 @@ export default function KeyIndicators({ today }: { today: string }) {
       suffix: "/100",
       note: russiaBand.label,
       tag: "Our assessment",
-      photo: "royal-navy",
-      alt: "A Royal Navy frigate under way",
     },
     {
       href: "/prime-minister",
@@ -80,8 +76,6 @@ export default function KeyIndicators({ today }: { today: string }) {
       value: `${rating.net != null && rating.net > 0 ? "+" : ""}${rating.net}`,
       note: `${rating.approve}% approve, ${rating.disapprove}% disapprove`,
       tag: rating.pollster,
-      photo: "downing-street",
-      alt: "The door of 10 Downing Street",
     },
     {
       href: "/immigration",
@@ -92,8 +86,6 @@ export default function KeyIndicators({ today }: { today: string }) {
           ? `Level with this point in ${Number(crossingsYear) - 1}`
           : `${Math.abs(sameTime.change)}% ${sameTime.change < 0 ? "lower" : "higher"} than this point in ${Number(crossingsYear) - 1}`,
       tag: "Home Office",
-      photo: "dover",
-      alt: "The White Cliffs of Dover",
     },
     {
       href: "/polls",
@@ -102,8 +94,6 @@ export default function KeyIndicators({ today }: { today: string }) {
       suffix: "pts",
       note: "Rolling average of BPC polls",
       tag: "PollCheck",
-      photo: "westminster",
-      alt: "The Palace of Westminster across the Thames",
     },
     {
       href: "/elections",
@@ -112,67 +102,44 @@ export default function KeyIndicators({ today }: { today: string }) {
       suffix: days != null ? "days" : undefined,
       note: "By 15 August 2029 at the latest",
       tag: "Fixed-term rules",
-      photo: "election-count",
-      alt: "Sealed ballot boxes waiting to be opened at a general election count",
     },
   ];
 
   return (
-    <section
-      aria-label="Key indicators"
-      className="border-y border-rule bg-[color:var(--paper-raised)]"
-    >
-      {/* The shell's padding goes on the wrapper, not on the grid. With both on
-          the same element the grid's rule-coloured background painted the
-          padding too, drawing a grey strip down each side of the row. */}
-      <div className="shell">
-        <ul className="grid grid-cols-2 gap-px bg-[color:var(--rule)] lg:grid-cols-6">
-        {cells.map((cell) => {
-          const photo = getPhoto(cell.photo);
-          return (
-            <li key={cell.label} className="bg-[color:var(--paper-raised)]">
-              <Link
-                href={cell.href}
-                className="group flex h-full gap-2.5 px-3 py-3.5 transition-colors hover:bg-[color:var(--paper-sunk)]/60 sm:px-4 sm:py-4"
-              >
-                {photo ? (
-                  <span className="relative h-11 w-11 shrink-0 overflow-hidden bg-ink">
-                    <Image
-                      src={photo.file}
-                      alt={cell.alt}
-                      fill
-                      sizes="44px"
-                      className="object-cover"
-                      style={{ objectPosition: photo.position }}
-                    />
-                  </span>
-                ) : null}
-
-                <span className="flex min-w-0 flex-col">
-                  <span className="eyebrow leading-tight">{cell.label}</span>
-                  <span className="mt-1 flex items-baseline gap-1">
-                    <span
-                      className={`font-display text-2xl font-bold leading-none tabular sm:text-3xl ${
-                        cell.accent ? "text-oxblood" : ""
-                      }`}
-                    >
-                      {cell.value}
-                    </span>
-                    {cell.suffix ? (
-                      <span className="font-display text-sm text-ink-faint">{cell.suffix}</span>
-                    ) : null}
-                  </span>
-                  <span className="mt-1 text-[0.72rem] leading-snug text-ink-soft">{cell.note}</span>
-                  <span className="mt-auto pt-1.5 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
-                    {cell.tag}
-                  </span>
+    <section aria-labelledby="key-indicators" className="shell py-14 sm:py-16">
+      <h2 id="key-indicators" className="kicker">
+        At a glance
+      </h2>
+      {/* The rule colour shows through the 1px gaps, drawing the hairlines
+          between cells without a box round any of them. */}
+      <Reveal className="mt-5 grid grid-cols-2 gap-px border-y border-rule-strong bg-[color:var(--rule)] lg:grid-cols-3">
+        {cells.map((cell) => (
+          <div key={cell.label} className="reveal-item bg-[color:var(--paper)]">
+            <Link
+              href={cell.href}
+              className="group flex h-full flex-col gap-1.5 px-3.5 pb-5 pt-5 transition-colors hover:bg-[color:var(--paper-sunk)]/60 sm:gap-2 sm:px-6 sm:pb-7 sm:pt-7 lg:px-8"
+            >
+              <span className="kicker kicker-muted text-[0.72rem] leading-snug sm:text-[0.8rem]">{cell.label}</span>
+              <span className="mt-1 flex items-baseline gap-1.5">
+                <span
+                  className={`font-display text-[2.5rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[3.4rem] lg:text-[4rem] ${
+                    cell.accent ? "text-oxblood" : ""
+                  }`}
+                >
+                  {cell.value}
                 </span>
-              </Link>
-            </li>
-          );
-          })}
-        </ul>
-      </div>
+                {cell.suffix ? (
+                  <span className="font-display text-base font-bold text-ink-faint sm:text-xl">{cell.suffix}</span>
+                ) : null}
+              </span>
+              <span className="text-[0.92rem] leading-snug text-ink-soft sm:text-[1.08rem]">{cell.note}</span>
+              <span className="mt-auto pt-2.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-faint sm:text-[0.75rem]">
+                {cell.tag}
+              </span>
+            </Link>
+          </div>
+        ))}
+      </Reveal>
     </section>
   );
 }

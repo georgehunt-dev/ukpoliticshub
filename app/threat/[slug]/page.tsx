@@ -5,7 +5,7 @@ import AssessmentCard from "@/components/AssessmentCard";
 import AssessmentNews from "@/components/AssessmentNews";
 import ScoreChanges from "@/components/ScoreChanges";
 import EmailCapture from "@/components/EmailCapture";
-import SectionImage from "@/components/SectionImage";
+import PageHero from "@/components/PageHero";
 import { MoreLink } from "@/components/ui";
 import {
   assessmentBySlug,
@@ -55,23 +55,26 @@ export default async function AssessmentPage({ params }: PageProps<"/threat/[slu
   const siblings = (isThreat ? threats : partnerships).filter((a) => a.slug !== assessment.slug);
 
   return (
-    <div>
-      <SectionImage
+    <>
+      <PageHero
         photo={assessment.photo}
+        alt={assessment.photoAlt}
         eyebrow={isThreat ? "State threat · Our assessment" : "Alliance · Our assessment"}
         title={assessment.name}
         standfirst={assessment.summary}
-        alt={assessment.photoAlt}
-        as="h1"
+        meta={
+          <p className="flex items-baseline gap-3 text-white">
+            <span className="font-display text-[3.5rem] font-bold leading-none tabular sm:text-[4.5rem]">
+              {score}
+            </span>
+            <span className="font-display text-2xl text-white/75">/100</span>
+            <span className="kicker kicker-light ml-2">{band.label}</span>
+          </p>
+        }
       />
 
-      <div className="shell py-9">
-        <p className="text-[0.75rem] leading-snug text-ink-faint">
-          Photograph shows {assessment.photoAlt.replace(/^The /, "the ")}: a landmark, chosen
-          because it identifies the country without editorialising about it.
-        </p>
-
-        <nav className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.78rem] text-ink-soft">
+      <div className="shell py-14 sm:py-16">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem] text-ink-soft">
           <Link href="/threat" className="link-underline font-medium">
             Threats &amp; alliances
           </Link>
@@ -83,20 +86,25 @@ export default async function AssessmentPage({ params }: PageProps<"/threat/[slu
           </span>
         </nav>
 
-        <div className="mt-6">
+        <p className="mt-2 text-[0.85rem] leading-snug text-ink-faint">
+          Photograph shows {assessment.photoAlt.replace(/^The /, "the ")}: a landmark, chosen
+          because it identifies the country without editorialising about it.
+        </p>
+
+        <div className="mt-10">
           <AssessmentCard assessment={assessment} />
         </div>
 
-        <section className="mt-10 border-t border-rule pt-5">
-          <p className="eyebrow">
+        <section className="mt-16 border-t border-rule-strong pt-6">
+          <p className="kicker">
             {isThreat ? "The other threat assessments" : "The other alliances"}
           </p>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
             {siblings.map((other) => (
               <li key={other.slug}>
                 <Link
                   href={`/threat/${other.slug}`}
-                  className="link-underline text-[0.9rem] text-ink-soft"
+                  className="link-underline font-display text-[1.35rem] text-ink"
                 >
                   {other.name}{" "}
                   <span className="tabular text-ink-faint">{scoreOf(other)}</span>
@@ -122,16 +130,16 @@ export default async function AssessmentPage({ params }: PageProps<"/threat/[slu
         <ScoreChanges slug={assessment.slug} />
 
         <EmailCapture
-          className="mt-10"
+          className="mt-16"
           heading="The threat picture, every morning"
           blurb="The official terrorism level, our own read on state pressure, and the day's politics from both sides."
           reason="The morning email"
         />
 
-        <p className="measure mt-8 border-t border-rule pt-4 text-[0.84rem] leading-relaxed text-ink-soft">
+        <p className="measure mt-14 border-t border-rule-strong pt-6 text-[0.95rem] leading-relaxed text-ink-soft">
           {STATES_CAVEAT}
         </p>
       </div>
-    </div>
+    </>
   );
 }

@@ -16,8 +16,8 @@ import { seatLetters } from "@/lib/constituencies";
  */
 export default function SeatLetterNav({ current }: { current?: string }) {
   return (
-    <nav aria-label="Constituencies by first letter" className="mt-5">
-      <ul className="flex flex-wrap gap-1">
+    <nav aria-label="Constituencies by first letter">
+      <ul className="flex flex-wrap gap-1.5">
         {seatLetters().map(({ letter, count }) => {
           const active = current === letter;
           return (
@@ -26,13 +26,12 @@ export default function SeatLetterNav({ current }: { current?: string }) {
                 href={`/constituencies/all/${letter.toLowerCase()}`}
                 aria-current={active ? "page" : undefined}
                 title={`${count} ${count === 1 ? "seat" : "seats"}`}
-                /* Sized for a thumb first. At the desktop padding these come
-                   out 33x25, which clears the 24px floor but is a mean target
-                   on a phone, and this is a row of 24 of them. */
-                className={`block min-w-9 border px-2.5 py-2.5 text-center font-display text-[0.95rem] leading-none transition-colors sm:min-w-0 sm:py-1.5 ${
+                /* Round, and 44px across: a row of 24 targets has to be
+                   comfortable for a thumb, not merely above the floor. */
+                className={`flex h-11 w-11 items-center justify-center rounded-full font-display text-[1.05rem] font-bold leading-none transition-colors ${
                   active
-                    ? "border-ink bg-ink text-[color:var(--paper)]"
-                    : "border-rule hover:border-ink hover:bg-ink hover:text-[color:var(--paper)]"
+                    ? "bg-ink text-[color:var(--paper)]"
+                    : "shadow-[inset_0_0_0_1px_var(--rule-strong)] hover:bg-ink hover:text-[color:var(--paper)]"
                 }`}
               >
                 {letter}

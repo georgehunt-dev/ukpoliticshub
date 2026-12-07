@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Source } from "@/lib/types";
 
-/** Section heading: small-caps eyebrow over a display-face title, on a gold rule. */
+/** Section heading: an oxblood kicker over a large Times title, on a hairline. */
 export function SectionHeading({
   eyebrow,
   title,
@@ -23,18 +23,22 @@ export function SectionHeading({
   as?: "h1" | "h2";
 }) {
   return (
-    <header className="rule-gold pt-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <div>
-          {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-          <Heading className={`text-3xl leading-tight sm:text-4xl ${eyebrow ? "mt-1" : ""}`}>
+    <header className="border-t border-rule-strong pt-6">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0">
+          {eyebrow ? <p className="kicker">{eyebrow}</p> : null}
+          <Heading
+            className={`text-balance text-[2rem] leading-[1.04] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3rem] ${eyebrow ? "mt-2" : ""}`}
+          >
             {title}
           </Heading>
         </div>
         {action}
       </div>
       {standfirst ? (
-        <p className="mt-3 max-w-3xl text-[0.95rem] leading-relaxed text-ink-soft">{standfirst}</p>
+        <p className="mt-3 max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft sm:text-[1.15rem]">
+          {standfirst}
+        </p>
       ) : null}
     </header>
   );

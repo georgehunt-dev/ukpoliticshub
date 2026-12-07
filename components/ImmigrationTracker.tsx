@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PartyEmblem from "@/components/PartyEmblem";
-import SectionImage from "@/components/SectionImage";
-import { Cite, OfficialFigure, formatDate } from "@/components/ui";
+import Reveal from "@/components/Reveal";
+import { Cite, OfficialFigure, SectionHeading, formatDate } from "@/components/ui";
 import { partyBySlug } from "@/data/parties";
 import {
   IMMIGRATION_AS_OF,
@@ -15,169 +15,173 @@ import {
   trackerCaveat,
 } from "@/data/immigration";
 
+/**
+ * The body of /immigration. The page's photograph and title are the page's
+ * own PageHero; this opens straight on the figure a reader came for, set as
+ * large as the page's title, with the year-by-year record beside it.
+ */
 export default function ImmigrationTracker() {
-  const maxYear = Math.max(
-    ...crossingsByYear.map((y) => y.total ?? 0)
-  );
+  const maxYear = Math.max(...crossingsByYear.map((y) => y.total ?? 0));
 
   return (
     <section id="immigration" className="scroll-mt-24">
-      <SectionImage
-        photo="dover"
-        eyebrow="Tracker"
-        title="Channel crossings"
-        standfirst="Small boat arrivals, the asylum backlog and returns: the official figures, updated as the Home Office publishes them."
-        alt="The white cliffs and the Strait of Dover"
-      />
-
-      <div className="mt-5 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
+      <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         {/* Headline number */}
-        <article className="panel flex flex-col">
-          <div className="flex items-center justify-between gap-3 border-b border-rule px-5 py-3 sm:px-6">
-            <p className="eyebrow">{crossingsYearToDate.label}</p>
+        <article className="flex flex-col border-t border-rule-strong pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="kicker">{crossingsYearToDate.label}</p>
             <OfficialFigure />
           </div>
 
-          <div className="px-5 py-6 sm:px-6">
-            <p className="font-display text-6xl font-bold leading-none tabular sm:text-7xl">
-              {crossingsYearToDate.total.toLocaleString("en-GB")}
-            </p>
-            <p className="mt-2 text-sm text-ink-faint">
-              Provisional, as of {formatDate(IMMIGRATION_AS_OF)}
-            </p>
+          <p className="mt-4 font-display text-[5rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[7rem] lg:text-[8.5rem]">
+            {crossingsYearToDate.total.toLocaleString("en-GB")}
+          </p>
+          <p className="mt-3 text-[1rem] text-ink-soft">
+            Provisional, as of {formatDate(IMMIGRATION_AS_OF)}
+          </p>
 
-            <ul className="mt-5 space-y-2.5">
-              {crossingsYearToDate.comparisons.map((c) => (
-                <li key={c.label} className="flex items-baseline justify-between gap-4 border-t border-rule pt-2.5">
-                  <span className="text-[0.9rem] text-ink-soft">{c.label}</span>
-                  <span className="flex items-baseline gap-3">
-                    <span className="font-display text-lg tabular text-ink-faint">
-                      {c.value.toLocaleString("en-GB")}
-                    </span>
-                    <span
-                      className={`font-display text-xl font-bold tabular ${
-                        c.change < 0 ? "text-[#1d6b3f]" : "text-oxblood"
-                      }`}
-                    >
-                      {c.change > 0 ? "+" : ""}
-                      {c.change}%
-                    </span>
+          <ul className="mt-7">
+            {crossingsYearToDate.comparisons.map((c) => (
+              <li
+                key={c.label}
+                className="flex items-baseline justify-between gap-4 border-t border-rule py-3"
+              >
+                <span className="text-[1rem] text-ink-soft">{c.label}</span>
+                <span className="flex items-baseline gap-4">
+                  <span className="font-display text-xl tabular text-ink-faint">
+                    {c.value.toLocaleString("en-GB")}
                   </span>
-                </li>
-              ))}
-            </ul>
+                  <span
+                    className={`font-display text-2xl font-bold tabular ${
+                      c.change < 0 ? "text-[#1d6b3f]" : "text-oxblood"
+                    }`}
+                  >
+                    {c.change > 0 ? "+" : ""}
+                    {c.change}%
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
 
-            <p className="mt-5 text-[0.9rem] leading-relaxed text-ink-soft">
-              {crossingsYearToDate.note}
-            </p>
-            {crossingsYearToDate.noteSource ? (
-              <div className="mt-2">
-                <Cite source={crossingsYearToDate.noteSource} />
-              </div>
-            ) : null}
-          </div>
+          <p className="mt-5 text-[1rem] leading-relaxed text-ink-soft">{crossingsYearToDate.note}</p>
+          {crossingsYearToDate.noteSource ? (
+            <div className="mt-2">
+              <Cite source={crossingsYearToDate.noteSource} />
+            </div>
+          ) : null}
 
-          <div className="mt-auto border-t border-rule px-5 py-3 sm:px-6">
+          <div className="mt-5 border-t border-rule pt-3">
             <Cite source={crossingsYearToDate.source} />
           </div>
         </article>
 
         {/* By year */}
-        <article className="panel flex flex-col">
-          <div className="border-b border-rule px-5 py-3 sm:px-6">
-            <p className="eyebrow">Small boat arrivals by year</p>
-          </div>
+        <article className="flex flex-col border-t border-rule-strong pt-6">
+          <p className="kicker">Year by year</p>
+          <h2 className="mt-2 font-display text-[2rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.5rem]">
+            Small boat arrivals by year
+          </h2>
 
-          <div className="px-5 py-6 sm:px-6">
-            <ul className="space-y-3">
-              {crossingsByYear.map((year) => (
-                <li key={year.year} className="flex items-center gap-3">
-                  <span className="w-11 shrink-0 font-display text-base font-bold tabular text-ink-faint">
-                    {year.year}
-                  </span>
-                  <span className="h-5 flex-1 bg-[color:var(--paper-sunk)]">
-                    {year.total != null ? (
-                      <span
-                        className="block h-full bg-ink/70"
-                        style={{ width: `${(year.total / maxYear) * 100}%` }}
-                      />
-                    ) : null}
-                  </span>
-                  <span className="w-16 shrink-0 text-right font-display text-base font-bold tabular">
-                    {year.total != null ? year.total.toLocaleString("en-GB") : "—"}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          <ul className="mt-7 space-y-4">
+            {crossingsByYear.map((year) => (
+              <li key={year.year} className="flex items-center gap-4">
+                <span className="w-12 shrink-0 font-display text-lg font-bold tabular text-ink-faint">
+                  {year.year}
+                </span>
+                <span className="h-2.5 flex-1 rounded-full bg-[color:var(--paper-sunk)]">
+                  {year.total != null ? (
+                    <span
+                      className="block h-full rounded-full bg-ink/75"
+                      style={{ width: `${(year.total / maxYear) * 100}%` }}
+                    />
+                  ) : null}
+                </span>
+                <span className="w-20 shrink-0 text-right font-display text-xl font-bold tabular">
+                  {year.total != null ? year.total.toLocaleString("en-GB") : "—"}
+                </span>
+              </li>
+            ))}
+          </ul>
 
-            <p className="mt-4 border-t border-rule pt-3 text-[0.82rem] leading-relaxed text-ink-faint">
-              {crossingsYearNote}
-            </p>
-          </div>
+          <p className="mt-6 border-t border-rule pt-3 text-[0.92rem] leading-relaxed text-ink-faint">
+            {crossingsYearNote}
+          </p>
 
-          <div className="mt-auto border-t border-rule px-5 py-3 sm:px-6">
+          <div className="mt-auto pt-4">
             <Cite source={crossingsByYearSource} />
           </div>
         </article>
       </div>
 
       {/* The wider system */}
-      <div className="mt-5 grid gap-px border border-rule bg-[color:var(--rule)] sm:grid-cols-3">
-        {asylumSystem.map((stat) => (
-          <div key={stat.label} className="bg-[color:var(--paper-raised)] px-5 py-5">
-            <p className="eyebrow leading-tight">{stat.label}</p>
-            <p className="mt-2 font-display text-4xl font-bold leading-none tabular">{stat.value}</p>
-            {stat.change ? (
-              <p className="mt-1 text-[0.82rem] font-semibold text-ink-soft">{stat.change}</p>
-            ) : null}
-            <p className="mt-2.5 text-[0.85rem] leading-relaxed text-ink-soft">{stat.detail}</p>
-            <p className="mt-3 text-[0.78rem]">
-              <Cite source={stat.source} />
-            </p>
-          </div>
-        ))}
-      </div>
+      <section className="mt-16">
+        <SectionHeading eyebrow="The wider system" title="The asylum system" />
+        <Reveal className="mt-8 grid gap-10 sm:grid-cols-3 sm:gap-0">
+          {asylumSystem.map((stat, index) => (
+            <div
+              key={stat.label}
+              className={`reveal-item ${index > 0 ? "sm:border-l sm:border-rule sm:pl-8" : ""} sm:pr-8`}
+            >
+              <p className="kicker text-ink-soft">{stat.label}</p>
+              <p className="mt-3 font-display text-5xl font-bold leading-none tracking-[-0.02em] tabular sm:text-6xl">
+                {stat.value}
+              </p>
+              {stat.change ? (
+                <p className="mt-2 text-[0.95rem] font-semibold text-ink-soft">{stat.change}</p>
+              ) : null}
+              <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">{stat.detail}</p>
+              <p className="mt-3">
+                <Cite source={stat.source} />
+              </p>
+            </div>
+          ))}
+        </Reveal>
+      </section>
 
       {/* Plain English */}
-      <div className="mt-5 grid gap-4 md:grid-cols-3">
-        {plainEnglish.map((qa) => (
-          <div key={qa.q} className="panel p-5">
-            <p className="font-display text-lg leading-snug">{qa.q}</p>
-            <p className="mt-2 text-[0.88rem] leading-relaxed text-ink-soft">{qa.a}</p>
-          </div>
-        ))}
-      </div>
+      <section className="mt-16">
+        <SectionHeading eyebrow="Explained" title="In plain English" />
+        <Reveal className="mt-8 grid gap-10 md:grid-cols-3 md:gap-10">
+          {plainEnglish.map((qa) => (
+            <div key={qa.q} className="reveal-item border-t border-rule pt-5">
+              <p className="font-display text-[1.35rem] leading-snug">{qa.q}</p>
+              <p className="mt-2.5 text-[1rem] leading-relaxed text-ink-soft">{qa.a}</p>
+            </div>
+          ))}
+        </Reveal>
+      </section>
 
       {/* What each party would do */}
-      <div className="mt-8">
-        <p className="eyebrow">What each party says it would do</p>
-        <ul className="mt-3 grid gap-px border border-rule bg-[color:var(--rule)] sm:grid-cols-2">
+      <section className="mt-16">
+        <SectionHeading eyebrow="The parties" title="What each party says it would do" />
+        <Reveal className="mt-8 grid gap-x-12 sm:grid-cols-2">
           {partyPositions.map((position) => {
             const party = partyBySlug[position.party as keyof typeof partyBySlug];
             if (!party) return null;
             return (
-              <li key={position.party} className="bg-[color:var(--paper-raised)]">
+              <div key={position.party} className="reveal-item border-t border-rule">
                 <Link
                   href={`/parties/${party.slug}`}
-                  className="group flex gap-3.5 px-4 py-4 transition-colors hover:bg-[color:var(--paper-sunk)]/60"
+                  className="group flex gap-4 py-5 transition-colors"
                 >
-                  <PartyEmblem slug={party.slug} colour={party.colour} size={34} className="shrink-0" />
+                  <PartyEmblem slug={party.slug} colour={party.colour} size={40} className="shrink-0" />
                   <div className="min-w-0">
-                    <p className="font-display text-lg leading-tight group-hover:text-oxblood">
+                    <p className="font-display text-[1.4rem] leading-tight group-hover:text-oxblood">
                       {party.shortName}
                     </p>
-                    <p className="mt-1 text-[0.86rem] leading-relaxed text-ink-soft">
+                    <p className="mt-1.5 text-[1rem] leading-relaxed text-ink-soft">
                       {position.position}
                     </p>
                   </div>
                 </Link>
-              </li>
+              </div>
             );
           })}
-        </ul>
-      </div>
+        </Reveal>
+      </section>
 
-      <p className="mt-5 border-l-4 border-ink/30 bg-[color:var(--paper-sunk)]/50 px-4 py-3 text-[0.86rem] leading-relaxed text-ink-soft">
+      <p className="measure mt-14 border-t border-rule-strong pt-6 text-[0.95rem] leading-relaxed text-ink-soft">
         <strong className="font-semibold text-ink">On the wording:</strong> until February 2026
         the Home Office&rsquo;s statistical term was &ldquo;irregular migration&rdquo;; it now
         publishes these figures as &ldquo;illegal entry routes&rdquo;. Claiming asylum is lawful

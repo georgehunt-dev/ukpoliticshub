@@ -19,32 +19,34 @@ export default function SafetyMeter({
   label: string;
 }) {
   return (
-    <section className="mt-8 border-t border-rule pt-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <p className="eyebrow">How safe is this seat?</p>
-        <p className="font-display text-xl leading-none text-[color:var(--oxblood)]">{label}</p>
+    <section className="mt-14 border-t border-rule-strong pt-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <p className="kicker">How safe is this seat?</p>
+        <p className="font-display text-[1.9rem] font-bold leading-none tracking-[-0.01em] text-[color:var(--oxblood)] sm:text-[2.25rem]">
+          {label}
+        </p>
       </div>
 
-      <div className="relative mt-3 h-3 bg-[color:var(--paper-sunk)]">
+      <div className="relative mt-5 h-2.5 rounded-full bg-[color:var(--paper-sunk)]">
         <span
           aria-hidden="true"
-          className="absolute inset-y-0 left-0 bg-ink/15"
+          className="absolute inset-y-0 left-0 rounded-full bg-ink/20"
           style={{ width: `${context.meterPct}%` }}
         />
         {/* The median of all 650, so the reader has a reference point. */}
         <span
           aria-hidden="true"
-          className="absolute -top-1 h-5 w-px bg-[color:var(--gold)]"
+          className="absolute -top-1.5 h-[1.375rem] w-px bg-ink/45"
           style={{ left: `${MEDIAN_METER_PCT}%` }}
         />
         <span
           aria-hidden="true"
-          className="absolute -top-1.5 h-6 w-[3px] -translate-x-1/2 bg-[color:var(--oxblood)]"
+          className="absolute -top-1.5 h-[1.375rem] w-[1.375rem] -translate-x-1/2 rounded-full border-[3px] border-[color:var(--paper)] bg-[color:var(--oxblood)] shadow-[0_1px_3px_rgba(8,16,32,0.3)]"
           style={{ left: `${context.meterPct}%` }}
         />
       </div>
 
-      <div className="mt-1.5 flex justify-between text-[0.6rem] font-bold uppercase tracking-[0.13em] text-ink-faint">
+      <div className="mt-3 flex justify-between text-[0.72rem] font-bold uppercase tracking-[0.13em] text-ink-faint">
         <span>Knife-edge</span>
         <span>Median seat</span>
         <span>Fortress</span>

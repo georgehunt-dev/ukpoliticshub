@@ -79,14 +79,16 @@ export default function ConsentGate({ gaId }: { gaId: string }) {
         <div
           role="dialog"
           aria-labelledby="consent-heading"
-          className="fixed inset-x-0 bottom-0 z-[100] border-t border-rule bg-[color:var(--paper-raised)] shadow-[0_-8px_28px_-18px_rgba(15,31,56,0.5)]"
+          /* A floating sheet: above the phone's tab bar, in the corner on a
+             wide screen, so it never covers the page's first screen. */
+          className="fixed inset-x-2.5 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[100] rounded-[1.4rem] bg-[color:var(--paper-raised)] shadow-[0_24px_60px_-20px_rgba(8,16,32,0.55),0_0_0_1px_rgba(15,31,56,0.1)] lg:inset-x-auto lg:bottom-6 lg:right-6 lg:w-[36rem]"
         >
-          <div className="shell flex flex-col gap-4 py-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-4 p-5 sm:p-6">
             <div className="min-w-0 flex-1">
-              <p id="consent-heading" className="font-display text-lg leading-tight">
+              <p id="consent-heading" className="font-display text-[1.3rem] leading-tight">
                 Analytics cookies
               </p>
-              <p className="measure mt-1 text-[0.86rem] leading-relaxed text-ink-soft">
+              <p className="mt-1.5 text-[0.92rem] leading-relaxed text-ink-soft">
                 We count visits either way using a cookieless tool that stores nothing on your
                 device. May we also use Google Analytics, which sets a cookie? Declining changes
                 nothing about what you can read.{" "}
@@ -97,18 +99,19 @@ export default function ConsentGate({ gaId }: { gaId: string }) {
               </p>
             </div>
 
-            <div className="flex shrink-0 gap-2">
+            {/* Equal weight on purpose: declining is as easy as accepting. */}
+            <div className="flex shrink-0 gap-2.5">
               <button
                 type="button"
                 onClick={() => decide("denied")}
-                className="border border-rule px-4 py-2 font-body text-[0.78rem] font-bold uppercase tracking-[0.1em] text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                className="pill pill-outline pill-sm flex-1 sm:flex-none"
               >
                 Decline
               </button>
               <button
                 type="button"
                 onClick={() => decide("granted")}
-                className="border border-ink bg-ink px-4 py-2 font-body text-[0.78rem] font-bold uppercase tracking-[0.1em] text-[color:var(--paper)] transition-opacity hover:opacity-90"
+                className="pill pill-ink pill-sm flex-1 sm:flex-none"
               >
                 Accept
               </button>

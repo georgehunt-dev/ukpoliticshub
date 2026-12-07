@@ -8,143 +8,146 @@ import { credit, getPhoto } from "@/lib/photos";
 import { onDark } from "@/lib/colour";
 
 /**
- * The front page opens on the door of No.10: the photograph carries the
- * headline and the standings sit over it.
+ * The front page's opening screen: the door of No.10, full bleed, with the
+ * site's one line on the left and the Race for No.10 on the right, so the
+ * standings are on the first screen a reader sees.
  *
- * It now occupies the left column of the front page rather than the full
- * width, so the type is smaller and the standings sit under the headline
- * instead of beside it, but everything on the plate is still real. The image
- * is a freely licensed Commons photograph; the numbers are the published
- * rolling average.
+ * It is the page's first element, so the header floats over the photograph
+ * (see `.page-hero` in globals.css).
  *
- * Faint greys are for parchment. Over a photograph every muted tone has to
- * lift, which is why the source line and the percent signs carry their own
- * lightened colours rather than the shared ink tokens.
+ * Arrival, pure CSS: the photograph settles, the line rises out of a blur,
+ * then each party arrives 70ms behind the one above and draws its own bar.
+ * The figures appear with their rows; they never count up.
+ *
+ * Over a photograph every muted tone has to lift, which is why the source
+ * line and the leaders' names carry their own lightened whites rather than
+ * the shared ink tokens.
  */
 export default function HeroRace() {
   const photo = getPhoto("downing-street");
-  /* Taken from the figures rather than from position 0, so the emphasis below
-     follows whoever is actually ahead. If the order in data/polls.ts is ever
-     edited out of rank, the bars stay scaled correctly and the larger figure
-     stays on the leader rather than on whatever happens to be listed first. */
+  /* Taken from the figures rather than from position 0, so the bars stay
+     scaled to whoever is actually ahead even if data/polls.ts is ever edited
+     out of rank. */
   const lead = Math.max(...pollAverage.map((entry) => entry.pct));
 
   return (
     <section
       id="polls"
-      className="relative isolate flex min-h-[26rem] scroll-mt-20 overflow-hidden bg-ink text-[color:var(--paper)]"
+      className="page-hero relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-white lg:min-h-[46rem]"
     >
       {photo ? (
         <>
           <Image
             src={photo.file}
-            alt="The door of 10 Downing Street"
+            alt="The door of 10 Downing Street, with a police officer on duty"
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 660px"
-            className="object-cover"
-            style={{ objectPosition: photo.position }}
+            sizes="100vw"
+            className="settle object-cover"
+            style={{ objectPosition: "54% 26%" }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(103deg, rgba(8,16,30,0.94) 0%, rgba(8,16,30,0.86) 40%, rgba(8,16,30,0.62) 72%, rgba(8,16,30,0.44) 100%)",
+                "linear-gradient(to bottom, rgba(8,16,32,0.55) 0%, rgba(8,16,32,0.05) 15%, rgba(8,16,32,0.4) 32%, rgba(8,16,32,0.84) 52%, rgba(8,16,32,0.94) 78%)",
             }}
           />
         </>
       ) : null}
 
-      <div
-        /* Centred rather than bottom-anchored on a wide screen. The panel is
-           stretched to match the taller column beside it, and pinning the
-           content to the foot piled every spare pixel into one band of empty
-           photograph above the title: 205px of it on a 1080p display. */
-        className="relative flex w-full flex-col justify-end px-5 py-6 sm:px-7 sm:py-7 lg:justify-center"
-        style={{ textShadow: "0 1px 10px rgba(8,16,30,0.8)" }}
-      >
-        {/* The page's h1 is the site's own line, above this panel. This is a
-            section heading, on one line: the date and the sourcing that used
-            to sit here have moved into the footer below, which was already
-            carrying a source link. */}
-        <h2 className="hero-panel-title font-display text-[2.35rem] leading-[0.98] tracking-tight sm:text-[3.2rem]">
-          The Race for No.10
-        </h2>
+      <div className="shell relative w-full pb-28 pt-36 lg:pb-12">
+        <div className="grid gap-9 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end lg:gap-[clamp(2rem,5vw,5rem)]">
+          <div className="lg:pb-12">
+            <h1
+              className="rise text-balance font-display text-[2.5rem] leading-[1] tracking-[-0.025em] sm:text-[3.4rem] lg:text-[clamp(3.6rem,4.9vw,5.4rem)] lg:leading-[0.98]"
+              style={{ animationDelay: "0.2s" }}
+            >
+              All In One Hub For British Politics, From Both Sides.
+            </h1>
+            <div className="rise mt-8 hidden flex-wrap gap-3.5 lg:flex" style={{ animationDelay: "0.4s" }}>
+              <Link href="/compare" className="pill pill-light">
+                Where they stand
+              </Link>
+              <Link href="/how-we-work" className="pill pill-ghost">
+                How we source every figure
+              </Link>
+            </div>
+          </div>
 
-        <ol className="hero-rule mt-4">
-          {pollAverage.map((entry, index) => {
-            const party = partyBySlug[entry.party];
-            return (
-              <li key={entry.party} className="hero-row border-b border-white/20">
-                <Link
-                  href={`/parties/${party.slug}`}
-                  /* Rows breathe on a wide screen: the panel is sized to the
-                     viewport there, and tight rows left a band of empty
-                     photograph above the title rather than a table that used
-                     the room it had. */
-                  className="group flex items-center gap-3 py-2 transition-colors hover:bg-white/[0.07] lg:py-3"
-                >
-                  <span className="w-3.5 shrink-0 font-display text-base text-[color:var(--paper)]/50 tabular">
-                    {index + 1}
-                  </span>
-                  <Portrait
-                    slug={party.leader.slug}
-                    name={party.leader.name}
-                    size="sm"
-                    accent={onDark(party.colour)}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-display text-base leading-tight">
-                      {party.shortName}
-                    </p>
-                    <p className="truncate text-[0.7rem] text-[color:var(--paper)]/60">
-                      {party.leader.name}
-                    </p>
-                    <div className="mt-1 h-[3px] w-full bg-white/15">
-                      <div
-                        className="hero-bar h-full"
-                        style={{
-                          width: `${(entry.pct / lead) * 100}%`,
-                          backgroundColor: onDark(party.colour),
-                        }}
+          <div>
+            <h2 className="rise kicker kicker-light" style={{ animationDelay: "0.3s" }}>
+              The Race for No.10
+            </h2>
+            <ol className="mt-3">
+              {pollAverage.map((entry, index) => {
+                const party = partyBySlug[entry.party];
+                const delay = 0.4 + index * 0.07;
+                return (
+                  <li key={entry.party} className="rise" style={{ animationDelay: `${delay}s` }}>
+                    <Link
+                      href={`/parties/${party.slug}`}
+                      className="-mx-2.5 grid min-h-[3.35rem] grid-cols-[2.75rem_minmax(6.5rem,10rem)_minmax(0,1fr)_3.6rem] items-center gap-3 rounded-2xl px-2.5 transition-colors hover:bg-white/[0.08] sm:gap-4 lg:min-h-[3.6rem]"
+                    >
+                      <Portrait
+                        slug={party.leader.slug}
+                        name={party.leader.name}
+                        size="xs"
+                        party={party.slug}
+                        accent={party.colour}
+                        className="sm:scale-110"
                       />
-                    </div>
-                  </div>
-                  {/* The panel is called The Race for No.10, so the figure in
-                      front carries more weight than the five behind it. The
-                      emphasis is set by the number, not by the row's position,
-                      which is what keeps it neutral: whoever leads gets it. */}
-                  <span
-                    className={`hero-pct shrink-0 font-display font-bold tabular ${
-                      entry.pct === lead ? "text-[1.65rem]" : "text-xl"
-                    }`}
-                  >
-                    {entry.pct.toFixed(1)}
-                    <span className="text-xs text-[color:var(--paper)]/60">%</span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
+                      <span className="flex min-w-0 flex-col gap-0.5">
+                        <span className="truncate font-display text-[1.15rem] font-bold leading-tight sm:text-[1.3rem]">
+                          {party.shortName}
+                        </span>
+                        <span className="truncate text-[0.82rem] text-white/75">{party.leader.name}</span>
+                      </span>
+                      <span className="h-1.5 rounded-full bg-white/[0.16]">
+                        <span
+                          className="bar-grow block h-1.5 rounded-full"
+                          style={{
+                            width: `${(entry.pct / lead) * 100}%`,
+                            backgroundColor: onDark(party.colour),
+                            boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.3)",
+                            animationDelay: `${delay + 0.15}s`,
+                          }}
+                        />
+                      </span>
+                      <span className="text-right font-display text-[1.6rem] font-bold leading-none tabular sm:text-[1.95rem]">
+                        {entry.pct.toFixed(1)}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
 
-        {/* Carries the date and what the average is made of. Both used to have
-            their own lines above the title; a polling figure without a visible
-            date is the one thing this site does not do, so it moved rather
-            than went. */}
-        <p className="hero-foot mt-3 text-[0.66rem] leading-relaxed text-[color:var(--paper)]/62">
-          Rolling average of published British Polling Council polls ·{" "}
-          {formatDate(POLL_AVERAGE_AS_OF)} ·{" "}
-          <a
-            href={POLL_AVERAGE_SOURCE.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline decoration-[color:var(--paper)]/35 underline-offset-4 transition-colors hover:text-[color:var(--paper)]"
-          >
-            Source: {POLL_AVERAGE_SOURCE.label}
-          </a>
-          {photo ? ` · Photograph: ${credit(photo)}` : ""}
-        </p>
+            <div className="rise mt-3 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1" style={{ animationDelay: "0.9s" }}>
+              <a
+                href={POLL_AVERAGE_SOURCE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center text-[0.95rem] font-semibold underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white"
+              >
+                {POLL_AVERAGE_SOURCE.label}, {formatDate(POLL_AVERAGE_AS_OF)}
+              </a>
+              {photo ? <span className="text-[0.78rem] text-white/75">Photo: {credit(photo)}</span> : null}
+            </div>
+            <p className="mt-1 text-[0.8rem] leading-snug text-white/70">
+              Rolling average of published British Polling Council polls, in per cent.
+            </p>
+
+            <div className="rise mt-7 flex flex-wrap gap-3 lg:hidden" style={{ animationDelay: "1s" }}>
+              <Link href="/compare" className="pill pill-light pill-sm">
+                Where they stand
+              </Link>
+              <Link href="/how-we-work" className="pill pill-ghost pill-sm">
+                How we source every figure
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

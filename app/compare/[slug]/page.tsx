@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import PageHero from "@/components/PageHero";
+import type { PhotoSlug } from "@/lib/photos";
 import type { Metadata } from "next";
 import ComparePicker from "@/components/ComparePicker";
 import PolicyIcon from "@/components/PolicyIcon";
@@ -10,6 +12,30 @@ import { allCompareSlugs, allPairs, coverageFor, resolveCompare } from "@/lib/co
 export function generateStaticParams() {
   return allCompareSlugs().map((slug) => ({ slug }));
 }
+
+/* A photograph per issue, from the site's own licensed set. Dover and the
+   polling-station sign are left out: neither reads well at this size. */
+const ISSUE_PHOTO: Partial<Record<string, PhotoSlug>> = {
+  economy: "economy",
+  health: "health",
+  housing: "england",
+  crime: "justice",
+  energy: "energy",
+  defence: "royal-navy",
+  europe: "europe-eu",
+};
+
+const WESTMINSTER_ALT = "The Palace of Westminster seen across the Thames";
+
+const ISSUE_ALT: Partial<Record<string, string>> = {
+  economy: "The Bank of England and the City of London",
+  health: "St Thomas' Hospital beside the Thames",
+  housing: "Castle Combe, a Cotswold village in Wiltshire",
+  crime: "The Royal Courts of Justice on the Strand",
+  energy: "Offshore wind turbines at Barrow, off Walney Island",
+  defence: "HMS Kent, a Royal Navy Type 23 frigate",
+  europe: "European flags outside the Berlaymont, the European Commission in Brussels",
+};
 
 export async function generateMetadata(props: PageProps<"/compare/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
@@ -36,28 +62,38 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
   if (!view) notFound();
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-11">
-      <Link
-        href="/compare"
-        className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink-faint transition-colors hover:text-oxblood"
-      >
-        ← All comparisons
-      </Link>
+    <>
+      <PageHero
+        photo={view.kind === "issue" ? ISSUE_PHOTO[view.area.id] ?? "westminster" : "westminster"}
+        alt={view.kind === "issue" ? ISSUE_ALT[view.area.id] ?? WESTMINSTER_ALT : WESTMINSTER_ALT}
+        size="compact"
+        eyebrow={view.kind === "issue" ? "Where they stand" : "Head to head"}
+        title={
+          view.kind === "issue" ? (
+            <span className="flex items-center gap-4">
+              <PolicyIcon area={view.area.id} className="h-10 w-10 shrink-0 sm:h-14 sm:w-14" />
+              {view.area.name}
+            </span>
+          ) : (
+            `${view.left.shortName} vs ${view.right.shortName}`
+          )
+        }
+        standfirst={
+          view.kind === "issue"
+            ? view.area.question
+            : "All ten areas, in each party\u2019s own stated terms."
+        }
+        meta={
+          <Link
+            href="/compare"
+            className="inline-flex min-h-11 items-center text-[0.95rem] font-semibold text-white/80 transition-colors hover:text-white"
+          >
+            ← All comparisons
+          </Link>
+        }
+      />
 
-      <div className="rule-gold mt-5 pt-5">
-        <p className="eyebrow">Side by side</p>
-        {view.kind === "issue" ? (
-          <h1 className="mt-1.5 flex items-center gap-3 font-display text-3xl leading-tight sm:text-4xl">
-            <PolicyIcon area={view.area.id} className="h-8 w-8 shrink-0 text-oxblood sm:h-9 sm:w-9" />
-            {view.area.name}
-          </h1>
-        ) : (
-          <h1 className="mt-1.5 font-display text-3xl leading-tight sm:text-4xl">
-            {view.left.shortName} vs {view.right.shortName}
-          </h1>
-        )}
-      </div>
-
+    <div className="shell py-12 sm:py-14">
       {view.kind === "issue" ? (
         <ComparePicker issue={view.area.id} />
       ) : (
@@ -66,12 +102,12 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
 
       {view.kind === "issue" ? (
         <>
-          <p className="mt-5 max-w-3xl text-[0.95rem] leading-relaxed text-ink-soft">
-            {view.area.question} Parties are ordered left to right by our placement on the
-            spectrum, and each line is the position in brief.
+          <p className="measure mt-8 text-[1.05rem] leading-relaxed text-ink-soft">
+            Parties are ordered left to right by our placement on the spectrum, and each line is
+            the position in brief.
           </p>
           <IssueComparison view={view} />
-          <p className="mt-4 text-[0.82rem] text-ink-faint">
+          <p className="mt-5 text-[0.9rem] text-ink-faint">
             {coverageFor(view.area.id).stated} of {coverageFor(view.area.id).total} parties have a
             position we could source on this. A blank row may mean the party has said little, or that
             we have not found what it has said.
@@ -79,15 +115,13 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
         </>
       ) : (
         <>
-          <p className="mt-5 max-w-3xl text-[0.95rem] leading-relaxed text-ink-soft">
-            All ten areas, in each party&rsquo;s own stated terms.
-          </p>
+          <div className="mt-8" />
           <PairComparison view={view} />
         </>
       )}
 
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5">
-        <p className="text-[0.82rem] leading-relaxed text-ink-soft">
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-rule-strong pt-6">
+        <p className="text-[0.95rem] leading-relaxed text-ink-soft">
           Positions are summarised from each party&rsquo;s published material.{" "}
           <Link href="/how-we-work#spectrum" className="link-underline">
             How we place parties
@@ -101,8 +135,8 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
           here as well as being the only other way to change issue; they are
           the picker at the top of the page instead. */}
       {view.kind === "pair" ? (
-      <nav aria-label="Other comparisons" className="mt-8">
-        <p className="eyebrow mb-3">Other pairings</p>
+      <nav aria-label="Other comparisons" className="mt-12">
+        <p className="kicker mb-4">Other pairings</p>
         <div className="flex flex-wrap gap-2">
           {allPairs()
                 .filter((p) => p.slug !== slug)
@@ -111,7 +145,7 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
                   <Link
                     key={pair.slug}
                     href={`/compare/${pair.slug}`}
-                    className="border border-rule bg-[color:var(--paper-raised)] px-3 py-1.5 text-[0.78rem] font-semibold transition-colors hover:border-oxblood hover:text-oxblood"
+                    className="pill pill-outline pill-sm"
                   >
                     {pair.left.shortName} vs {pair.right.shortName}
                   </Link>
@@ -120,5 +154,6 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
       </nav>
       ) : null}
     </div>
+    </>
   );
 }

@@ -1,10 +1,10 @@
 import Reveal from "@/components/Reveal";
+import { SectionHeading } from "@/components/ui";
 
 /**
- * The four values, set as a single row of plated columns.
+ * The four values, set as a single row of columns under a hairline.
  *
- * The plates are the same device as the mastheads on the outlet pages, which
- * is the point: it reads as this site rather than as a features grid. Icons
+ * Each sits under the 2px rule that wipes in as the row is revealed. Icons
  * are line drawings in the house weight, not an icon-set import, for the same
  * reason the party emblems are drawn rather than licensed.
  *
@@ -84,18 +84,17 @@ const VALUES: { name: string; note: string; body: string; icon: keyof typeof ICO
 
 export default function MissionValues() {
   return (
-    <section className="mt-14">
-      <p className="eyebrow">What we hold to</p>
-      <h2 className="mt-1 font-display text-3xl leading-tight sm:text-4xl">Four values</h2>
+    <section className="mt-16">
+      <SectionHeading eyebrow="What we hold to" title="Four values" />
 
       <Reveal>
-        <ol className="mt-7 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-7">
+        <ol className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-10">
           {VALUES.map((value, index) => (
             <li
               key={value.name}
               className="reveal-item reveal-rule relative flex flex-col pt-3.5"
             >
-              <span className="grid h-13 w-13 place-items-center border border-rule bg-[color:var(--paper-raised)] text-ink">
+              <span className="mt-2 grid h-14 w-14 place-items-center rounded-full bg-[color:var(--paper-raised)] text-ink shadow-[inset_0_0_0_1px_var(--rule)]">
                 <svg
                   viewBox="0 0 48 48"
                   className="h-7 w-7"
@@ -109,14 +108,14 @@ export default function MissionValues() {
                 </svg>
               </span>
 
-              <span className="mt-3 text-[0.62rem] font-bold tracking-[0.16em] text-ink-faint tabular">
+              <span className="mt-4 text-[0.72rem] font-bold tracking-[0.16em] text-ink-faint tabular">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-0.5 font-display text-[1.35rem] leading-none">{value.name}</h3>
-              <p className="mt-1 text-[0.6rem] font-bold uppercase tracking-[0.13em] text-oxblood">
+              <h3 className="mt-1 font-display text-[1.85rem] leading-none tracking-[-0.01em]">{value.name}</h3>
+              <p className="mt-2 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-oxblood">
                 {value.note}
               </p>
-              <p className="mt-2.5 text-[0.83rem] leading-relaxed text-ink-soft">{value.body}</p>
+              <p className="mt-3 text-[1rem] leading-relaxed text-ink-soft">{value.body}</p>
             </li>
           ))}
         </ol>

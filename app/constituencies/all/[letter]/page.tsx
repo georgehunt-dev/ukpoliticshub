@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import PageHero from "@/components/PageHero";
 import SeatLetterNav from "@/components/SeatLetterNav";
 import SeatList from "@/components/SeatList";
-import { MoreLink, SectionHeading } from "@/components/ui";
 import { CONSTITUENCY_SOURCE, seatLetters, seatsByLetter } from "@/lib/constituencies";
 
 /**
@@ -53,8 +54,11 @@ export default async function ConstituencyLetterPage({
   if (!seats.length) notFound();
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-8 sm:px-7 sm:py-10">
-      <SectionHeading
+    <>
+      <PageHero
+        photo="england"
+        alt="Cottages and a bridge in a village in the Cotswolds"
+        size="compact"
         eyebrow="Your area"
         title={`Constituencies beginning with ${upper}`}
         standfirst={`${seats.length} Westminster ${
@@ -62,31 +66,45 @@ export default async function ConstituencyLetterPage({
         } and the ${seats.length === 1 ? "member" : "members"} sitting for ${
           seats.length === 1 ? "it" : "them"
         }.`}
-        action={<MoreLink href="/constituencies/all">All 650</MoreLink>}
+        actions={
+          <>
+            <Link href="/constituencies/all" className="pill pill-ghost pill-sm">
+              All 650
+            </Link>
+            <Link href="/constituencies" className="pill pill-ghost pill-sm">
+              Search by postcode or name
+            </Link>
+          </>
+        }
       />
 
-      <SeatLetterNav current={upper} />
+      <div className="shell py-14 sm:py-16">
+        <SeatLetterNav current={upper} />
 
-      <div className="mt-6">
-        <SeatList seats={seats} />
+        <div className="mt-10">
+          <SeatList seats={seats} />
+        </div>
+
+        <footer className="mt-16 border-t border-rule pt-6">
+          <p className="eyebrow mb-2">Source</p>
+          <p className="measure text-[0.95rem] leading-relaxed text-ink-soft">
+            Constituencies and sitting members from the{" "}
+            <a
+              href={CONSTITUENCY_SOURCE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline font-medium"
+            >
+              {CONSTITUENCY_SOURCE.label}
+            </a>
+            . Looking for one seat rather than a list?{" "}
+            <Link href="/constituencies" className="link-underline font-medium">
+              Search by postcode or name
+            </Link>
+            .
+          </p>
+        </footer>
       </div>
-
-      <footer className="mt-10 border-t border-rule pt-4">
-        <p className="eyebrow mb-2">Source</p>
-        <p className="text-[0.86rem] leading-relaxed text-ink-soft">
-          Constituencies and sitting members from the{" "}
-          <a
-            href={CONSTITUENCY_SOURCE.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-underline font-medium"
-          >
-            {CONSTITUENCY_SOURCE.label}
-          </a>
-          . Looking for one seat rather than a list?{" "}
-          <MoreLink href="/constituencies">Search by postcode or name</MoreLink>
-        </p>
-      </footer>
-    </div>
+    </>
   );
 }

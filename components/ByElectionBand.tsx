@@ -22,7 +22,7 @@ const DAY = new Intl.DateTimeFormat("en-GB", {
 
 function Flag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="bg-oxblood px-2 py-1 text-[0.66rem] font-bold uppercase tracking-[0.16em] text-[color:var(--paper)]">
+    <span className="rounded-full bg-oxblood px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[color:var(--paper)]">
       {children}
     </span>
   );
@@ -56,7 +56,7 @@ export default function ByElectionBand() {
 
   return (
     <section className="border-y border-rule bg-ink text-[color:var(--paper)]">
-      <div className="shell py-7">
+      <div className="shell py-12 sm:py-14">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-12">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
@@ -67,12 +67,12 @@ export default function ByElectionBand() {
                     ? "Counting under way"
                     : "Results"}
               </Flag>
-              <h2 className="font-display text-[1.7rem] leading-none sm:text-[2rem]">
+              <h2 className="font-display text-[2rem] leading-none tracking-[-0.02em] sm:text-[2.6rem]">
                 Election countdown
               </h2>
             </div>
 
-            <p className="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-[color:var(--paper)]/85">
+            <p className="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-[color:var(--paper)]/88 sm:text-[1.15rem]">
               {seats === 1 ? "One council seat is" : `${seats} council seats are`} being contested
               on {DAY.format(date)}, with {candidates} candidates standing across{" "}
               {day.ballots.length === 1 ? "one ward" : `${day.ballots.length} wards`}.
@@ -103,10 +103,7 @@ export default function ByElectionBand() {
             </ul>
 
             <p className="mt-5">
-              <Link
-                href={index}
-                className="inline-flex items-center gap-2 border border-[color:var(--paper)]/45 px-4 py-2 text-[0.72rem] font-bold uppercase tracking-[0.14em] transition-colors hover:bg-[color:var(--paper)] hover:text-ink"
-              >
+              <Link href={index} className="pill pill-ghost pill-sm">
                 Every candidate, ward by ward <span aria-hidden="true">→</span>
               </Link>
             </p>

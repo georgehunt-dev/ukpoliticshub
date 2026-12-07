@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import PageHero from "@/components/PageHero";
+import Portrait from "@/components/Portrait";
 import Storyline from "@/components/Storyline";
 import EmailCapture from "@/components/EmailCapture";
 import StoryRow from "@/components/StoryRow";
-import { MoreLink, formatDate } from "@/components/ui";
+import { MoreLink, SectionHeading, formatDate } from "@/components/ui";
 import { subjectBySlug, subjects } from "@/data/subjects";
 import { countInWords, FEED_COUNT } from "@/data/news";
 import { getNews } from "@/lib/news";
 import { getPortrait } from "@/lib/portraits";
-import { getPhoto } from "@/lib/photos";
+import type { PhotoSlug } from "@/lib/photos";
 import { coverageFor, labelFor, LEAN_LABEL, type Lean, MIN_INDEXABLE } from "@/lib/subjects";
 
 export const revalidate = 600;
@@ -46,6 +47,24 @@ export async function generateMetadata({
 }
 
 const LEAN_ORDER: Lean[] = ["left", "centre", "right"];
+
+/** Photographs George judged too weak to open a page on. */
+const WEAK_PHOTOS = new Set<PhotoSlug>(["dover", "polling-station"]);
+
+/** Alt text for the photographs a subject page can open on. */
+const PHOTO_ALT: Partial<Record<PhotoSlug, string>> = {
+  london: "The Thames and the London skyline at sunset",
+  westminster: "The Palace of Westminster seen across the Thames from the South Bank",
+  economy: "The Bank of England on Threadneedle Street, in the City of London",
+  health: "St Thomas' Hospital in London",
+  energy: "Offshore wind turbines in the Irish Sea",
+  justice: "The Royal Courts of Justice on the Strand",
+  "royal-navy": "HMS Kent, a Royal Navy Type 23 frigate, under way",
+  russia: "The Kremlin walls and the Spasskaya Tower in Moscow",
+  china: "The Great Hall of the People in Beijing",
+  iran: "The Azadi Tower in Tehran",
+  "europe-eu": "The Berlaymont building in Brussels, with the European flag",
+};
 const LEAN_ACCENT: Record<Lean, string> = {
   left: "#2b4a7a",
   centre: "var(--ink-faint)",
@@ -60,63 +79,66 @@ export default async function SubjectPage({ params }: PageProps<"/news/[subject]
   const { items } = await getNews();
   const coverage = coverageFor(subject, items);
   const portrait = subject.portrait ? getPortrait(subject.portrait) : undefined;
-  const photo = subject.photo ? getPhoto(subject.photo) : undefined;
+  /* The subject's own photograph where it has one, except the two George
+     judged too weak to carry a page opening; people get the Thames and their
+     portrait beside their name. */
+  const heroPhoto: PhotoSlug =
+    subject.photo && !WEAK_PHOTOS.has(subject.photo) ? subject.photo : "london";
+  const heroAlt = PHOTO_ALT[heroPhoto] ?? "";
   const singleCount = LEAN_ORDER.reduce((n, lean) => n + coverage.singles[lean].length, 0);
 
   return (
-    <div className="shell py-9">
-      <nav className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.78rem] text-ink-soft">
-        <Link href="/news" className="link-underline font-medium">
-          The news desk
-        </Link>
-        <span aria-hidden="true" className="text-ink-faint">
-          ›
-        </span>
-        <span>{subject.name}</span>
-      </nav>
+    <>
+      <PageHero
+        photo={heroPhoto}
+        alt={heroAlt}
+        size="compact"
+        eyebrow={
+          <>
+            <Link href="/news" className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
+              The news desk
+            </Link>{" "}
+            · {subject.role}
+          </>
+        }
+        title={
+          portrait && subject.portrait ? (
+            <span className="flex items-center gap-4 sm:gap-6">
+              <span aria-hidden="true" className="shrink-0">
+                <Portrait slug={subject.portrait} name={subject.name} size="lg" />
+              </span>
+              <span className="min-w-0">{subject.name}</span>
+            </span>
+          ) : (
+            subject.name
+          )
+        }
+        standfirst={
+          coverage.stories.length === 0 ? (
+            <>Nothing in the feeds mentions {subject.name} at the moment. This page fills as the papers cover them.</>
+          ) : (
+            <>
+              {coverage.stories.length} stories in the current feeds.{" "}
+              {coverage.own} name {subject.kind === "issue" ? "it" : "them"} directly
+              {coverage.linked > 0 && subject.linkedName ? (
+                <>
+                  ; {coverage.linked} arrived through {subject.linkedName} and are marked as such
+                </>
+              ) : null}
+              .
+            </>
+          )
+        }
+      />
 
-      <header className="mt-4 flex flex-wrap items-end gap-5 border-t-2 border-ink pt-5">
-        {portrait || photo ? (
-          <div className="relative h-[118px] w-[104px] shrink-0 overflow-hidden bg-[color:var(--paper-sunk)] ring-1 ring-inset ring-[color:var(--rule)]">
-            <Image
-              src={portrait?.file ?? photo!.file}
-              alt={portrait ? `${subject.name}, portrait` : subject.name}
-              fill
-              sizes="104px"
-              className="object-cover object-top"
-              style={photo && !portrait ? { objectPosition: photo.position } : undefined}
-            />
-          </div>
-        ) : null}
-
-        <div className="min-w-0">
-          <p className="eyebrow">Subject · {subject.role}</p>
-          <h1 className="mt-1 font-display text-4xl leading-none sm:text-5xl">{subject.name}</h1>
-          <p className="measure mt-2.5 text-[0.92rem] leading-relaxed text-ink-soft">
-            {coverage.stories.length === 0 ? (
-              <>Nothing in the feeds mentions {subject.name} at the moment. This page fills as the papers cover them.</>
-            ) : (
-              <>
-                {coverage.stories.length} stories in the current feeds.{" "}
-                {coverage.own} name {subject.kind === "issue" ? "it" : "them"} directly
-                {coverage.linked > 0 && subject.linkedName ? (
-                  <>
-                    ; {coverage.linked} arrived through {subject.linkedName} and are marked as such
-                  </>
-                ) : null}
-                .
-              </>
-            )}
-          </p>
-        </div>
-      </header>
-
+      <div className="shell py-14 sm:py-16">
       {coverage.storylines.length > 0 ? (
-        <section className="mt-8">
-          <h2 className="font-display text-2xl leading-tight">Covered from more than one side</h2>
-          <p className="measure mt-1.5 text-[0.88rem] leading-relaxed text-ink-soft">
-            The same event, as different mastheads told it. Headlines are theirs, unedited.
-          </p>
+        <section>
+          <SectionHeading
+            eyebrow="More than one side"
+            title="Covered from more than one side"
+            standfirst="The same event, as different mastheads told it. Headlines are theirs, unedited."
+          />
           {coverage.storylines.map((storyline) => (
             <Storyline
               key={storyline.id}
@@ -128,22 +150,20 @@ export default async function SubjectPage({ params }: PageProps<"/news/[subject]
       ) : null}
 
       {singleCount > 0 ? (
-        <section className="mt-10">
-          <h2 className="font-display text-2xl leading-tight">
-            Everything else, by where the paper sits
-          </h2>
-          <p className="measure mt-1.5 text-[0.88rem] leading-relaxed text-ink-soft">
-            Stories only one masthead is carrying. Grouped by lean so you can read one side, then
-            the other.
-          </p>
+        <section className={coverage.storylines.length > 0 ? "mt-16" : ""}>
+          <SectionHeading
+            eyebrow="One masthead each"
+            title="Everything else, by where the paper sits"
+            standfirst="Stories only one masthead is carrying. Grouped by lean so you can read one side, then the other."
+          />
 
-          <div className="mt-4 grid gap-5 lg:grid-cols-3">
+          <div className="mt-7 grid gap-8 lg:grid-cols-3">
             {LEAN_ORDER.map((lean) => {
               const stories = coverage.singles[lean];
               return (
                 <div key={lean} className="border-t-[3px]" style={{ borderColor: LEAN_ACCENT[lean] }}>
                   <p
-                    className="mt-2 text-[0.62rem] font-bold uppercase tracking-[0.14em]"
+                    className="mt-3 text-[0.72rem] font-bold uppercase tracking-[0.14em]"
                     style={{ color: LEAN_ACCENT[lean] }}
                   >
                     {LEAN_LABEL[lean]}
@@ -156,7 +176,7 @@ export default async function SubjectPage({ params }: PageProps<"/news/[subject]
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-2 text-[0.8rem] italic leading-snug text-ink-faint">
+                    <p className="mt-3 text-[0.9rem] italic leading-snug text-ink-faint">
                       Our system was unable to detect coverage from this side of the political
                       spectrum on this subject.
                     </p>
@@ -169,14 +189,14 @@ export default async function SubjectPage({ params }: PageProps<"/news/[subject]
       ) : null}
 
       <EmailCapture
-        className="mt-10"
+        className="mt-16"
         heading={`Follow ${subject.name} from both sides`}
         blurb="The day's stories as the left and the right each told them, in one email before breakfast."
         reason={`Coverage of ${subject.name}`}
       />
 
-      <footer className="mt-10 border-t border-rule pt-4">
-        <p className="measure text-[0.84rem] leading-relaxed text-ink-soft">
+      <footer className="mt-14 border-t border-rule pt-5">
+        <p className="measure text-[0.9rem] leading-relaxed text-ink-soft">
           Headlines and thumbnails belong to the publishers and link back to them. Where a
           masthead sits on the spectrum is a fixed rating explained at{" "}
           <Link href="/how-we-work" className="link-underline font-medium">
@@ -189,6 +209,7 @@ export default async function SubjectPage({ params }: PageProps<"/news/[subject]
           <MoreLink href="/news">Every subject we track</MoreLink>
         </p>
       </footer>
-    </div>
+      </div>
+    </>
   );
 }

@@ -52,30 +52,31 @@ export default function ComparePicker({
   }
 
   const select =
-    "border border-rule bg-[color:var(--paper-raised)] px-2 py-1 text-[0.85rem] " +
+    "min-h-11 rounded-full border border-rule-strong bg-[color:var(--paper-raised)] px-4 text-[0.98rem] " +
     "transition-colors hover:border-ink focus:border-ink focus:outline-none";
 
   return (
-    <div className="mt-5 border-y border-rule py-4">
-      <p className="eyebrow mb-2.5">
+    <div className="border-y border-rule-strong py-6">
+      <p className="kicker mb-4">
         {issue ? "Compare all six on" : "Or compare all six on one issue"}
       </p>
 
-      <ul className="flex flex-wrap gap-1.5">
+      {/* One row that scrolls sideways on a phone, wrapping once there is room. */}
+      <ul className="-mx-[clamp(1.25rem,2.6vw,3.5rem)] flex gap-2 overflow-x-auto px-[clamp(1.25rem,2.6vw,3.5rem)] pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {POLICY_AREAS.map((area) => {
           const current = area.id === issue;
           return (
-            <li key={area.id}>
+            <li key={area.id} className="shrink-0">
               <Link
                 href={`/compare/${area.id}`}
                 aria-current={current ? "page" : undefined}
-                className={`flex items-center gap-1.5 border px-2.5 py-1.5 text-[0.8rem] transition-colors ${
+                className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-4 text-[0.95rem] transition-colors ${
                   current
-                    ? "border-ink bg-ink font-semibold text-[color:var(--paper)]"
-                    : "border-rule text-ink-soft hover:border-ink hover:text-ink"
+                    ? "bg-ink font-bold text-[color:var(--paper)]"
+                    : "font-semibold text-ink-soft shadow-[inset_0_0_0_1.5px_var(--rule-strong)] hover:bg-[color:var(--paper-sunk)] hover:text-ink"
                 }`}
               >
-                <PolicyIcon area={area.id} className="h-[15px] w-[15px] shrink-0" />
+                <PolicyIcon area={area.id} className="h-[17px] w-[17px] shrink-0" />
                 {area.name}
               </Link>
             </li>
@@ -83,7 +84,7 @@ export default function ComparePicker({
         })}
       </ul>
 
-      <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-dotted border-rule pt-3 text-[0.88rem] text-ink-soft">
+      <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-rule pt-5 text-[1rem] text-ink-soft">
         <span>{issue ? "Or put two head to head across all ten:" : "Head to head:"}</span>
 
         <label htmlFor="compare-a" className="sr-only">
@@ -114,7 +115,7 @@ export default function ComparePicker({
           type="button"
           onClick={compare}
           disabled={a === b}
-          className="border border-ink px-3 py-1 text-[0.66rem] font-bold uppercase tracking-[0.13em] transition-colors hover:bg-ink hover:text-[color:var(--paper)] disabled:cursor-not-allowed disabled:border-rule disabled:text-ink-faint disabled:hover:bg-transparent"
+          className="pill pill-ink pill-sm disabled:cursor-not-allowed disabled:opacity-40"
         >
           {a === b ? "Pick two" : "Compare →"}
         </button>
