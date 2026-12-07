@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { POLL_AVERAGE_AS_OF } from "@/data/polls";
 
 /**
  * The metadata every page needs, from one place.
@@ -23,12 +24,17 @@ import type { Metadata } from "next";
 const SITE = "ukpoliticshub";
 const SUFFIX = ` · ${SITE}`;
 
-/** The site-wide card drawn by app/opengraph-image.tsx. */
+/**
+ * The site-wide card drawn by app/opengraph-image.tsx. It carries the Race for
+ * No. 10, so its address carries the date of the average: X, WhatsApp and
+ * Facebook keep a card by its address for days, and a new address is what
+ * makes them fetch the new standings. The route ignores the query.
+ */
 const CARD = {
-  url: "/opengraph-image",
+  url: `/opengraph-image?as-of=${POLL_AVERAGE_AS_OF}`,
   width: 1200,
   height: 630,
-  alt: "ukpoliticshub: UK politics from both sides, sourced and dated",
+  alt: "ukpoliticshub: All In One Hub For British Politics, From Both Sides, with the Race for No. 10 polling average",
 };
 
 /**

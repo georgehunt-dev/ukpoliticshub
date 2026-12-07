@@ -66,7 +66,6 @@ export default async function OpengraphImage() {
     (
       <div style={{ display: "flex", position: "relative", width: "100%", height: "100%", background: DEEP }}>
         {photo ? (
-          // eslint-disable-next-line @next/next/no-img-element -- next/og draws plain img only
           <img
             src={photo.src}
             alt=""

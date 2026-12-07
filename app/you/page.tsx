@@ -6,15 +6,17 @@ import { formatDate } from "@/components/ui";
 import { parties } from "@/data/parties";
 import { NO_POSITION } from "@/data/policy-areas";
 import { POLL_AVERAGE_AS_OF, POLL_AVERAGE_SOURCE, pollAverage } from "@/data/polls";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Your profile",
   description:
     "Your vote, your seat and what you care about, kept on your own device: your MP, how safe your seat is, and every party's position on the issues you picked.",
-  alternates: { canonical: "/you" },
-  // Nothing here is the same for two readers, so there is nothing to index.
+  path: "/you",
+  // Nothing here is the same for two readers, so there is nothing to index,
+  // and it stays out of app/sitemap.ts.
   robots: { index: false, follow: true },
-};
+});
 
 /**
  * The reader's own page. Everything personal on it comes from their browser
