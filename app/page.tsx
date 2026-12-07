@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ByElectionBand from "@/components/ByElectionBand";
-import MissionBand from "@/components/MissionBand";
 import ElectionsStrip from "@/components/ElectionsStrip";
 import HeroRace from "@/components/HeroRace";
 import MorningEmail from "@/components/MorningEmail";
@@ -53,13 +52,7 @@ export default function Home() {
           No.10. First on the page, so the header floats over the photograph. */}
       <HeroRace />
 
-      {/* On a phone the mission keeps its own band; on a wide screen it is the
-          line under the headline. */}
-      <div className="lg:hidden">
-        <MissionBand />
-      </div>
-
-      {/* Overlaps the foot of the photograph on a wide screen. */}
+      {/* Overlaps the foot of the photograph, on a phone as on a wide screen. */}
       <KeyIndicators today={today()} />
 
       {/* Renders nothing at all unless a poll is close or has just been held,
@@ -204,7 +197,8 @@ function GoDeeper() {
         })}
       </Reveal>
 
-      <ul className="mt-6 flex flex-wrap gap-2">
+      {/* One line that swipes on a phone; wraps on anything wider. */}
+      <ul className="swipe-row swipe-wrap mt-6 gap-2 pb-1">
         {MORE.map((item) => (
           <li key={item.href}>
             <Link href={item.href} className="pill pill-outline pill-sm">

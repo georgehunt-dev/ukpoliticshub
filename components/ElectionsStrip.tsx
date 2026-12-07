@@ -48,7 +48,7 @@ export default function ElectionsStrip({ today }: { today: string }) {
       ) : null}
 
       <Link href="/elections" className="group relative block">
-        <Reveal className="reveal-kids px-6 pb-10 pt-32 sm:px-10 sm:pb-12 sm:pt-40 lg:px-12 lg:pt-44">
+        <Reveal className="reveal-kids px-6 pb-9 pt-24 sm:px-10 sm:pb-12 sm:pt-40 lg:px-12 lg:pt-44">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="kicker kicker-light">
@@ -66,17 +66,19 @@ export default function ElectionsStrip({ today }: { today: string }) {
             </span>
           </div>
 
-          <ul className="mt-10 grid gap-8 border-t border-white/25 pt-7 sm:grid-cols-3">
-            {shown.map((election) => (
-              <li key={election.name + election.date}>
-                <p className="font-display text-5xl font-bold leading-none tabular sm:text-[3.4rem]">
+          {/* Two up on a phone, the general election across the top; three
+              across on anything wider. */}
+          <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-7 border-t border-white/25 pt-6 sm:mt-10 sm:grid-cols-3 sm:gap-8 sm:pt-7">
+            {shown.map((election, index) => (
+              <li key={election.name + election.date} className={index === 0 ? "col-span-2 sm:col-span-1" : ""}>
+                <p className="font-display text-[2.6rem] font-bold leading-none tabular sm:text-[3.4rem]">
                   {daysUntil(election.date, now).toLocaleString("en-GB")}
                   <span className="ml-2 font-body text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[color:var(--paper)]/60">
                     days
                   </span>
                 </p>
-                <p className="mt-3 font-display text-[1.25rem] font-bold leading-tight">{election.name}</p>
-                <p className="mt-0.5 text-[0.92rem] text-[color:var(--paper)]/75">
+                <p className="mt-2.5 font-display text-[1.08rem] font-bold leading-tight sm:mt-3 sm:text-[1.25rem]">{election.name}</p>
+                <p className="mt-0.5 text-[0.85rem] text-[color:var(--paper)]/75 sm:text-[0.92rem]">
                   {formatDate(election.date)}
                   {election.certainty === "deadline" ? " · latest possible" : ""}
                   {election.certainty === "expected" ? " · expected" : ""}

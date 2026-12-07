@@ -90,11 +90,18 @@ headline restating the poll lead: the standings beside it already say it.
 
 It sits in the left column of the No. 10 photograph, with the Race for No. 10 standings in
 the right column, so the key numbers are above the fold on a wide screen. On a phone the
-photograph sits behind the line only and the standings follow on solid navy: rows of
-names and figures laid over a busy picture were hard to read at that size. It wraps
-naturally; do not force it onto one line. On a wide screen the mission sits under it as
-the standfirst (a phone keeps `MissionBand`), the standings sit on a dark glass panel, and
-the six key figures overlap the foot of the photograph as one raised row.
+photograph sits behind the line and the mission only, and the standings follow on solid
+navy: rows of names and figures laid over a busy picture were hard to read at that size.
+It wraps naturally; do not force it onto one line. The mission sits under it as the
+standfirst at every size, on a wide screen the standings sit on a dark glass panel, and
+the hero's foot is rounded with the six key figures overlapping it on one raised sheet
+(one row of six on a wide screen, two by three on a phone). "What we stand for" and the
+support link live in the footer, beside the disclaimer.
+
+On a phone, rows that would stack into a long column swipe sideways instead
+(`.swipe-row`: the spectrum tiles, the links under Go deeper), and the front page's
+storyline shows two headlines a side. The phone front page is about 11 screens; check
+the length with a 393 × 658 viewport before adding anything to it.
 
 ## The reader's profile
 

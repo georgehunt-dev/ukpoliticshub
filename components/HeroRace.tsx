@@ -28,11 +28,11 @@ import { onDark } from "@/lib/colour";
  * line and the leaders' names carry their own lightened whites rather than
  * the shared ink tokens.
  *
- * On a phone the photograph carries the line alone and fades into solid ink;
+ * On a phone the photograph carries the line and the mission and fades into ink;
  * the standings sit below it on that ink. Set over the door and the brickwork
  * they were hard to read, the leaders' names especially. The photograph is
- * kept to under half the screen there, so all six parties are on the first
- * screen rather than the first three.
+ * kept to under half the screen there, and the foot is rounded, with the six
+ * figures overlapping it, as on a wide screen.
  */
 export default function HeroRace() {
   const photo = getPhoto("downing-street");
@@ -44,7 +44,7 @@ export default function HeroRace() {
   return (
     <section
       id="polls"
-      className="page-hero relative isolate overflow-hidden bg-ink text-white [--rise-blur:12px] lg:rounded-b-[3rem]"
+      className="page-hero relative isolate overflow-hidden rounded-b-[2rem] bg-ink text-white [--rise-blur:12px] lg:rounded-b-[3rem]"
     >
       {photo ? (
         <div className="absolute inset-x-0 top-0 h-[min(46svh,26rem)] lg:inset-0 lg:h-auto">
@@ -80,7 +80,7 @@ export default function HeroRace() {
 
       {/* The foot is deep on a wide screen because the six figures overlap
           it (KeyIndicators pulls itself up over the photograph). */}
-      <div className="frame relative w-full pb-12 lg:pb-[8.5rem] lg:pt-[8.25rem]">
+      <div className="frame relative w-full pb-[4.5rem] sm:pb-20 lg:pb-[8.5rem] lg:pt-[8.25rem]">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:items-center lg:gap-[clamp(2.5rem,5vw,5.5rem)]">
           <div className="flex min-h-[min(46svh,26rem)] flex-col justify-end pb-2 pt-28 lg:block lg:min-h-0 lg:pb-0 lg:pt-0">
             <h1
@@ -90,9 +90,10 @@ export default function HeroRace() {
               All In One Hub For British Politics, From Both Sides.
             </h1>
             {/* The mission, where the front page used to give it a band of
-                its own: said before any number, in one sentence. */}
+                its own: said before any number, in one sentence, on a phone
+                as on a wide screen. */}
             <p
-              className="rise mt-5 hidden max-w-[34rem] text-[1.2rem] leading-relaxed text-white/85 lg:block"
+              className="rise mt-4 max-w-[34rem] text-[1.02rem] leading-relaxed text-white/85 sm:text-[1.1rem] lg:mt-5 lg:text-[1.2rem]"
               style={{ animationDelay: "0.3s" }}
             >
               Our mission: give British people the knowledge to vote with confidence, and the

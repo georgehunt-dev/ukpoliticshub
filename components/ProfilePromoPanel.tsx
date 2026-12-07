@@ -101,20 +101,20 @@ export default function ProfilePromoPanel({
           </div>
 
           <div>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            <div className="-mx-1 grid grid-cols-2 gap-2 sm:mx-0 sm:grid-cols-3 sm:gap-2.5">
               {parties.map((party) => (
                 <button
                   key={party.slug}
                   type="button"
                   onClick={() => openOnboarding({ vote: party.slug })}
-                  className="tap flex flex-col items-start gap-2 rounded-[1.25rem] bg-white/[0.07] px-3 py-3 text-left sm:flex-row sm:items-center sm:gap-3 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] transition-colors hover:bg-white/[0.14]"
+                  className="tap flex items-center gap-2 rounded-[1.25rem] bg-white/[0.07] px-2.5 py-2.5 text-left shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)] transition-colors hover:bg-white/[0.14] sm:gap-3 sm:px-3 sm:py-3"
                 >
                   {party.portrait}
                   <span className="w-full min-w-0">
-                    <span className="block truncate font-display text-[1.15rem] font-bold leading-tight">
+                    <span className="block truncate font-display text-[0.95rem] font-bold leading-tight sm:text-[1.15rem]">
                       {party.shortName}
                     </span>
-                    <span className="block truncate text-[0.78rem] text-white/70">{party.leader}</span>
+                    <span className="block truncate text-[0.74rem] text-white/70 sm:text-[0.78rem]">{party.leader}</span>
                   </span>
                 </button>
               ))}

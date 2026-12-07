@@ -538,6 +538,39 @@ p { text-wrap: pretty; }
   .sheet { border-radius: 2rem; }
 }
 
+/* A row that swipes sideways on a phone (the spectrum, the links under Go
+   deeper) instead of stacking into a column several screens long. It runs to
+   the edges of the screen, so the next item peeks in and says there is more,
+   and its first item still lines up with the text above. */
+.swipe-row {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: clamp(1.25rem, 2.6vw, 3rem);
+  margin-inline: calc(-1 * clamp(1.25rem, 2.6vw, 3rem));
+  padding-inline: clamp(1.25rem, 2.6vw, 3rem);
+  scrollbar-width: none;
+}
+.swipe-row::-webkit-scrollbar { display: none; }
+.swipe-row > * {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .swipe-row {
+    display: grid;
+    overflow-x: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  /* A row of pills wraps instead. */
+  .swipe-row.swipe-wrap {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
 /* The Race for No.10 on a wide screen: one pane of dark glass over the
    photograph, so six rows read as one table rather than floating type. */
 @media (min-width: 1024px) {

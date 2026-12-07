@@ -75,7 +75,7 @@ export default function MorningEmail() {
                 </svg>
                 <span>
                   <b className="font-semibold text-ink">{item.title}</b>
-                  <span className="text-ink-soft">. {item.detail}</span>
+                  <span className="text-ink-soft max-sm:hidden">. {item.detail}</span>
                 </span>
               </li>
             ))}

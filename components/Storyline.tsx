@@ -16,10 +16,13 @@ function Column({
   stories,
   heading,
   accent,
+  phoneTwo = false,
 }: {
   stories: StorylineType["stories"];
   heading: string;
   accent: string;
+  /** Show two headlines a side on a phone; the rest stay in the page. */
+  phoneTwo?: boolean;
 }) {
   return (
     <div className="py-4 sm:px-6 sm:first:pl-0 sm:last:pr-0">
@@ -30,7 +33,7 @@ function Column({
         {heading}
       </p>
       {stories.length ? (
-        <ul className="mt-1.5 divide-y divide-rule/60">
+        <ul className={`mt-1.5 divide-y divide-rule/60 ${phoneTwo ? "max-sm:[&>li:nth-child(n+3)]:hidden" : ""}`}>
           {stories.map((story) => (
             <StoryRow key={story.url} story={story} />
           ))}
@@ -48,8 +51,11 @@ function Column({
 export default function Storyline({
   storyline,
   title,
+  phoneTwo = false,
 }: {
   storyline: StorylineType;
+  /** The front page keeps a phone to two headlines a side; the news pages show all. */
+  phoneTwo?: boolean;
   /**
    * Null where no honest neutral label could be derived. Rather than promote
    * one masthead's headline to be the name of the whole group, which hands
@@ -109,8 +115,8 @@ export default function Storyline({
       </header>
 
       <div className="grid sm:grid-cols-2 sm:divide-x sm:divide-rule">
-        <Column stories={leftish} heading="From the left and centre" accent="#2b4a7a" />
-        <Column stories={rightish} heading="From the right" accent="var(--oxblood)" />
+        <Column stories={leftish} heading="From the left and centre" accent="#2b4a7a" phoneTwo={phoneTwo} />
+        <Column stories={rightish} heading="From the right" accent="var(--oxblood)" phoneTwo={phoneTwo} />
       </div>
     </article>
   );

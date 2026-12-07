@@ -110,7 +110,7 @@ export default async function FrontPageNews() {
 
         {best ? (
           <>
-            <Storyline storyline={best.line} title={labelFor(best.line)} />
+            <Storyline storyline={best.line} title={labelFor(best.line)} phoneTwo />
             <p className="mt-2 text-[0.78rem] text-ink-faint">
               One of {items.length} stories in the feeds now. See every subject, and the rest of
               today&rsquo;s coverage, on the{" "}

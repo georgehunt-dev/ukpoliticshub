@@ -8,8 +8,9 @@ import { crossingsYearToDate, IMMIGRATION_AS_OF } from "@/data/immigration";
 import { partyBySlug } from "@/data/parties";
 
 /**
- * At a glance: the six numbers a reader came for, set large in Times on
- * hairlines, three across on a wide screen and two on a phone.
+ * At a glance: the six numbers a reader came for, set large in Times on one
+ * raised sheet that overlaps the foot of the opening photograph: six across
+ * on a wide screen, three on a tablet, two on a phone.
  *
  * Six, not five. Two columns of five leave a hole in the bottom row; the
  * sixth (how long until the next general election) closes it and is the only
@@ -108,39 +109,37 @@ export default function KeyIndicators({ today }: { today: string }) {
   return (
     <section
       aria-labelledby="key-indicators"
-      className="frame relative z-10 py-14 sm:py-16 lg:-mt-[6.25rem] lg:pb-6 lg:pt-0"
+      className="frame relative z-10 -mt-12 pb-10 sm:-mt-14 sm:pb-12 lg:-mt-[6.25rem] lg:pb-6"
     >
-      <h2 id="key-indicators" className="kicker lg:sr-only">
+      <h2 id="key-indicators" className="sr-only">
         At a glance
       </h2>
-      {/* Phone and tablet: the rule colour shows through 1px gaps, drawing
-          the hairlines between cells without a box round any of them; on a
-          phone each figure is a row, label left and figure right. Wide
-          screen: one row of six on a raised sheet that overlaps the foot of
-          the opening photograph, so every headline number is on the first
-          screen. */}
-      <Reveal className="mt-5 grid grid-cols-1 gap-px border-y border-rule-strong bg-[color:var(--rule)] sm:grid-cols-2 md:grid-cols-3 lg:mt-0 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-[color:var(--rule)] lg:rounded-[2rem] lg:border-0 lg:bg-[color:var(--paper-raised)] lg:px-2 lg:py-2 lg:shadow-[0_1px_0_rgba(15,31,56,0.04),0_28px_60px_-28px_rgba(15,31,56,0.45)]">
+      {/* One raised sheet. Below a wide screen the rule colour shows through
+          1px gaps, drawing the hairlines between cells; on a wide screen the
+          cells sit in one row divided by rules. Either way every headline
+          number is on or just past the first screen. */}
+      <Reveal className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] bg-[color:var(--rule)] shadow-[0_1px_0_rgba(15,31,56,0.04),0_24px_50px_-26px_rgba(15,31,56,0.45)] md:grid-cols-3 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-[color:var(--rule)] lg:rounded-[2rem] lg:bg-[color:var(--paper-raised)] lg:px-2 lg:py-2 lg:shadow-[0_1px_0_rgba(15,31,56,0.04),0_28px_60px_-28px_rgba(15,31,56,0.45)]">
         {cells.map((cell) => (
-          <div key={cell.label} className="reveal-item bg-[color:var(--paper)] lg:bg-transparent">
+          <div key={cell.label} className="reveal-item bg-[color:var(--paper-raised)] lg:bg-transparent">
             <Link
               href={cell.href}
-              className="tap group grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 px-1 py-5 hover:bg-[color:var(--paper-sunk)]/60 sm:flex sm:flex-col sm:items-stretch sm:gap-2 sm:px-6 sm:pb-7 sm:pt-7 lg:gap-1.5 lg:rounded-[1.5rem] lg:px-5 lg:pb-5 lg:pt-5"
+              className="tap group flex h-full flex-col gap-1.5 px-4 pb-4 pt-4 hover:bg-[color:var(--paper-sunk)]/60 sm:gap-2 sm:px-6 sm:pb-6 sm:pt-6 lg:gap-1.5 lg:rounded-[1.5rem] lg:px-5 lg:pb-5 lg:pt-5"
             >
-              <span className="kicker kicker-muted col-start-1 row-start-1 text-[0.74rem] leading-snug sm:text-[0.8rem] lg:min-h-[2.1rem] lg:text-[0.68rem]">{cell.label}</span>
-              <span className="col-start-2 row-span-3 row-start-1 flex items-baseline gap-1.5 justify-self-end sm:mt-1 sm:justify-self-auto lg:mt-0">
+              <span className="kicker kicker-muted min-h-[2rem] text-[0.62rem] leading-snug sm:text-[0.74rem] lg:min-h-[2.1rem] lg:text-[0.68rem]">{cell.label}</span>
+              <span className="flex items-baseline gap-1.5">
                 <span
-                  className={`font-display text-[2.5rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[3.4rem] lg:text-[2.6rem] ${
+                  className={`font-display text-[2.15rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[3rem] lg:text-[2.6rem] ${
                     cell.accent ? "text-oxblood" : ""
                   }`}
                 >
                   {cell.value}
                 </span>
                 {cell.suffix ? (
-                  <span className="font-display text-base font-bold text-ink-faint sm:text-xl lg:text-base">{cell.suffix}</span>
+                  <span className="font-display text-[0.9rem] font-bold text-ink-faint sm:text-lg lg:text-base">{cell.suffix}</span>
                 ) : null}
               </span>
-              <span className="col-start-1 text-[0.98rem] leading-snug text-ink-soft sm:text-[1.08rem] lg:text-[0.88rem]">{cell.note}</span>
-              <span className="col-start-1 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink-faint sm:mt-auto sm:pt-2.5 sm:text-[0.75rem] lg:pt-2 lg:text-[0.62rem]">
+              <span className="text-[0.84rem] leading-snug text-ink-soft sm:text-[1rem] lg:text-[0.88rem]">{cell.note}</span>
+              <span className="mt-auto pt-1 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-ink-faint sm:pt-2 sm:text-[0.7rem] lg:text-[0.62rem]">
                 {cell.tag}
               </span>
             </Link>
