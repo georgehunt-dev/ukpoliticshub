@@ -99,7 +99,10 @@ navy: rows of names and figures laid over a busy picture were hard to read at th
 It wraps naturally; do not force it onto one line. The mission sits under it as the
 standfirst at every size, on a wide screen the standings sit on a dark glass panel, and
 the hero's foot is rounded with the six key figures overlapping it on one raised sheet
-(one row of six on a wide screen, two by three on a phone). "What we stand for" and the
+(one row of six on a wide screen, two by three on a phone). Each figure carries a small
+gauge of where it sits on its own scale in place of an explanatory sentence, which is kept
+for screen readers (`KeyIndicators.tsx`). A gauge draws only figures the site already
+sources, and its colours stay neutral: nothing green for good or red for bad. "What we stand for" and the
 support link live in the footer, beside the disclaimer.
 
 On a phone, rows that would stack into a long column swipe sideways instead
