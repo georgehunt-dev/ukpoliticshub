@@ -2,11 +2,28 @@ import Link from "next/link";
 import AskBar from "@/components/AskBar";
 import { LogoMark } from "@/components/Logo";
 import { HeaderNav, SiteMenu } from "@/components/SiteNav";
+import Portrait from "@/components/Portrait";
 import ProfileButton from "@/components/ProfileButton";
 import { parties } from "@/data/parties";
 
-/** Each party's colour, for the ring on the profile button once a reader has said who they would vote for. */
-const PARTY_COLOURS = Object.fromEntries(parties.map((party) => [party.slug, party.colour]));
+/**
+ * Each party leader's face, ringed in the party's colour, for the profile
+ * button once a reader has said who they would vote for. No crest badge: at
+ * 32px in the header it would be noise.
+ */
+const LEADER_FACES = Object.fromEntries(
+  parties.map((party) => [
+    party.slug,
+    <Portrait
+      key={party.slug}
+      slug={party.leader.slug}
+      name={party.leader.name}
+      size="xs"
+      accent={party.colour}
+      className="h-8! w-8!"
+    />,
+  ])
+);
 
 /**
  * The header is a pill of dark glass floating over the top of the page, so a
@@ -44,7 +61,7 @@ export default function SiteHeader() {
 
             <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
               <SiteMenu />
-              <ProfileButton colourFor={PARTY_COLOURS} />
+              <ProfileButton faces={LEADER_FACES} />
               <AskBar />
             </div>
           </div>

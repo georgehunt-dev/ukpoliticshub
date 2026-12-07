@@ -20,6 +20,11 @@ import { onDark } from "@/lib/colour";
  * fill the window with the type pinned to the bottom, which left the top half
  * of a laptop screen as dark brickwork.
  *
+ * From 1280px the grid has three columns and the middle one is empty: a
+ * window the door shows through, with the 10 on it, so the picture reads as
+ * No.10 rather than as a dark wall behind a panel. The photograph is moved to
+ * keep the door in that window at any width (.door-hero in globals.css).
+ *
  * Arrival, pure CSS: the photograph settles, the line rises out of a blur,
  * then each party arrives 70ms behind the one above and draws its own bar.
  * The figures appear with their rows; they never count up.
@@ -44,18 +49,20 @@ export default function HeroRace() {
   return (
     <section
       id="polls"
-      className="page-hero relative isolate overflow-hidden rounded-b-[2rem] bg-ink text-white [--rise-blur:12px] lg:rounded-b-[3rem]"
+      className="page-hero door-hero relative isolate overflow-hidden rounded-b-[2rem] bg-ink text-white [--rise-blur:12px] lg:rounded-b-[3rem]"
     >
       {photo ? (
-        <div className="absolute inset-x-0 top-0 h-[min(46svh,26rem)] lg:inset-0 lg:h-auto">
+        <div className="door-photo absolute inset-x-0 top-0 h-[min(46svh,26rem)] lg:inset-0 lg:h-auto">
+          {/* From 1280px the box is moved and widened so the door stands in
+              the window between the columns (.door-hero in globals.css);
+              59% is where the door stands across the picture. */}
           <Image
             src={photo.file}
             alt="The door of 10 Downing Street, with a police officer on duty"
             fill
             priority
-            sizes="100vw"
-            className="settle object-cover"
-            style={{ objectPosition: "54% 26%" }}
+            sizes="(min-width: 1280px) 120vw, 100vw"
+            className="settle object-cover object-[54%_26%] xl:object-[59%_58%]"
           />
           {/* Phone: the picture fades out into the ink the standings sit on. */}
           <div
@@ -65,11 +72,11 @@ export default function HeroRace() {
                 "linear-gradient(to bottom, rgba(8,16,32,0.6) 0%, rgba(8,16,32,0.12) 22%, rgba(15,31,56,0.55) 58%, var(--ink) 100%)",
             }}
           />
-          {/* Wide screen: deep on the left where the line sits, lighter to
-              the right where the standings carry their own glass, so more of
-              the door shows than the old top-to-bottom wash allowed. */}
+          {/* 1024 to 1279px: deep on the left where the line sits, lighter
+              to the right where the standings carry their own glass. From
+              1280px .door-veil takes over, clear over the door. */}
           <div
-            className="absolute inset-0 hidden lg:block"
+            className="absolute inset-0 hidden lg:block xl:hidden"
             style={{
               background:
                 "linear-gradient(90deg, rgba(8,16,32,0.9) 0%, rgba(8,16,32,0.72) 34%, rgba(8,16,32,0.34) 64%, rgba(8,16,32,0.42) 100%), linear-gradient(to bottom, rgba(8,16,32,0.6) 0%, rgba(8,16,32,0) 22%, rgba(8,16,32,0) 66%, rgba(8,16,32,0.7) 100%)",
@@ -77,14 +84,15 @@ export default function HeroRace() {
           />
         </div>
       ) : null}
+      {photo ? <div aria-hidden="true" className="door-veil absolute inset-0 hidden xl:block" /> : null}
 
       {/* The foot is deep on a wide screen because the six figures overlap
           it (KeyIndicators pulls itself up over the photograph). */}
       <div className="frame relative w-full pb-[4.5rem] sm:pb-20 lg:pb-[8.5rem] lg:pt-[8.25rem]">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:items-center lg:gap-[clamp(2.5rem,5vw,5.5rem)]">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:items-center lg:gap-[clamp(2.5rem,5vw,5.5rem)] xl:grid-cols-[minmax(0,1fr)_var(--window)_var(--panel)] xl:gap-0">
           <div className="flex min-h-[min(46svh,26rem)] flex-col justify-end pb-2 pt-28 lg:block lg:min-h-0 lg:pb-0 lg:pt-0">
             <h1
-              className="rise text-balance font-display text-[2.6rem] leading-[1.02] tracking-[-0.025em] sm:text-[3.4rem] lg:text-[clamp(3rem,3.85vw,4.1rem)] lg:leading-[1.02]"
+              className="rise text-balance font-display text-[2.6rem] leading-[1.02] tracking-[-0.025em] sm:text-[3.4rem] lg:text-[clamp(3rem,3.85vw,4.1rem)] lg:leading-[1.02] xl:text-[clamp(3rem,3.85vw,3.65rem)]"
               style={{ animationDelay: "0.2s" }}
             >
               All In One Hub For British Politics, From Both Sides.
@@ -107,9 +115,19 @@ export default function HeroRace() {
                 How we source every figure
               </Link>
             </div>
+            {/* The credit sits under the line on a wide screen, so the
+                standings end on their source. On a phone it closes the
+                standings, below the picture it credits. */}
+            {photo ? (
+              <p className="rise mt-5 hidden text-[0.75rem] text-white/60 lg:block" style={{ animationDelay: "0.5s" }}>
+                Photo: {credit(photo)}
+              </p>
+            ) : null}
           </div>
 
-          <div className="race-panel">
+          {/* From 1280px the middle column is left empty: it is the window
+              the door shows through. */}
+          <div className="race-panel xl:col-start-3">
             <h2 className="rise kicker kicker-light" style={{ animationDelay: "0.3s" }}>
               The Race for No.10
             </h2>
@@ -169,12 +187,12 @@ export default function HeroRace() {
             </ol>
 
             <p className="rise mt-4 text-[0.9rem] leading-relaxed text-white/80 lg:mt-3 lg:border-t lg:border-white/15 lg:pt-3 lg:text-[0.82rem]" style={{ animationDelay: "0.95s" }}>
-              Rolling average of published British Polling Council polls, in per cent.{" "}
+              Rolling average of published British Polling Council polls, in per cent.
               <a
                 href={POLL_AVERAGE_SOURCE.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-white underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white"
+                className="mt-0.5 block w-fit font-semibold text-white underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white"
               >
                 {POLL_AVERAGE_SOURCE.label}, {formatDate(POLL_AVERAGE_AS_OF)}
               </a>
@@ -190,7 +208,7 @@ export default function HeroRace() {
             </div>
 
             {photo ? (
-              <p className="mt-6 text-[0.75rem] text-white/60 lg:mt-1.5 lg:text-white/60">
+              <p className="mt-6 text-[0.75rem] text-white/60 lg:hidden">
                 Photo: {credit(photo)}
               </p>
             ) : null}

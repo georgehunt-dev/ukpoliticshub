@@ -1,24 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { openOnboarding, useProfile } from "@/lib/profile";
+import { isParty, openOnboarding, useProfile } from "@/lib/profile";
 
 /**
  * The reader's way to their profile, in the header on a wide screen (the
  * phone menu carries it as a row). Before the questions are answered it asks
  * them; afterwards it is a link to /you.
+ *
+ * Once a reader has said which party they would vote for, the figure in the
+ * circle becomes that party's leader, so the button shows at a glance whose
+ * site this now is. The faces arrive already rendered from SiteHeader (a
+ * server component), as the profile questions' do, so this file never
+ * imports the portrait crops. Someone else, not sure, won't vote and prefer
+ * not to say keep the plain figure.
  */
-export default function ProfileButton({ colourFor }: { colourFor: Record<string, string> }) {
+export default function ProfileButton({ faces }: { faces: Record<string, React.ReactNode> }) {
   const profile = useProfile();
-  const ring = profile?.vote ? colourFor[profile.vote] : undefined;
+  const leader = isParty(profile?.vote) ? faces[profile.vote] : undefined;
   const className =
     "tap hidden h-11 items-center gap-2 rounded-full bg-white/[0.14] pl-1.5 pr-1.5 font-body xl:pr-4 text-[0.95rem] font-bold text-white transition-colors hover:bg-white/[0.22] lg:inline-flex";
 
-  const face = (
+  const face = leader ? (
+    <span aria-hidden="true" className="grid h-8 w-8 place-items-center">
+      {leader}
+    </span>
+  ) : (
     <span
       aria-hidden="true"
       className="grid h-8 w-8 place-items-center rounded-full bg-white/[0.16]"
-      style={ring ? { boxShadow: `inset 0 0 0 2px ${ring}` } : undefined}
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="8.5" r="3.6" />

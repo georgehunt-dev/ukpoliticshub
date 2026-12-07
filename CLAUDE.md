@@ -89,7 +89,11 @@ coverage rather than a promise about quality, and it stays that way. There is no
 headline restating the poll lead: the standings beside it already say it.
 
 It sits in the left column of the No. 10 photograph, with the Race for No. 10 standings in
-the right column, so the key numbers are above the fold on a wide screen. On a phone the
+the right column, so the key numbers are above the fold on a wide screen. From 1280px the
+two columns stand either side of the door: the middle of the grid is left empty and the
+photograph is moved so the door, and the 10 on it, sit in that gap (`.door-hero` in
+`globals.css`). Do not fill the middle column, and never mirror the photograph to save the
+enlargement it costs. On a phone the
 photograph sits behind the line and the mission only, and the standings follow on solid
 navy: rows of names and figures laid over a busy picture were hard to read at that size.
 It wraps naturally; do not force it onto one line. The mission sits under it as the

@@ -595,6 +595,51 @@ p { text-wrap: pretty; }
   }
 }
 
+/* The front page's opening on a wide screen: the door of No.10 framed in a
+   clear window between the line and the standings, so it reads as No.10 at a
+   glance rather than as dark brickwork behind a panel.
+
+   The window is the middle column of HeroRace's grid. --door-x is the
+   window's centre across the hero: the frame's right content edge (the same
+   sum .frame makes), less the panel and half the window. The photograph is
+   then sized and moved so the door's centre lands on it. The door stands 59%
+   across the picture, and object-position 59% pins that point of the image to
+   the same point of its box at any crop, so the box only has to put 59% of its
+   width at --door-x and be wide enough to cover both edges. The cost is a
+   slight enlargement (about 1.15 at 1512px wide). Never mirror the picture to
+   avoid it: the door would be on the wrong side and the 10 reversed.
+
+   Below 1280px the three columns do not fit, and the opening keeps its two. */
+@media (min-width: 1280px) {
+  .door-hero {
+    --pad: clamp(1.25rem, 2.6vw, 3rem);
+    --panel: 30rem;
+    --window: clamp(15rem, 19vw, 21rem);
+    --door-x: calc(min(100%, 50% + 44rem) - var(--pad) - var(--panel) - var(--window) / 2);
+  }
+  .door-hero .door-photo {
+    --photo-w: max(100%, calc(var(--door-x) / 0.59), calc((100% - var(--door-x)) / 0.41));
+    left: calc(var(--door-x) - 0.59 * var(--photo-w));
+    right: auto;
+    width: var(--photo-w);
+  }
+  /* Deep under the line, clear over the door, and a little deeper again
+     under the standings, which carry their own glass. */
+  .door-hero .door-veil {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(8, 16, 32, 0.9) 0%,
+        rgba(8, 16, 32, 0.8) calc(var(--door-x) - var(--window) * 1.25),
+        rgba(8, 16, 32, 0.2) calc(var(--door-x) - var(--window) * 0.3),
+        rgba(8, 16, 32, 0.12) var(--door-x),
+        rgba(8, 16, 32, 0.3) calc(var(--door-x) + var(--window) * 0.7),
+        rgba(8, 16, 32, 0.42) 100%
+      ),
+      linear-gradient(to bottom, rgba(8, 16, 32, 0.6) 0%, rgba(8, 16, 32, 0) 22%, rgba(8, 16, 32, 0) 66%, rgba(8, 16, 32, 0.7) 100%);
+  }
+}
+
 /* The reader's own party, marked in the Race for No.10 once they have said
    who they would vote for. The profile lives on the device, so the server
    renders every row the same and ProfileMarks sets data-my-party on <html>. */
