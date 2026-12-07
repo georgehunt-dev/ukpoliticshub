@@ -12,10 +12,23 @@ import FrontPageNews from "@/components/FrontPageNews";
 import StartHere from "@/components/StartHere";
 import { SectionHeading } from "@/components/ui";
 import { getPhoto, type PhotoSlug } from "@/lib/photos";
+import { pageMeta } from "@/lib/seo";
 
 /** Rebuilt at most every 10 minutes; the scheduled refresh keeps it warmer
  *  than that. See DEPLOY.md and app/api/revalidate. */
 export const revalidate = 600;
+
+/* Worded for what people search ("uk politics", "polls", "who is my MP"),
+   while the share card keeps the site's own line. */
+export const metadata = pageMeta({
+  title: "UK politics: polls, your MP and elections · ukpoliticshub",
+  description:
+    "British politics in one place: the polls, your MP, the elections ahead, where the parties stand and today's news from both sides. Every figure sourced.",
+  path: "/",
+  shareTitle: "UK politics from both sides: the polls, your MP and the elections ahead",
+  shareDescription:
+    "British politics in one place, from both sides. The polls, your MP, the elections ahead, sourced and dated.",
+});
 
 /** Real date, not a pinned literal: the election countdowns would otherwise
  *  freeze on the day this was written and drift further every day after. */

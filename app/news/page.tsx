@@ -11,13 +11,15 @@ import { FEED_COUNT, outletById, outlets } from "@/data/news";
 import { subjects } from "@/data/subjects";
 import { getNews } from "@/lib/news";
 import { coverageFor, labelFor, leanOf, subjectCounts } from "@/lib/subjects";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   // Written for what people search, not for what we call the feature.
   title: "UK political news from the left and the right, side by side",
   description:
-    `The same story as the left and the right reported it. Every headline from ${FEED_COUNT} UK mastheads, sorted by where each paper sits on the political spectrum, by person, party or issue.`,
-};
+    `The same story as the left and the right reported it: every headline from ${FEED_COUNT} UK mastheads, sorted by where each sits on the political spectrum.`,
+  path: "/news",
+});
 
 export const revalidate = 600;
 

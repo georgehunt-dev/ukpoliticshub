@@ -28,16 +28,21 @@ const sourceSans = Source_Sans_3({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ukpoliticshub.com"),
+  /* Defaults only. Every page sets its own title, description, canonical and
+     share card through pageMeta() in lib/seo.ts. A canonical set here would
+     be inherited by every page that forgot its own, and point them all at the
+     front page, so there deliberately is not one. */
   title: {
-    default: "ukpoliticshub. UK politics from both sides, sourced and dated",
+    default: "UK politics: polls, your MP and elections · ukpoliticshub",
     template: "%s · ukpoliticshub",
   },
   description:
     "British politics in one place: the polls, your MP, the elections ahead, where the parties stand and today's news from both sides. Every figure sourced.",
   openGraph: {
-    title: "ukpoliticshub",
+    title: "UK politics from both sides: the polls, your MP and the elections ahead",
     description:
       "British politics in one place, from both sides. The polls, your MP, the elections ahead, sourced and dated.",
+    siteName: "ukpoliticshub",
     type: "website",
     locale: "en_GB",
   },

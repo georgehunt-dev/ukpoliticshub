@@ -6,12 +6,14 @@ import Reveal from "@/components/Reveal";
 import SpectrumBar from "@/components/SpectrumBar";
 import { parties } from "@/data/parties";
 import { pollAverage } from "@/data/polls";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "The parties",
+export const metadata: Metadata = pageMeta({
+  title: "UK political parties: policies and leaders",
   description:
     "The six major parties in British politics: policies, leadership, position on the left–right spectrum, credibility and concerns. Every claim sourced.",
-};
+  path: "/parties",
+});
 
 export default function PartiesPage() {
   const pollBySlug = Object.fromEntries(pollAverage.map((entry) => [entry.party, entry.pct]));

@@ -8,6 +8,8 @@ import PolicyIcon from "@/components/PolicyIcon";
 import { IssueComparison, PairComparison } from "@/components/CompareViews";
 import { MoreLink } from "@/components/ui";
 import { allCompareSlugs, allPairs, coverageFor, resolveCompare } from "@/lib/compare";
+import { pageMeta } from "@/lib/seo";
+import { BreadcrumbStructuredData } from "@/components/StructuredData";
 
 export function generateStaticParams() {
   return allCompareSlugs().map((slug) => ({ slug }));
@@ -44,16 +46,18 @@ export async function generateMetadata(props: PageProps<"/compare/[slug]">): Pro
 
   if (view.kind === "issue") {
     const { stated, total } = coverageFor(view.area.id);
-    return {
+    return pageMeta({
       title: `${view.area.name}: where every party stands`,
       description: `What all six major UK parties say on ${view.area.name.toLowerCase()}, side by side and sourced. ${stated} of ${total} have a published position.`,
-    };
+      path: `/compare/${slug}`,
+    });
   }
 
-  return {
-    title: `${view.left.shortName} vs ${view.right.shortName}: policy comparison`,
+  return pageMeta({
+    title: `${view.left.shortName} vs ${view.right.shortName}: policies compared`,
     description: `${view.left.name} and ${view.right.name} compared across ten policy areas, in their own stated terms, with sources.`,
-  };
+    path: `/compare/${slug}`,
+  });
 }
 
 export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
@@ -63,6 +67,18 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
 
   return (
     <>
+      <BreadcrumbStructuredData
+        trail={[
+          { name: "Compare", path: "/compare" },
+          {
+            name:
+              view.kind === "pair"
+                ? `${view.left.shortName} vs ${view.right.shortName}`
+                : view.area.name,
+            path: `/compare/${slug}`,
+          },
+        ]}
+      />
       <PageHero
         photo={view.kind === "issue" ? ISSUE_PHOTO[view.area.id] ?? "westminster" : "westminster"}
         alt={view.kind === "issue" ? ISSUE_ALT[view.area.id] ?? WESTMINSTER_ALT : WESTMINSTER_ALT}

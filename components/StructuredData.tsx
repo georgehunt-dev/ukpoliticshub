@@ -198,3 +198,32 @@ export function NewsStructuredData({
     />
   );
 }
+
+/**
+ * Where a page sits in the site: the trail Google can print above a result
+ * ("ukpoliticshub › Your area › Clacton") in place of the bare address. The
+ * names are the ones the site's own menu uses, so the trail matches what a
+ * reader sees on arrival.
+ */
+export function BreadcrumbStructuredData({
+  trail,
+}: {
+  /** From the section down to this page; the front page is added here. */
+  trail: { name: string; path: string }[];
+}) {
+  const crumbs = [{ name: "ukpoliticshub", path: "/" }, ...trail];
+  return (
+    <Ld
+      data={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.path === "/" ? `${BASE}/` : `${BASE}${crumb.path}`,
+        })),
+      }}
+    />
+  );
+}

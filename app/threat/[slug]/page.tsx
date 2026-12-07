@@ -16,6 +16,8 @@ import {
   STATES_CAVEAT,
   threats,
 } from "@/data/states";
+import { clip, pageMeta } from "@/lib/seo";
+import { BreadcrumbStructuredData } from "@/components/StructuredData";
 
 export function generateStaticParams() {
   return assessments.map((a) => ({ slug: a.slug }));
@@ -35,11 +37,13 @@ export async function generateMetadata({
       ? "state pressure on the UK"
       : "what the UK can rely on from this partner";
 
-  return {
-    title: `${assessment.name}. Our assessment`,
-    description: `Our weighted assessment of ${kind}: ${assessment.name} scores ${score}/100 (${band.label}). Every factor scored on its own evidence and sourced. Not a government figure.`,
-    alternates: { canonical: `/threat/${assessment.slug}` },
-  };
+  return pageMeta({
+    title: `${assessment.name}: our assessment`,
+    description: clip(
+      `Our weighted assessment of ${kind}: ${assessment.name} scores ${score}/100 (${band.label}). Every factor scored on its own evidence and sourced. Not a government figure.`
+    ),
+    path: `/threat/${assessment.slug}`,
+  });
 }
 
 export const revalidate = 600;
@@ -56,6 +60,12 @@ export default async function AssessmentPage({ params }: PageProps<"/threat/[slu
 
   return (
     <>
+      <BreadcrumbStructuredData
+        trail={[
+          { name: "Threats & alliances", path: "/threat" },
+          { name: assessment.name, path: `/threat/${assessment.slug}` },
+        ]}
+      />
       <PageHero
         photo={assessment.photo}
         alt={assessment.photoAlt}

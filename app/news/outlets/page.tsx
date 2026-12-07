@@ -6,12 +6,14 @@ import { OurAssessment } from "@/components/ui";
 import { outlets } from "@/data/news";
 import { HISTORY_DAYS } from "@/lib/outlet-coverage";
 import { leanOf, LEAN_LABEL } from "@/lib/subjects";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Which UK newspapers are left wing, and which are right",
   description:
     "Where every UK masthead we read sits on the political spectrum, from Novara Media to GB News, and what each one actually covers, counted from its own output.",
-};
+  path: "/news/outlets",
+});
 
 export const revalidate = 600;
 

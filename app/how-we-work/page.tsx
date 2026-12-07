@@ -7,12 +7,14 @@ import { countInWords, outlets, uncarriedOutlets } from "@/data/news";
 import { parties } from "@/data/parties";
 import { RUSSIA_BANDS, russiaFactors, russiaScore } from "@/data/threat";
 import { PARTNERSHIP_BANDS, assessments, bandOf, scoreOf } from "@/data/states";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Methodology",
   description:
-    "How ukpoliticshub rates news outlets, places parties on the left–right spectrum, reports polling, and builds its state threat and alliance assessments, including what each method cannot tell you.",
-};
+    "How we rate news outlets, place parties on the left–right spectrum, report polls and build threat assessments, and what each method cannot tell you.",
+  path: "/how-we-work",
+});
 
 const CONTENTS = [
   { id: "independence", label: "Independence" },

@@ -3,12 +3,14 @@ import PageHero from "@/components/PageHero";
 import StatesOverview from "@/components/StatesOverview";
 import ThreatPanel from "@/components/ThreatPanel";
 import { STATES_CAVEAT } from "@/data/states";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Threats & alliances",
+export const metadata: Metadata = pageMeta({
+  title: "UK terrorism threat level and state threats",
   description:
-    "The official UK terrorism threat level, never adjusted by us, alongside our own weighted assessments of pressure from Russia, Iran and China, and of what the UK can rely on from the United States, NATO and Europe. Every factor sourced.",
-};
+    "The official UK terrorism threat level, unadjusted, beside our own sourced assessments of Russia, Iran and China, and of how far the UK can rely on its allies.",
+  path: "/threat",
+});
 
 export const revalidate = 600;
 

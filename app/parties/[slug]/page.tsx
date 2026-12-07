@@ -8,6 +8,8 @@ import SpectrumBar from "@/components/SpectrumBar";
 import { Cite, SectionHeading, SourceList, formatDate } from "@/components/ui";
 import { getParty, parties } from "@/data/parties";
 import { pollAverage } from "@/data/polls";
+import { clip, firstThatFits, pageMeta } from "@/lib/seo";
+import { BreadcrumbStructuredData } from "@/components/StructuredData";
 
 export function generateStaticParams() {
   return parties.map((party) => ({ slug: party.slug }));
@@ -19,10 +21,16 @@ export async function generateMetadata(
   const { slug } = await props.params;
   const party = getParty(slug);
   if (!party) return {};
-  return {
-    title: party.name,
-    description: party.summary.slice(0, 180),
-  };
+  return pageMeta({
+    title: firstThatFits(
+      `${party.name}: policies, leader and polling`,
+      `${party.name}: policies and leader`
+    ),
+    // The summary used to be cut at 180 characters, which ended most of these
+    // in the middle of a word.
+    description: clip(party.summary),
+    path: `/parties/${party.slug}`,
+  });
 }
 
 export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
@@ -34,6 +42,12 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
 
   return (
     <article>
+      <BreadcrumbStructuredData
+        trail={[
+          { name: "Parties", path: "/parties" },
+          { name: party.name, path: `/parties/${party.slug}` },
+        ]}
+      />
       <PartyHeader party={party} polling={polling?.pct} />
 
       <div className="shell space-y-20 py-16 sm:space-y-24">

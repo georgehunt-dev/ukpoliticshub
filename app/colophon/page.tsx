@@ -5,12 +5,14 @@ import { PORTRAITS_FETCHED_AT, allPortraits } from "@/lib/portraits";
 import { allPhotos } from "@/lib/photos";
 import { allCouncilPhotos } from "@/lib/council-photos";
 import { SEAT_PHOTO_COUNT, allSeatPhotos } from "@/lib/seat-photos";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Colophon and image credits",
   description:
     "Every portrait used on ukpoliticshub, with its photographer, licence and link to the original file on Wikimedia Commons.",
-};
+  path: "/colophon",
+});
 
 export default function ColophonPage() {
   const portraits = allPortraits();

@@ -9,6 +9,9 @@ import { outlets } from "@/data/news";
 import { OUTLET_COVERAGE_UPDATED_AT } from "@/lib/outlet-coverage";
 import { coverageFor, MIN_INDEXABLE } from "@/lib/subjects";
 import { getNews } from "@/lib/news";
+import { POLL_AVERAGE_AS_OF } from "@/data/polls";
+import { primeMinisterRatings } from "@/data/government";
+import { IMMIGRATION_AS_OF } from "@/data/immigration";
 
 const BASE = "https://ukpoliticshub.com";
 
@@ -72,6 +75,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     { url: `${BASE}/threat`, lastModified: newestAssessment(), changeFrequency: "weekly", priority: 0.7 },
+    // The three trackers. They were live and linked but missing from this
+    // file, so Google had found none of them by December 2026.
+    { url: `${BASE}/polls`, lastModified: new Date(POLL_AVERAGE_AS_OF), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/prime-minister`, lastModified: newestRating(), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/immigration`, lastModified: new Date(IMMIGRATION_AS_OF), changeFrequency: "weekly", priority: 0.8 },
     {
       url: `${BASE}/constituencies/all`,
       lastModified: seatData,
@@ -208,4 +216,11 @@ function newestAssessment(): Date {
   return assessments
     .map((a) => new Date(a.assessedOn))
     .reduce((newest, date) => (date > newest ? date : newest));
+}
+
+/** The Prime Minister page moves when the newest of its ratings does. */
+function newestRating(): Date {
+  return primeMinisterRatings
+    .flatMap((rating) => (rating.source.date ? [new Date(rating.source.date)] : []))
+    .reduce((newest, date) => (date > newest ? date : newest), new Date(0));
 }

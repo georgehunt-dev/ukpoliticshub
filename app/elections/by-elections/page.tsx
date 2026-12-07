@@ -10,13 +10,14 @@ import {
   POLLING_DAYS,
   pollsCloseAt,
 } from "@/lib/byelections";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "UK council by-elections: dates and candidates",
   description:
-    "Every upcoming UK council by-election with the full list of candidates standing, their parties, and where each party stands. Sourced from the councils' own published nominations.",
-  alternates: { canonical: "/elections/by-elections" },
-};
+    "Every upcoming UK council by-election, with every candidate standing and their party, from the councils' own published nominations.",
+  path: "/elections/by-elections",
+});
 
 /** Kept fresh without a redeploy: nominations and dates both move. */
 export const revalidate = 3600;

@@ -5,6 +5,8 @@ import PageHero from "@/components/PageHero";
 import SeatLetterNav from "@/components/SeatLetterNav";
 import SeatList from "@/components/SeatList";
 import { CONSTITUENCY_SOURCE, seatLetters, seatsByLetter } from "@/lib/constituencies";
+import { pageMeta } from "@/lib/seo";
+import { BreadcrumbStructuredData } from "@/components/StructuredData";
 
 /**
  * One page per opening letter of a constituency name.
@@ -34,15 +36,15 @@ export async function generateMetadata({
   const seats = seatsByLetter(upper);
   if (!seats.length) return { title: "Constituencies not found" };
 
-  return {
+  return pageMeta({
     title: `UK constituencies beginning with ${upper}`,
     description: `All ${seats.length} Westminster ${
       seats.length === 1 ? "constituency" : "constituencies"
     } beginning with ${upper}, from ${seats[0].name} to ${
       seats[seats.length - 1].name
     }, each with its sitting MP and party.`,
-    alternates: { canonical: `/constituencies/all/${letter.toLowerCase()}` },
-  };
+    path: `/constituencies/all/${letter.toLowerCase()}`,
+  });
 }
 
 export default async function ConstituencyLetterPage({
@@ -55,6 +57,13 @@ export default async function ConstituencyLetterPage({
 
   return (
     <>
+      <BreadcrumbStructuredData
+        trail={[
+          { name: "Your area", path: "/constituencies" },
+          { name: "All constituencies", path: "/constituencies/all" },
+          { name: upper, path: `/constituencies/all/${letter.toLowerCase()}` },
+        ]}
+      />
       <PageHero
         photo="england"
         alt="Cottages and a bridge in a village in the Cotswolds"

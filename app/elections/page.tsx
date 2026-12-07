@@ -11,6 +11,7 @@ import { recentResults, upcomingElections } from "@/data/elections";
 import { partyBySlug } from "@/data/parties";
 import { getPhoto, type PhotoSlug } from "@/lib/photos";
 import type { ElectionEvent } from "@/lib/types";
+import { pageMeta } from "@/lib/seo";
 
 /** A round photographic plate, sized and ruled to match a small Portrait. */
 function ResultPhoto({ slug, alt }: { slug: PhotoSlug; alt: string }) {
@@ -33,11 +34,12 @@ function ResultPhoto({ slug, alt }: { slug: PhotoSlug; alt: string }) {
   );
 }
 
-export const metadata: Metadata = {
-  title: "Elections",
+export const metadata: Metadata = pageMeta({
+  title: "UK election dates and by-election results",
   description:
-    "The UK election calendar: the next general election deadline, scheduled local and devolved contests, and the by-elections that have already reshaped this Parliament, with who won each and on what share of the vote.",
-};
+    "The UK election calendar: the general election deadline, the next local and devolved votes, and every by-election this Parliament, with who won.",
+  path: "/elections",
+});
 
 /** Real date, so the countdowns stay correct without a redeploy. */
 const TODAY = new Date().toISOString().slice(0, 10);

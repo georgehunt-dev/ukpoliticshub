@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import PollDetail from "@/components/PollDetail";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "The polls",
+export const metadata: Metadata = pageMeta({
+  title: "Latest UK opinion polls behind the average",
   description:
-    "The polls behind the rolling average that their pollsters publish openly, with fieldwork dates and a link to each write-up, plus what has moved since the last update.",
-};
+    "Every poll behind the rolling average, with fieldwork dates and a link to each pollster's own write-up, plus what has moved since the last update.",
+  path: "/polls",
+});
 
 /** Matches the front page: the average is reported, not computed, so it goes
  *  stale on the same clock as the figures it quotes. */

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import ImmigrationTracker from "@/components/ImmigrationTracker";
 import PageHero from "@/components/PageHero";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Immigration",
+export const metadata: Metadata = pageMeta({
+  title: "Channel crossings and UK immigration figures",
   description:
-    "Channel crossings year-to-date and by year, the state of the asylum system, and where each party stands, with the wording note that ships alongside the figures.",
-};
+    "Small boat crossings so far this year and by year, the asylum backlog and returns, from the Home Office's own figures, and where each party stands.",
+  path: "/immigration",
+});
 
 export const revalidate = 600;
 

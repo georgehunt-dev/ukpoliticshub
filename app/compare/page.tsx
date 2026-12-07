@@ -7,12 +7,14 @@ import { SectionHeading } from "@/components/ui";
 import { POLICY_AREAS } from "@/data/policy-areas";
 import { pollAverage } from "@/data/polls";
 import { allPairs, coverageFor, partiesBySpectrum } from "@/lib/compare";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Compare the parties",
+export const metadata: Metadata = pageMeta({
+  title: "Compare UK party policies side by side",
   description:
     "Every major UK party on the same ten questions, side by side and sourced, or any two parties compared across all of them.",
-};
+  path: "/compare",
+});
 
 export default function CompareIndex() {
   const pairs = allPairs();

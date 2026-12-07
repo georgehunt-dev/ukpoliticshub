@@ -8,7 +8,7 @@ import PlaceHero from "@/components/PlaceHero";
 import Portrait from "@/components/Portrait";
 import SafetyMeter from "@/components/SafetyMeter";
 import SignupPromptButton from "@/components/SignupPromptButton";
-import { ConstituencyStructuredData } from "@/components/StructuredData";
+import { BreadcrumbStructuredData, ConstituencyStructuredData } from "@/components/StructuredData";
 import { OfficialFigure, SectionHeading } from "@/components/ui";
 import { getParty } from "@/data/parties";
 import {
@@ -27,6 +27,7 @@ import type { PartySlug } from "@/lib/types";
 import { headlinePlaces, PLACE_SOURCE } from "@/lib/places";
 import { seatPhoto, seatPhotoCredit } from "@/lib/seat-photos";
 import { NATIONAL, seatContext } from "@/lib/seat-context";
+import { DESCRIPTION_ROOM, firstThatFits, pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return CONSTITUENCIES.map((seat) => ({ slug: seat.slug }));
@@ -39,17 +40,27 @@ export async function generateMetadata({
   const seat = getConstituency(slug);
   if (!seat) return { title: "Constituency not found" };
 
-  const mp = seat.mp ? `${seat.mp.name} (${seat.mp.party ?? "no party listed"})` : "the sitting MP";
+  const mp = seat.mp ? `${seat.mp.name} (${seat.mp.party ?? "no party listed"})` : "The sitting MP";
   // Naming the towns is what makes the description match how people search:
-  // almost nobody types a constituency name.
+  // almost nobody types a constituency name. As many as fit in a search
+  // result, up to three, rather than a list Google cuts off halfway.
   const places = headlinePlaces(seat.slug, 3).map((place) => place.name);
-  const covering = places.length ? ` Covers ${places.join(", ")}.` : "";
+  const describe = (count: number) =>
+    `Who is the MP for ${seat.name}? ${mp}, with the 2024 result, turnout and majority.${
+      count ? ` Covers ${places.slice(0, count).join(", ")}.` : ""
+    }`;
+  let count = places.length;
+  while (count > 0 && describe(count).length > DESCRIPTION_ROOM) count--;
 
-  return {
-    title: `${seat.name} constituency. MP and 2024 election result`,
-    description: `Who is the MP for ${seat.name}? ${mp}, with the full 2024 general election result, turnout and majority.${covering}`,
-    alternates: { canonical: `/constituencies/${seat.slug}` },
-  };
+  return pageMeta({
+    title: firstThatFits(
+      `${seat.name} MP and 2024 election result`,
+      `${seat.name} MP and 2024 result`
+    ),
+    description: describe(count),
+    path: `/constituencies/${seat.slug}`,
+    shareTitle: seat.mp ? `${seat.name}: ${seat.mp.name}, MP` : `${seat.name} constituency`,
+  });
 }
 
 const fmt = new Intl.NumberFormat("en-GB");
@@ -201,6 +212,12 @@ export default async function ConstituencyPage({ params }: PageProps<"/constitue
 
   return (
     <>
+      <BreadcrumbStructuredData
+        trail={[
+          { name: "Your area", path: "/constituencies" },
+          { name: seat.name, path: `/constituencies/${seat.slug}` },
+        ]}
+      />
       {/* A photograph of a named town in this seat, captioned as that town.
           There is still no such thing as a photograph of a whole constituency,
           so the caption never claims one. It says which place is shown and

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy and cookies",
   description:
     "What ukpoliticshub stores, what it does not, and how analytics cookies are handled, written to be read rather than clicked past.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

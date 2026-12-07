@@ -6,12 +6,14 @@ import PrimeMinisterPanel from "@/components/PrimeMinisterPanel";
 import { formatDate } from "@/components/ui";
 import { primeMinister } from "@/data/government";
 import { partyBySlug } from "@/data/parties";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "The Prime Minister",
+export const metadata: Metadata = pageMeta({
+  title: `${primeMinister.name} approval rating and best PM polls`,
   description:
     "Approval ratings, the best-prime-minister head-to-head, and how the government is standing. Each figure carrying the poll it came from.",
-};
+  path: "/prime-minister",
+});
 
 export const revalidate = 600;
 

@@ -13,6 +13,8 @@ import { getNews } from "@/lib/news";
 import { getPortrait } from "@/lib/portraits";
 import type { PhotoSlug } from "@/lib/photos";
 import { coverageFor, labelFor, LEAN_LABEL, type Lean, MIN_INDEXABLE } from "@/lib/subjects";
+import { pageMeta } from "@/lib/seo";
+import { BreadcrumbStructuredData } from "@/components/StructuredData";
 
 export const revalidate = 600;
 
@@ -31,11 +33,11 @@ export async function generateMetadata({
   const coverage = coverageFor(subject, items);
   const thin = coverage.stories.length < MIN_INDEXABLE;
 
-  return {
+  return pageMeta({
     // The title carries the language people actually search; the h1 stays human.
     title: `${subject.name}: what the left and right are saying`,
     description: `Every story about ${subject.name} from the UK press, sorted by where each masthead sits on the political spectrum. ${coverage.stories.length} stories, updated ${formatDate(new Date().toISOString().slice(0, 10))}.`,
-    alternates: { canonical: `/news/${subject.slug}` },
+    path: `/news/${subject.slug}`,
     /**
      * A page with almost nothing on it should not be asking to rank. Google
      * reads a cluster of near-empty templated pages as low quality and applies
@@ -43,7 +45,7 @@ export async function generateMetadata({
      * until coverage arrives: the page still works for anyone who clicks it.
      */
     robots: thin ? { index: false, follow: true } : undefined,
-  };
+  });
 }
 
 const LEAN_ORDER: Lean[] = ["left", "centre", "right"];
@@ -89,6 +91,12 @@ export default async function SubjectPage({ params }: PageProps<"/news/[subject]
 
   return (
     <>
+      <BreadcrumbStructuredData
+        trail={[
+          { name: "News", path: "/news" },
+          { name: subject.name, path: `/news/${subject.slug}` },
+        ]}
+      />
       <PageHero
         photo={heroPhoto}
         alt={heroAlt}

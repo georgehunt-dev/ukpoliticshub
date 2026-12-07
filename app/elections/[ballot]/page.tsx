@@ -12,6 +12,8 @@ import {
 } from "@/lib/byelections";
 import { councilCredit, councilPhoto } from "@/lib/council-photos";
 import { getParty } from "@/data/parties";
+import { clip, firstThatFits, pageMeta } from "@/lib/seo";
+import { BreadcrumbStructuredData } from "@/components/StructuredData";
 
 export function generateStaticParams() {
   return allBallots().map(({ ballot }) => ({ ballot: ballot.slug }));
@@ -27,11 +29,16 @@ export async function generateMetadata({
   if (!entry) return { title: "By-election not found" };
 
   const { ballot, date } = entry;
-  return {
-    title: `${ballot.ward} by-election, ${ballot.council}: ${formatDate(date)}`,
-    description: `Who is standing in the ${ballot.ward} by-election in ${ballot.council} on ${formatDate(date)}: all ${ballot.candidates.length} candidates and their parties, from the council's published nominations.`,
-    alternates: { canonical: `/elections/${ballot.slug}` },
-  };
+  return pageMeta({
+    title: firstThatFits(
+      `${ballot.ward} by-election, ${ballot.council}: ${formatDate(date)}`,
+      `${ballot.ward} by-election: ${formatDate(date)}`
+    ),
+    description: clip(
+      `Who is standing in the ${ballot.ward} by-election in ${ballot.council} on ${formatDate(date)}: all ${ballot.candidates.length} candidates and their parties, from the council's nominations.`
+    ),
+    path: `/elections/${ballot.slug}`,
+  });
 }
 
 export default async function BallotPage({ params }: PageProps<"/elections/[ballot]">) {
@@ -65,6 +72,13 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
 
   return (
     <>
+      <BreadcrumbStructuredData
+        trail={[
+          { name: "Elections", path: "/elections" },
+          { name: "Council by-elections", path: "/elections/by-elections" },
+          { name: `${ballot.ward} by-election`, path: `/elections/${ballot.slug}` },
+        ]}
+      />
       {/* A photograph of the council area, captioned as exactly that. There is
           no free source of representative pictures of individual wards, and
           putting a picture of the wrong end of the borough under a ward name

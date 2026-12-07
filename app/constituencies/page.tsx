@@ -6,12 +6,14 @@ import SeatSearch from "@/components/SeatSearch";
 import { SectionHeading } from "@/components/ui";
 import { CONSTITUENCIES, CONSTITUENCY_SOURCE } from "@/lib/constituencies";
 import { PLACE_COUNT, PLACE_SOURCE } from "@/lib/places";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Find your MP and your constituency",
+export const metadata: Metadata = pageMeta({
+  title: "Who is my MP? Find your MP by postcode",
   description:
-    "Enter a postcode or your town to find your MP, the full 2024 general election result, turnout and how safe the seat is. All 650 UK constituencies, sourced from Parliament's own records.",
-};
+    "Enter a postcode or town to find your MP, the 2024 result, turnout and how safe the seat is. All 650 UK constituencies, from Parliament's own records.",
+  path: "/constituencies",
+});
 
 const fmt = new Intl.NumberFormat("en-GB");
 

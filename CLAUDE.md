@@ -129,6 +129,21 @@ The poll figures never count up. On a site whose whole claim is that every figur
 checkable, a number spinning to its value reads as decoration. The bars may move; the
 numbers appear.
 
+## Search and share metadata
+
+Every page's metadata goes through `pageMeta()` in `lib/seo.ts`: title, description, the
+page's own canonical address and its share card. Do not hand-write a `metadata` object.
+The root layout deliberately sets no canonical (every page that forgot its own would
+inherit it and point at the front page), and a page that sets `openGraph` without the
+helper loses the share picture, because a page's `openGraph` replaces the layout's rather
+than merging. A page with its own `opengraph-image` file passes `ownCard`.
+
+Titles are written for how people search and kept to about 60 characters; the helper
+drops the " · ukpoliticshub" suffix when it would push a title past that. Descriptions
+stay under 160 (`clip()` shortens running copy at a sentence or word). A new page also
+goes in `app/sitemap.ts` with an honest `lastModified` or none, and a templated page gets
+a `BreadcrumbStructuredData` trail named as the menu names its section.
+
 ## Neutrality
 
 The site is not endorsed by or affiliated with any party and is read from across the

@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import SupportLink from "@/components/SupportLink";
 import PageHero from "@/components/PageHero";
 import { SectionHeading } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
 
 /**
  * The one page where the site speaks about itself.
@@ -22,12 +23,12 @@ import { SectionHeading } from "@/components/ui";
  * those three ever change, all three change.
  */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Our mission",
   description:
     "Why ukpoliticshub exists: neutrality, palatability, knowledge and democracy, and a commitment never to be financially affiliated with any UK political party.",
-  alternates: { canonical: "/mission" },
-};
+  path: "/mission",
+});
 
 export default function MissionPage() {
   return (

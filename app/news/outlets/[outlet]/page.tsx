@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import CoverageBars from "@/components/CoverageBars";
 import MastheadPlate from "@/components/MastheadPlate";
 import PageHero from "@/components/PageHero";
-import { OutletStructuredData } from "@/components/StructuredData";
+import { BreadcrumbStructuredData, OutletStructuredData } from "@/components/StructuredData";
 import EmailCapture from "@/components/EmailCapture";
 import StoryRow from "@/components/StoryRow";
 import { MoreLink, OurAssessment, SectionHeading } from "@/components/ui";
@@ -13,6 +13,7 @@ import { noteFor } from "@/data/outlet-notes";
 import { getNews } from "@/lib/news";
 import { coverageOf, ENOUGH_DAYS, withArticle } from "@/lib/outlet-coverage";
 import { leanOf, LEAN_LABEL } from "@/lib/subjects";
+import { clip, pageMeta } from "@/lib/seo";
 
 export const revalidate = 600;
 
@@ -38,23 +39,23 @@ export async function generateMetadata({
   // at the start of one.
   const opener = withArticle(outlet.name).replace(/^./, (c) => c.toUpperCase());
 
-  return {
+  return pageMeta({
     // Worded as the question is typed. Search Console shows every one of this
     // site's page-one queries is "is X left or right": the previous title
     // asked "is X biased?", which is a different question and a word nobody
     // searches for.
     title: `Is ${withArticle(outlet.name)} left or right? Where it sits on the spectrum`,
-    description: `${opener} ${verdict}. We place it at ${sign}${outlet.bias} on a −10 to +10 scale, and measure what it actually covers against the rest of the UK press.`,
-    alternates: { canonical: `/news/outlets/${outlet.id}` },
+    description: clip(
+      `${opener} ${verdict}. We place it at ${sign}${outlet.bias} on a −10 to +10 scale, and measure what it actually covers against the rest of the UK press.`
+    ),
+    path: `/news/outlets/${outlet.id}`,
     // Without these every outlet page shared as the site-wide card: the same
     // title and the same picture, fifteen times over.
-    openGraph: {
-      title: `Is ${withArticle(outlet.name)} left or right?`,
-      description: `${opener} ${verdict}, at ${sign}${outlet.bias} on our −10 to +10 scale.`,
-      url: `/news/outlets/${outlet.id}`,
-      type: "article",
-    },
-  };
+    shareTitle: `Is ${withArticle(outlet.name)} left or right?`,
+    shareDescription: `${opener} ${verdict}, at ${sign}${outlet.bias} on our −10 to +10 scale.`,
+    type: "article",
+    ownCard: true,
+  });
 }
 
 function position(bias: number) {
@@ -112,6 +113,13 @@ export default async function OutletPage({ params }: PageProps<"/news/outlets/[o
 
   return (
     <>
+      <BreadcrumbStructuredData
+        trail={[
+          { name: "News", path: "/news" },
+          { name: "Outlets", path: "/news/outlets" },
+          { name: outlet.name, path: `/news/outlets/${outlet.id}` },
+        ]}
+      />
       <PageHero
         size="compact"
         eyebrow={

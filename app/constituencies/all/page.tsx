@@ -4,12 +4,14 @@ import PageHero from "@/components/PageHero";
 import SeatLetterNav from "@/components/SeatLetterNav";
 import SeatList from "@/components/SeatList";
 import { CONSTITUENCIES, CONSTITUENCY_SOURCE, type Constituency } from "@/lib/constituencies";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "All 650 constituencies",
+export const metadata: Metadata = pageMeta({
+  title: "All 650 UK constituencies and their MPs",
   description:
     "Every UK parliamentary constituency, grouped by nation, with the sitting MP and their party.",
-};
+  path: "/constituencies/all",
+});
 
 const NATIONS: Constituency["nation"][] = ["England", "Scotland", "Wales", "Northern Ireland"];
 
