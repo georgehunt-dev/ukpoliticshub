@@ -49,7 +49,7 @@ export default function HeroRace() {
   return (
     <section
       id="polls"
-      className="page-hero door-hero relative isolate mx-2 mt-2 overflow-hidden rounded-[1.75rem] bg-ink text-white [--rise-blur:12px] lg:mx-3 lg:mt-3 lg:rounded-[2.5rem]"
+      className="page-hero door-hero relative isolate mx-2 mt-2 flex flex-1 flex-col overflow-hidden rounded-[1.75rem] bg-ink text-white [--rise-blur:12px] lg:mx-3 lg:mt-3 lg:justify-center lg:rounded-[2.5rem]"
     >
       {photo ? (
         <div className="door-photo absolute inset-x-0 top-0 h-[min(46svh,26rem)] lg:inset-0 lg:h-auto">
@@ -86,9 +86,9 @@ export default function HeroRace() {
       ) : null}
       {photo ? <div aria-hidden="true" className="door-veil absolute inset-0 hidden xl:block" /> : null}
 
-      {/* The foot is deep on a wide screen because the six figures overlap
-          it (KeyIndicators pulls itself up over the photograph). */}
-      <div className="frame relative w-full pb-[4.5rem] sm:pb-20 lg:pb-[8.5rem] lg:pt-[8.25rem]">
+      {/* The foot is deep because the Ask sheet (HeroAsk) pulls itself up
+          over it, well into the navy. */}
+      <div className="frame relative w-full pb-[6.5rem] sm:pb-[7.5rem] lg:pb-[9.5rem] lg:pt-[7.5rem]">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:items-center lg:gap-[clamp(2.5rem,5vw,5.5rem)] xl:grid-cols-[minmax(0,1fr)_var(--window)_var(--panel)] xl:gap-0">
           <div className="flex min-h-[min(46svh,26rem)] flex-col justify-end pb-2 pt-28 lg:block lg:min-h-0 lg:pb-0 lg:pt-0">
             <h1

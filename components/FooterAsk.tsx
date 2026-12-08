@@ -1,24 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import Sparkle from "@/components/Sparkle";
+import { Crown } from "@/components/Engravings";
+import { useStartAsk } from "@/components/useStartAsk";
 
 /**
- * The question box at the foot of every page. Asking here opens
- * the search in the header with the question already asked, so there is one
- * search, with one set of rules, wherever it is started from.
+ * The question box at the foot of every page. Asking here opens the Ask chat
+ * with the question already asked, so there is one chat, with one set of
+ * rules, wherever it is started from.
  */
 export default function FooterAsk() {
   const [question, setQuestion] = useState("");
+  const startAsk = useStartAsk();
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault();
-        window.dispatchEvent(new CustomEvent("ukph:open-search", { detail: { question } }));
+        if (question.trim()) startAsk(question);
       }}
       className="mx-auto flex h-[3.75rem] w-full max-w-[38rem] items-center gap-2 rounded-full bg-[color:var(--paper-raised)] pl-5 pr-2 shadow-[inset_0_0_0_1.5px_var(--rule-strong),0_16px_36px_-22px_rgba(15,31,56,0.45)] transition-shadow focus-within:shadow-[inset_0_0_0_1.5px_var(--ink),0_16px_36px_-22px_rgba(15,31,56,0.45)]"
     >
-      <Sparkle className="h-[18px] w-[18px] shrink-0 text-oxblood" />
+      <Crown className="h-[18px] w-auto shrink-0 text-ink" />
       <label htmlFor="footer-ask" className="sr-only">
         Ask anything about UK politics
       </label>

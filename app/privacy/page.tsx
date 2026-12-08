@@ -88,9 +88,9 @@ export default function PrivacyPage() {
         </section>
 
         <section id="search" className="scroll-mt-28">
-          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">The search box</h2>
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Asking a question</h2>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            A question you type into the search is sent to this site&rsquo;s server, which looks for
+            A question you ask in the Ask box or the chat is sent to this site&rsquo;s server, which looks for
             the answer in our own published pages. When it finds one, the question and the passage
             it found are sent to Anthropic, the company that makes the Claude AI model, which
             rewords the passage into a direct reply. Nothing else about you goes with them, and we
@@ -98,9 +98,11 @@ export default function PrivacyPage() {
             models.
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            A postcode typed into the search is looked up in your browser first, as above, and
-            only the constituency&rsquo;s name is sent on. There is no need to type anything about
-            yourself: the search answers questions about politics, not about you.
+            A postcode typed into a question is looked up in your browser first, as above, and
+            only the constituency&rsquo;s name is sent on. When you ask from the front page, the
+            question is handed to the chat inside your browser, not in the page&rsquo;s address. The
+            conversation is not saved: close or reload the page and it is gone. There is no need to
+            type anything about yourself: Ask answers questions about politics, not about you.
           </p>
         </section>
 

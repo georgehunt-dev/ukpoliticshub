@@ -1,8 +1,9 @@
 import { answer as answerFor } from "@/lib/ask";
+import { followUpsFor, imageFor, structure } from "@/lib/ask-reply";
 import { phrase } from "@/lib/phrase";
 
 /**
- * The ask bar's endpoint.
+ * The Ask chat's endpoint.
  *
  * Three rules, agreed before a line of this was written and enforced here
  * rather than left to a prompt:
@@ -16,7 +17,8 @@ import { phrase } from "@/lib/phrase";
  * cannot invent a figure, which is the one failure this site cannot absorb.
  * Claude (lib/phrase.ts) then rewords a found passage into a direct reply, and
  * its reply is discarded in favour of the passage if it carries any number the
- * passage does not.
+ * passage does not. The picture and the follow-up question are chosen in code
+ * (lib/ask-reply.ts), never by the model.
  */
 
 export const runtime = "nodejs";
@@ -70,13 +72,18 @@ export async function POST(request: Request) {
   }
 
   const result = answerFor(question);
-  const phrased = await phrase(question, result);
+  const reply = (await phrase(question, result)) ?? structure(result.answer);
+  const { followUp, also } = followUpsFor(question, result);
 
   return Response.json({
     ok: true,
     covered: result.covered,
-    answer: phrased ?? result.answer,
+    lead: reply.lead,
+    points: reply.points,
+    image: imageFor(result) ?? null,
     sources: result.sources,
     suggestions: result.suggestions ?? [],
+    followUp,
+    also,
   });
 }

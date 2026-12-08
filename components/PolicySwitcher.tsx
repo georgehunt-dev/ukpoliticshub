@@ -96,7 +96,7 @@ export default function PolicySwitcher({
       <nav aria-label="Policy areas" className="min-w-0">
         <ul
           ref={chips}
-          className="-mx-[clamp(1.25rem,2.6vw,3.5rem)] flex gap-2 overflow-x-auto px-[clamp(1.25rem,2.6vw,3.5rem)] pb-1 [scrollbar-width:none] lg:sticky lg:top-28 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+          className="-mx-[clamp(1.25rem,2.6vw,3.5rem)] flex gap-2 overflow-x-auto px-[clamp(1.25rem,2.6vw,3.5rem)] pb-1 [scrollbar-width:none] lg:sticky lg:top-[var(--header-clear)] lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
         >
           {areas.map((area, index) => {
             const on = index === current;

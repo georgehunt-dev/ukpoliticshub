@@ -169,9 +169,28 @@ export function SiteMenu() {
                   </li>
                 );
               })}
-              {/* The reader's own page, after the sections: the header on a
-                  wide screen carries it as a button. */}
+              {/* Asking, and the reader's own page, after the sections. */}
               <li className="border-t border-white/[0.12]">
+                <Link
+                  href="/ask"
+                  aria-current={isCurrent(pathname, "/ask") ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className="tap flex min-h-[4.25rem] items-center justify-between gap-4 rounded-xl py-3"
+                >
+                  <span className="min-w-0">
+                    <span className="block font-display text-[1.45rem] font-bold leading-tight tracking-[-0.01em]">
+                      Ask a question
+                    </span>
+                    <span className="mt-0.5 block text-[0.9rem] text-white/70">
+                      Straight answers from our sourced pages
+                    </span>
+                  </span>
+                  <span aria-hidden="true" className="shrink-0 text-[1.4rem] leading-none text-white/50">
+                    ›
+                  </span>
+                </Link>
+              </li>
+              <li>
                 <Link
                   href="/you"
                   aria-current={isCurrent(pathname, "/you") ? "page" : undefined}

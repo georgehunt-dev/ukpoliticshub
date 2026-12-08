@@ -22,7 +22,7 @@ const CONTENTS = [
   { id: "bias", label: "How we rate news outlets" },
   { id: "spectrum", label: "Placing parties" },
   { id: "russia", label: "The state assessments" },
-  { id: "ask", label: "The search bar" },
+  { id: "ask", label: "Ask" },
   { id: "corrections", label: "Corrections" },
 ];
 
@@ -323,13 +323,13 @@ export default function MethodologyPage() {
         </div>
       </section>
 
-      {/* ── The ask bar ─────────────────────────────────────────────────── */}
+      {/* ── Ask ─────────────────────────────────────────────────────────── */}
       <section id="ask" className="mt-16">
-        <SectionHeading title="The search bar, and what answers it" />
+        <SectionHeading title="Ask, and what answers it" />
         <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">
-          The bar at the top of every page answers questions using AI. It is worth being precise
-          about what that does and does not mean here, because the phrase covers a lot of very
-          different things.
+          The Ask box on the front page and at the foot of every page opens a chat that answers
+          questions, and AI helps word the answers. It is worth being precise about what that
+          does and does not mean here, because the phrase covers a lot of very different things.
         </p>
 
         <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
@@ -353,6 +353,12 @@ export default function MethodologyPage() {
             absorb.
           </p>
           <p>
+            <span className="font-semibold text-ink">It answers the same way every time.</span>{" "}
+            The bottom line comes first, then the facts that matter, then the pages. Any picture is
+            one of the photographs or portraits already on the site, with its credit, and the
+            question it offers to go on with is one it has already checked it can answer.
+          </p>
+          <p>
             It can still be wrong, in the ordinary way that a summary of a longer page can be
             wrong. Where an answer and a page disagree, the page is the record. If you find one
             that is off, the correction note below applies to it as much as to any figure here.
@@ -374,7 +380,7 @@ export default function MethodologyPage() {
 
       {/* On a wide screen, the page's sections stay in reach down the side. */}
       <nav aria-label="On this page" className="hidden lg:block">
-        <div className="sticky top-28 border-t border-rule-strong pt-5">
+        <div className="sticky top-[var(--header-clear)] border-t border-rule-strong pt-5">
           <p className="kicker">On this page</p>
           <ul className="mt-4 space-y-2.5 text-[0.98rem]">
             {CONTENTS.map((item) => (

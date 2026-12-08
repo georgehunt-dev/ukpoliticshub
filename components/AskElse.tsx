@@ -1,11 +1,14 @@
 "use client";
 
-/** The last row of the questions: opens the search in the header. */
+import { useStartAsk } from "@/components/useStartAsk";
+
+/** The last row of the questions: opens the Ask chat. */
 export default function AskElse() {
+  const startAsk = useStartAsk();
   return (
     <button
       type="button"
-      onClick={() => window.dispatchEvent(new Event("ukph:open-search"))}
+      onClick={() => startAsk()}
       className="tap flex min-h-[3.75rem] w-full items-center justify-between gap-6 border-b border-rule py-4 text-left text-[1.08rem] text-ink-faint transition-colors hover:text-ink"
     >
       Ask anything else

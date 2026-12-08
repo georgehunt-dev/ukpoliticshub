@@ -62,7 +62,7 @@ function inSentence(name: string): string {
 const NOT_COVERED: Answer = {
   covered: false,
   answer:
-    "We don't cover that yet. This bar only answers from pages we've already researched and sourced, so rather than guess at it we'd sooner say nothing: try asking about a party's position on an issue, a figure we track, or your own constituency.",
+    "We don't cover that yet. We only answer from pages we've already researched and sourced, so rather than guess we'd sooner say nothing. Try a party's position on an issue, a figure we track, or your own constituency.",
   sources: [],
 };
 
@@ -340,7 +340,8 @@ function placeAnswer(question: string): Answer | null {
 
 function seatAnswer(seat: (typeof CONSTITUENCIES)[number]): Answer {
   const mp = seat.mp!;
-  const who = `${mp.name}${mp.party ? ` (${mp.party})` : ""}`;
+  // "Labour (Co-op)" would close two brackets at once.
+  const who = `${mp.name}${mp.party ? ` (${mp.party.replace(" (Co-op)", " Co-op")})` : ""}`;
 
   // Where a by-election has intervened the sitting member did not win the 2024
   // margin, so it must not be hung off their name.
@@ -363,14 +364,16 @@ function seatAnswer(seat: (typeof CONSTITUENCIES)[number]): Answer {
 function figureAnswer(key: FigureKey): Answer {
   switch (key) {
     case "polls": {
+      // The bottom line first, then a sentence a party, so the chat can lay
+      // it out as a line and points (lib/ask-reply.ts).
       const lead = Number((pollAverage[0].pct - pollAverage[1].pct).toFixed(1));
       const top = pollAverage
         .slice(0, 3)
-        .map((entry) => `${partyBySlug[entry.party].shortName} on ${entry.pct}%`)
-        .join(", ");
+        .map((entry) => `${partyBySlug[entry.party].shortName} on ${entry.pct}%.`)
+        .join(" ");
       return {
         covered: true,
-        answer: `As of ${formatDate(POLL_AVERAGE_AS_OF)}, the rolling average of British Polling Council polls puts ${top}: a lead of ${lead} points. Source: ${POLL_AVERAGE_SOURCE.label}.`,
+        answer: `${partyBySlug[pollAverage[0].party].shortName} lead the polling average by ${lead} points. ${top} This is the rolling average of British Polling Council polls as of ${formatDate(POLL_AVERAGE_AS_OF)}, from ${POLL_AVERAGE_SOURCE.label}.`,
         sources: [{ label: "The polls", href: "/polls" }],
       };
     }

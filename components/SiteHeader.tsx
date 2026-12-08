@@ -1,5 +1,4 @@
 import Link from "next/link";
-import AskBar from "@/components/AskBar";
 import { LogoMark } from "@/components/Logo";
 import { HeaderNav, SiteMenu } from "@/components/SiteNav";
 
@@ -9,16 +8,18 @@ import { HeaderNav, SiteMenu } from "@/components/SiteNav";
  * wrapper has no height of its own; pages that do not open on a photograph
  * are pushed clear of the pill by globals.css.
  *
- * From `lg` up the pill carries the sections and the ask box. Below that it
- * carries the name, a Menu button that drops the sections down from the pill,
- * and the ask button. Nothing is fixed to the foot of the screen: on a phone
+ * From `lg` up the pill carries the sections and the Menu. Below that it
+ * carries the name and a Menu button that drops the sections down from the
+ * pill. Nothing is fixed to the foot of the screen: on a phone
  * that is where the browser keeps its own bars.
  */
 export default function SiteHeader() {
   return (
     <>
       <header className="pointer-events-none sticky top-0 z-50 h-0">
-        <div className="shell pt-3 sm:pt-4">
+        {/* Set as far down as it is in from the side, so on a page that opens
+            on the rounded photograph the pill sits evenly inside its corner. */}
+        <div className="header-drop shell">
           {/* The mark is round, so the pill's left edge hugs it as closely as
               the right edge hugs the round buttons. */}
           <div className="glass-d pointer-events-auto relative flex min-h-14 items-center gap-3 rounded-full py-1.5 pl-3 pr-1.5 lg:min-h-[3.9rem] lg:gap-4 lg:pl-3.5">
@@ -37,10 +38,9 @@ export default function SiteHeader() {
               <HeaderNav />
             </nav>
 
-            <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
-              {/* Prototype: search, then Menu, at the top right on every screen.
-                  The profile moved into the menu with the rest of the small print. */}
-              <AskBar />
+            {/* Only the Menu, on every screen. Asking lives on the front page,
+                in the footer and at /ask, which the Menu also opens. */}
+            <div className="ml-auto flex items-center lg:ml-0">
               <SiteMenu />
             </div>
           </div>

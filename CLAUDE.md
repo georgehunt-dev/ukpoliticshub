@@ -55,13 +55,15 @@ look is a broadsheet set like a modern app:
   white Times on a dark foot of the picture, and the credit printed on it. A page with no
   suitable photograph passes none and gets the same opening in plain ink. The Dover cliffs
   and the polling-station sign are weak pictures; keep them off new pages.
-- **The header floats.** A dark glass pill (`.glass-d`) over the photograph. `main` keeps
-  6rem of clearance for it unless the page opens on a `.page-hero`. On a wide screen the
-  pill carries the sections. At every size its right end carries the search (a magnifier
-  with the AI sparkle, `components/Sparkle.tsx`, because it answers in sentences) and a
-  Menu button that drops the sections down from the header, each with one line saying
-  what is there, then Your profile and the small print (Questions, How we work, What we
-  stand for, Privacy). Nothing is fixed to the foot of a phone's screen: there used to be an app-style tab bar there, and in a phone
+- **The header floats.** A dark glass pill (`.glass-d`) over the photograph, set as far
+  down from the top as the shell is in from the side (`--header-drop`), so it sits evenly
+  inside the rounded photograph's corner. `main` keeps `--header-clear` of clearance for
+  it unless the page opens on a `.page-hero`; sticky things under it use the same
+  variable. On a wide screen the pill carries the sections. At every size its right end
+  carries only the Menu button, which drops the sections down from the header, each with
+  one line saying what is there, then Ask a question, Your profile and the small print
+  (Questions, How we work, What we stand for, Privacy). There is no search in the header:
+  George took it out (8 Dec 2026) in favour of the Ask sheet on the front page. Nothing is fixed to the foot of a phone's screen: there used to be an app-style tab bar there, and in a phone
   browser it sat straight on top of the browser's own bars. Navigation lives in the
   header, as on any website. The wordmark is the way to the front page.
 - **No cards.** Sections are divided by hairlines (`border-rule`, `border-rule-strong`), not
@@ -104,12 +106,15 @@ navy: rows of names and figures laid over a busy picture were hard to read at th
 It wraps naturally; do not force it onto one line. The mission sits under it as the
 standfirst at every size, on a wide screen the standings sit on a dark glass panel, and
 the hero is an inset card, rounded at every corner with a little parchment around it,
-and the six key figures overlap its foot on one raised sheet
-(one row of six on a wide screen, two by three on a phone). Each figure carries a small
-gauge of where it sits on its own scale in place of an explanatory sentence, which is kept
-for screen readers (`KeyIndicators.tsx`). A gauge draws only figures the site already
-sources, and its colours stay neutral: nothing green for good or red for bad. "What we stand for" and the
-support link live in the footer.
+and the Ask sheet (`components/HeroAsk.tsx`) overlaps its foot, well into the navy: just
+the box and four questions to try, centred, with no label and no note on where answers
+come from (that is on /how-we-work; George found it noise here). The gap under the sheet
+matches the gap at the sides, as the header's does at the top. The
+six key figures that used to sit there are gone (George: "I really don't like the bar",
+8 Dec 2026). The opening screen is the hero and the Ask sheet and nothing else: together
+they fill at least the window, the photograph growing to take the slack, so the election
+countdown never shows on arrival. "What we stand for" and the support link live in the
+footer.
 
 On a phone, rows that would stack into a long column swipe sideways instead
 (`.swipe-row`: the spectrum tiles, the links under Go deeper), and the front page's
@@ -132,20 +137,34 @@ a K6 kiosk, a Routemaster, St Paul's; only the kiosk and the bus are red).
 
 The crown is the site's own drawing. Never use the GOV.UK crown, the Royal Arms or any
 government mark: the site is not the government and must never look like it. The crown
-is an ornament, never a mark of approval, and never sits beside a party. No photographs
-of the royal family: a portrait of the monarch on a politics site reads as endorsement.
-Use the engravings sparingly; today they are in the footer and above the questions.
+is an ornament and the mark of the site's own voice: it stands for Ask (the boxes and
+beside each answer in the chat) in place of an AI sparkle, always plain ink with no
+circle or background behind it (George, 8 Dec 2026). It is never a mark of approval
+and never sits beside a party. No photographs of the royal family: a portrait of the
+monarch on a politics site reads as endorsement. Use the engravings sparingly; today they
+are in the footer, above the questions and on Ask.
 
-## Search
+## Ask
 
-The search in the header (and the Ask box in the footer, which opens it) answers from the
-site's own published pages (`lib/ask.ts`), and says "not covered" when it has nothing.
-`lib/phrase.ts` then has Claude Haiku 5.5 (`claude-haiku-5-5`, the cheapest Claude model)
-reword the passage into a direct reply. Claude never sees anything but that passage, is
-never called for a question we do not cover, and its reply is thrown away in favour of
-the passage if it carries any number the passage does not: that guard is code, not
-prompt. It runs only when `ANTHROPIC_API_KEY` is set in Vercel; without it the search
-answers with the passage, exactly as before.
+Asking anywhere (the front page's Ask sheet, the footer's box, "Ask anything else", the
+Menu) opens the chat at `/ask` (`components/AskChat.tsx`), deliberately plain: the
+question on the right, the answer on the left under the crown, the box at the foot of the
+screen, and no site footer. The question is handed over in session storage, never the
+URL, because the chat looks postcodes up in the browser and a postcode in the address
+would reach the server. `/ask` is noindex: the answers belong to the pages they come from.
+
+Answers come from the site's own published pages (`lib/ask.ts`), which says "not
+covered" when it has nothing. Each is laid out first-principles: the bottom line, then
+the facts that matter as points (`lib/ask-reply.ts`), a credited picture where the site
+holds one (the MP's or leader's portrait, or the page's own photograph), the pages it came
+from, and always a question to go on with. The picture and the follow-up are chosen in
+code, and a follow-up is only offered if the same lookup answers it. `lib/phrase.ts` has
+Claude Haiku 5.5 (`claude-haiku-5-5`, the cheapest Claude model) reword the passage into
+that shape. Claude never sees anything but the passage, is never called for a question we
+do not cover, and its reply is thrown away in favour of the passage if it carries any
+number the passage does not: that guard is code, not prompt. It runs only when
+`ANTHROPIC_API_KEY` is set in Vercel; without it the passage is split into the bottom
+line and points as it stands, so write passages with the answer in the first sentence.
 
 ## The reader's profile
 

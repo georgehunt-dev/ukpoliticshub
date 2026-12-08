@@ -5,7 +5,7 @@ import ByElectionBand from "@/components/ByElectionBand";
 import ElectionsStrip from "@/components/ElectionsStrip";
 import HeroRace from "@/components/HeroRace";
 import MorningEmail from "@/components/MorningEmail";
-import KeyIndicators from "@/components/KeyIndicators";
+import HeroAsk from "@/components/HeroAsk";
 import FrontPageNews from "@/components/FrontPageNews";
 import ProfilePromo from "@/components/ProfilePromo";
 import Questions from "@/components/Questions";
@@ -40,8 +40,8 @@ const today = () => new Date().toISOString().slice(0, 10);
  * screen, with the blocks that carry their own ground set as inset sheets, so
  * the page never cuts from parchment to navy across the full width.
  *
- * On a wide screen the first view is the line, the Race for No.10 and the six
- * figures; then the news with the reader's seat and the morning email beside
+ * On a wide screen the first view is the line, the Race for No.10 and the Ask
+ * sheet, filling the window; then the news with the reader's seat and the morning email beside
  * it, the profile question, the spectrum, the rest of the site as photographs,
  * and the election countdowns. About four and a half screens on a laptop,
  * where it used to run to seven and a half.
@@ -49,12 +49,15 @@ const today = () => new Date().toISOString().slice(0, 10);
 export default function Home() {
   return (
     <>
-      {/* The opening screen: No.10, the site's one line and the Race for
-          No.10. First on the page, so the header floats over the photograph. */}
-      <HeroRace />
-
-      {/* Overlaps the foot of the photograph, on a phone as on a wide screen. */}
-      <KeyIndicators today={today()} />
+      {/* The opening screen is the photograph, the site's one line, the Race
+          for No.10 and the Ask sheet, and nothing else: together they fill
+          at least the window, so the countdown below never shows on arrival.
+          The photograph grows to take up any slack. HeroRace is still first,
+          so the header floats over it. */}
+      <div className="flex min-h-[100svh] flex-col">
+        <HeroRace />
+        <HeroAsk />
+      </div>
 
       {/* Renders nothing at all unless a poll is close or has just been held,
           so the front page is never carrying a dead countdown. */}
@@ -73,7 +76,7 @@ export default function Home() {
             while the news scrolls past. */}
         <aside
           aria-label="Your seat"
-          className="lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-6"
+          className="lg:sticky lg:top-[var(--header-clear)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-6"
         >
           <YourSeat />
         </aside>

@@ -14,6 +14,17 @@ export type Portrait = {
 
 const portraits = portraitData.portraits as Record<string, Portrait>;
 
+/** A person's portrait slug from their name: "Sir Ed Davey" is "ed-davey". */
+export function personSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/^(sir|dame|dr|rt hon)\s+/, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 export function getPortrait(slug: string): Portrait | undefined {
   return portraits[slug];
 }

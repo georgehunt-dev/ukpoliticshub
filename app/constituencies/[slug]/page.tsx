@@ -22,7 +22,7 @@ import {
   safetyOf,
 } from "@/lib/constituencies";
 import { credit, getPhoto } from "@/lib/photos";
-import { getPortrait } from "@/lib/portraits";
+import { getPortrait, personSlug } from "@/lib/portraits";
 import type { PartySlug } from "@/lib/types";
 import { headlinePlaces, PLACE_SOURCE } from "@/lib/places";
 import { seatPhoto, seatPhotoCredit } from "@/lib/seat-photos";
@@ -159,15 +159,6 @@ const PARTY_SLUG: Record<string, PartySlug> = {
   "Restore Britain": "restore-britain",
 };
 
-function personSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/^(sir|dame|dr|rt hon)\s+/, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
 
 export default async function ConstituencyPage({ params }: PageProps<"/constituencies/[slug]">) {
   const { slug } = await params;
