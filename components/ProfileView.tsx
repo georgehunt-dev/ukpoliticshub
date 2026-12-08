@@ -13,6 +13,7 @@ import {
   VOTE_WORDS,
   type Profile,
 } from "@/lib/profile";
+import { ACCOUNTS_ON, clearSaved, closeAccount, signIn, signOut, useAccountEmail } from "@/lib/account";
 import { openSignupPrompt } from "@/lib/signup-prompt";
 import type { PartySlug } from "@/lib/types";
 
@@ -87,7 +88,8 @@ export default function ProfileView({
 
         <SeatCard seat={profile.seat} />
 
-        <Spectrum briefs={briefs} lean={profile.lean} mine={mine?.slug} />
+        {/* Only for an answer given before the question was dropped (8 Dec 2026). */}
+        {profile.lean != null ? <Spectrum briefs={briefs} lean={profile.lean} mine={mine?.slug} /> : null}
       </div>
 
       <Issues profile={profile} briefs={briefs} areas={areas} />
@@ -101,21 +103,103 @@ function Empty() {
   return (
     <div className="frame pb-24 pt-12">
       <div className="sheet mx-auto max-w-2xl bg-[color:var(--paper-raised)] px-7 py-10 text-center shadow-[inset_0_0_0_1px_var(--rule)] sm:px-12">
-        <p className="kicker">Four questions</p>
+        <p className="kicker">Three questions</p>
         <h2 className="mt-3 font-display text-[2.2rem] leading-tight">Make the site yours</h2>
         <p className="mx-auto mt-3 max-w-md text-[1.02rem] leading-relaxed text-ink-soft">
-          Who you would vote for, where you vote, what matters most and where you sit, left to
-          right. Then this page shows your MP and how safe your seat is, and puts every
-          party&rsquo;s position on your issues side by side.
+          Who you would vote for, what matters most and where you vote. Then this page shows your
+          MP and how safe your seat is, and puts every party&rsquo;s position on your issues side
+          by side.
         </p>
         <button type="button" onClick={() => openOnboarding()} className="pill pill-ink mt-7">
           Start <span aria-hidden="true">→</span>
         </button>
         <p className="mt-5 text-[0.82rem] text-ink-faint">
-          Takes about a minute. Your answers stay on this device.
+          Takes about a minute.{ACCOUNTS_ON ? "" : " Your answers stay on this device."}
         </p>
+        {ACCOUNTS_ON ? (
+          <div className="mx-auto mt-8 max-w-sm border-t border-rule pt-6 text-left">
+            <AccountPanel />
+          </div>
+        ) : null}
       </div>
     </div>
+  );
+}
+
+/** Signed in: who as, sign out, close the account. Signed out: sign in. */
+function AccountPanel() {
+  const email = useAccountEmail();
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [closing, setClosing] = useState(false);
+
+  if (!ACCOUNTS_ON) return null;
+
+  if (email) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <p className="text-[0.95rem] text-ink-soft">
+          Signed in as <b className="font-semibold text-ink">{email}</b>
+        </p>
+        <button type="button" onClick={() => void signOut()} className="pill pill-outline pill-sm">
+          Sign out
+        </button>
+        {closing ? (
+          <div className="flex flex-wrap items-center gap-3 text-[0.92rem]">
+            <span className="text-ink-soft">Close your account and delete everything in it?</span>
+            <button
+              type="button"
+              onClick={async () => {
+                if (!(await closeAccount())) setError("We couldn't close it just now. Try again in a minute.");
+                setClosing(false);
+              }}
+              className="pill pill-sm bg-[color:var(--oxblood)] text-white"
+            >
+              Close account
+            </button>
+            <button type="button" onClick={() => setClosing(false)} className="link-underline font-semibold">
+              Keep it
+            </button>
+          </div>
+        ) : (
+          <button type="button" onClick={() => setClosing(true)} className="link-underline text-[0.92rem] font-semibold text-ink-soft">
+            Close my account
+          </button>
+        )}
+        {error ? <p role="alert" className="text-[0.88rem] font-semibold text-oxblood">{error}</p> : null}
+      </div>
+    );
+  }
+
+  const field =
+    "mt-1 h-11 w-full rounded-[0.9rem] bg-[color:var(--paper)] px-3.5 text-[0.98rem] text-ink shadow-[inset_0_0_0_1.5px_var(--rule-strong)] focus:shadow-[inset_0_0_0_1.5px_var(--ink)] focus:outline-none";
+  return (
+    <form
+      onSubmit={async (event) => {
+        event.preventDefault();
+        setBusy(true);
+        setError(null);
+        const result = await signIn(form.email.trim(), form.password);
+        setBusy(false);
+        if (!result.ok) setError(result.error);
+      }}
+      className="space-y-3"
+    >
+      <p className="font-display text-[1.25rem] leading-tight">Already have an account?</p>
+      <label className="block text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
+        Email
+        <input type="email" required autoComplete="email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} className={field} />
+      </label>
+      <label className="block text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink-faint">
+        Password
+        <input type="password" required autoComplete="current-password" value={form.password} onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))} className={field} />
+      </label>
+      {error ? <p role="alert" className="text-[0.88rem] font-semibold text-oxblood">{error}</p> : null}
+      <button type="submit" disabled={busy} className="pill pill-ink pill-sm disabled:opacity-60">
+        {busy ? "Signing in…" : "Sign in"}
+      </button>
+    </form>
   );
 }
 
@@ -369,8 +453,15 @@ function Settings({ profile }: { profile: Profile }) {
           </button>
           {confirming ? (
             <div className="flex flex-wrap items-center gap-3 text-[0.92rem]">
-              <span className="text-ink-soft">Delete every answer from this device?</span>
-              <button type="button" onClick={() => clearProfile()} className="pill pill-sm bg-[color:var(--oxblood)] text-white">
+              <span className="text-ink-soft">Delete every answer{ACCOUNTS_ON ? "" : " from this device"}?</span>
+              <button
+                type="button"
+                onClick={() => {
+                  clearProfile();
+                  void clearSaved();
+                }}
+                className="pill pill-sm bg-[color:var(--oxblood)] text-white"
+              >
                 Delete
               </button>
               <button type="button" onClick={() => setConfirming(false)} className="link-underline font-semibold">
@@ -382,9 +473,15 @@ function Settings({ profile }: { profile: Profile }) {
               Delete my answers
             </button>
           )}
+          {ACCOUNTS_ON ? (
+            <div className="mt-3 w-full max-w-md border-t border-rule pt-5">
+              <AccountPanel />
+            </div>
+          ) : null}
           <p className="max-w-md text-[0.82rem] leading-snug text-ink-faint">
-            Your answers are kept in this browser&rsquo;s storage and never sent to us. Another
-            phone or computer will not have them.{" "}
+            {ACCOUNTS_ON
+              ? "Your answers are kept in this browser, and with your account if you have one. Who you'd vote for goes to the account only if you ticked the box."
+              : "Your answers are kept in this browser\u2019s storage and never sent to us. Another phone or computer will not have them."}{" "}
             <Link href="/privacy#your-profile" className="link-underline">
               Privacy
             </Link>

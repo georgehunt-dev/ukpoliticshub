@@ -334,11 +334,15 @@ export default function MethodologyPage() {
 
         <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
           <p>
-            <span className="font-semibold text-ink">It only reads our own pages.</span> Answers
-            are assembled from the sourced pages already published on this site: the polling
-            average, the party positions, the constituency results, the state assessments and so
-            on. It cannot reach the open web, and it is not asked to recall anything from its own
-            training.
+            <span className="font-semibold text-ink">It reads our own pages, and GOV.UK for the rules.</span>{" "}
+            Answers about the parties, the polls, MPs and elections are assembled from the sourced
+            pages already published on this site. Questions about the rules as they stand, such as
+            tax rates, the minimum wage or how to register to vote, are answered from GOV.UK, the
+            government&rsquo;s official site. Only its guidance and services pages are used, never
+            its news, press releases or speeches, which speak for the government of the day. It
+            cannot reach the rest of the web, and it is not asked to recall anything from its own
+            training. GOV.UK&rsquo;s pages contain public sector information licensed under the Open
+            Government Licence v3.0.
           </p>
           <p>
             <span className="font-semibold text-ink">It shows you where each answer came from.</span>{" "}

@@ -91,11 +91,13 @@ export default function PrivacyPage() {
           <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Asking a question</h2>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             A question you ask in the Ask box or the chat is sent to this site&rsquo;s server, which looks for
-            the answer in our own published pages. When it finds one, the question and the passage
-            it found are sent to Anthropic, the company that makes the Claude AI model, which
-            rewords the passage into a direct reply. Nothing else about you goes with them, and we
-            do not keep your questions. Anthropic does not use what it is sent this way to train its
-            models.
+            the answer in our own published pages. The question and the passage it found are sent
+            to Anthropic, the company that makes the Claude AI model, which rewords the passage into
+            a direct reply and, where our pages only touch on a subject, says whether the question
+            is really about the rules as they stand. If it is, our server searches GOV.UK for a few
+            words drawn from the question: GOV.UK sees those words and our server, never you or
+            your browser. Nothing else about you goes with any of them, and we do not keep your
+            questions. Anthropic does not use what it is sent this way to train its models.
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             A postcode typed into a question is looked up in your browser first, as above, and
@@ -109,22 +111,32 @@ export default function PrivacyPage() {
         <section id="your-profile" className="scroll-mt-28">
           <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Your profile</h2>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            If you answer the profile questions (who you would vote for, where you vote, what
-            matters to you and where you sit, left to right), the answers are kept in your
-            browser&rsquo;s own storage on your device.{" "}
-            <strong className="font-semibold text-ink">They are never sent to this site</strong>, so
-            we do not hold them and cannot see them. Who you would vote for is a political opinion,
-            which the law treats with particular care, and keeping it on your device is how we
-            treat it with care too.
+            If you answer the profile questions (who you would vote for, what matters to you and
+            where you vote), the answers are kept in your browser&rsquo;s own storage on your device.
+            To show your MP, your browser asks this site for your constituency&rsquo;s figures by
+            its name; nothing else about you goes with that request.
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            To show your MP, your browser asks this site for your constituency&rsquo;s figures by
-            its name; nothing else about you goes with that request. Another phone or computer will
-            not have your answers. Delete them any time from{" "}
+            <strong className="font-semibold text-ink">If you create an account</strong>, we keep
+            your email address, your password (scrambled, so not even we can read it), what
+            matters to you and your constituency, so they are there on any device. They are held by
+            Supabase, our database provider, on servers in London, and only you can read them:
+            the database will not show one reader&rsquo;s answers to anyone else.
+          </p>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+            Who you would vote for is a political opinion, which the law treats with particular
+            care. <strong className="font-semibold text-ink">It goes to your account only if you tick
+            the box that says so</strong>, and we record when you did. Leave it unticked and it
+            stays on your device, as before. It is used only to show you your own profile: never
+            sold, never shared, never used to target you.
+          </p>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+            Delete your answers any time from{" "}
             <Link href="/you" className="link-underline font-medium">
               your profile
             </Link>
-            , or by clearing this site&rsquo;s data in your browser.
+            , or by clearing this site&rsquo;s data in your browser. Close my account, on the same
+            page, deletes the account and everything in it straight away.
           </p>
         </section>
 

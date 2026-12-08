@@ -17,7 +17,8 @@ import { constituencyForPostcode, LOOKS_LIKE_POSTCODE, postcodeIn } from "@/lib/
  * we hold one, the pages it came from, and a question to go on with.
  *
  * Answers come only from /api/ask, which assembles them from this site's own
- * sourced pages (lib/ask.ts). A postcode is looked up here, in the browser,
+ * sourced pages (lib/ask.ts), or for the rules as they stand from GOV.UK's
+ * guidance (lib/govuk.ts). A postcode is looked up here, in the browser,
  * and never reaches our server: only the constituency's name is sent on.
  */
 
@@ -318,8 +319,8 @@ export default function AskChat() {
             </button>
           </form>
           <p className="mt-2.5 text-center text-[0.74rem] leading-snug text-ink-faint sm:text-[0.8rem]">
-            <span className="sm:hidden">Only our sourced pages; AI may word it.</span>
-            <span className="hidden sm:inline">Answers come only from our own sourced pages, and AI may word them.</span>{" "}
+            <span className="sm:hidden">Only our sourced pages and GOV.UK; AI may word it.</span>
+            <span className="hidden sm:inline">Answers come only from our own sourced pages and GOV.UK, and AI may word them.</span>{" "}
             <Link href="/how-we-work#ask" className="underline decoration-[color:var(--rule-strong)] underline-offset-2 hover:text-ink">
               How this works
             </Link>
@@ -438,6 +439,16 @@ function Answer({ reply, latest, onAsk }: { reply: Reply; latest: boolean; onAsk
             )
           )}
           {portrait ? <span className="text-[0.74rem] text-ink-faint">Portrait: {portrait.credit}</span> : null}
+          {reply.sources.some((source) => source.href.startsWith("https://www.gov.uk/")) ? (
+            <a
+              href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[0.74rem] text-ink-faint hover:text-ink"
+            >
+              Crown copyright, Open Government Licence v3.0
+            </a>
+          ) : null}
         </p>
       ) : null}
 

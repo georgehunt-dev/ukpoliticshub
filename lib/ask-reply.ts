@@ -180,8 +180,38 @@ const NEXT = {
 
 const areaByName = new Map(POLICY_AREAS.map((area) => [area.name.toLowerCase(), area]));
 
-function candidates(found: Answer): FollowUp[] {
+/** "Tax & the economy" as it reads mid-sentence: "tax & the economy", "NHS & health". */
+function subjectOf(name: string): string {
+  const first = name.split(" ")[0];
+  return first === first.toUpperCase() || first === "Europe" ? name : name.toLowerCase();
+}
+
+/** The subjects offered to someone deciding how to vote: the ones most asked about. */
+const DECIDING = ["health", "immigration", "economy", "housing"];
+
+function candidates(found: Answer, question: string): FollowUp[] {
   if (!found.covered) return [NEXT.polls, NEXT.election];
+  if (found.advice) {
+    return DECIDING.flatMap((id) => {
+      const area = POLICY_AREAS.find((a) => a.id === id);
+      if (!area) return [];
+      const subject = subjectOf(area.name);
+      return [{ prompt: `Shall I start with where every party stands on ${subject}?`, question: `Where do the parties stand on ${subject}?` }];
+    });
+  }
+  if (found.govuk) {
+    // From the rules as they stand to where the parties would take them.
+    const broad = answerFor(question);
+    const area = broad.broad ? areaByName.get(broad.sources[0]?.label.replace(/^Compare: /, "").toLowerCase() ?? "") : undefined;
+    if (area) {
+      const subject = subjectOf(area.name);
+      return [
+        { prompt: `Want to see where every party stands on ${subject}?`, question: `Where do the parties stand on ${subject}?` },
+        NEXT.polls,
+      ];
+    }
+    return [NEXT.polls, NEXT.election];
+  }
   const { href = "", label = "" } = found.sources[0] ?? {};
 
   if (href.startsWith("/constituencies")) return [NEXT.polls, NEXT.election];
@@ -197,8 +227,7 @@ function candidates(found: Answer): FollowUp[] {
     const short = shortName === "Green" ? "the Greens" : shortName;
     const area = areaByName.get(label.split(": ")[1]?.toLowerCase() ?? "");
     if (area) {
-      const first = area.name.split(" ")[0];
-      const subject = first === first.toUpperCase() || first === "Europe" ? area.name : area.name.toLowerCase();
+      const subject = subjectOf(area.name);
       return [
         { prompt: `Shall I compare every party on ${subject}?`, question: `Where do the parties stand on ${subject}?` },
         NEXT.polls,
@@ -227,8 +256,10 @@ const norm = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, " ").tr
 export function followUpsFor(question: string, found: Answer): { followUp: FollowUp; also: string[] } {
   const seen = new Set([found.answer]);
   const picked: FollowUp[] = [];
-  for (const next of [...candidates(found), NEXT.polls, NEXT.election, NEXT.crossings]) {
-    if (picked.length === 2) break;
+  // Someone deciding how to vote gets a choice of subjects, not one.
+  const wanted = found.advice ? 4 : 2;
+  for (const next of [...candidates(found, question), NEXT.polls, NEXT.election, NEXT.crossings]) {
+    if (picked.length === wanted) break;
     if (norm(next.question) === norm(question)) continue;
     const result = answerFor(next.question);
     if (!result.covered || seen.has(result.answer)) continue;

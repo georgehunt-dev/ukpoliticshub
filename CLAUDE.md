@@ -156,14 +156,30 @@ URL, because the chat looks postcodes up in the browser and a postcode in the ad
 would reach the server. `/ask` is noindex: the answers belong to the pages they come from.
 
 Answers come from the site's own published pages (`lib/ask.ts`), which says "not
-covered" when it has nothing. Each is laid out first-principles: the bottom line, then
+covered" when it has nothing, and, for the rules as they stand (tax rates, the minimum
+wage, benefits, how to vote), from GOV.UK (`lib/govuk.ts`, George's call, 8 Dec 2026:
+"only ours and theirs"). GOV.UK is asked only when our pages match a subject broadly
+(every party on it) or not at all: Claude (`route` in `lib/phrase.ts`) says whether the
+question is about the parties or the rules and gives GOV.UK search words; without Claude
+only a question we do not cover at all (and not about politics) is searched for in its own
+words, and the page must carry every one of them ("tax rate" alone finds vehicle tax). Only GOV.UK's
+services and guidance are used, never its news, press releases, speeches or policy
+papers, which speak for the government of the day. Claude may answer NOT_ANSWERED when
+the page found does not fit, and the chat falls back to our pages. GOV.UK sees only the
+search words, from our server; answers from it carry the Open Government Licence credit.
+Replies are conversational ("a well-informed friend", George, 8 Dec), meet an opinion
+with the facts rather than agreement, and never say how many people think anything.
+Expect readers to type things like "tell me who to vote for, I've given up": that is
+`VOTE_ADVICE` in `lib/ask.ts`, never answered, always helped (every party on the subjects
+most asked about, and the profile). Anything else we don't cover gets a friendly line
+from Claude that is told never to answer or guess, and small talk gets small talk. Each
+is laid out as: the bottom line, then
 the facts that matter as points (`lib/ask-reply.ts`), a credited picture where the site
 holds one (the MP's or leader's portrait, or the page's own photograph), the pages it came
 from, and always a question to go on with. The picture and the follow-up are chosen in
 code, and a follow-up is only offered if the same lookup answers it. `lib/phrase.ts` has
 Claude Haiku 5.5 (`claude-haiku-5-5`, the cheapest Claude model) reword the passage into
-that shape. Claude never sees anything but the passage, is never called for a question we
-do not cover, and its reply is thrown away in favour of the passage if it carries any
+that shape. Claude never sees anything but the passage (or, to route, the question), and its reply is thrown away in favour of the passage if it carries any
 number the passage does not: that guard is code, not prompt. It runs only when
 `ANTHROPIC_API_KEY` is set in Vercel; without it the passage is split into the bottom
 line and points as it stands, so write passages with the answer in the first sentence.
@@ -171,13 +187,20 @@ line and points as it stands, so write passages with the answer in the first sen
 ## The reader's profile
 
 `/you`, Your profile in the Menu and the "Who would you vote for?" question on
-the front page all run on `lib/profile.ts`: four questions (vote tomorrow, constituency,
-up to three issues, left–right lean) asked in `components/OnboardingDialog.tsx`. The
-answers are kept in the reader's own browser (`localStorage`, key `ukph-profile`) and are
-never sent to the site: a voting intention is a political opinion, special category data
-under UK GDPR. The only request it makes is `/api/seat?slug=`, which carries a
-constituency name and nothing else. Keep it that way unless accounts are built with
-explicit consent and the privacy page (`/privacy#your-profile`) is rewritten first. Party
+the front page all run on `lib/profile.ts`: three questions, in this order (vote tomorrow,
+up to three issues, constituency), then an email and a password and that is it (George,
+8 Dec 2026; the left-to-right question was dropped), asked in
+`components/OnboardingDialog.tsx`. The answers are always kept in the reader's own browser
+(`localStorage`, key `ukph-profile`). Accounts (`lib/account.ts`) are Supabase in London,
+called through its web API with no SDK; `supabase/profiles.sql` makes the one table, with
+row-level security so a reader can only touch their own row. A voting intention is a
+political opinion, special category data under UK GDPR: it goes to the account only when
+the reader ticks the unticked box on the last step, the time is recorded, and the table
+refuses a vote without it. Close my account on `/you` deletes the account through
+`/api/account/close`, the one place the Supabase secret key is used. Accounts stay off,
+and the questions end on a summary, until `NEXT_PUBLIC_SUPABASE_URL`,
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are set in Vercel. Any
+change to what an account keeps needs `/privacy#your-profile` rewritten first. Party
 options are listed alphabetically, never by poll position.
 
 A party's policies are read one issue at a time (`components/PolicySwitcher.tsx`): an

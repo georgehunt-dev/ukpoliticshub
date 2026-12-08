@@ -1,6 +1,7 @@
-import { answer as answerFor } from "@/lib/ask";
-import { followUpsFor, imageFor, structure } from "@/lib/ask-reply";
-import { phrase } from "@/lib/phrase";
+import { answer as answerFor, type Answer } from "@/lib/ask";
+import { followUpsFor, imageFor, structure, type Reply } from "@/lib/ask-reply";
+import { aboutPolitics, fromGovUk, keywordQuery } from "@/lib/govuk";
+import { phrase, route } from "@/lib/phrase";
 
 /**
  * The Ask chat's endpoint.
@@ -8,7 +9,9 @@ import { phrase } from "@/lib/phrase";
  * Three rules, agreed before a line of this was written and enforced here
  * rather than left to a prompt:
  *
- *   1. Answers are assembled only from passages this site already publishes.
+ *   1. Answers are assembled only from passages this site already publishes,
+ *      or, for the rules as they stand (tax rates, benefits, how to vote),
+ *      from GOV.UK's own guidance (lib/govuk.ts).
  *   2. Every answer carries the links the passages came from.
  *   3. Where nothing clears the coverage threshold we say we do not cover it,
  *      and return no answer at all.
@@ -41,6 +44,40 @@ function throttled(ip: string): boolean {
   return entry.count > MAX_PER_WINDOW;
 }
 
+/**
+ * Our pages first. When they only match a subject broadly, or not at all,
+ * the question may be about the rules as they stand, which GOV.UK answers:
+ * Claude says which and gives the words to search for. Without Claude, only
+ * a question we do not cover at all, and not about politics, is searched for
+ * in its own words, and the page must carry every one of them.
+ */
+async function find(question: string): Promise<{ result: Answer; reply: Reply }> {
+  const ours = answerFor(question);
+  // Worded alongside the GOV.UK check rather than after it, so a question that
+  // stays with our pages waits for one Claude call, not two in a row.
+  const oursWorded = phrase(question, ours);
+
+  if (!ours.covered || ours.broad) {
+    const routed = await route(question);
+    const query =
+      routed?.to === "govuk"
+        ? routed.query
+        : !routed && !ours.covered && !aboutPolitics(question)
+          ? keywordQuery(question)
+          : null;
+    const gov = query ? await fromGovUk(query, { strict: !routed }) : null;
+    if (gov) {
+      const worded = await phrase(question, gov);
+      if (worded !== "declined") {
+        return { result: gov, reply: worded ?? gov.fallback ?? structure(gov.answer) };
+      }
+    }
+  }
+
+  const worded = await oursWorded;
+  return { result: ours, reply: (worded !== "declined" && worded) || ours.fallback || structure(ours.answer) };
+}
+
 export async function POST(request: Request) {
   let question = "";
   try {
@@ -71,8 +108,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const result = answerFor(question);
-  const reply = (await phrase(question, result)) ?? structure(result.answer);
+  const { result, reply } = await find(question);
   const { followUp, also } = followUpsFor(question, result);
 
   return Response.json({

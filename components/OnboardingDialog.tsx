@@ -17,22 +17,29 @@ import {
   type Profile,
   type VoteAnswer,
 } from "@/lib/profile";
+import { accountEmail, ACCOUNTS_ON, createAccount, syncProfile } from "@/lib/account";
 import { openSignupPrompt } from "@/lib/signup-prompt";
 import type { PolicyArea } from "@/lib/types";
 
-const STEPS = ["vote", "seat", "issues", "lean", "done"] as const;
-type Step = (typeof STEPS)[number];
+type Step = "vote" | "issues" | "seat" | "account" | "done";
+
+/** Three questions, then the account; a summary instead for a reader who already has one, or before accounts are on. */
+function stepsNow(): Step[] {
+  return ["vote", "issues", "seat", ACCOUNTS_ON && !accountEmail() ? "account" : "done"];
+}
 const MAX_ISSUES = 3;
 
 /**
- * The profile questions: who you would vote for, where you vote, what matters
- * most, and where you would put yourself on the spectrum. Four questions, one
- * at a time, every one of them skippable bar the first.
+ * The profile questions: who you would vote for, what matters most, and where
+ * you vote. Three questions, one at a time, every one skippable bar the first,
+ * then an email and a password and that is it (George, 8 Dec 2026: the
+ * left-to-right question went, and the order became vote, issues, seat).
  *
  * Mounted once in the layout and opened with `openOnboarding()` from the
- * header, the front page and /you. The answers are saved to this browser only
- * (lib/profile.ts says why), so the last screen says so rather than promising
- * an account that does not exist yet.
+ * header, the front page and /you. The answers are always saved to this
+ * browser (lib/profile.ts); the account keeps them too (lib/account.ts), and
+ * keeps the vote only if the reader ticks the box that says so. Until accounts
+ * are switched on in Vercel the questions end on a summary instead.
  *
  * It also marks the reader's party in the Race for No.10, by setting
  * `data-my-party` on <html>: the standings are rendered on the server, which
@@ -71,10 +78,9 @@ export default function OnboardingDialog({
         vote: detail.vote ?? stored?.vote,
         seat: stored?.seat,
         issues: stored?.issues,
-        lean: stored?.lean,
       });
       setDirection("forward");
-      setStep(detail.vote ? "seat" : "vote");
+      setStep(detail.vote ? "issues" : "vote");
       setOpen(true);
     }
     window.addEventListener(ONBOARDING_EVENT, onOpen);
@@ -87,13 +93,15 @@ export default function OnboardingDialog({
   }
 
   function go(next: Step) {
-    setDirection(STEPS.indexOf(next) < STEPS.indexOf(step) ? "back" : "forward");
-    if (next === "done") {
+    const steps = stepsNow();
+    setDirection(steps.indexOf(next) < steps.indexOf(step) ? "back" : "forward");
+    if (next === "done" || next === "account") {
       saveProfile({
         ...draft,
         prefs: { ...DEFAULT_PREFS, ...readStored()?.prefs },
         answeredAt: new Date().toISOString(),
       });
+      if (next === "done") void syncProfile(draft);
     }
     setStep(next);
   }
@@ -133,8 +141,9 @@ export default function OnboardingDialog({
 
   if (!open) return null;
 
+  const STEPS = stepsNow();
   const index = STEPS.indexOf(step);
-  const questions = STEPS.length - 1;
+  const segments = STEPS.filter((name) => name !== "done").length;
   const animation = direction === "back" ? "step-back" : "step-in";
 
   return (
@@ -171,8 +180,8 @@ export default function OnboardingDialog({
           )}
 
           {step !== "done" ? (
-            <div className="flex flex-1 items-center gap-1.5" aria-label={`Question ${index + 1} of ${questions}`}>
-              {STEPS.slice(0, questions).map((name, i) => (
+            <div className="flex flex-1 items-center gap-1.5" aria-label={`Step ${index + 1} of ${segments}`}>
+              {STEPS.slice(0, segments).map((name, i) => (
                 <span
                   key={name}
                   className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
@@ -208,18 +217,9 @@ export default function OnboardingDialog({
                 // seen it register.
                 window.setTimeout(() => {
                   setDirection("forward");
-                  setStep("seat");
+                  setStep("issues");
                 }, 260);
               }}
-            />
-          ) : null}
-
-          {step === "seat" ? (
-            <SeatStep
-              value={draft.seat}
-              onPick={(seat) => setDraft((d) => ({ ...d, seat }))}
-              onClear={() => setDraft((d) => ({ ...d, seat: undefined }))}
-              onNext={() => go("issues")}
             />
           ) : null}
 
@@ -228,22 +228,20 @@ export default function OnboardingDialog({
               areas={areas}
               value={draft.issues ?? []}
               onChange={(issues) => setDraft((d) => ({ ...d, issues }))}
-              onNext={() => go("lean")}
+              onNext={() => go("seat")}
             />
           ) : null}
 
-          {step === "lean" ? (
-            <LeanStep
-              parties={parties}
-              value={draft.lean}
-              onChange={(lean) => setDraft((d) => ({ ...d, lean }))}
-              onNext={() => go("done")}
-              onSkip={() => {
-                setDraft((d) => ({ ...d, lean: undefined }));
-                go("done");
-              }}
+          {step === "seat" ? (
+            <SeatStep
+              value={draft.seat}
+              onPick={(seat) => setDraft((d) => ({ ...d, seat }))}
+              onClear={() => setDraft((d) => ({ ...d, seat: undefined }))}
+              onNext={() => go(STEPS[3])}
             />
           ) : null}
+
+          {step === "account" ? <AccountStep draft={draft} onDone={close} /> : null}
 
           {step === "done" ? (
             <DoneStep
@@ -313,9 +311,11 @@ function VoteStep({
 }) {
   return (
     <div>
-      <Title kicker="Question 1 of 4">If there were a general election tomorrow, who would you vote for?</Title>
+      <Title kicker="Question 1 of 3">If there were a general election tomorrow, who would you vote for?</Title>
       <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
-        Kept on this device. We never see your answer, and nobody else does either.
+        {ACCOUNTS_ON
+          ? "Private. It goes with your account only if you say so at the end."
+          : "Kept on this device. We never see your answer, and nobody else does either."}
       </p>
 
       <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -368,7 +368,7 @@ function SeatStep({
 }) {
   return (
     <div>
-      <Title kicker="Question 2 of 4">Where do you vote?</Title>
+      <Title kicker="Question 3 of 3">Where do you vote?</Title>
       <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
         Your postcode goes straight to postcodes.io to find the constituency. Only the
         seat&rsquo;s name is kept.
@@ -419,7 +419,7 @@ function IssuesStep({
   const full = value.length >= MAX_ISSUES;
   return (
     <div>
-      <Title kicker="Question 3 of 4">What matters most to you?</Title>
+      <Title kicker="Question 2 of 3">What matters most to you?</Title>
       <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
         Pick up to three. Your profile shows where every party stands on each.
       </p>
@@ -447,99 +447,6 @@ function IssuesStep({
           {value.length} of {MAX_ISSUES} picked
         </p>
         <Next onClick={onNext}>{value.length ? "Next" : "Skip"}</Next>
-      </div>
-    </div>
-  );
-}
-
-function LeanStep({
-  parties,
-  value,
-  onChange,
-  onNext,
-  onSkip,
-}: {
-  parties: PartyOption[];
-  value: number | undefined;
-  onChange: (lean: number) => void;
-  onNext: () => void;
-  onSkip: () => void;
-}) {
-  const shown = value ?? 0;
-  const at = (n: number) => `${((n + 10) / 20) * 100}%`;
-  return (
-    <div>
-      <Title kicker="Question 4 of 4">Where would you put yourself, left to right?</Title>
-      <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
-        On the same scale we use to place the parties.{" "}
-        <Link href="/how-we-work#spectrum" className="link-underline">
-          How we place them
-        </Link>
-        .
-      </p>
-
-      <div className="mt-8 px-1">
-        {/* The parties, where we put them, above the track. */}
-        {/* Neighbours on the scale can sit a point apart, so their labels
-            alternate between two rows rather than printing over each other. */}
-        <div className="relative h-12">
-          {[...parties]
-            .sort((a, b) => a.spectrum - b.spectrum)
-            .map((party, index) => (
-              <span
-                key={party.slug}
-                className="absolute bottom-0 flex -translate-x-1/2 flex-col items-center"
-                style={{ left: at(party.spectrum) }}
-                title={`${party.shortName}: ${party.spectrum > 0 ? "+" : ""}${party.spectrum}`}
-              >
-                <span
-                  className={`text-[0.62rem] font-bold uppercase tracking-[0.08em] text-ink-faint ${
-                    index % 2 ? "mb-4" : ""
-                  }`}
-                >
-                  {party.shortName.slice(0, 3)}
-                </span>
-                <span
-                  className={`h-2.5 w-2.5 rounded-full ${index % 2 ? "" : "mt-0.5"}`}
-                  style={{ background: party.colour }}
-                />
-              </span>
-            ))}
-        </div>
-
-        <label htmlFor="lean" className="sr-only">
-          Where you would put yourself, from 10 left to 10 right
-        </label>
-        <input
-          id="lean"
-          type="range"
-          min={-10}
-          max={10}
-          step={1}
-          value={shown}
-          onChange={(event) => onChange(Number(event.target.value))}
-          aria-valuetext={shown === 0 ? "Centre" : `${Math.abs(shown)} ${shown < 0 ? "left" : "right"}`}
-          className="mt-2 w-full accent-[color:var(--ink)]"
-        />
-        <div className="mt-1 flex justify-between text-[0.75rem] font-bold uppercase tracking-[0.14em] text-ink-faint">
-          <span>Left</span>
-          <span>Centre</span>
-          <span>Right</span>
-        </div>
-        <p className="mt-4 text-center font-display text-[1.4rem]" aria-live="polite">
-          {value == null
-            ? "Move the slider"
-            : value === 0
-              ? "Centre"
-              : `${Math.abs(value)} to the ${value < 0 ? "left" : "right"}`}
-        </p>
-      </div>
-
-      <div className="mt-6 flex items-center justify-between gap-4">
-        <button type="button" onClick={onSkip} className="text-[0.92rem] font-semibold text-ink-soft underline decoration-[color:var(--rule-strong)] underline-offset-4 hover:text-ink">
-          Rather not say
-        </button>
-        <Next onClick={onNext}>Finish</Next>
       </div>
     </div>
   );
@@ -582,12 +489,6 @@ function DoneStep({
         {vote ? <Row label="Tomorrow's vote" value={vote} /> : null}
         {draft.seat ? <Row label="Your seat" value={draft.seat.name} /> : null}
         {issues.length ? <Row label="What matters" value={issues.join(", ")} /> : null}
-        {draft.lean != null ? (
-          <Row
-            label="Where you sit"
-            value={draft.lean === 0 ? "Centre" : `${Math.abs(draft.lean)} ${draft.lean < 0 ? "left" : "right"}`}
-          />
-        ) : null}
       </dl>
 
       <div className="mt-6 flex flex-col items-center gap-2.5">
@@ -604,6 +505,154 @@ function DoneStep({
         your profile.
       </p>
     </div>
+  );
+}
+
+function AccountStep({ draft, onDone }: { draft: Omit<Profile, "prefs">; onDone: () => void }) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
+  const [keepVote, setKeepVote] = useState(false);
+  const [state, setState] = useState<"idle" | "busy" | "made" | "confirm">("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  if (state === "confirm") {
+    return (
+      <div className="text-center">
+        <LogoMark size={44} className="mx-auto" />
+        <h2 id="onboarding-title" data-step-title tabIndex={-1} className="mt-4 font-display text-[2rem] leading-tight outline-none">
+          Check your inbox
+        </h2>
+        <p className="mx-auto mt-2 max-w-sm text-[0.95rem] leading-relaxed text-ink-soft">
+          We&rsquo;ve sent a link to {email}. Open it and your account is ready, with your answers.
+        </p>
+        <div className="mt-6 flex justify-center">
+          <Next onClick={onDone}>Done</Next>
+        </div>
+      </div>
+    );
+  }
+
+  const field =
+    "mt-1.5 h-12 w-full rounded-[1rem] bg-[color:var(--paper)] px-4 text-[1rem] text-ink shadow-[inset_0_0_0_1.5px_var(--rule-strong)] placeholder:text-ink-faint focus:shadow-[inset_0_0_0_1.5px_var(--ink)] focus:outline-none";
+  const label = "block text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink-faint";
+
+  return (
+    <form
+      onSubmit={async (event) => {
+        event.preventDefault();
+        if (state === "busy" || state === "made") return;
+        setError(null);
+        setState("busy");
+        const result = await createAccount(email.trim(), password, draft, keepVote);
+        if (!result.ok) {
+          setError(result.error);
+          setState("idle");
+          return;
+        }
+        if (result.confirm) {
+          setState("confirm");
+          return;
+        }
+        setState("made");
+        window.setTimeout(onDone, 900);
+      }}
+    >
+      <Title kicker="Last step">Save it to your account</Title>
+      <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
+        So your answers are there on any device. Just an email and a password.
+      </p>
+
+      <div className="mt-5 space-y-3.5">
+        <div>
+          <label htmlFor="account-email" className={label}>
+            Email
+          </label>
+          <input
+            id="account-email"
+            type="email"
+            required
+            autoComplete="email"
+            inputMode="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            className={field}
+          />
+        </div>
+        <div>
+          <label htmlFor="account-password" className={label}>
+            Password
+          </label>
+          <div className="relative">
+            <input
+              id="account-password"
+              type={show ? "text" : "password"}
+              required
+              minLength={8}
+              autoComplete="new-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              aria-describedby="account-password-hint"
+              className={`${field} pr-20`}
+            />
+            <button
+              type="button"
+              onClick={() => setShow((on) => !on)}
+              aria-pressed={show}
+              className="absolute right-2 top-[calc(50%+0.1875rem)] -translate-y-1/2 rounded-full px-3 py-1.5 text-[0.82rem] font-semibold text-ink-soft hover:bg-[color:var(--paper-sunk)] hover:text-ink"
+            >
+              {show ? "Hide" : "Show"}
+            </button>
+          </div>
+          <p id="account-password-hint" className="mt-1.5 text-[0.8rem] text-ink-faint">
+            At least 8 characters.
+          </p>
+        </div>
+      </div>
+
+      {draft.vote ? (
+        <label className="mt-4 flex cursor-pointer items-start gap-3 text-[0.9rem] leading-snug text-ink-soft">
+          <input
+            type="checkbox"
+            checked={keepVote}
+            onChange={(event) => setKeepVote(event.target.checked)}
+            className="mt-0.5 h-5 w-5 shrink-0 accent-[color:var(--ink)]"
+          />
+          <span>
+            Keep who I&rsquo;d vote for with my account too. Leave this unticked and it stays on
+            this device only.
+          </span>
+        </label>
+      ) : null}
+
+      {error ? (
+        <p role="alert" className="mt-4 text-[0.9rem] font-semibold text-oxblood">
+          {error}
+        </p>
+      ) : null}
+
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <button
+          type="button"
+          onClick={onDone}
+          className="text-[0.92rem] font-semibold text-ink-soft underline decoration-[color:var(--rule-strong)] underline-offset-4 hover:text-ink"
+        >
+          Not now
+        </button>
+        <button type="submit" disabled={state === "busy"} className="pill pill-ink disabled:opacity-60">
+          {state === "busy" ? "Creating…" : state === "made" ? "You're in" : "Create account"}{" "}
+          <span aria-hidden="true">{state === "made" ? "✓" : "→"}</span>
+        </button>
+      </div>
+
+      <p className="mt-5 text-[0.78rem] leading-snug text-ink-faint">
+        Kept on servers in London, and yours to delete any time.{" "}
+        <Link href="/privacy#your-profile" className="link-underline">
+          How we handle your data
+        </Link>
+        .
+      </p>
+    </form>
   );
 }
 

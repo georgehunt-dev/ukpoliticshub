@@ -4,13 +4,14 @@ import { useSyncExternalStore } from "react";
 import type { PartySlug, PolicyArea } from "@/lib/types";
 
 /**
- * The reader's profile: who they would vote for, where they vote, what they
- * care about, and where they would put themselves on the spectrum.
+ * The reader's profile: who they would vote for, what they care about and
+ * where they vote.
  *
- * It lives in this browser's storage and nowhere else. A voting intention is
- * a political opinion, which UK data protection law treats as special
- * category data; keeping it on the device means the site never holds it, and
- * /privacy says so. Accounts that sync it would need explicit consent first.
+ * It lives in this browser's storage. A reader with an account also has it
+ * kept with the account (lib/account.ts), except the vote: a voting intention
+ * is a political opinion, which UK data protection law treats as special
+ * category data, so it goes to the account only with the reader's explicit
+ * consent, and /privacy says so.
  */
 
 export type VoteAnswer = PartySlug | "other" | "wont-vote" | "unsure" | "private";
@@ -20,7 +21,7 @@ export type Profile = {
   seat?: { slug: string; name: string };
   /** Up to three of the ten policy areas, in the order they were picked. */
   issues?: PolicyArea[];
-  /** Where they would put themselves, on the site's own −10 to +10 scale. */
+  /** Where they would put themselves, −10 to +10. No longer asked (8 Dec 2026); kept for old answers. */
   lean?: number;
   prefs: {
     /** Mark their party in the Race for No.10. */
@@ -78,6 +79,11 @@ function parse(raw: string | null): Profile | null {
   } catch {
     return null;
   }
+}
+
+/** The profile as stored now, outside React. */
+export function readProfile(): Profile | null {
+  return parse(read());
 }
 
 /** The profile, or null before it has been set up. Null on the server too. */

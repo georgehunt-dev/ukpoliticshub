@@ -20,6 +20,7 @@ import {
   tokenise,
 } from "@/lib/ask-intent";
 import type { PolicyArea } from "@/lib/types";
+import type { Reply } from "@/lib/ask-reply";
 
 /**
  * Answering from what the site already publishes.
@@ -42,6 +43,17 @@ export type Answer = {
   sources: Source[];
   /** Near-miss constituencies, offered for the reader to pick. Never assumed. */
   suggestions?: Suggestion[];
+  /**
+   * Only a subject matched, so this is every party on it. The question may
+   * be asking what the rules are now instead, which GOV.UK answers.
+   */
+  broad?: boolean;
+  /** The answer came from GOV.UK rather than our pages (lib/govuk.ts). */
+  govuk?: boolean;
+  /** How to lay the answer out if Claude does not word it. */
+  fallback?: Reply;
+  /** "Who should I vote for?": never answered, always helped (see VOTE_ADVICE). */
+  advice?: boolean;
 };
 
 const areaName = new Map(POLICY_AREAS.map((a) => [a.id, a.name]));
@@ -62,7 +74,7 @@ function inSentence(name: string): string {
 const NOT_COVERED: Answer = {
   covered: false,
   answer:
-    "We don't cover that yet. We only answer from pages we've already researched and sourced, so rather than guess we'd sooner say nothing. Try a party's position on an issue, a figure we track, or your own constituency.",
+    "That one's outside what we cover. We only answer from pages we've researched and sourced, and from GOV.UK, so we'd rather not guess. Ask where a party stands on an issue, a figure we track, a rule like the minimum wage, or about your own constituency.",
   sources: [],
 };
 
@@ -520,6 +532,7 @@ function allPartiesOnArea(area: PolicyArea): Answer {
     covered: true,
     answer: `${name}, party by party. ${lines.join(" ")}`,
     sources: [{ label: `Compare: ${name}`, href: `/compare/${area}` }],
+    broad: true,
   };
 }
 
@@ -552,10 +565,37 @@ function glossaryIn(question: string) {
 const DEFINITIONAL =
   /\b(what (is|are|does|do)|whats|meaning of|define|definition of|stands for|explain)\b/;
 
+/**
+ * Asking us to choose for them. We never do, on any site, for any party; but
+ * "I've given up" deserves help rather than a refusal, so the reply offers the
+ * thing that actually helps: every party's position on what they care about.
+ */
+const VOTE_ADVICE =
+  / (who (should|shall|do|would|will|must) i (vote|back|support|pick|choose)|who to vote|(tell|help) me (who|how|what) to vote|how (should|do) i vote|what should i vote|which party (should|do|shall|would) i|which party is (the )?best|who is (the )?best (party|choice|option)|best party|recommend (a|me a) party|should i vote (for )?[a-z]+|who do you (support|recommend|vote|back|think)|who would you vote|who are you voting|pick (a|my) party for me) /;
+
+const ADVICE: Answer = {
+  covered: true,
+  answer:
+    "That's your call, and we'll never tell anyone how to vote. But we can make it easier. Pick the issue that matters most to you and we'll set out where every party stands on it, side by side, from their own sources. Or answer three quick questions and your profile lines the parties up on everything you care about.",
+  sources: [
+    { label: "Compare the parties", href: "/compare" },
+    { label: "Your profile", href: "/you" },
+  ],
+  advice: true,
+  fallback: {
+    lead: "That's your call, and we'll never tell you. But we can make it easier.",
+    points: [
+      "Pick the issue that matters most and we'll set out where every party stands on it, side by side.",
+      "Or answer three quick questions, and your profile lines the parties up on everything you care about.",
+    ],
+  },
+};
+
 /* ── The router ─────────────────────────────────────────────────────────── */
 
 export function answer(question: string): Answer {
   if (!tokenise(question).length) return NOT_COVERED;
+  if (VOTE_ADVICE.test(normalise(question))) return ADVICE;
 
   const seat = seatIn(question);
   const partySlugs = partiesIn(question);
