@@ -44,8 +44,11 @@ En dashes (`–`) are untouched and correct in ranges and pairings: `−10 to +1
 
 ## The aesthetic is fixed
 
-Version 1.1, shipped December 2026. Parchment, navy and oxblood, with Times New Roman for
-headings and Source Sans for body. The look is a broadsheet set like a modern app:
+Version 1.1, shipped December 2026. Parchment, navy and red, with Times New Roman for
+headings and Source Sans for body. The red is the Union Flag's own, `#C8102E` (the token is
+still called `--oxblood`); the navy and the parchment are unchanged. There is no dark mode:
+one was built in December 2026 and dropped, so do not add one back without asking. The
+look is a broadsheet set like a modern app:
 
 - **Every page opens on a photograph.** `components/PageHero.tsx` is the first thing a page
   returns: a full-bleed picture from the licensed set in `lib/photos.ts`, the title large in
@@ -54,9 +57,11 @@ headings and Source Sans for body. The look is a broadsheet set like a modern ap
   and the polling-station sign are weak pictures; keep them off new pages.
 - **The header floats.** A dark glass pill (`.glass-d`) over the photograph. `main` keeps
   6rem of clearance for it unless the page opens on a `.page-hero`. On a wide screen the
-  pill carries the sections; on a phone it carries a Menu button that drops them down
-  from the header, each with one line saying what is there. Nothing is fixed to the foot
-  of a phone's screen: there used to be an app-style tab bar there, and in a phone
+  pill carries the sections. At every size its right end carries the search (a magnifier
+  with the AI sparkle, `components/Sparkle.tsx`, because it answers in sentences) and a
+  Menu button that drops the sections down from the header, each with one line saying
+  what is there, then Your profile and the small print (Questions, How we work, What we
+  stand for, Privacy). Nothing is fixed to the foot of a phone's screen: there used to be an app-style tab bar there, and in a phone
   browser it sat straight on top of the browser's own bars. Navigation lives in the
   header, as on any website. The wordmark is the way to the front page.
 - **No cards.** Sections are divided by hairlines (`border-rule`, `border-rule-strong`), not
@@ -98,21 +103,53 @@ photograph sits behind the line and the mission only, and the standings follow o
 navy: rows of names and figures laid over a busy picture were hard to read at that size.
 It wraps naturally; do not force it onto one line. The mission sits under it as the
 standfirst at every size, on a wide screen the standings sit on a dark glass panel, and
-the hero's foot is rounded with the six key figures overlapping it on one raised sheet
+the hero is an inset card, rounded at every corner with a little parchment around it,
+and the six key figures overlap its foot on one raised sheet
 (one row of six on a wide screen, two by three on a phone). Each figure carries a small
 gauge of where it sits on its own scale in place of an explanatory sentence, which is kept
 for screen readers (`KeyIndicators.tsx`). A gauge draws only figures the site already
 sources, and its colours stay neutral: nothing green for good or red for bad. "What we stand for" and the
-support link live in the footer, beside the disclaimer.
+support link live in the footer.
 
 On a phone, rows that would stack into a long column swipe sideways instead
 (`.swipe-row`: the spectrum tiles, the links under Go deeper), and the front page's
 storyline shows two headlines a side. The phone front page is about 11 screens; check
 the length with a 393 × 658 viewport before adding anything to it.
 
+The front page ends on "What people ask us" (`components/Questions.tsx`): plain
+`<details>` questions whose answers are taken from what /how-we-work, /mission, /privacy
+and the data files already say, so they can never say something the rest of the site does
+not. `/faq` carries all of them and is the only page with the FAQPage structured data:
+Google wants one marked-up copy of repeated questions.
+
+## The back page and the British engravings
+
+The footer is set like a broadsheet's nameplate: the sections large in Times, the name
+across the width between Oxford rules with "England · Scotland · Wales · Northern
+Ireland" under it, the site's promise under a crown, the small print, an Ask box, and a
+line drawing of London along the foot (`components/Engravings.tsx`: Parliament, a lamp,
+a K6 kiosk, a Routemaster, St Paul's; only the kiosk and the bus are red).
+
+The crown is the site's own drawing. Never use the GOV.UK crown, the Royal Arms or any
+government mark: the site is not the government and must never look like it. The crown
+is an ornament, never a mark of approval, and never sits beside a party. No photographs
+of the royal family: a portrait of the monarch on a politics site reads as endorsement.
+Use the engravings sparingly; today they are in the footer and above the questions.
+
+## Search
+
+The search in the header (and the Ask box in the footer, which opens it) answers from the
+site's own published pages (`lib/ask.ts`), and says "not covered" when it has nothing.
+`lib/phrase.ts` then has Claude Haiku 5.5 (`claude-haiku-5-5`, the cheapest Claude model)
+reword the passage into a direct reply. Claude never sees anything but that passage, is
+never called for a question we do not cover, and its reply is thrown away in favour of
+the passage if it carries any number the passage does not: that guard is code, not
+prompt. It runs only when `ANTHROPIC_API_KEY` is set in Vercel; without it the search
+answers with the passage, exactly as before.
+
 ## The reader's profile
 
-`/you`, the header's "Make it yours" button and the "Who would you vote for?" question on
+`/you`, Your profile in the Menu and the "Who would you vote for?" question on
 the front page all run on `lib/profile.ts`: four questions (vote tomorrow, constituency,
 up to three issues, left–right lean) asked in `components/OnboardingDialog.tsx`. The
 answers are kept in the reader's own browser (`localStorage`, key `ukph-profile`) and are

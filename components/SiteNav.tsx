@@ -5,20 +5,17 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-/**
- * The sections, shared by the header pill on a wide screen and the menu on a
- * phone, so the two can never list different places. There is no entry for
- * the front page: the wordmark goes there, as readers expect.
- *
- * Each carries one line saying what is there, shown in the phone menu.
- */
-export const NAV = [
-  { href: "/news", label: "News", blurb: "The same story, from both sides" },
-  { href: "/parties", label: "Parties", blurb: "The six, in order of polling average" },
-  { href: "/compare", label: "Compare", blurb: "Where they stand, issue by issue" },
-  { href: "/elections", label: "Elections", blurb: "What is coming up, and the results so far" },
-  { href: "/constituencies", label: "Your area", blurb: "Your MP, and how your seat voted" },
-] as const;
+import { NAV } from "@/lib/nav";
+
+export { NAV };
+
+/** The small print under the sections in the menu. */
+const MENU_SMALL = [
+  { href: "/faq", label: "Questions" },
+  { href: "/how-we-work", label: "How we work" },
+  { href: "/mission", label: "What we stand for" },
+  { href: "/privacy", label: "Privacy" },
+];
 
 /* Nothing here points at "/". If an entry ever does, note that when Vercel
    re-renders the front page in the background it reads the pathname as
@@ -119,7 +116,7 @@ export function SiteMenu() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls="site-menu"
-        className="tap inline-flex h-11 items-center gap-2 rounded-full bg-white/[0.14] pl-3.5 pr-4 font-body text-[0.95rem] font-bold text-white transition-colors hover:bg-white/[0.22] lg:hidden"
+        className="tap inline-flex h-11 items-center gap-2 rounded-full bg-white/[0.14] pl-3.5 pr-4 font-body text-[0.95rem] font-bold text-white transition-colors hover:bg-white/[0.22]"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
@@ -132,14 +129,14 @@ export function SiteMenu() {
       {open ? (
         <>
           {createPortal(
-            <div aria-hidden="true" className="menu-dim fixed inset-0 z-40 bg-[rgba(8,16,32,0.55)] backdrop-blur-[3px] lg:hidden" />,
+            <div aria-hidden="true" className="menu-dim fixed inset-0 z-40 bg-[rgba(8,16,32,0.45)] backdrop-blur-[6px]" />,
             document.body
           )}
           <nav
             ref={panel}
             id="site-menu"
             aria-label="Sections"
-            className="menu-drop absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-[1.75rem] bg-[rgba(15,31,56,0.96)] px-5 py-1.5 text-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] lg:hidden"
+            className="menu-drop absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-[1.75rem] bg-[rgba(15,31,56,0.96)] px-5 pb-4 pt-1.5 text-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] lg:left-auto lg:w-[26rem]"
           >
             <ul>
               {NAV.map((item, index) => {
@@ -194,6 +191,15 @@ export function SiteMenu() {
                   </span>
                 </Link>
               </li>
+            </ul>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 border-t border-white/[0.12] pt-3 text-[0.92rem] text-white/75">
+              {MENU_SMALL.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} onClick={() => setOpen(false)} className="tap inline-flex min-h-9 items-center hover:text-white">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
         </>

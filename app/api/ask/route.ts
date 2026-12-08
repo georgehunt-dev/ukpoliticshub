@@ -1,4 +1,5 @@
 import { answer as answerFor } from "@/lib/ask";
+import { phrase } from "@/lib/phrase";
 
 /**
  * The ask bar's endpoint.
@@ -11,10 +12,11 @@ import { answer as answerFor } from "@/lib/ask";
  *   3. Where nothing clears the coverage threshold we say we do not cover it,
  *      and return no answer at all.
  *
- * There is no model call in this path. That is deliberate: retrieval over our
- * own sourced pages cannot invent a figure, which is the one failure this site
- * cannot absorb. If a phrasing layer is added later it must sit on top of these
- * passages and must not be able to introduce a claim that is not in them.
+ * Finding the answer involves no model: retrieval over our own sourced pages
+ * cannot invent a figure, which is the one failure this site cannot absorb.
+ * Claude (lib/phrase.ts) then rewords a found passage into a direct reply, and
+ * its reply is discarded in favour of the passage if it carries any number the
+ * passage does not.
  */
 
 export const runtime = "nodejs";
@@ -68,11 +70,12 @@ export async function POST(request: Request) {
   }
 
   const result = answerFor(question);
+  const phrased = await phrase(question, result);
 
   return Response.json({
     ok: true,
     covered: result.covered,
-    answer: result.answer,
+    answer: phrased ?? result.answer,
     sources: result.sources,
     suggestions: result.suggestions ?? [],
   });

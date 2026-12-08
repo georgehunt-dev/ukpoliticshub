@@ -3,7 +3,7 @@
 <clipPath id="hub"><circle r="50"/></clipPath>
 <g clip-path="url(#hub)"><rect x="-60" y="-60" width="120" height="120" fill="#0f1f38"/>
 <path d="M-70 -70L70 70M70 -70L-70 70" stroke="#ffffff" stroke-width="20"/>
-<path d="M-2.40 2.40L-92.40 -87.60M-2.40 -2.40L87.60 -92.40M2.40 -2.40L92.40 87.60M2.40 2.40L-87.60 92.40" stroke="#b4152b" stroke-width="6.8"/>
+<path d="M-2.40 2.40L-92.40 -87.60M-2.40 -2.40L87.60 -92.40M2.40 -2.40L92.40 87.60M2.40 2.40L-87.60 92.40" stroke="#c8102e" stroke-width="6.8"/>
 <path d="M0 -70V70M-70 0H70" stroke="#ffffff" stroke-width="33"/>
-<path d="M0 -70V70M-70 0H70" stroke="#b4152b" stroke-width="20"/></g>
+<path d="M0 -70V70M-70 0H70" stroke="#c8102e" stroke-width="20"/></g>
 </svg>

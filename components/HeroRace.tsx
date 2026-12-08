@@ -49,7 +49,7 @@ export default function HeroRace() {
   return (
     <section
       id="polls"
-      className="page-hero door-hero relative isolate overflow-hidden rounded-b-[2rem] bg-ink text-white [--rise-blur:12px] lg:rounded-b-[3rem]"
+      className="page-hero door-hero relative isolate mx-2 mt-2 overflow-hidden rounded-[1.75rem] bg-ink text-white [--rise-blur:12px] lg:mx-3 lg:mt-3 lg:rounded-[2.5rem]"
     >
       {photo ? (
         <div className="door-photo absolute inset-x-0 top-0 h-[min(46svh,26rem)] lg:inset-0 lg:h-auto">

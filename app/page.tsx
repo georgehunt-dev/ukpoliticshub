@@ -8,6 +8,7 @@ import MorningEmail from "@/components/MorningEmail";
 import KeyIndicators from "@/components/KeyIndicators";
 import FrontPageNews from "@/components/FrontPageNews";
 import ProfilePromo from "@/components/ProfilePromo";
+import Questions from "@/components/Questions";
 import Reveal from "@/components/Reveal";
 import StartHere from "@/components/StartHere";
 import YourSeat from "@/components/YourSeat";
@@ -85,6 +86,7 @@ export default function Home() {
       <StartHere />
       <GoDeeper />
       <ElectionsStrip today={today()} />
+      <Questions limit={5} />
     </>
   );
 }

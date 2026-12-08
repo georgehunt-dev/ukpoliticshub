@@ -12,7 +12,7 @@
  */
 
 const NAVY = "#0f1f38";
-const RED = "#b4152b";
+const RED = "#c8102e"; // the Union Flag's own red
 const WHITE = "#ffffff";
 
 /** St Patrick's arms, each offset to the same side, so they form a pinwheel. */

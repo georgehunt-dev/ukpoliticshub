@@ -31,7 +31,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const out = (file) => path.join(root, file);
 
 const NAVY = "#0f1f38";
-const RED = "#b4152b";
+const RED = "#c8102e"; // the Union Flag's own red
 const WHITE = "#ffffff";
 
 /** St Patrick's red saltire: four arms, each offset to the same side. */

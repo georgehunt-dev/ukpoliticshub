@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Sparkle from "@/components/Sparkle";
 import { constituencyForPostcode, LOOKS_LIKE_POSTCODE, postcodeIn } from "@/lib/postcode";
 
 /**
@@ -41,18 +42,6 @@ const EXAMPLES = [
   "Who is my MP in Makerfield?",
 ];
 
-function Sparkle({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
-      <path d="M11 1.5l2.05 6.45L19.5 10l-6.45 2.05L11 18.5l-2.05-6.45L2.5 10l6.45-2.05z" />
-      <path
-        d="M18.7 13.6l.86 2.72 2.72.86-2.72.86-.86 2.72-.86-2.72-2.72-.86 2.72-.86z"
-        opacity="0.5"
-      />
-    </svg>
-  );
-}
-
 export default function AskBar() {
   const [question, setQuestion] = useState("");
   const [state, setState] = useState<State>({ status: "idle" });
@@ -88,6 +77,27 @@ export default function AskBar() {
       document.removeEventListener("pointerdown", onDown);
     };
   });
+
+  const askRef = useRef<(text: string) => Promise<void>>(async () => {});
+  useEffect(() => {
+    askRef.current = ask;
+  });
+
+  /* Prototype: the "Ask anything else" row under the questions opens this. */
+  useEffect(() => {
+    const openSearch = (event: Event) => {
+      const asked = (event as CustomEvent<{ question?: string }>).detail?.question?.trim();
+      setOpen(true);
+      if (asked) {
+        setQuestion(asked);
+        void askRef.current(asked);
+      } else {
+        setTimeout(() => sheetInputRef.current?.focus(), 30);
+      }
+    };
+    window.addEventListener("ukph:open-search", openSearch);
+    return () => window.removeEventListener("ukph:open-search", openSearch);
+  }, []);
 
   async function ask(text: string) {
     const q = text.trim();
@@ -179,7 +189,7 @@ export default function AskBar() {
         value={question}
         onChange={(event) => setQuestion(event.target.value)}
         onFocus={() => setOpen(true)}
-        placeholder="Ask anything"
+        placeholder="Search or ask: a postcode, an MP, a party"
         autoComplete="off"
         className={`h-10 min-w-0 flex-1 bg-transparent font-body text-base focus:outline-none ${
           onDark ? "text-white placeholder:text-white/70" : "text-ink placeholder:text-ink-faint"
@@ -192,15 +202,15 @@ export default function AskBar() {
           onDark ? "bg-white text-ink" : "bg-ink text-[color:var(--paper)]"
         }`}
       >
-        {state.status === "asking" ? "Reading…" : "Ask"}
+        {state.status === "asking" ? "Reading…" : "Search"}
       </button>
     </form>
   );
 
   return (
-    <div ref={root} className="relative flex items-center">
+    <div ref={root} className="flex items-center">
       {/* In the pill itself, from xl up */}
-      <div className="hidden w-[17rem] xl:flex 2xl:w-[20rem]">{field("ask", inputRef, true)}</div>
+      <div className="hidden">{field("ask", inputRef, true)}</div>
 
       {/* Below xl, a button that opens the sheet */}
       <button
@@ -211,24 +221,27 @@ export default function AskBar() {
         }}
         aria-expanded={open}
         aria-controls="ask-sheet"
-        aria-label="Ask anything about UK politics"
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.14] text-white transition-colors hover:bg-white/[0.22] xl:hidden"
+        aria-label="Search or ask about UK politics, answered by AI from our pages"
+        title="Search or ask: answered by AI from our pages"
+        className="tap relative flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.14] text-white transition-colors hover:bg-white/[0.22]"
       >
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.5" />
-          <path d="M20 20l-4.2-4.2" />
+          <circle cx="10.5" cy="11.5" r="6.5" />
+          <path d="M19.5 20.5l-4.2-4.2" />
         </svg>
+        {/* The AI mark: this search answers in sentences, not just links. */}
+        <Sparkle className="ai-twinkle absolute right-[5px] top-[5px] h-[13px] w-[13px] text-[#f2d389]" />
       </button>
 
       {open ? (
         <div
           id="ask-sheet"
-          className="absolute right-[-0.375rem] top-[calc(100%+0.9rem)] w-[calc(100vw-1.75rem)] max-w-[34rem] rounded-[1.4rem] bg-[color:var(--paper-raised)] p-4 text-ink shadow-[0_24px_60px_-20px_rgba(8,16,32,0.55),0_0_0_1px_rgba(15,31,56,0.08)] sm:p-5"
+          className="absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-[1.75rem] sm:left-auto sm:w-[34rem] bg-[color:var(--paper-raised)] p-4 text-ink shadow-[0_24px_60px_-20px_rgba(8,16,32,0.55),0_0_0_1px_rgba(15,31,56,0.08)] sm:p-5"
         >
-          <div className="xl:hidden">{field("ask-sheet-input", sheetInputRef, false)}</div>
+          <div>{field("ask-sheet-input", sheetInputRef, false)}</div>
 
           {state.status === "idle" || state.status === "asking" ? (
-            <div className="mt-3 xl:mt-0">
+            <div className="mt-3">
               <p className="eyebrow mb-2">Try</p>
               <ul className="flex flex-col gap-1">
                 {EXAMPLES.map((example) => (
@@ -255,7 +268,7 @@ export default function AskBar() {
           ) : null}
 
           {state.status === "answered" ? (
-            <div className="mt-3 xl:mt-0">
+            <div className="mt-3">
               {/* Dismiss sits at the top because that is where the reader is when
                   they decide they are done. */}
               <div className="flex items-start justify-between gap-4">
@@ -336,7 +349,7 @@ export default function AskBar() {
           ) : null}
 
           {state.status === "error" ? (
-            <p role="alert" className="mt-3 text-[0.85rem] leading-snug text-oxblood xl:mt-0">
+            <p role="alert" className="mt-3 text-[0.85rem] leading-snug text-oxblood">
               {state.message}
             </p>
           ) : null}

@@ -50,44 +50,6 @@ const utc = (date: string) => new Date(`${date}T00:00:00Z`).getTime();
 const longDate = (date: string) =>
   new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(utc(date));
 
-/* Shared type for the small labels around the gauges. */
-const SMALL = "text-[0.7rem] font-semibold text-ink-soft sm:text-[0.8rem] lg:text-[0.74rem]";
-
-/** A track the gauges draw in: the sunk parchment, rounded. */
-function Track({ children, className = "" }: { children?: React.ReactNode; className?: string }) {
-  return (
-    <span aria-hidden="true" className={`relative flex h-2.5 overflow-hidden rounded-full bg-[color:var(--paper-sunk)] ${className}`}>
-      {children}
-    </span>
-  );
-}
-
-/** Two labelled bars, longest first, scaled to the longer of the two. */
-function PairBars({ rows }: { rows: { label: string; value: number; colour: string; strong?: boolean }[] }) {
-  const max = Math.max(...rows.map((row) => row.value));
-  return (
-    <span aria-hidden="true" className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 gap-y-1.5">
-      {rows.map((row) => (
-        <span key={row.label} className="contents">
-          <span
-            className={`text-[0.66rem] font-bold uppercase tracking-[0.08em] tabular sm:text-[0.72rem] ${
-              row.strong ? "text-ink" : "text-ink-faint"
-            }`}
-          >
-            {row.label}
-          </span>
-          <span className="flex h-2 rounded-full bg-[color:var(--paper-sunk)]">
-            <span
-              className="bar-grow block h-full rounded-full"
-              style={{ width: `${(row.value / max) * 100}%`, background: row.colour, animationDelay: "1.1s" }}
-            />
-          </span>
-        </span>
-      ))}
-    </span>
-  );
-}
-
 export default function KeyIndicators({ today }: { today: string }) {
   const generalElection = upcomingElections.find((e) => e.certainty === "deadline");
   const days = generalElection
@@ -121,21 +83,21 @@ export default function KeyIndicators({ today }: { today: string }) {
   const lastYear = Number(crossingsYear) - 1;
   const level = OFFICIAL_LEVELS.findIndex((l) => l.level === officialTerrorismThreat.level);
   const bandIndex = RUSSIA_BANDS.findIndex((b) => b.label === russiaBand.label);
-  /* Whatever is neither approve nor disapprove is left as an unmarked gap. */
   const disapprove = rating.disapprove ?? null;
-  const unsure = Math.max(0, 100 - rating.approve - (disapprove ?? 0));
 
-  const cells: {
-    href: string;
-    label: string;
-    value: string;
-    suffix?: string;
-    /** What the gauge shows, in words, for screen readers. */
-    spoken: string;
-    gauge: React.ReactNode;
-    tag: string;
-    accent?: boolean;
-  }[] = [
+  /* Prototype v2: every figure is drawn with the same gauge, a thin track with
+     a fill and, where there is something to compare with, one tick. Six
+     different gauges (steps, bands, splits, paired bars) made the row read as
+     six different widgets; one gauge used six ways reads as one instrument,
+     and every label, number, track and caption sits on the same line across
+     the row. */
+  const scaleTop = Math.ceil(first.pct / 10) * 10;
+  const crossingsTop = Math.max(crossingsYearToDate.total, sameTime.value);
+  const firstColour = firstParty ? onLight(firstParty.colour) : "var(--ink)";
+  const secondColour = secondParty ? onLight(secondParty.colour) : "var(--ink-faint)";
+  const abbreviation = (slug: string, name: string) => POLL_ABBREVIATION[slug] ?? name.slice(0, 3);
+
+  const cells: Cell[] = [
     {
       href: "/threat",
       label: "Terror threat",
@@ -143,27 +105,10 @@ export default function KeyIndicators({ today }: { today: string }) {
       // The meaning travels with the level, so a change of level cannot
       // leave the old meaning printed underneath it.
       spoken: `Level ${level + 1} of ${OFFICIAL_LEVELS.length}: ${officialTerrorismThreat.meaning}.`,
-      gauge: (
-        <>
-          <span aria-hidden="true" className="flex h-2.5 gap-[3px]">
-            {OFFICIAL_LEVELS.map((step, i) => (
-              <span
-                key={step.level}
-                className="h-full flex-1 first:rounded-l-full last:rounded-r-full"
-                style={{
-                  background:
-                    i === level ? "var(--oxblood)" : i < level ? "rgba(122, 28, 43, 0.32)" : "var(--paper-sunk)",
-                }}
-              />
-            ))}
-          </span>
-          <span aria-hidden="true" className={SMALL}>
-            Level {level + 1} of {OFFICIAL_LEVELS.length}
-          </span>
-        </>
-      ),
-      tag: "Official",
-      accent: true,
+      gauge: { fill: ((level + 1) / OFFICIAL_LEVELS.length) * 100, steps: OFFICIAL_LEVELS.length },
+      left: `Level ${level + 1} of ${OFFICIAL_LEVELS.length}`,
+      right: OFFICIAL_LEVELS[OFFICIAL_LEVELS.length - 1].level,
+      source: "Official",
     },
     {
       href: "/threat",
@@ -171,27 +116,10 @@ export default function KeyIndicators({ today }: { today: string }) {
       value: `${russiaScore}`,
       suffix: "/100",
       spoken: `${russiaBand.label}: band ${bandIndex + 1} of ${RUSSIA_BANDS.length} on our 0 to 100 scale.`,
-      gauge: (
-        <>
-          <span aria-hidden="true" className="relative flex h-2.5 gap-[3px]">
-            {RUSSIA_BANDS.map((band, i) => (
-              <span
-                key={band.label}
-                className="h-full flex-1 first:rounded-l-full last:rounded-r-full"
-                style={{ background: `rgba(15, 31, 56, ${0.07 + i * 0.12})` }}
-              />
-            ))}
-            <span
-              className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[color:var(--paper-raised)] bg-ink shadow-[0_1px_3px_rgba(15,31,56,0.35)]"
-              style={{ left: `${russiaScore}%` }}
-            />
-          </span>
-          <span aria-hidden="true" className={SMALL}>
-            {russiaBand.label}
-          </span>
-        </>
-      ),
-      tag: "Our assessment",
+      gauge: { fill: russiaScore, steps: RUSSIA_BANDS.length },
+      left: russiaBand.label,
+      right: `Band ${bandIndex + 1} of ${RUSSIA_BANDS.length}`,
+      source: "Our assessment",
     },
     {
       href: "/prime-minister",
@@ -199,42 +127,26 @@ export default function KeyIndicators({ today }: { today: string }) {
       value: `${rating.net != null && rating.net > 0 ? "+" : ""}${rating.net}`,
       suffix: "net",
       spoken: `${rating.approve}% approve${disapprove != null ? `, ${disapprove}% disapprove` : ""}.`,
-      gauge: (
-        <>
-          <Track className="gap-[2px]">
-            <span className="bar-grow h-full" style={{ width: `${rating.approve}%`, background: "var(--ink)", animationDelay: "1.1s" }} />
-            {unsure > 0 ? <span className="h-full" style={{ width: `${unsure}%` }} /> : null}
-            {disapprove != null ? (
-              <span className="h-full" style={{ width: `${disapprove}%`, background: "var(--oxblood)", opacity: 0.7 }} />
-            ) : null}
-          </Track>
-          {/* Each figure stays whole; in a narrow cell the second drops to its own line, still on the right. */}
-          <span aria-hidden="true" className={`${SMALL} flex flex-wrap gap-x-2`}>
-            <span className="whitespace-nowrap">{rating.approve}% approve</span>
-            {disapprove != null ? <span className="ml-auto whitespace-nowrap">{disapprove}% disapprove</span> : null}
-          </span>
-        </>
-      ),
-      tag: rating.pollster,
+      // Approve fills from the left, disapprove from the right; whatever is
+      // neither is the gap between them.
+      gauge: { fill: rating.approve, against: disapprove ?? undefined },
+      left: `${rating.approve}% approve`,
+      right: disapprove != null ? `${disapprove}% disapprove` : undefined,
+      source: rating.pollster,
     },
     {
       href: "/immigration",
-      // The year is on the bars, beside last year's, so the label stays on one line.
       label: "Small boats",
       value: crossingsYearToDate.total.toLocaleString("en-GB"),
       spoken:
         sameTime.change === 0
           ? `Level with this point in ${lastYear}.`
           : `${Math.abs(sameTime.change)}% ${sameTime.change < 0 ? "lower" : "higher"} than this point in ${lastYear}, when it was ${sameTime.value.toLocaleString("en-GB")}.`,
-      gauge: (
-        <PairBars
-          rows={[
-            { label: crossingsYear, value: crossingsYearToDate.total, colour: "var(--ink)", strong: true },
-            { label: String(lastYear), value: sameTime.value, colour: "rgba(15, 31, 56, 0.28)" },
-          ]}
-        />
-      ),
-      tag: "Home Office, to date",
+      gauge: { fill: (crossingsYearToDate.total / crossingsTop) * 100, tick: (sameTime.value / crossingsTop) * 100 },
+      left: `${crossingsYear} so far`,
+      right: `${lastYear}: ${sameTime.value.toLocaleString("en-GB")}`,
+      tickLegend: true,
+      source: "Home Office",
     },
     {
       href: "/polls",
@@ -242,24 +154,17 @@ export default function KeyIndicators({ today }: { today: string }) {
       value: `${gap > 0 ? "+" : ""}${gap}`,
       suffix: "pts",
       spoken: `${firstName} ${first.pct.toFixed(1)}%, ${secondName} ${second.pct.toFixed(1)}%, in the rolling average of BPC polls.`,
-      gauge: (
-        <PairBars
-          rows={[
-            {
-              label: POLL_ABBREVIATION[first.party] ?? firstName.slice(0, 3),
-              value: first.pct,
-              colour: firstParty ? onLight(firstParty.colour) : "var(--ink)",
-              strong: true,
-            },
-            {
-              label: POLL_ABBREVIATION[second.party] ?? secondName.slice(0, 3),
-              value: second.pct,
-              colour: secondParty ? onLight(secondParty.colour) : "var(--ink-faint)",
-            },
-          ]}
-        />
-      ),
-      tag: "PollCheck",
+      gauge: {
+        fill: (first.pct / scaleTop) * 100,
+        tick: (second.pct / scaleTop) * 100,
+        fillColour: firstColour,
+        tickColour: secondColour,
+      },
+      left: `${abbreviation(first.party, firstName)} ${first.pct.toFixed(1)}`,
+      right: `${abbreviation(second.party, secondName)} ${second.pct.toFixed(1)}`,
+      tickLegend: true,
+      tickLegendColour: secondColour,
+      source: "PollCheck",
     },
     {
       href: "/elections",
@@ -267,23 +172,10 @@ export default function KeyIndicators({ today }: { today: string }) {
       value: days != null ? days.toLocaleString("en-GB") : "—",
       suffix: days != null ? "days" : undefined,
       spoken: generalElection ? `By ${longDate(generalElection.date)} at the latest.` : "",
-      gauge:
-        termGone != null ? (
-          <>
-            <span aria-hidden="true" className="relative flex h-2.5 rounded-full bg-[color:var(--paper-sunk)]">
-              <span className="bar-grow block h-full rounded-full bg-ink" style={{ width: `${termGone}%`, animationDelay: "1.1s" }} />
-              <span
-                className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[color:var(--paper-raised)] bg-ink shadow-[0_1px_3px_rgba(15,31,56,0.35)]"
-                style={{ left: `${termGone}%` }}
-              />
-            </span>
-            <span aria-hidden="true" className={`${SMALL} flex justify-between gap-2`}>
-              <span>{LAST_GENERAL_ELECTION.slice(0, 4)}</span>
-              <span>{deadlineLabel}</span>
-            </span>
-          </>
-        ) : null,
-      tag: "Fixed-term rules",
+      gauge: { fill: termGone ?? 0 },
+      left: new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }).format(utc(LAST_GENERAL_ELECTION)),
+      right: deadlineLabel,
+      source: "Fixed-term rules",
     },
   ];
 
@@ -295,47 +187,114 @@ export default function KeyIndicators({ today }: { today: string }) {
       <h2 id="key-indicators" className="sr-only">
         At a glance
       </h2>
-      {/* One raised sheet. Below a wide screen the rule colour shows through
-          1px gaps, drawing the hairlines between cells; on a wide screen the
-          cells sit in one row divided by rules. Either way every headline
-          number is on or just past the first screen. */}
-      <Reveal className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] bg-[color:var(--rule)] shadow-[0_1px_0_rgba(15,31,56,0.04),0_24px_50px_-26px_rgba(15,31,56,0.45)] md:grid-cols-3 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-[color:var(--rule)] lg:rounded-[2rem] lg:bg-[color:var(--paper-raised)] lg:px-2 lg:py-2 lg:shadow-[0_1px_0_rgba(15,31,56,0.04),0_28px_60px_-28px_rgba(15,31,56,0.45)]">
-        {cells.map((cell) => (
-          <div key={cell.href + cell.label} className="reveal-item bg-[color:var(--paper-raised)] lg:bg-transparent">
-            <Link
-              href={cell.href}
-              className="tap group flex h-full flex-col gap-2.5 px-4 pb-4 pt-4 hover:bg-[color:var(--paper-sunk)]/60 sm:px-6 sm:pb-6 sm:pt-6 lg:rounded-[1.5rem] lg:px-5 lg:pb-5 lg:pt-5"
-            >
-              <span className="flex min-h-[2rem] items-start justify-between gap-2 xl:min-h-0">
-                <span className="kicker kicker-muted text-[0.62rem] leading-snug sm:text-[0.72rem] lg:text-[0.66rem]">{cell.label}</span>
-                <span
-                  aria-hidden="true"
-                  className="text-[0.9rem] leading-none text-ink-faint transition-transform group-hover:translate-x-0.5"
-                >
-                  →
+      {/* One solid sheet (content, so not glass): a hairline ring and one soft
+          shadow for lift. Dividers are inset, so no line touches the sheet's
+          edge, and a cell's hover shape is concentric with the sheet: its
+          radius is the sheet's less the sheet's padding. */}
+      <Reveal className="glance grid grid-cols-2 rounded-[1.75rem] bg-[color:var(--paper-raised)] p-2 md:grid-cols-3 lg:grid-cols-6 lg:rounded-[2rem]">
+        {cells.map((cell, index) => (
+          <div key={cell.href + cell.label} className="glance-cell reveal-item" data-index={index}>
+            <Link href={cell.href} className="tap group flex h-full flex-col rounded-[1.25rem] px-3.5 py-4 transition-colors hover:bg-[color:var(--paper-sunk)]/60 sm:px-5 sm:py-5 lg:rounded-[1.5rem]">
+              <span className="flex items-center gap-1 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-ink-soft sm:text-[0.7rem]">
+                {cell.label}
+                <span aria-hidden="true" className="text-[0.95rem] leading-none text-ink-faint opacity-0 transition-opacity group-hover:opacity-100">
+                  ›
                 </span>
               </span>
-              <span className="flex items-baseline gap-1.5">
-                <span
-                  className={`font-display text-[2.15rem] font-bold leading-none tracking-[-0.02em] tabular sm:text-[3rem] lg:text-[2.6rem] ${
-                    cell.accent ? "text-oxblood" : ""
-                  }`}
-                >
+
+              <span className="mt-2.5 flex items-baseline gap-1.5">
+                <span className="font-display text-[2.2rem] font-bold leading-none tracking-[-0.025em] tabular sm:text-[2.75rem]">
                   {cell.value}
                 </span>
                 {cell.suffix ? (
-                  <span className="font-display text-[0.9rem] font-bold text-ink-faint sm:text-lg lg:text-base">{cell.suffix}</span>
+                  <span className="text-[0.8rem] font-semibold text-ink-faint sm:text-[0.88rem]">{cell.suffix}</span>
                 ) : null}
               </span>
               <span className="sr-only">{cell.spoken}</span>
-              <span className="mt-auto flex flex-col gap-1.5 pt-1">{cell.gauge}</span>
-              <span className="text-[0.6rem] font-bold uppercase tracking-[0.12em] text-ink-faint sm:text-[0.68rem] lg:text-[0.6rem]">
-                {cell.tag}
+
+              <span className="mt-auto pt-5" aria-hidden="true">
+                <Gauge {...cell.gauge} />
+                <span className="mt-2 flex flex-wrap justify-between gap-x-2 text-[0.7rem] font-medium leading-tight text-ink-soft tabular sm:text-[0.76rem]">
+                  <span className="whitespace-nowrap">{cell.left}</span>
+                  {cell.right ? (
+                    <span className="ml-auto inline-flex items-center gap-1 whitespace-nowrap text-ink-faint">
+                      {cell.tickLegend ? (
+                        <span className="inline-block h-2.5 w-[2px] rounded-full" style={{ background: cell.tickLegendColour ?? "var(--ink-soft)" }} />
+                      ) : null}
+                      {cell.right}
+                    </span>
+                  ) : null}
+                </span>
               </span>
+
+              <span className="mt-3 text-[0.66rem] text-ink-faint sm:text-[0.7rem]">{cell.source}</span>
             </Link>
           </div>
         ))}
       </Reveal>
     </section>
+  );
+}
+
+type GaugeProps = {
+  /** How far along its own scale the figure sits, 0 to 100. */
+  fill: number;
+  /** A comparison on the same scale, drawn as one tick. */
+  tick?: number;
+  /** A second share filling in from the right end (disapprove, against approve). */
+  against?: number;
+  /** Notches marking a scale made of steps (the five threat levels, the five bands). */
+  steps?: number;
+  fillColour?: string;
+  tickColour?: string;
+};
+
+type Cell = {
+  href: string;
+  label: string;
+  value: string;
+  suffix?: string;
+  /** What the gauge shows, in words, for screen readers. */
+  spoken: string;
+  gauge: GaugeProps;
+  left: string;
+  right?: string;
+  /** The right-hand caption names the tick. */
+  tickLegend?: boolean;
+  tickLegendColour?: string;
+  source: string;
+};
+
+/** The one gauge: a 6px track, a fill, and optionally a tick, a second fill or notches. */
+function Gauge({ fill, tick, against, steps, fillColour = "var(--ink)", tickColour = "var(--ink-soft)" }: GaugeProps) {
+  const clamp = (n: number) => Math.min(100, Math.max(0, n));
+  return (
+    <span className="relative block h-1.5 rounded-full bg-[color:var(--paper-sunk)]">
+      <span
+        className="bar-grow absolute inset-y-0 left-0 rounded-full"
+        style={{ width: `${clamp(fill)}%`, background: fillColour, animationDelay: "1.1s" }}
+      />
+      {against != null ? (
+        <span
+          className="absolute inset-y-0 right-0 rounded-full"
+          style={{ width: `${clamp(against)}%`, background: "var(--oxblood)", opacity: 0.55 }}
+        />
+      ) : null}
+      {steps
+        ? Array.from({ length: steps - 1 }, (_, i) => (
+            <span
+              key={i}
+              className="absolute inset-y-0 w-[2px] -translate-x-1/2 bg-[color:var(--paper-raised)]"
+              style={{ left: `${((i + 1) / steps) * 100}%` }}
+            />
+          ))
+        : null}
+      {tick != null ? (
+        <span
+          className="absolute top-1/2 h-3.5 w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[color:var(--paper-raised)]"
+          style={{ left: `${clamp(tick)}%`, background: tickColour }}
+        />
+      ) : null}
+    </span>
   );
 }

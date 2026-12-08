@@ -87,6 +87,23 @@ export default function PrivacyPage() {
           </p>
         </section>
 
+        <section id="search" className="scroll-mt-28">
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">The search box</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+            A question you type into the search is sent to this site&rsquo;s server, which looks for
+            the answer in our own published pages. When it finds one, the question and the passage
+            it found are sent to Anthropic, the company that makes the Claude AI model, which
+            rewords the passage into a direct reply. Nothing else about you goes with them, and we
+            do not keep your questions. Anthropic does not use what it is sent this way to train its
+            models.
+          </p>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+            A postcode typed into the search is looked up in your browser first, as above, and
+            only the constituency&rsquo;s name is sent on. There is no need to type anything about
+            yourself: the search answers questions about politics, not about you.
+          </p>
+        </section>
+
         <section id="your-profile" className="scroll-mt-28">
           <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Your profile</h2>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
