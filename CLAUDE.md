@@ -55,9 +55,9 @@ look is a broadsheet set like a modern app:
   white Times on a dark foot of the picture, and the credit printed on it. A page with no
   suitable photograph passes none and gets the same opening in plain ink. The Dover cliffs
   and the polling-station sign are weak pictures; keep them off new pages.
-- **The header floats.** A dark glass pill (`.glass-d`) over the photograph, set as far
-  down from the top as the shell is in from the side (`--header-drop`), so it sits evenly
-  inside the rounded photograph's corner. `main` keeps `--header-clear` of clearance for
+- **The header floats.** A dark glass pill (`.glass-d`) over the photograph, set a touch
+  less far down from the top than the shell is in from the side (`--header-drop`); level
+  with it, George found it had dropped too far (8 Dec 2026). `main` keeps `--header-clear` of clearance for
   it unless the page opens on a `.page-hero`; sticky things under it use the same
   variable. On a wide screen the pill carries the sections. At every size its right end
   carries only the Menu button, which drops the sections down from the header, each with
@@ -129,11 +129,13 @@ Google wants one marked-up copy of repeated questions.
 
 ## The back page and the British engravings
 
-The footer is set like a broadsheet's nameplate: the sections large in Times, the name
-across the width between Oxford rules with "England · Scotland · Wales · Northern
+The footer is set like a broadsheet's nameplate: the name across the width between Oxford
+rules with "England · Scotland · Wales · Northern
 Ireland" under it, the site's promise under a crown, the small print, an Ask box, and a
 line drawing of London along the foot (`components/Engravings.tsx`: Parliament, a lamp,
-a K6 kiosk, a Routemaster, St Paul's; only the kiosk and the bus are red).
+a K6 kiosk, a Routemaster, St Paul's; only the kiosk and the bus are red). It does not
+repeat the sections or a list of the figures pages: George had both taken out (8 Dec
+2026), as the header and the Menu carry the sections on every page.
 
 The crown is the site's own drawing. Never use the GOV.UK crown, the Royal Arms or any
 government mark: the site is not the government and must never look like it. The crown

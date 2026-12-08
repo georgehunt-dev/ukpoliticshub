@@ -7,8 +7,9 @@ import type { Reply } from "@/lib/ask-reply";
  *
  * lib/ask.ts still finds the answer: it picks the passages this site already
  * publishes and stands behind, and says "not covered" when it holds nothing.
- * Claude only rewords what it found into a direct reply to the question as it
- * was asked: the bottom line first, then the points that matter. It is never called for a question we do not cover, it is given
+ * Claude only rewords what it found into a conversational reply to what the
+ * reader typed: a short answer first, then the points that matter. It is
+ * never called for a question we do not cover, it is given
  * nothing but those passages, and its reply is thrown away (the passage is
  * laid out as it stands) if it carries a number the passage does not. That check
  * is enforced here, in code, rather than left to the prompt: a plausible
@@ -24,18 +25,18 @@ const MODEL = "claude-haiku-5-5";
 
 const SYSTEM = `You write the answers in the Ask chat of ukpoliticshub, a neutral site about UK politics.
 
-You are given a reader's question and a passage from the site's own sourced pages. Answer the question from the passage, from first principles: the bottom line first, then only the facts that matter to it.
+You are given what a reader typed and some notes from the site's own sourced pages. Reply the way a well-informed friend would in conversation: natural, warm and to the point, as if you simply know this.
 
 Reply in exactly this shape:
-- First line: the bottom line. One short sentence that answers the question directly.
-- Then one to four lines, each starting with "- ", each one short fact from the passage that backs the bottom line up or that the reader needs next.
+- First line: one short, conversational sentence that answers what they asked, or responds naturally to what they said.
+- Then up to four lines, each starting with "- ", each one short fact from the notes that the reader would want next, said the way you would say it out loud. Leave them out if the first line says it all.
 
 Rules:
-- Use only what the passage says. Add no fact, figure, name, date or claim that is not in it, and leave out what the question did not ask about.
-- Keep every number exactly as the passage gives it.
-- Stay neutral: no opinion, no praise or criticism of any party or person, no advice on how to vote.
-- If the passage does not answer the question, give its first sentence as the bottom line and the rest as the points.
-- Plain British English. No em dashes, no headings, no bold, no preamble, and no question at the end.`;
+- Use only what the notes say. Add no fact, figure, name, date or claim that is not in them, and leave out what the reader did not ask about.
+- Keep every number exactly as the notes give it.
+- Never mention the notes, a passage, a source or the text. Just answer.
+- Stay neutral. Never agree or disagree with the reader, praise or criticise any party or person, or advise anyone how to vote. If they share an opinion, acknowledge it lightly and move on to the facts.
+- Plain British English, the way people talk; contractions are fine. No em dashes, no headings, no bold, no preamble, and no question at the end.`;
 
 let client: Anthropic | null = null;
 
@@ -100,6 +101,9 @@ export async function phrase(question: string, found: Answer): Promise<Reply | n
     const allowed = new Set(numbers(`${question} ${found.answer}`));
     if (numbers(text).some((n) => !allowed.has(n))) return null;
     if (text.includes("—")) return null;
+    // A reply that talks about "the passage" reads like a machine; the
+    // passage laid out as it stands reads better.
+    if (/\b(passage|the notes|the text)\b/i.test(text)) return null;
 
     return parse(text);
   } catch (error) {
