@@ -1,0 +1,57 @@
+name: Fetch council by-elections
+
+# Refreshes data/generated/byelections.json from Democracy Club: new
+# by-elections once their candidates are confirmed, and results once the
+# count is recorded. Before this ran on a schedule the file was refreshed by
+# hand, so new by-elections could go weeks without a page and no result was
+# ever printed.
+#
+# It commits only when something in the file changed (the script leaves the
+# file alone otherwise), and the commit triggers a Vercel deploy. That is
+# intended: the by-election pages read the committed file.
+
+on:
+  schedule:
+    # Three times a day, so a result recorded on the Friday after polling day
+    # is on the site the same day. Times are UTC.
+    - cron: "30 6 * * *"
+    - cron: "30 13 * * *"
+    - cron: "30 19 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: fetch-byelections
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch by-elections and results
+        run: node scripts/fetch-byelections.mjs
+
+      - name: Commit if the file changed
+        run: |
+          set -euo pipefail
+
+          if git diff --quiet -- data/generated/byelections.json; then
+            echo "Nothing new from Democracy Club."
+            exit 0
+          fi
+
+          git config user.name "ukpoliticshub bot"
+          git config user.email "actions@github.com"
+          git add data/generated/byelections.json
+          git commit -m "Update council by-elections and results, $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push

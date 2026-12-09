@@ -16,12 +16,28 @@ export type Candidate = {
   partySlug: string | null;
 };
 
+/** One candidate's line in a recorded count. */
+export type BallotCount = {
+  name: string;
+  party: string;
+  partySlug: string | null;
+  /** Null for every candidate, or for none: a count is printed whole or not at all. */
+  votes: number | null;
+  elected: boolean;
+};
+
 export type BallotResult = {
+  /** The elected candidate with the most votes (the only one, for one seat). */
   winner: string;
   party: string;
   partySlug: string | null;
+  /** The winner's lead over the runner-up, for a one-seat count with votes. */
   majority: number | null;
   turnoutPct: number | null;
+  /** Every candidate, most votes first. Absent on a result typed in by hand. */
+  counts?: BallotCount[];
+  /** Set when the result came from Democracy Club's export, so a rerun may refresh it. */
+  origin?: "democracy-club";
   source: { label: string; url: string };
 };
 
@@ -32,7 +48,7 @@ export type Ballot = {
   ward: string;
   seats: number;
   candidates: Candidate[];
-  /** Null until a human enters it. Never scraped, never estimated. */
+  /** Null until the count is recorded whole. Never estimated. */
   result: BallotResult | null;
   source: { label: string; url: string };
 };
@@ -174,4 +190,56 @@ export function sameDay(date: string, slug: string): Ballot[] {
 export function daysUntil(date: string, now: Date = new Date()): number {
   const today = new Date(`${londonToday(now)}T12:00:00Z`).getTime();
   return Math.round((new Date(`${date}T12:00:00Z`).getTime() - today) / 86_400_000);
+}
+
+/** "Conservative and Unionist Party" reads as "Conservative" in a sentence. */
+export function shortParty(party: string): string {
+  return party
+    .replace(/^Conservative and Unionist Party$/, "Conservative")
+    .replace(/^Labour Party$/, "Labour")
+    .replace(/^Labour and Co-operative Party$/, "Labour Co-op")
+    .replace(/^Liberal Democrats$/, "Lib Dem")
+    .replace(/^Green Party$/, "Green")
+    .replace(/^Scottish National Party \(SNP\)$/, "SNP");
+}
+
+/** "won by Labour", "won by an independent": for one-line lists. */
+export function wonBy(result: BallotResult): string {
+  return /^independent$/i.test(result.party) ? "won by an independent" : `won by ${shortParty(result.party)}`;
+}
+
+/** True when the count carries every candidate's votes. */
+export function hasVotes(result: BallotResult): boolean {
+  return Boolean(result.counts?.length) && result.counts!.every((count) => count.votes != null);
+}
+
+/** One candidate nominated for one seat: elected without a poll. */
+export function wasUnopposed(ballot: Ballot): boolean {
+  return Boolean(ballot.result) && ballot.seats === 1 && (ballot.result!.counts?.length ?? ballot.candidates.length) === 1;
+}
+
+const votesFmt = new Intl.NumberFormat("en-GB");
+
+/**
+ * The result in one sentence, for the page's standfirst, its description and
+ * the text that goes with a share. Only says what the recorded count says.
+ */
+export function resultLine(ballot: Ballot): string | null {
+  const result = ballot.result;
+  if (!result) return null;
+  const named = (name: string, party: string) => `${name} (${shortParty(party)})`;
+  if (wasUnopposed(ballot)) {
+    return `${named(result.winner, result.party)} was the only candidate nominated, so was elected without a poll.`;
+  }
+  const elected = result.counts?.filter((count) => count.elected) ?? [];
+  if (elected.length > 1) {
+    const names = elected.map((count) => named(count.name, count.party));
+    return `${names.slice(0, -1).join(", ")} and ${names.at(-1)} won the ${["", "", "two", "three", "four"][ballot.seats] ?? ballot.seats} seats.`;
+  }
+  const runnerUp = result.counts?.find((count) => !count.elected);
+  if (result.majority != null && runnerUp) {
+    const votes = `${votesFmt.format(result.majority)} ${result.majority === 1 ? "vote" : "votes"}`;
+    return `${named(result.winner, result.party)} won by ${votes} over ${named(runnerUp.name, runnerUp.party)}.`;
+  }
+  return `${named(result.winner, result.party)} won.`;
 }

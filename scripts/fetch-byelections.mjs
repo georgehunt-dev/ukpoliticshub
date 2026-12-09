@@ -10,10 +10,13 @@
  * provisional, and a provisional candidate list is exactly the kind of figure
  * this site does not print.
  *
- * Results are not fetched. There is no timely machine-readable source for
- * council by-election results, so the `result` field on each ballot is left
- * null for a human to fill in afterwards. A blank is honest; a scraped guess
- * is not.
+ * Results come from the same export, which carries `elected` and `votes_cast`
+ * once Democracy Club has recorded the count. A result is written only when it
+ * is whole: as many candidates marked elected as there are seats, and the
+ * votes, where given, agreeing with who was elected. Anything less leaves
+ * `result` null and the page says it has not recorded the result. A blank is
+ * honest; a half-entered count is not.
+ * Results typed in by hand (no `origin`) are never touched.
  */
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -33,6 +36,8 @@ const OUT = path.join(process.cwd(), "data", "generated", "byelections.json");
 
 /** How far ahead to look. Beyond this, nominations are usually not closed. */
 const HORIZON_DAYS = 60;
+/** How far back to look for results still to be recorded. */
+const RESULTS_LOOKBACK_DAYS = 120;
 
 /** Democracy Club's party names to our own party pages. */
 const PARTY_SLUGS = new Map([
@@ -46,6 +51,16 @@ const PARTY_SLUGS = new Map([
 ]);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** A candidacy's party as we print it, and our page for it where we have one. */
+function partyOf(row) {
+  const name = (row.party_name ?? "").trim();
+  const independent = !name || /^independent$/i.test(name);
+  return {
+    party: independent ? "Independent" : name,
+    partySlug: PARTY_SLUGS.get(name.toLowerCase()) ?? null,
+  };
+}
 
 /**
  * Democracy Club rate-limits harder than the request count suggests, so this
@@ -154,31 +169,30 @@ const horizon = new Date(today.getTime() + HORIZON_DAYS * 86_400_000);
 console.log(`Looking for polls between ${isoDay(today)} and ${isoDay(horizon)}…`);
 
 /**
- * `current=1` is the only date filter this API honours: the date-range
- * parameters are silently ignored and return the entire archive, so the
- * horizon is applied here instead.
+ * One request per day in range, asking for that day's ballots exactly. Paging
+ * through `current=1` instead (about 5,000 records, most of them next May's)
+ * came back short in December 2026: it reported every record, yet only one
+ * ballot in the next 60 days, and tomorrow's ten were missing. The exact
+ * `poll_open_date` filter returns a day's ballots in one small page.
  */
-const listed = [];
-let next = `${ELECTIONS}?current=1`;
-while (next) {
-  const page = await getJson(next);
-  if (!page) break;
-  listed.push(...(page.results ?? []));
-  next = page.next;
-  if (next) await sleep(300);
-}
-console.log(`  ${listed.length} current election record(s)`);
-
-const from = isoDay(today);
 const to = isoDay(horizon);
-const ballots = listed.filter(
-  (e) =>
-    e.identifier_type === "ballot" &&
-    !e.cancelled &&
-    !e.deleted &&
-    e.poll_open_date >= from &&
-    e.poll_open_date <= to
-);
+const ballots = [];
+for (let t = today.getTime(); isoDay(new Date(t)) <= to; t += 86_400_000) {
+  const day = isoDay(new Date(t));
+  let next = `${ELECTIONS}?poll_open_date=${day}&identifier_type=ballot&limit=100`;
+  while (next) {
+    const page = await getJson(next);
+    if (!page) break;
+    ballots.push(
+      ...(page.results ?? []).filter(
+        (e) => e.identifier_type === "ballot" && !e.cancelled && !e.deleted && e.poll_open_date === day
+      )
+    );
+    next = page.next ? page.next.replace(/^http:/, "https:") : null;
+    if (next) await sleep(300);
+  }
+  await sleep(250);
+}
 
 console.log(`  ${ballots.length} ballot(s) in range`);
 
@@ -212,16 +226,7 @@ for (const ballot of ballots) {
   }
 
   const candidates = rows
-    .map((row) => {
-      const name = (row.party_name ?? "").trim();
-      const independent = !name || /^independent$/i.test(name);
-      return {
-        name: row.person_name || null,
-        party: independent ? "Independent" : name,
-        /** Our own page for that party, where we have one. */
-        partySlug: PARTY_SLUGS.get(name.toLowerCase()) ?? null,
-      };
-    })
+    .map((row) => ({ name: row.person_name || null, ...partyOf(row) }))
     .filter((candidate) => candidate.name)
     .sort((a, b) => a.name.localeCompare(b.name));
 
@@ -234,7 +239,7 @@ for (const ballot of ballots) {
     ward: ballot.division?.name ?? null,
     seats: ballot.seats_contested ?? 1,
     candidates,
-    /** Filled in by hand after the count. Null until then, never guessed. */
+    /** Filled in from the recorded count below. Null until then, never guessed. */
     result: null,
     source: {
       label: "Democracy Club, candidates and elections database",
@@ -264,7 +269,16 @@ try {
     }
   }
   const fresh = new Set(fetched.map((day) => day.date));
-  kept = (previous.days ?? []).filter((day) => day.date <= isoDay(today) && !fresh.has(day.date));
+  // Past days are never fetched again, so they are always kept. An upcoming
+  // day that comes back empty is kept too: a day whose every ballot is
+  // cancelled is vanishingly rare, and a fetch that fails quietly is not, as
+  // December 2026 showed. A single cancelled ballot on a day that still has
+  // others does drop out, which is right.
+  kept = (previous.days ?? []).filter((day) => !fresh.has(day.date));
+  const heldOver = kept.filter((day) => day.date > isoDay(today));
+  if (heldOver.length) {
+    console.log(`  kept ${heldOver.length} upcoming day(s) the fetch did not return: ${heldOver.map((d) => d.date).join(", ")}`);
+  }
 } catch {
   /* First run. */
 }
@@ -279,9 +293,105 @@ for (const day of days) {
   }
 }
 
+/**
+ * The result of one ballot from its rows in the export, or null with a reason.
+ * Every candidate is listed, most votes first; a vote count is printed only if
+ * every candidate has one, so the list never mixes counted and blank rows.
+ */
+function resultFrom(ballot, rows) {
+  if (!rows.length) return { reason: "no rows" };
+  const elected = rows.filter((row) => row.elected === "t");
+  if (!elected.length) return { reason: "not recorded yet" };
+  if (elected.length !== ballot.seats) {
+    return { reason: `${elected.length} marked elected for ${ballot.seats} seat(s)` };
+  }
+  const parsed = rows.map((row) => (/^\d+$/.test(row.votes_cast ?? "") ? Number(row.votes_cast) : null));
+  const counted = parsed.every((votes) => votes != null);
+  if (counted) {
+    // Everyone elected must have at least as many votes as everyone not. A
+    // tie settled by lot still passes; anything else is a typing slip.
+    const lowestIn = Math.min(...rows.map((row, i) => (row.elected === "t" ? parsed[i] : Infinity)));
+    const highestOut = Math.max(...rows.map((row, i) => (row.elected === "t" ? -Infinity : parsed[i])));
+    if (highestOut > lowestIn) return { reason: "votes disagree with who was elected" };
+  }
+  const counts = rows
+    .map((row, i) => ({
+      name: row.person_name,
+      ...partyOf(row),
+      votes: counted ? parsed[i] : null,
+      elected: row.elected === "t",
+    }))
+    .sort((a, b) =>
+      counted ? b.votes - a.votes || a.name.localeCompare(b.name) : Number(b.elected) - Number(a.elected) || a.name.localeCompare(b.name)
+    );
+  const [first, second] = counts;
+  return {
+    result: {
+      winner: first.name,
+      party: first.party,
+      partySlug: first.partySlug,
+      // Arithmetic on the recorded count, and only where one seat makes it
+      // mean something: the winner's lead over the runner-up.
+      majority: counted && ballot.seats === 1 && second ? first.votes - second.votes : null,
+      turnoutPct: null,
+      counts,
+      origin: "democracy-club",
+      source: { label: "Democracy Club, recorded result", url: ballot.source.url },
+    },
+  };
+}
+
+const lookback = isoDay(new Date(today.getTime() - RESULTS_LOOKBACK_DAYS * 86_400_000));
+const pending = days.filter(
+  (day) =>
+    day.date >= lookback &&
+    day.date <= isoDay(today) &&
+    day.ballots.some(
+      (ballot) =>
+        !ballot.result ||
+        (ballot.result.origin === "democracy-club" && ballot.result.counts?.some((c) => c.votes == null))
+    )
+);
+let recorded = 0;
+if (pending.length) console.log(`\nChecking ${pending.length} past polling day(s) for results…`);
+for (const day of pending) {
+  const rows = parseCsv(
+    await getText(
+      `${CANDIDATES_CSV}?election_date=${day.date}&extra_fields=elected&extra_fields=votes_cast&format=csv`
+    )
+  );
+  const byBallot = new Map();
+  for (const row of rows) byBallot.set(row.ballot_paper_id, [...(byBallot.get(row.ballot_paper_id) ?? []), row]);
+  for (const ballot of day.ballots) {
+    if (ballot.result && ballot.result.origin !== "democracy-club") continue;
+    const { result, reason } = resultFrom(ballot, byBallot.get(ballot.id) ?? []);
+    if (result) {
+      const before = JSON.stringify(ballot.result);
+      ballot.result = result;
+      if (JSON.stringify(result) !== before) recorded += 1;
+      console.log(`  ok ${ballot.id}: ${result.winner} (${result.party})${result.counts[0].votes == null ? ", no vote counts yet" : ""}`);
+    } else {
+      console.log(`  no result ${ballot.id}: ${reason}`);
+    }
+  }
+  await sleep(1400);
+}
+
+// Leave the file alone when nothing in it has changed, so a scheduled run
+// commits (and redeploys) only when there is something new to publish.
+let previousDays = null;
+let previousFetchedAt = null;
+try {
+  const previous = JSON.parse(await fs.readFile(OUT, "utf8"));
+  previousDays = JSON.stringify(previous.days);
+  previousFetchedAt = previous.fetchedAt;
+} catch {
+  /* First run. */
+}
+const unchanged = previousDays === JSON.stringify(days);
 await fs.writeFile(
   OUT,
-  JSON.stringify({ fetchedAt: new Date().toISOString(), days }, null, 2)
+  JSON.stringify({ fetchedAt: unchanged ? previousFetchedAt : new Date().toISOString(), days }, null, 2)
 );
 
 const total = days.reduce((sum, day) => sum + day.ballots.length, 0);
@@ -292,6 +402,7 @@ const candidates = days.reduce(
 console.log(
   `\n${total} ballot(s) across ${days.length} polling day(s), ${candidates} candidates.` +
     (restored ? ` ${restored} existing result(s) preserved.` : "") +
-    (kept.length ? ` ${kept.length} past polling day(s) kept.` : "")
+    (recorded ? ` ${recorded} result(s) recorded.` : "") +
+    (kept.length ? ` ${kept.length} polling day(s) kept from the last run.` : "")
 );
-console.log(`Written to ${path.relative(process.cwd(), OUT)}`);
+console.log(unchanged ? "Nothing new: file left as it was." : `Written to ${path.relative(process.cwd(), OUT)}`);

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getParty } from "@/data/parties";
-import { allBallots, getBallot } from "@/lib/byelections";
+import { allBallots, type Ballot, getBallot, hasVotes, shortParty, wasUnopposed } from "@/lib/byelections";
 import { allCouncilPhotos, councilCredit } from "@/lib/council-photos";
 import { photoForBallot } from "@/lib/local";
 import { allSeatPhotos, seatPhotoCredit } from "@/lib/seat-photos";
@@ -8,8 +8,9 @@ import { CARD, cardFonts, coverFile, coverPhoto, focusOf, glyphsFor, HeaderPill,
 
 /**
  * The picture a by-election link opens with: the ward, the council, polling
- * day and the names on the ballot paper. Most of these links travel in local
- * WhatsApp groups, where the card is all most people read.
+ * day and the names on the ballot paper, or once the count is in, who won and
+ * every candidate's votes. Most of these links travel in local WhatsApp
+ * groups, where the card is all most people read.
  */
 
 /* Drawn the first time a link is shared, then kept: building every card up
@@ -31,8 +32,23 @@ const GLYPHS = glyphsFor(
   ),
   ...allCouncilPhotos().map((photo) => `Photo: ${councilCredit(photo)}`),
   ...allSeatPhotos().map((photo) => `Photo: ${seatPhotoCredit(photo)}`),
-  "COUNCIL BY-ELECTION Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December candidates and more Elected"
+  "COUNCIL BY-ELECTION Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December candidates and more Elected unopposed won by votes councillors elected Conservative Labour Co-op Lib Dem Green SNP"
 );
+
+const fmt = new Intl.NumberFormat("en-GB");
+
+/** "Reform UK won by 91 votes", or as much of that as the count supports. */
+function outcome(ballot: Ballot): string | null {
+  const result = ballot.result;
+  if (!result) return null;
+  if (wasUnopposed(ballot)) return "Elected unopposed";
+  const elected = result.counts?.filter((count) => count.elected) ?? [];
+  if (elected.length > 1) return `${elected.length} councillors elected`;
+  const party = shortParty(result.party);
+  return result.majority != null
+    ? `${party} won by ${fmt.format(result.majority)} ${result.majority === 1 ? "vote" : "votes"}`
+    : `${party} won`;
+}
 
 function longDay(date: string): string {
   /* Built by hand: some runtimes put a comma after the weekday. */
@@ -68,6 +84,17 @@ export default async function ByElectionCard({ params }: { params: Promise<{ bal
   const ward = ballot?.ward ?? "Council by-election";
   const titleSize = ward.length > 30 ? 60 : ward.length > 18 ? 74 : 88;
   const candidates = ballot?.candidates ?? [];
+  /* After the count, the list is the count: most votes first, with each
+     candidate's votes where they were recorded. */
+  const counted = ballot?.result ? hasVotes(ballot.result) : false;
+  const lines =
+    ballot?.result?.counts?.map((count) => ({ ...count })) ??
+    candidates.map((candidate) => ({
+      ...candidate,
+      votes: null as number | null,
+      elected: ballot?.result?.winner === candidate.name,
+    }));
+  const said = ballot ? outcome(ballot) : null;
 
   return new ImageResponse(
     (
@@ -156,15 +183,15 @@ export default async function ByElectionCard({ params }: { params: Promise<{ bal
           </div>
           {entry ? (
             <div style={{ display: "flex", marginTop: 14, fontSize: 30, color: "rgba(255,255,255,0.9)" }}>
-              {`${longDay(entry.date)} · ${candidates.length} candidates`}
+              {said ? `${longDay(entry.date)} · ${said}` : `${longDay(entry.date)} · ${candidates.length} candidates`}
             </div>
           ) : null}
 
           {/* The ballot paper, as names. */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 30px", marginTop: 26, maxWidth: 1080 }}>
-            {candidates.slice(0, SHOWN).map((candidate) => {
+            {lines.slice(0, SHOWN).map((candidate) => {
               const party = candidate.partySlug ? getParty(candidate.partySlug) : undefined;
-              const won = ballot?.result?.winner === candidate.name;
+              const won = candidate.elected;
               return (
                 <div key={candidate.name} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 24 }}>
                   <div
@@ -180,12 +207,15 @@ export default async function ByElectionCard({ params }: { params: Promise<{ bal
                   <div style={{ display: "flex", fontWeight: won ? 600 : 400 }}>
                     {won ? `${candidate.name} · Elected` : candidate.name}
                   </div>
+                  {counted && candidate.votes != null ? (
+                    <div style={{ display: "flex", color: "rgba(255,255,255,0.7)" }}>{fmt.format(candidate.votes)}</div>
+                  ) : null}
                 </div>
               );
             })}
-            {candidates.length > SHOWN ? (
+            {lines.length > SHOWN ? (
               <div style={{ display: "flex", fontSize: 24, color: "rgba(255,255,255,0.7)" }}>
-                {`and ${candidates.length - SHOWN} more`}
+                {`and ${lines.length - SHOWN} more`}
               </div>
             ) : null}
           </div>

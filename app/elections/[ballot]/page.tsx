@@ -14,10 +14,15 @@ import {
   BYELECTION_SOURCE,
   daysUntil,
   getBallot,
+  hasVotes,
   POLLING_STATION_FINDER,
   pollsCloseAt,
+  resultLine,
   sameDay,
+  shortParty,
+  wasUnopposed,
 } from "@/lib/byelections";
+import ByElectionResult from "@/components/ByElectionResult";
 import { councilCredit } from "@/lib/council-photos";
 import { getPhoto } from "@/lib/photos";
 import { seatPhotoCredit } from "@/lib/seat-photos";
@@ -49,16 +54,6 @@ function partyList(ballot: Ballot): string {
   return parties.length > 4 ? `${parties.slice(0, 4).join(", ")} and others` : parties.join(", ");
 }
 
-/** "Conservative and Unionist Party" reads as "Conservative" in a sentence. */
-function shortParty(party: string): string {
-  return party
-    .replace(/^Conservative and Unionist Party$/, "Conservative")
-    .replace(/^Labour Party$/, "Labour")
-    .replace(/^Labour and Co-operative Party$/, "Labour Co-op")
-    .replace(/^Liberal Democrats$/, "Lib Dem")
-    .replace(/^Green Party$/, "Green")
-    .replace(/^Scottish National Party \(SNP\)$/, "SNP");
-}
 
 export async function generateMetadata({
   params,
@@ -86,7 +81,9 @@ export async function generateMetadata({
         `${ballot.ward} by-election ${year}`
       );
   const description = ballot.result
-    ? `${ballot.result.winner} (${shortParty(ballot.result.party)}) won the ${ballot.ward} by-election in ${ballot.council} on ${formatDate(date)}. Every candidate, and where the ward is.`
+    ? `${ballot.ward}, ${ballot.council}, ${formatDate(date)}: ${resultLine(ballot)} ${
+        hasVotes(ballot.result) ? "Every candidate's votes" : "Every candidate"
+      }, and where the ward is.`
     : before
       ? `${ballot.candidates.length} candidates for ${ballot.ward}, ${ballot.council}, on ${longDay(date)}: ${partyList(ballot)}. Polls open 7am to 10pm.`
       : `The ${ballot.ward} by-election in ${ballot.council} on ${formatDate(date)}: all ${ballot.candidates.length} candidates (${partyList(ballot)}) and where the result is published.`;
@@ -138,7 +135,7 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
 
   const url = `${SITE_URL}/elections/${ballot.slug}`;
   const shareText = ballot.result
-    ? `${ballot.ward} by-election, ${ballot.council}: ${ballot.result.winner} (${shortParty(ballot.result.party)}) won.`
+    ? `${ballot.ward} by-election, ${ballot.council}: ${resultLine(ballot)}`
     : before
       ? `${ballot.ward} by-election, ${ballot.council}, on ${longDay(date)}: ${ballot.candidates.length} candidates standing. Here is who.`
       : `${ballot.ward} by-election, ${ballot.council}, ${formatDate(date)}: who stood.`;
@@ -159,9 +156,11 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
     upcoming: `${longDay(date)}, polls open 7am to 10pm. ${ballot.candidates.length} candidates for ${seats} on ${ballot.council} council.`,
     polling: `Polls are open today, ${longDay(date)}, until 10pm. ${ballot.candidates.length} candidates for ${seats} on ${ballot.council} council.`,
     counting: `Polls closed at 10pm on ${longDay(date)}. ${ballot.candidates.length} candidates stood for ${seats} on ${ballot.council} council.`,
-    declared: ballot.result
-      ? `${ballot.result.winner} (${ballot.result.party}) won on ${longDay(date)}, from ${ballot.candidates.length} candidates.`
-      : "",
+    declared: !ballot.result
+      ? ""
+      : wasUnopposed(ballot)
+        ? `${resultLine(ballot)} Polling day would have been ${longDay(date)}.`
+        : `${resultLine(ballot)} ${ballot.candidates.length} candidates stood for ${seats} on ${ballot.council} council, on ${longDay(date)}.`,
     unrecorded: `Held on ${longDay(date)}. ${ballot.candidates.length} candidates stood for ${seats} on ${ballot.council} council.`,
   }[status];
 
@@ -228,7 +227,8 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
             <>
               {picture.kind === "council" ? (
                 <>
-                  {picture.photo.shows}: a photograph of the {ballot.council} area, not of{" "}
+                  {picture.photo.shows.charAt(0).toUpperCase() + picture.photo.shows.slice(1)}: a photograph
+                  of the {ballot.council} area, not of{" "}
                   {ballot.ward} itself.
                 </>
               ) : (
@@ -277,7 +277,12 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
         ) : null}
 
         {/* ── The result, or where it stands ─────────────────────────────── */}
-        {ballot.result ? (
+        {ballot.result?.counts?.length ? (
+          <ByElectionResult
+            ballot={ballot}
+            byPreference={seatsForCouncil(ballot.council)[0]?.nation === "Scotland"}
+          />
+        ) : ballot.result ? (
           <section className="border-t border-rule-strong pt-6">
             <h2 className="kicker">Result</h2>
             <p className="mt-2 font-display text-[2rem] leading-tight tracking-[-0.02em] sm:text-[2.75rem]">
@@ -345,7 +350,9 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
           </section>
         ) : null}
 
-        {/* ── The ballot paper ───────────────────────────────────────────── */}
+        {/* ── The ballot paper. Once the count is in, the result above lists
+            every candidate, so this would only repeat it. ──────────────── */}
+        {ballot.result?.counts?.length ? null : (
         <section className={status === "upcoming" || status === "polling" ? "" : "mt-14"}>
           <div className="border-t border-rule-strong pt-6">
             <p className="kicker">{before ? "On the ballot paper" : "Who stood"}</p>
@@ -402,6 +409,7 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
             pointed somewhere that does not describe them.
           </p>
         </section>
+        )}
 
         {/* ── Where it is, and who the MP is ─────────────────────────────── */}
         {where || overlaps.length ? (
@@ -428,7 +436,11 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
                   boundary.
                 </p>
                 <p className="mt-5">
-                  <Link href={`/constituencies/${where.seat.slug}`} className="pill pill-outline pill-sm">
+                  {/* Long seat names wrap rather than run off a phone's screen. */}
+                  <Link
+                    href={`/constituencies/${where.seat.slug}`}
+                    className="pill pill-outline pill-sm max-w-full whitespace-normal! py-2.5! text-left"
+                  >
                     {where.seat.name}: the MP and the 2024 result
                   </Link>
                 </p>
@@ -464,7 +476,11 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
           <p className="measure mt-2.5 text-[1.02rem] leading-relaxed text-ink-soft">
             {before
               ? "Send them the date, who is standing and where to find their polling station."
-              : "Send them who stood, and where to find the result."}
+              : ballot.result
+                ? hasVotes(ballot.result)
+                  ? "Send them who won, and every candidate's votes."
+                  : "Send them who won, and who else stood."
+                : "Send them who stood, and where to find the result."}
           </p>
           <ShareRow
             url={url}
@@ -520,6 +536,9 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
               {BYELECTION_SOURCE.label}
             </a>
             , recorded against {ballot.council}&rsquo;s published statement of persons nominated.
+            {ballot.result?.origin === "democracy-club"
+              ? " The result is as Democracy Club recorded it after the count; the council's own declaration is the official record."
+              : ""}
             {where || overlaps.length
               ? " The constituency is matched from the same place data as our seat pages."
               : ""}{" "}

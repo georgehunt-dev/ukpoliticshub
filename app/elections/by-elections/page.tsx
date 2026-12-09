@@ -8,6 +8,7 @@ import {
   candidateCount,
   POLLING_DAYS,
   pollsCloseAt,
+  wonBy,
 } from "@/lib/byelections";
 import { pageMeta } from "@/lib/seo";
 
@@ -87,7 +88,7 @@ export default function ByElectionsPage() {
                         </h3>
                         <p className="mt-2 text-[0.95rem] text-ink-soft">
                           {ballot.candidates.length} candidates
-                          {ballot.result ? ` · won by ${ballot.result.party}` : ""}
+                          {ballot.result ? ` · ${wonBy(ballot.result)}` : ""}
                         </p>
                         <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[0.82rem] text-ink-faint">
                           {ballot.candidates.map((candidate) => (
@@ -108,7 +109,7 @@ export default function ByElectionsPage() {
             <SectionHeading
               eyebrow="Polls closed"
               title="Past by-elections"
-              standfirst="Who stood, and where each result is published."
+              standfirst="Who stood, and who won once the count is recorded."
             />
             {past.map((day) => (
               <div key={day.date} className="mt-8">
@@ -123,7 +124,7 @@ export default function ByElectionsPage() {
                         <span className="text-[0.92rem] text-ink-soft">
                           {" "}
                           · {ballot.council}
-                          {ballot.result ? ` · won by ${ballot.result.party}` : ""}
+                          {ballot.result ? ` · ${wonBy(ballot.result)}` : ""}
                         </span>
                       </Link>
                     </li>

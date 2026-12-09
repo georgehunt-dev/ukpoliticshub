@@ -2,7 +2,7 @@ import Link from "next/link";
 import FaintFlag from "@/components/FaintFlag";
 import Reveal from "@/components/Reveal";
 import ElectionCountdown from "@/components/ElectionCountdown";
-import { type BandState, bandState, candidateCount, londonToday } from "@/lib/byelections";
+import { type BandState, bandState, candidateCount, londonToday, wonBy } from "@/lib/byelections";
 
 /**
  * The by-election band on the front page.
@@ -95,7 +95,7 @@ export default function ByElectionBand() {
                       </span>
                       <span className="block truncate text-[0.78rem] text-[color:var(--paper)]/60">
                         {ballot.council}
-                        {ballot.result ? ` · ${ballot.result.party} hold or gain` : ""}
+                        {ballot.result ? ` · ${wonBy(ballot.result)}` : ""}
                       </span>
                     </span>
                     <span className="shrink-0 text-[0.78rem] tabular text-[color:var(--paper)]/60">

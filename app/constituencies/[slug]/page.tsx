@@ -12,7 +12,7 @@ import ShareRow from "@/components/ShareRow";
 import { BreadcrumbStructuredData, ConstituencyStructuredData } from "@/components/StructuredData";
 import { OfficialFigure, SectionHeading, formatDate } from "@/components/ui";
 import { getParty } from "@/data/parties";
-import { ballotStatus } from "@/lib/byelections";
+import { ballotStatus, wonBy } from "@/lib/byelections";
 import {
   CONSTITUENCIES,
   CONSTITUENCY_SOURCE,
@@ -459,7 +459,7 @@ export default async function ConstituencyPage({ params }: PageProps<"/constitue
                         </span>
                         <span className="mt-0.5 block text-[0.9rem] text-ink-soft">
                           {ballot.council} · {ballot.candidates.length} candidates
-                          {ballot.result ? ` · won by ${ballot.result.party}` : ""}
+                          {ballot.result ? ` · ${wonBy(ballot.result)}` : ""}
                         </span>
                       </span>
                       <span
