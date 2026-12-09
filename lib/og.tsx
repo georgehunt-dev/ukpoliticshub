@@ -85,6 +85,17 @@ export async function coverPhoto(
 ): Promise<{ src: string; width: number; height: number; left: number; top: number; credit: string } | null> {
   const photo = getPhoto(slug);
   if (!photo) return null;
+  return { ...(await coverFile(photo, focus)), credit: credit(photo) };
+}
+
+/**
+ * Any JPEG under public/ scaled to cover the card: the seat and council
+ * photographs, which live outside the photo registry.
+ */
+export async function coverFile(
+  photo: { file: string; width: number; height: number },
+  focus: { x: number; y: number } = { x: 0.5, y: 0.5 }
+): Promise<{ src: string; width: number; height: number; left: number; top: number }> {
   const scale = Math.max(CARD.width / photo.width, CARD.height / photo.height);
   const width = Math.round(photo.width * scale);
   const height = Math.round(photo.height * scale);
@@ -94,8 +105,25 @@ export async function coverPhoto(
     height,
     left: -Math.round((width - CARD.width) * focus.x),
     top: -Math.round((height - CARD.height) * focus.y),
-    credit: credit(photo),
   };
+}
+
+/**
+ * Every letter a card might need, so a family of cards asks Google Fonts for
+ * the same subset each time instead of one per card: 650 seat cards would
+ * otherwise mean 1,950 font requests in one build. `extra` adds the names
+ * that family prints (seat names, candidates), accents and all.
+ */
+export function glyphsFor(...extra: string[]): string {
+  const base =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,:;'’‘\"“”()&!?%+−–-·/@";
+  return Array.from(new Set([base, ...extra].join(""))).join("");
+}
+
+/** "50% 30%" (a CSS object-position) as a cover focus. */
+export function focusOf(position: string | undefined): { x: number; y: number } {
+  const [x, y] = (position ?? "50% 50%").split(/\s+/).map((part) => parseFloat(part) / 100);
+  return { x: Number.isFinite(x) ? x : 0.5, y: Number.isFinite(y) ? y : 0.5 };
 }
 
 type Crop = { w: number; h: number; x: number; y: number };

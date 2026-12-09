@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { parties, PARTIES_AS_OF } from "@/data/parties";
 import { allCompareSlugs } from "@/lib/compare";
-import { allBallots, BYELECTIONS_FETCHED_AT } from "@/lib/byelections";
+import { allBallots, BYELECTIONS_FETCHED_AT, pollsCloseAt } from "@/lib/byelections";
 import { CONSTITUENCIES, CONSTITUENCIES_FETCHED_AT, seatLetters } from "@/lib/constituencies";
 import { assessments } from "@/data/states";
 import { subjects } from "@/data/subjects";
@@ -143,12 +143,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * close and the result lands after the poll, so these track the fetch that
    * last brought either in.
    */
-  const byElectionRoutes: MetadataRoute.Sitemap = allBallots().map(({ ballot }) => ({
-    url: `${BASE}/elections/${ballot.slug}`,
-    lastModified: ballotData,
-    changeFrequency: "daily",
-    priority: 0.6,
-  }));
+  const byElectionRoutes: MetadataRoute.Sitemap = allBallots().map(({ ballot, date }) => {
+    /* A past poll's page changes only if a result is entered; an upcoming
+       one moves with each fetch. */
+    const over = pollsCloseAt(date) <= new Date();
+    return {
+      url: `${BASE}/elections/${ballot.slug}`,
+      lastModified: over && !ballot.result ? new Date(pollsCloseAt(date)) : ballotData,
+      changeFrequency: over ? ("monthly" as const) : ("daily" as const),
+      priority: over ? 0.4 : 0.6,
+    };
+  });
 
   /**
    * Subject pages, but only the ones carrying enough coverage to be worth

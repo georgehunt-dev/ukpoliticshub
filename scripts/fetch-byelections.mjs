@@ -1,5 +1,6 @@
 /**
- * Upcoming UK by-elections and who is standing in them.
+ * UK council by-elections and who is standing in them: upcoming ones fetched
+ * fresh, past ones kept as they were last written.
  * Run: node scripts/fetch-byelections.mjs
  *
  * Source is Democracy Club's open election database, which is the only free
@@ -244,12 +245,17 @@ for (const ballot of ballots) {
   console.log(`  ok ${ballot.election_id}: ${candidates.length} candidates`);
 }
 
-const days = [...polls.values()]
-  .map((day) => ({ ...day, ballots: day.ballots.sort((a, b) => (a.council ?? "").localeCompare(b.council ?? "")) }))
-  .sort((a, b) => a.date.localeCompare(b.date));
+const fetched = [...polls.values()]
+  .map((day) => ({ ...day, ballots: day.ballots.sort((a, b) => (a.council ?? "").localeCompare(b.council ?? "")) }));
 
-// Preserve any results already typed in, so re-running never wipes them.
+// Preserve any results already typed in, so re-running never wipes them, and
+// keep every polling day that has passed. Each ballot has its own page, and
+// Google keeps showing a by-election page for months after the poll: the
+// August pages were still in results in December, answering 404, because
+// this script used to write only what was current. A past poll is never
+// fetched again, so the copy here is the only one.
 let existing = {};
+let kept = [];
 try {
   const previous = JSON.parse(await fs.readFile(OUT, "utf8"));
   for (const day of previous.days ?? []) {
@@ -257,9 +263,12 @@ try {
       if (ballot.result) existing[ballot.id] = ballot.result;
     }
   }
+  const fresh = new Set(fetched.map((day) => day.date));
+  kept = (previous.days ?? []).filter((day) => day.date <= isoDay(today) && !fresh.has(day.date));
 } catch {
   /* First run. */
 }
+const days = [...kept, ...fetched].sort((a, b) => a.date.localeCompare(b.date));
 let restored = 0;
 for (const day of days) {
   for (const ballot of day.ballots) {
@@ -282,6 +291,7 @@ const candidates = days.reduce(
 );
 console.log(
   `\n${total} ballot(s) across ${days.length} polling day(s), ${candidates} candidates.` +
-    (restored ? ` ${restored} existing result(s) preserved.` : "")
+    (restored ? ` ${restored} existing result(s) preserved.` : "") +
+    (kept.length ? ` ${kept.length} past polling day(s) kept.` : "")
 );
 console.log(`Written to ${path.relative(process.cwd(), OUT)}`);

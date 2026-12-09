@@ -144,3 +144,34 @@ export function partiesStanding(day: PollingDay): string[] {
 export function candidateCount(day: PollingDay): number {
   return day.ballots.reduce((sum, ballot) => sum + ballot.candidates.length, 0);
 }
+
+/** Where a reader finds their polling station: Democracy Club's own finder. */
+export const POLLING_STATION_FINDER = {
+  label: "Where Do I Vote?",
+  url: "https://wheredoivote.co.uk/",
+};
+
+/**
+ * Where one contest stands. After two days with nothing entered, "the count is
+ * under way" would be false, so the page says instead that we have not
+ * recorded the result and points to where it is published.
+ */
+export type BallotStatus = "upcoming" | "polling" | "counting" | "declared" | "unrecorded";
+
+export function ballotStatus(date: string, hasResult: boolean, now: Date = new Date()): BallotStatus {
+  if (hasResult) return "declared";
+  const closes = pollsCloseAt(date).getTime();
+  if (now.getTime() < closes) return londonToday(now) === date ? "polling" : "upcoming";
+  return now.getTime() - closes < 2 * 86_400_000 ? "counting" : "unrecorded";
+}
+
+/** The other contests held the same day, for "also on 10 December". */
+export function sameDay(date: string, slug: string): Ballot[] {
+  return POLLING_DAYS.find((day) => day.date === date)?.ballots.filter((ballot) => ballot.slug !== slug) ?? [];
+}
+
+/** Whole days from today (UK) to polling day: 0 on the day itself. */
+export function daysUntil(date: string, now: Date = new Date()): number {
+  const today = new Date(`${londonToday(now)}T12:00:00Z`).getTime();
+  return Math.round((new Date(`${date}T12:00:00Z`).getTime() - today) / 86_400_000);
+}

@@ -14,14 +14,22 @@ import { MEDIAN_METER_PCT, type SeatContext } from "@/lib/seat-context";
 export default function SafetyMeter({
   context,
   label,
+  title = "How safe is this seat?",
+  className = "mt-14",
+  children,
 }: {
   context: SeatContext;
   label: string;
+  /** "How safe is Aldershot?", as people search it. */
+  title?: string;
+  className?: string;
+  /** The sentence that says it in words, under the scale. */
+  children?: React.ReactNode;
 }) {
   return (
-    <section className="mt-14 border-t border-rule-strong pt-6">
+    <section className={`border-t border-rule-strong pt-6 ${className}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <p className="kicker">How safe is this seat?</p>
+        <h2 className="kicker">{title}</h2>
         <p className="font-display text-[1.9rem] font-bold leading-none tracking-[-0.01em] text-[color:var(--oxblood)] sm:text-[2.25rem]">
           {label}
         </p>
@@ -51,6 +59,8 @@ export default function SafetyMeter({
         <span>Median seat</span>
         <span>Fortress</span>
       </div>
+
+      {children}
 
       <p className="sr-only">
         A majority of {context.majorityPct.toFixed(1)} points, which is larger than{" "}

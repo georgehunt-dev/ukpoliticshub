@@ -227,3 +227,60 @@ export function BreadcrumbStructuredData({
     />
   );
 }
+
+/**
+ * A council by-election as a schema.org Event: the polling day, the hours the
+ * polls are open, the ward and council, and who is standing. Every field is
+ * the published notice's own. Candidates are not marked up as performers,
+ * which is what an Event offers for people and is not what they are, and the
+ * result is not marked up: an Event has no honest place for one.
+ */
+export function ByElectionStructuredData({
+  slug,
+  ward,
+  council,
+  date,
+  opensAt,
+  closesAt,
+  candidates,
+  sourceUrl,
+}: {
+  slug: string;
+  ward: string;
+  council: string;
+  date: string;
+  /** ISO times, with the UK offset for the day. */
+  opensAt: string;
+  closesAt: string;
+  candidates: { name: string; party: string }[];
+  sourceUrl: string;
+}) {
+  const url = `${BASE}/elections/${slug}`;
+  return (
+    <Ld
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": `${url}#event`,
+        url,
+        name: `${ward} by-election, ${council}`,
+        description: `A council by-election for the ${ward} ward of ${council}, held on ${date}. ${candidates.length} candidates are standing.`,
+        startDate: opensAt,
+        endDate: closesAt,
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: {
+          "@type": "Place",
+          name: `${ward}, ${council}`,
+          address: { "@type": "PostalAddress", addressLocality: ward, addressRegion: council, addressCountry: "GB" },
+        },
+        /* The council as Democracy Club names it: "Bolton", not a guessed
+           "Bolton Metropolitan Borough Council". */
+        organizer: { "@type": "GovernmentOrganization", name: council },
+        isAccessibleForFree: true,
+        sameAs: sourceUrl,
+        isPartOf: { "@id": `${BASE}/#website` },
+      }}
+    />
+  );
+}

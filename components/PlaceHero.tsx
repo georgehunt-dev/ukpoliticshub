@@ -17,6 +17,8 @@ export default function PlaceHero({
   eyebrow,
   title,
   standfirst,
+  meta,
+  actions,
   caption,
 }: {
   src: string;
@@ -25,6 +27,10 @@ export default function PlaceHero({
   eyebrow?: React.ReactNode;
   title: React.ReactNode;
   standfirst?: React.ReactNode;
+  /** Anything else under the standfirst, before the actions, as in PageHero. */
+  meta?: React.ReactNode;
+  /** Pill buttons under the standfirst. */
+  actions?: React.ReactNode;
   /** What the photograph shows and who took it, printed on the picture. */
   caption: React.ReactNode;
 }) {
@@ -60,6 +66,16 @@ export default function PlaceHero({
               style={{ animationDelay: "0.35s" }}
             >
               {standfirst}
+            </div>
+          ) : null}
+          {meta ? (
+            <div className="rise mt-5" style={{ animationDelay: "0.4s" }}>
+              {meta}
+            </div>
+          ) : null}
+          {actions ? (
+            <div className="rise mt-6 flex flex-wrap gap-3" style={{ animationDelay: "0.45s" }}>
+              {actions}
             </div>
           ) : null}
         </div>

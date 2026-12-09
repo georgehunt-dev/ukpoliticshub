@@ -42,6 +42,9 @@ const CARD = {
  * characters. A title that would only fit by losing its end drops the site
  * name instead: Google prints the site name above every result anyway.
  */
+/** The site's own address, for links that leave it: share buttons, structured data. */
+export const SITE_URL = "https://ukpoliticshub.com";
+
 export const TITLE_ROOM = 60;
 
 /** About where Google cuts a description on a wide screen. */

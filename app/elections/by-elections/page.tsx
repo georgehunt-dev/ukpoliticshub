@@ -4,7 +4,6 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { SectionHeading, formatDate } from "@/components/ui";
 import {
-  allBallots,
   BYELECTION_SOURCE,
   candidateCount,
   POLLING_DAYS,
@@ -13,9 +12,9 @@ import {
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "UK council by-elections: dates and candidates",
+  title: "UK council by-elections: dates, candidates and results",
   description:
-    "Every upcoming UK council by-election, with every candidate standing and their party, from the councils' own published nominations.",
+    "Every upcoming UK council by-election, with every candidate standing and their party, from the councils' own nominations, and the past ones.",
   path: "/elections/by-elections",
 });
 
@@ -24,8 +23,16 @@ export const revalidate = 3600;
 
 export default function ByElectionsPage() {
   const now = new Date();
-  const days = [...POLLING_DAYS].sort((a, b) => a.date.localeCompare(b.date));
-  const total = allBallots().length;
+  /* Coming up (and today's, until polls close), soonest first; then the
+     past, newest first. Past pages are kept: Google goes on showing them for
+     months, and a by-election page that answers 404 is a dead end. */
+  const days = [...POLLING_DAYS]
+    .filter((day) => pollsCloseAt(day.date) > now)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const past = [...POLLING_DAYS]
+    .filter((day) => pollsCloseAt(day.date) <= now)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const total = days.reduce((sum, day) => sum + day.ballots.length, 0);
   const candidates = days.reduce((sum, day) => sum + candidateCount(day), 0);
 
   return (
@@ -35,7 +42,11 @@ export default function ByElectionsPage() {
         alt="Sealed ballot boxes waiting to be opened at a count"
         eyebrow="Elections"
         title="Council by-elections"
-        standfirst={`${total} seats are being contested, with ${candidates} candidates standing. Every name below comes from the council's own published nominations.`}
+        standfirst={
+          total
+            ? `${total} ${total === 1 ? "seat is" : "seats are"} being contested, with ${candidates} candidates standing. Every name below comes from the council's own published nominations.`
+            : "Every council by-election we have listed, with every candidate, from the councils' own published nominations."
+        }
         actions={
           <Link href="/elections" className="pill pill-ghost">
             Every upcoming election
@@ -52,11 +63,10 @@ export default function ByElectionsPage() {
         ) : null}
 
         {days.map((day, index) => {
-          const closed = pollsCloseAt(day.date) <= now;
           return (
             <section key={day.date} className={index === 0 ? "" : "mt-16"}>
               <SectionHeading
-                eyebrow={closed ? "Polls closed" : "Polling day"}
+                eyebrow="Polling day"
                 title={formatDate(day.date)}
                 standfirst={`${day.ballots.length === 1 ? "One ward" : `${day.ballots.length} wards`}, ${candidateCount(day)} candidates.`}
               />
@@ -92,6 +102,37 @@ export default function ByElectionsPage() {
             </section>
           );
         })}
+
+        {past.length ? (
+          <section className="mt-20">
+            <SectionHeading
+              eyebrow="Polls closed"
+              title="Past by-elections"
+              standfirst="Who stood, and where each result is published."
+            />
+            {past.map((day) => (
+              <div key={day.date} className="mt-8">
+                <h3 className="kicker kicker-muted">{formatDate(day.date)}</h3>
+                <ul className="mt-2 grid gap-x-10 border-t border-rule sm:grid-cols-2">
+                  {day.ballots.map((ballot) => (
+                    <li key={ballot.slug} className="border-b border-rule">
+                      <Link href={`/elections/${ballot.slug}`} className="tap group block py-3.5">
+                        <span className="font-display text-[1.2rem] leading-tight group-hover:text-oxblood">
+                          {ballot.ward}
+                        </span>
+                        <span className="text-[0.92rem] text-ink-soft">
+                          {" "}
+                          · {ballot.council}
+                          {ballot.result ? ` · won by ${ballot.result.party}` : ""}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+        ) : null}
 
         <footer className="mt-16 border-t border-rule-strong pt-6">
           <p className="eyebrow mb-2">Source</p>

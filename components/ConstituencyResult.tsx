@@ -28,8 +28,8 @@ function NationalCell({ share, national }: { share: number; national: number | u
   return (
     <td className="py-3.5 pl-3 text-right text-[0.8rem] tabular-nums">
       <span className={delta >= 0 ? "text-ink-soft" : "text-[color:var(--oxblood)]"}>
-        {delta >= 0 ? "+" : ""}
-        {delta.toFixed(1)}
+        {delta >= 0 ? "+" : "−"}
+        {Math.abs(delta).toFixed(1)}
       </span>
     </td>
   );
@@ -54,7 +54,57 @@ export default function ConstituencyResult({
   if (!total || !top) return null;
 
   return (
-    <table className="w-full border-collapse text-left">
+    <>
+      {/* A phone: each candidate on two lines over a bar, so the share and the
+          national comparison are never cut off at the screen's edge, which
+          is what the five-column table did at 393px. */}
+      <ol className="border-t border-rule-strong sm:hidden" aria-label={`${label} result, every candidate by votes received`}>
+        {candidates.map((candidate, i) => {
+          const share = (candidate.votes / total) * 100;
+          const national = nationalShare?.[candidate.party];
+          const delta = national != null ? share - national : null;
+          return (
+            <li key={`${candidate.name}-${i}`} className="border-b border-rule py-3.5">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="min-w-0">
+                  <span className={`font-display text-[1.12rem] leading-tight ${i === 0 ? "font-bold" : ""}`}>{candidate.name}</span>
+                  {i === 0 ? (
+                    <span className="ml-2 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-oxblood">Elected</span>
+                  ) : null}
+                </span>
+                <span className="shrink-0 font-display text-[1.25rem] font-bold tabular-nums">{share.toFixed(1)}%</span>
+              </div>
+              <div className="mt-1 flex items-center justify-between gap-3 text-[0.84rem] text-ink-soft">
+                <span className="flex min-w-0 items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ background: candidate.colour ?? "transparent" }}
+                  />
+                  <span className="truncate">{candidate.party}</span>
+                  <span className="shrink-0 text-ink-faint">· {fmt.format(candidate.votes)}</span>
+                </span>
+                {nationalShare ? (
+                  <span
+                    className={`shrink-0 tabular-nums ${delta != null && delta < 0 ? "text-[color:var(--oxblood)]" : "text-ink-faint"}`}
+                    title={delta == null ? "Did not stand nationally" : undefined}
+                  >
+                    {delta == null ? "—" : `${delta >= 0 ? "+" : "−"}${Math.abs(delta).toFixed(1)} vs UK`}
+                  </span>
+                ) : null}
+              </div>
+              <span aria-hidden="true" className="mt-2 block h-1.5 overflow-hidden rounded-full bg-ink/[0.08]">
+                <span
+                  className="block h-full rounded-full"
+                  style={{ width: `${(candidate.votes / top) * 100}%`, background: candidate.colour ?? "var(--ink-soft)" }}
+                />
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+
+    <table className="hidden w-full border-collapse text-left sm:table">
       <caption className="sr-only">
         {label} result, every candidate by votes received
       </caption>
@@ -124,5 +174,6 @@ export default function ConstituencyResult({
         })}
       </tbody>
     </table>
+    </>
   );
 }
