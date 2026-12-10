@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-09T11:17:55.239Z",
+  "fetchedAt": "2026-12-10T04:24:02.311Z",
   "days": [
     {
       "date": "2026-08-20",
@@ -2260,7 +2260,48 @@
               "partySlug": "restore-britain"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Claire Francis-Boswell",
+            "party": "Conservative and Unionist Party",
+            "partySlug": "conservative",
+            "majority": 24,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Claire Francis-Boswell",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 163,
+                "elected": true
+              },
+              {
+                "name": "Ray Roberts",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 139,
+                "elected": false
+              },
+              {
+                "name": "Stephen O'Connor",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": 90,
+                "elected": false
+              },
+              {
+                "name": "Terence David Jones",
+                "party": "Restore Britain",
+                "partySlug": "restore-britain",
+                "votes": 20,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.pembrokeshire.pembroke-dock-central.by.2026-12-08/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.pembrokeshire.pembroke-dock-central.by.2026-12-08/"
