@@ -6,7 +6,7 @@ import PairPicker from "@/components/PairPicker";
 import { SectionHeading } from "@/components/ui";
 import { POLICY_AREAS } from "@/data/policy-areas";
 import { pollAverage } from "@/data/polls";
-import { allPairs, coverageFor, partiesBySpectrum } from "@/lib/compare";
+import { allPairs, coverageFor, partiesBySpectrum, vsName } from "@/lib/compare";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -65,7 +65,7 @@ export default function CompareIndex() {
                   className="tap flex min-h-11 items-center gap-2.5 py-2 text-[1rem] transition-colors hover:text-oxblood"
                 >
                   <PartyEmblem slug={pair.left.slug} colour={pair.left.colour} size={18} />
-                  {pair.left.shortName} <span className="text-[0.85rem] text-ink-faint">vs</span> {pair.right.shortName}
+                  {vsName(pair.left)} <span className="text-[0.85rem] text-ink-faint">vs</span> {vsName(pair.right)}
                 </Link>
               </li>
             ))}

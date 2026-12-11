@@ -3,10 +3,12 @@ import Explain from "@/components/Explain";
 import PartyEmblem from "@/components/PartyEmblem";
 import PolicyIcon from "@/components/PolicyIcon";
 import Portrait from "@/components/Portrait";
-import { pollAverage } from "@/data/polls";
-import { NO_POSITION } from "@/data/policy-areas";
-import type { IssueView, PairView } from "@/lib/compare";
-import type { Policy } from "@/lib/types";
+import { POLL_AVERAGE_AS_OF, POLL_AVERAGE_SOURCE, pollAverage } from "@/data/polls";
+import { NO_POSITION, POLICY_AREAS } from "@/data/policy-areas";
+import { formatDate } from "@/components/ui";
+import { isPlural, nameInSentence, type IssueView, type PairView } from "@/lib/compare";
+import { spectrumBand } from "@/lib/spectrum";
+import type { Party, Policy } from "@/lib/types";
 
 /**
  * Comparison rows.
@@ -154,6 +156,96 @@ export function IssueComparison({ view }: { view: IssueView }) {
 }
 
 /** Two parties down every issue, side by side. */
+/** "sits on the centre-left", or "is the furthest right of the six". */
+function placement(party: Party): string {
+  const band = spectrumBand(party.spectrum);
+  const verb = isPlural(party) ? "sit" : "sits";
+  if (band === "Furthest right") return `${isPlural(party) ? "are" : "is"} the furthest right of the six`;
+  if (band === "Centre") return `${verb} in the centre`;
+  return `${verb} on the ${band.toLowerCase()}`;
+}
+
+function capitalise(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/**
+ * The answer, first: the question people type ("what's the difference
+ * between Labour and the Green Party?") as the heading, and under it what the
+ * site already holds on the two, in plain sentences. Every fact is one the
+ * site prints elsewhere with its source: our placement (and how we make it),
+ * the leaders, the poll average, and how many of the ten issues each has a
+ * sourced position on. Nothing here weighs one party against the other; the
+ * issues below do that in the parties' own terms.
+ */
+export function PairInBrief({ view }: { view: PairView }) {
+  const { left, right, rows } = view;
+  const apart = Math.abs(left.spectrum - right.spectrum);
+  const stated = (side: "left" | "right") => rows.filter((row) => row[side]).length;
+  const hasRestore = left.slug === "restore-britain" || right.slug === "restore-britain";
+  const leftPoll = POLL[left.slug];
+  const rightPoll = POLL[right.slug];
+  const issues = POLICY_AREAS.length === 10 ? "ten" : String(POLICY_AREAS.length);
+
+  return (
+    <section className="measure">
+      <h2 className="font-display text-[1.7rem] leading-tight sm:text-[2.1rem]">
+        What&rsquo;s the difference between {nameInSentence(left)} and {nameInSentence(right)}?
+      </h2>
+      <p className="mt-4 text-[1.08rem] leading-relaxed text-ink-soft">
+        On our placement, {nameInSentence(left)} {placement(left)} and{" "}
+        {isPlural(left) ? "are" : "is"} led by {left.leader.name};{" "}
+        {nameInSentence(right)} {placement(right)} and {isPlural(right) ? "are" : "is"} led by{" "}
+        {right.leader.name}. That puts them {apart} {apart === 1 ? "point" : "points"} apart on our
+        scale of &minus;10 to +10 (
+        <Link href="/how-we-work#spectrum" className="link-underline">
+          how we place parties
+        </Link>
+        ).
+      </p>
+      {leftPoll != null && rightPoll != null ? (
+        <p className="mt-3 text-[1.08rem] leading-relaxed text-ink-soft">
+          In the{" "}
+          <a
+            href={POLL_AVERAGE_SOURCE.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline"
+          >
+            PollCheck seven-poll average
+          </a>{" "}
+          at {formatDate(POLL_AVERAGE_AS_OF)}, {nameInSentence(left)} {isPlural(left) ? "are" : "is"} on{" "}
+          {leftPoll.toFixed(1)}% and {nameInSentence(right)} on {rightPoll.toFixed(1)}%.
+          {hasRestore
+            ? " Restore Britain\u2019s figure is averaged from the most recent polls that name the party, as not every pollster asks about it, so it is not on quite the same basis as the other parties\u2019."
+            : ""}
+        </p>
+      ) : null}
+
+      <dl className="mt-6 grid gap-5 sm:grid-cols-2">
+        {[left, right].map((party) => (
+          <div key={party.slug} className="border-t-[3px] pt-3" style={{ borderColor: party.colour }}>
+            <dt className="kicker kicker-muted">{capitalise(nameInSentence(party))} in a line</dt>
+            <dd className="mt-1.5 text-[1rem] leading-relaxed">{party.spectrumGloss}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <p className="mt-6 text-[1rem] leading-relaxed text-ink-soft">
+        Below, all {issues} issues side by side, each in the party&rsquo;s own published terms.{" "}
+        {stated("left") === POLICY_AREAS.length && stated("right") === POLICY_AREAS.length ? (
+          <>We have a sourced position for both on every one.</>
+        ) : (
+          <>
+            We have a sourced position for {nameInSentence(left)} on {stated("left")} of them and for{" "}
+            {nameInSentence(right)} on {stated("right")}.
+          </>
+        )}
+      </p>
+    </section>
+  );
+}
+
 export function PairComparison({ view }: { view: PairView }) {
   const { left, right, rows } = view;
 

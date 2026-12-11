@@ -10,6 +10,7 @@ import { getParty, parties } from "@/data/parties";
 import { pollAverage } from "@/data/polls";
 import { clip, firstThatFits, pageMeta } from "@/lib/seo";
 import { BreadcrumbStructuredData } from "@/components/StructuredData";
+import { allPairs, vsName } from "@/lib/compare";
 
 export function generateStaticParams() {
   return parties.map((party) => ({ slug: party.slug }));
@@ -154,6 +155,20 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
         </section>
 
         <PolicyGrid party={party} />
+
+        {/* ── Head to head: the five pairings with this party ──────────── */}
+        <nav aria-label={`${party.shortName} head to head`} className="-mt-8 sm:-mt-10">
+          <p className="kicker mb-4">Head to head</p>
+          <div className="flex flex-wrap gap-2">
+            {allPairs()
+              .filter((pair) => pair.left.slug === party.slug || pair.right.slug === party.slug)
+              .map((pair) => (
+                <Link key={pair.slug} href={`/compare/${pair.slug}`} className="pill pill-outline pill-sm">
+                  {vsName(pair.left)} vs {vsName(pair.right)}
+                </Link>
+              ))}
+          </div>
+        </nav>
 
         {/* ── Credibility and concerns, side by side ───────────────────── */}
         <section>

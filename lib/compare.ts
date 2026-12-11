@@ -61,6 +61,50 @@ export function pairSlug(a: PartySlug, b: PartySlug): string {
     : `${right.slug}-vs-${left.slug}`;
 }
 
+/**
+ * A pairing typed the other way round ("reform-vs-labour") is the canonical
+ * page's address, so the page sends it there rather than serving a 404: people
+ * search and link in both orders, and one URL keeps the ranking in one place.
+ */
+export function canonicalPairSlug(slug: string): string | null {
+  if (!slug.includes("-vs-")) return null;
+  const [a, b] = slug.split("-vs-");
+  if (!partyBySlug[a as PartySlug] || !partyBySlug[b as PartySlug] || a === b) return null;
+  const canonical = pairSlug(a as PartySlug, b as PartySlug);
+  return canonical === slug ? null : canonical;
+}
+
+/**
+ * Each party as people type it into a search ("Reform UK vs Restore
+ * Britain", "Labour vs Green Party"), for the head-to-head titles. The short
+ * names on the rest of the site ("Reform", "Restore") are not what anyone
+ * searches for.
+ */
+const SEARCH_NAME: Record<PartySlug, string> = {
+  labour: "Labour",
+  conservative: "Conservatives",
+  reform: "Reform UK",
+  green: "Green Party",
+  "liberal-democrats": "Lib Dems",
+  "restore-britain": "Restore Britain",
+};
+
+export function vsName(party: Party): string {
+  return SEARCH_NAME[party.slug];
+}
+
+/** The same name inside a sentence: "the Conservatives", "Labour". */
+export function nameInSentence(party: Party): string {
+  return party.slug === "conservative" || party.slug === "green" || party.slug === "liberal-democrats"
+    ? `the ${SEARCH_NAME[party.slug]}`
+    : SEARCH_NAME[party.slug];
+}
+
+/** Whether the name takes "are": "the Conservatives are", "Labour is". */
+export function isPlural(party: Party): boolean {
+  return party.slug === "conservative" || party.slug === "liberal-democrats";
+}
+
 /** All routes the comparison serves: ten issues plus fifteen pairings. */
 export function allCompareSlugs(): string[] {
   return [...POLICY_AREAS.map((a) => a.id), ...allPairs().map((p) => p.slug)];

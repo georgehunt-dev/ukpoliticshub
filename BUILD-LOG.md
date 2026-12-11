@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 11 December 2026
 
+- Head-to-head pages worded the way people search: "Reform UK vs Restore Britain: what's the difference?", the answer first (placement, leaders, poll average, sourced issues), the other order redirects, and every party page links to its five
+  George: "build the vs pages", after Search Console showed queries like "reform uk vs restore uk" and "difference between labour and green party".
 - Build log started, back-filled from the history since 14 August
   George: "make a build log too for the site to keep a track of all we do".
 - Council by-election results for 10 December 2026 (`8505e9b`)

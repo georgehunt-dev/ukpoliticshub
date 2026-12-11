@@ -1,13 +1,21 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import type { PhotoSlug } from "@/lib/photos";
 import type { Metadata } from "next";
 import ComparePicker from "@/components/ComparePicker";
 import PolicyIcon from "@/components/PolicyIcon";
-import { IssueComparison, PairComparison } from "@/components/CompareViews";
+import { IssueComparison, PairComparison, PairInBrief } from "@/components/CompareViews";
 import { MoreLink } from "@/components/ui";
-import { allCompareSlugs, allPairs, coverageFor, resolveCompare } from "@/lib/compare";
+import {
+  allCompareSlugs,
+  allPairs,
+  canonicalPairSlug,
+  coverageFor,
+  nameInSentence,
+  resolveCompare,
+  vsName,
+} from "@/lib/compare";
 import { pageMeta } from "@/lib/seo";
 import { BreadcrumbStructuredData } from "@/components/StructuredData";
 
@@ -39,6 +47,10 @@ const ISSUE_ALT: Partial<Record<string, string>> = {
   europe: "European flags outside the Berlaymont, the European Commission in Brussels",
 };
 
+function sentenceStart(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export async function generateMetadata(props: PageProps<"/compare/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const view = resolveCompare(slug);
@@ -53,9 +65,11 @@ export async function generateMetadata(props: PageProps<"/compare/[slug]">): Pro
     });
   }
 
+  // Worded the way people search: "reform uk vs restore britain",
+  // "difference between labour and green party".
   return pageMeta({
-    title: `${view.left.shortName} vs ${view.right.shortName}: policies compared`,
-    description: `${view.left.name} and ${view.right.name} compared across ten policy areas, in their own stated terms, with sources.`,
+    title: `${vsName(view.left)} vs ${vsName(view.right)}: what\u2019s the difference?`,
+    description: `${sentenceStart(nameInSentence(view.left))} and ${nameInSentence(view.right)} compared: where each sits left to right, who leads it, its polling, and its position on all ten issues, sourced.`,
     path: `/compare/${slug}`,
   });
 }
@@ -63,7 +77,11 @@ export async function generateMetadata(props: PageProps<"/compare/[slug]">): Pro
 export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
   const { slug } = await props.params;
   const view = resolveCompare(slug);
-  if (!view) notFound();
+  if (!view) {
+    const canonical = canonicalPairSlug(slug);
+    if (canonical) permanentRedirect(`/compare/${canonical}`);
+    notFound();
+  }
 
   return (
     <>
@@ -73,7 +91,7 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
           {
             name:
               view.kind === "pair"
-                ? `${view.left.shortName} vs ${view.right.shortName}`
+                ? `${vsName(view.left)} vs ${vsName(view.right)}`
                 : view.area.name,
             path: `/compare/${slug}`,
           },
@@ -91,7 +109,7 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
               {view.area.name}
             </span>
           ) : (
-            `${view.left.shortName} vs ${view.right.shortName}`
+            `${vsName(view.left)} vs ${vsName(view.right)}`
           )
         }
         standfirst={
@@ -110,6 +128,12 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
       />
 
     <div className="shell py-12 sm:py-14">
+      {view.kind === "pair" ? (
+        <div className="mb-12">
+          <PairInBrief view={view} />
+        </div>
+      ) : null}
+
       {view.kind === "issue" ? (
         <ComparePicker issue={view.area.id} />
       ) : (
@@ -131,7 +155,7 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
         </>
       ) : (
         <>
-          <div className="mt-8" />
+          <div className="mt-12" />
           <PairComparison view={view} />
         </>
       )}
@@ -154,16 +178,24 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
       <nav aria-label="Other comparisons" className="mt-12">
         <p className="kicker mb-4">Other pairings</p>
         <div className="flex flex-wrap gap-2">
+          {/* All fourteen others, the ones sharing a party with this page
+              first: they are what a reader comparing these two asks next. */}
           {allPairs()
                 .filter((p) => p.slug !== slug)
-                .slice(0, 8)
-                .map((pair) => (
+                .map((pair) => ({
+                  pair,
+                  shared: [pair.left.slug, pair.right.slug].some(
+                    (s) => s === view.left.slug || s === view.right.slug,
+                  ),
+                }))
+                .sort((a, b) => Number(b.shared) - Number(a.shared))
+                .map(({ pair }) => (
                   <Link
                     key={pair.slug}
                     href={`/compare/${pair.slug}`}
                     className="pill pill-outline pill-sm"
                   >
-                    {pair.left.shortName} vs {pair.right.shortName}
+                    {vsName(pair.left)} vs {vsName(pair.right)}
                   </Link>
                 ))}
         </div>
