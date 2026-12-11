@@ -42,6 +42,11 @@ export default function PartiesPage() {
         <section className="border-t border-rule-strong pt-6">
           <p className="kicker mb-5">The spectrum at a glance</p>
           <SpectrumBar />
+          <p className="mt-5 text-[0.95rem]">
+            <Link href="/parties/left-to-right" className="link-underline">
+              All six from left to right, and why we place them there
+            </Link>
+          </p>
         </section>
 
         <Reveal className="mt-14 border-t border-rule-strong">

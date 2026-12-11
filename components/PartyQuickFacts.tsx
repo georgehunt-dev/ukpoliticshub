@@ -78,8 +78,8 @@ export default function PartyQuickFacts({ party }: { party: Party }) {
       a: (
         <>
           {placementAnswer(party, name, plural)}{" "}
-          <Link href="/how-we-work#spectrum" className="link-underline">
-            How we place parties
+          <Link href="/parties/left-to-right" className="link-underline">
+            All six, left to right
           </Link>
           .
         </>

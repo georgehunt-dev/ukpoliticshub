@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 11 December 2026
 
+- New page, /parties/left-to-right: the six parties in order with our placement and note for each, and the questions people search for (most left-wing, most right-wing, the centre), linked from the parties page and each party's quick facts
+  George, on the SEO plan: "do all three in that order".
 - Quick facts at the top of every party page: the questions people search for (leader, MPs, members, left or right, polling, founded), worded as they type them and answered from the page's own figures
   George, on the SEO plan: "do all three in that order".
 - By-election results checked every hour on the night of a count and the morning after, not three times a day
