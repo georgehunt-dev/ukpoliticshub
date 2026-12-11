@@ -14,6 +14,9 @@ be clean before pushing.
   `OfficialFigure` and are never adjusted; disputed characterisations print the dispute.
 - **`README.md` → "Files to edit when refreshing"**, which `data/*.ts` file holds what.
 - **`DEPLOY.md`**: deployment, the refresh schedule, and the gaps still open.
+- **`BUILD-LOG.md`**: everything built, newest first, with George's call where
+  he made one. Every push to `main` adds a line to it in the same commit or the
+  next (George, 11 Dec 2026: "keep a track of all we do").
 
 ## Never invent a number
 

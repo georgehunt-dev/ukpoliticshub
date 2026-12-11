@@ -1,0 +1,201 @@
+# Build log
+
+Everything built on ukpoliticshub.com, newest first: one line per change,
+with the commit it went out in, and George's call where he made one.
+`git log` has the detail; this is the readable record of what the site has
+become and why.
+
+**Add a line with every push to `main`.** Put it under today's date (start
+the heading if it is not there), say what changed in plain words, and quote
+George where the change was his call. No em dashes, as everywhere else.
+
+Three jobs run on their own and are not logged one by one:
+
+- the poll average is recorded every morning (`record-polls.yml`), copied
+  from the hand-kept `data/polls.ts`, so the average itself is logged here
+  when someone refreshes it;
+- outlet coverage is recorded daily (`record-outlet-coverage.yml`);
+- council by-elections and their results are fetched three times a day from
+  Democracy Club (`fetch-byelections.yml`).
+
+## 11 December 2026
+
+- Build log started, back-filled from the history since 14 August
+  George: "make a build log too for the site to keep a track of all we do".
+- Council by-election results for 10 December 2026 (`8505e9b`)
+  George: "add by election results pls".
+- Ask: never leave half a sentence, name parties as a sentence would (`569127a`)
+- Ask: cut a headcount opening off a reply, refuse one anywhere else (`8d7f85b`)
+- robots.txt: turn away training-only crawlers, keep the ones that cite us (`9aa6a81`)
+  Vercel origin transfer was at 5.48 of 10 GB, mostly AI training crawlers on seat pages. George approved the list as written, ClaudeBot blocked included.
+- Party, threat, news and seat pages open on their photograph (`ee66bb6`)
+  George: the party page loaded "too low"; it should load the way it looks once scrolled.
+- Poll average to 11 December 2026 (PollCheck) (`6bba65a`)
+  George: "update polls pls".
+
+## 9 December 2026
+
+- By-election results from Democracy Club, refreshed three times a day (`f086d7a`)
+- Seat and by-election pages: answer first, sharing, local links, past polls back (`bd479b0`)
+
+## 8 December 2026
+
+- Ask answers from GOV.UK too, three questions then an account, friendlier replies (`c14a792`)
+  George: "only ours and theirs" (GOV.UK); three questions then email and password; "expect users to ask things like this" (who should I vote for).
+- Ask: meet an opinion with the facts, never with agreement (`4573b19`)
+  Replies had said "plenty of people share that view": the site never says how many people think anything.
+- Conversational answers, header a smudge higher, footer without the section lists (`d6aa4fd`)
+  George: "a little more conversational than first principles"; the header pill "a smudge higher".
+- Redeploy so the Ask chat picks up the Anthropic key (`fef0345`)
+- Ask chat in place of the search and the six-figure bar (`8447dc9`)
+  George: "I really don't like the bar" (the six key figures).
+- Search with an AI sparkle, Menu at every size, FAQ, British back page (`cdbc05a`)
+  George asked for British, "traditional and classy", not American. Dark mode built and dropped at his call.
+
+## 7 December 2026
+
+- Six key figures: a gauge for each in place of the sentence (`aee796e`)
+- Front page: No.10's door between the line and the standings (`4d1f323`)
+- Front page v1.2 on phones: rounded hero, raised figures, swipe rows (`6ee9aab`)
+- A faint pale-blue Union Flag behind the countdown and the masthead cards (`d24eb54`)
+- Share card address follows the poll date; /you through pageMeta (`0b801e1`)
+- Share cards redrawn in the v1.2 look: No. 10, the line, the race on glass (`400ff4e`)
+- Fix by-election countdown: polls close at 22:00 UK time in winter too (`729f321`)
+- Front page v1.2 for wide screens, and a reader profile kept on the device (`5e6f84a`)
+- SEO pass: canonical and share card on every page, titles that fit, breadcrumbs (`a474d8b`)
+- The hub: a Union Flag roundel as the site's mark, replacing Vercel's favicon (`449c04f`)
+  George: "let's just use the Union Jack flag".
+- Phone pass: Menu button, tabbed Elections, search on Your area, dusk Westminster (`3864e3f`)
+- Add Google Search Console verification tag (`db24fc0`)
+- Let scroll reveals wait for the reader (`e17ca1a`)
+- Phone polish: calmer tab bar, readable opening, motion everywhere, policies one issue at a time (`193b43c`)
+- Redesign the whole site in the v1.1 look (`2043e02`)
+  George, once live: "HUGE upgrade!!"
+
+## 6 December 2026
+
+- Refresh all six party dossiers to 6 December (`bf63463`)
+- Review threat and partnership assessments to 6 December (`2d969fb`)
+- Add the Holborn and St Pancras by-election; check every result against Parliament (`b22a170`)
+- Refresh immigration to 3 December, and fix a like-for-like error (`78e1be8`)
+- Replace the hand-typed fallback news with a real feed snapshot (`c1adc55`)
+- Stop claiming the Telegraph is in the news table (`563d8a6`)
+- Refresh PM ratings, and correct three sourcing errors on /prime-minister (`186127a`)
+- Refresh the poll average to 3 December: Conservatives now second (`d30844e`)
+- Fetch council by-election candidates from Democracy Club's public CSV (`986aac4`)
+- Refresh sitting MPs and by-election results from Parliament to 6 December (`4391f34`)
+
+## 28 September 2026
+
+- Refresh the poll average and the polls behind it to 26 September (`b216b5d`)
+
+## 29 August 2026
+
+- Fix two mobile faults on the comparison and revealed pages (`3b8cec0`)
+- Raise the Russia assessment to 55, and show what moved it (`98bba4b`)
+- Rebuild the compare pages around a visible picker, leaders and polling (`e00f892`)
+- Add the support link to the mission band and the mission page (`ae61c7e`)
+- Give every storyline a title instead of "One story, 3 mastheads" (`5b0ef76`)
+- Close the ask answer from the top, and keep subject pages on their subject (`665bd24`)
+
+## 28 August 2026
+
+- Correct the Search Console permission advice (`55a9e17`)
+- Add A to Z constituency hubs so the seats are not behind one 650-link page (`71029f1`)
+- Add a weekly index-coverage audit against Search Console (`62f3eed`)
+- Give the sitemap honest lastmod dates (`b559ba8`)
+- Refresh the individual polls, and stop claiming the list is complete (`5689ce7`)
+- Refresh the poll average to 27 August, and weight the leader's figure (`067aca6`)
+- Compose the opening screen on load, and set the title on one line (`acd782c`)
+
+## 27 August 2026
+
+- Set the four values as a plated strip, revealed on scroll (`08b2876`)
+- Remove em dashes from prose across the site (`8560c0c`)
+- Add a mission page, and remove the briefing (`61f6ed2`)
+
+## 24 August 2026
+
+- Give every outlet page its own share card and page image (`4371dfa`)
+
+## 22 August 2026
+
+- Rebuild the outlet pages around the question people actually type (`2df5193`)
+- Put the three state threats on one scale (`de7243c`)
+
+## 21 August 2026
+
+- Replace the four nation photographs with 628 local ones (`cd62c72`)
+
+## 20 August 2026
+
+- Give every by-election page a photograph of its council area (`67cf4c0`)
+- Simplify the by-election band and box the countdown (`fd5f2bf`)
+- Add a live by-election countdown to the front page (`f7e0fdb`)
+- Balance the opening screen: break the headline, close the gaps (`79ea1e0`)
+
+## 19 August 2026
+
+- Size the opening screen to end at the fold (`239a42e`)
+- Move the AI disclosure off every page and onto the answer (`dc2e2eb`)
+- Say what the site is, once, above the front page (`c4e1260`)
+
+## 18 August 2026
+
+- Front page email asks for constituency and year, like everywhere else (`15a98ca`)
+- Your Area: postcode and place search, and a verdict on every seat (`88ebc92`)
+- Give the section image wash a separate shape on phones (`0167efa`)
+- Rebuild /elections as a countdown board with a stronger photograph (`6effa27`)
+
+## 17 August 2026
+
+- Lead the front page with one story told from both sides (`34d9332`)
+- Decode the entities feeds actually publish (`8a16174`)
+- Two UI fixes: the grey strip beside the tiles, and landing mid-page (`64cf531`)
+- Outlet pages, built on measured coverage rather than a borrowed survey (`a2e546d`)
+- Small inline signups that hand off to the prompt (`af21137`)
+- Offer near-miss constituencies instead of dead-ending on a typo (`4ffef0e`)
+- Rebuild the news section around subjects, left against right (`42c5d30`)
+- Derive the year-to-date comparisons instead of storing them (`5321261`)
+- Fill the 2025 crossings row, and correct 2024 to the final annual total (`3f46264`)
+
+## 16 August 2026
+
+- Split threats and alliances into their own pages, with photography (`d462813`)
+- Widen the threat model beyond Russia, and add the alliance side (`ef50d7c`)
+- Match the Conservative spectrum note to its new placement (`f0fc363`)
+- Rebuild the spectrum strip, and revise the placements (`da17a65`)
+- Level the two front-page columns (`5c54d2a`)
+- Fix the ask bar answering the wrong party and the wrong subject (`6f760e4`)
+- "Get told when it lands" opens the signup prompt, seat already filled in (`44ff0af`)
+- Shrink the ask bar so the race leads the page (`911ce1a`)
+- Use the full screen width (`1e10f9a`)
+- New front page: race beside the morning email, six tiles, ask bar (`eefab44`)
+- Front page: constituency lookup, and drop a label we shouldn't apply (`77fe59b`)
+- Add constituency pages for all 650 seats (`1c23072`)
+- First-visit signup prompt, with constituency (`4990625`)
+- Give every Go deeper row a photograph (`8054196`)
+- Cut the front page from twenty screens to eight (`4e8f21d`)
+- Let the hero headline carry the section on its own (`89c92ed`)
+- Tell agents the site is live, and where its rules are written (`60e07dc`)
+
+## 15 August 2026
+
+- Explain the jargon, and source each policy individually (`67be01e`)
+- P5: the comparison view, as 25 real pages (`961feb3`)
+- Fix the Buttondown integration: wrong host, and tags 403 on free plans (`76cc00d`)
+- Tier 1: poll history, neutral wording, live signup, nav trim (`cd33984`)
+- Compose the briefing from live data, and unfreeze the election countdowns (`032c208`)
+- Label the briefing as a dated edition rather than implying it is today's (`e9d6b66`)
+- Refresh workflow: skip cleanly when unconfigured instead of failing (`615ce13`)
+- Add analytics: cookieless always-on, GA4 behind consent (`906a59a`)
+
+## 14 August 2026
+
+- Make the no-photograph monogram look like a decision, not a broken image (`b6a13aa`)
+- Fill the policy gaps: 47 sourced positions, up from 34 (`c5e6988`)
+- Rebuild the party pages: leader-led header, comparable policy grid (`0ba8b70`)
+- Correct apex IP to 216.198.79.1 and flag Deployment Protection (`d0b0134`)
+- Correct the domain instructions for GoDaddy, and rule out GitHub Pages (`ee7d8da`)
+- Add scheduled refresh and search-engine freshness signals (`a329b60`)
+- Build ukpoliticshub.com (`7f1a4c0`)
