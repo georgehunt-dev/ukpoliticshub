@@ -9,20 +9,20 @@ import type { Poll, PollEntry, Source } from "@/lib/types";
  * reader can independently check.
  */
 
-export const POLL_AVERAGE_AS_OF = "2026-12-03";
+export const POLL_AVERAGE_AS_OF = "2026-12-11";
 
 export const POLL_AVERAGE_SOURCE: Source = {
   label: "PollCheck, 7-poll moving average",
   url: "https://www.pollcheck.co.uk/gb-polls",
-  date: "2026-12-03",
+  date: "2026-12-11",
 };
 
 export const pollAverage: PollEntry[] = [
-  { party: "labour", pct: 27.9, change: 0 },
-  { party: "conservative", pct: 22.0, change: 0 },
-  { party: "reform", pct: 21.4, change: 0 },
+  { party: "labour", pct: 27.7, change: 0 },
+  { party: "conservative", pct: 21.9, change: 0 },
+  { party: "reform", pct: 20.7, change: 0 },
+  { party: "green", pct: 10.1, change: 0 },
   { party: "liberal-democrats", pct: 9.7, change: 0 },
-  { party: "green", pct: 9.6, change: 0 },
   /* Not on the same basis as the five above, and the source says so. It is a
      7-poll average of only the polls that report the party at all, and the
      figure depends heavily on how the question is put: in the 30 days to
@@ -31,7 +31,7 @@ export const pollAverage: PollEntry[] = [
      after "another party". It is listed because leaving the party off the
      front page would be the larger distortion, but any note about the gap
      between it and the others has to say this. */
-  { party: "restore-britain", pct: 4.4, change: 0 },
+  { party: "restore-britain", pct: 4.9, change: 0 },
 ];
 
 /** Everything not accounted for by the six parties above. */
