@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 11 December 2026
 
+- Quick facts at the top of every party page: the questions people search for (leader, MPs, members, left or right, polling, founded), worded as they type them and answered from the page's own figures
+  George, on the SEO plan: "do all three in that order".
 - By-election results checked every hour on the night of a count and the morning after, not three times a day
   George, on the SEO plan: "do all three in that order". The 10 December results reached the site at midday the next day.
 - Ask keeps the questions people type (no IP, cookie or account; postcodes, emails and phone numbers stripped; 90 days), switched on by the Supabase keys

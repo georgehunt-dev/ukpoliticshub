@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import PartyHeader from "@/components/PartyHeader";
 import PolicyGrid from "@/components/PolicyGrid";
+import PartyQuickFacts from "@/components/PartyQuickFacts";
 import Portrait from "@/components/Portrait";
 import SpectrumBar from "@/components/SpectrumBar";
 import { Cite, SectionHeading, SourceList, formatDate } from "@/components/ui";
@@ -52,6 +53,9 @@ export default async function PartyPage(props: PageProps<"/parties/[slug]">) {
       <PartyHeader party={party} polling={polling?.pct} />
 
       <div className="shell space-y-20 py-16 sm:space-y-24">
+        {/* ── The questions people search for, answered first ─────────── */}
+        <PartyQuickFacts party={party} />
+
         {/* ── Spectrum ─────────────────────────────────────────────────── */}
         <section>
           <SectionHeading
