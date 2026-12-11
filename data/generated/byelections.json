@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T06:44:05.149Z",
+  "fetchedAt": "2026-12-11T19:55:16.322Z",
   "days": [
     {
       "date": "2026-08-20",
@@ -2355,7 +2355,69 @@
               "partySlug": "labour"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "David Arthur Wilkinson",
+            "party": "Liberal Democrats",
+            "partySlug": "liberal-democrats",
+            "majority": 219,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "David Arthur Wilkinson",
+                "party": "Liberal Democrats",
+                "partySlug": "liberal-democrats",
+                "votes": 1189,
+                "elected": true
+              },
+              {
+                "name": "Martin Tighe",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 970,
+                "elected": false
+              },
+              {
+                "name": "Victoria Suzanne Louise Whittle",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": 420,
+                "elected": false
+              },
+              {
+                "name": "Jud Valentine",
+                "party": "Restore Britain",
+                "partySlug": "restore-britain",
+                "votes": 246,
+                "elected": false
+              },
+              {
+                "name": "Colin Higson",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 98,
+                "elected": false
+              },
+              {
+                "name": "Jack Speight",
+                "party": "Westhoughton First Independents",
+                "partySlug": null,
+                "votes": 31,
+                "elected": false
+              },
+              {
+                "name": "Azad Mohamad Ahmad",
+                "party": "Green Party",
+                "partySlug": "green",
+                "votes": 27,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.bolton.westhoughton-south.by.2026-12-10/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.bolton.westhoughton-south.by.2026-12-10/"
@@ -2389,7 +2451,48 @@
               "partySlug": "green"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Christopher Townsend",
+            "party": "Liberal Democrats",
+            "partySlug": "liberal-democrats",
+            "majority": 268,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Christopher Townsend",
+                "party": "Liberal Democrats",
+                "partySlug": "liberal-democrats",
+                "votes": 528,
+                "elected": true
+              },
+              {
+                "name": "Julia Clare Raven",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 260,
+                "elected": false
+              },
+              {
+                "name": "Jeanette Suzanne Rowley",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 174,
+                "elected": false
+              },
+              {
+                "name": "Rose Sheridan",
+                "party": "Green Party",
+                "partySlug": "green",
+                "votes": 79,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.dacorum.tring-central.by.2026-12-10/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.dacorum.tring-central.by.2026-12-10/"
@@ -2433,7 +2536,62 @@
               "partySlug": "restore-britain"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Alastair Muir",
+            "party": "Conservative and Unionist Party",
+            "partySlug": "conservative",
+            "majority": null,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Alastair Muir",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": null,
+                "elected": true
+              },
+              {
+                "name": "Cameron Garrett",
+                "party": "Scottish Green Party",
+                "partySlug": null,
+                "votes": null,
+                "elected": false
+              },
+              {
+                "name": "Craig Peacock",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": null,
+                "elected": false
+              },
+              {
+                "name": "Dan Clarke",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": null,
+                "elected": false
+              },
+              {
+                "name": "David Stainthorpe",
+                "party": "Scottish National Party (SNP)",
+                "partySlug": null,
+                "votes": null,
+                "elected": false
+              },
+              {
+                "name": "Ryan Lee Whitwam",
+                "party": "Restore Britain",
+                "partySlug": "restore-britain",
+                "votes": null,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.dumfries-and-galloway.annandale-east-and-eskdale.by.2026-12-10/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.dumfries-and-galloway.annandale-east-and-eskdale.by.2026-12-10/"
@@ -2607,7 +2765,55 @@
               "partySlug": "liberal-democrats"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Victoria Jane Nunn",
+            "party": "Liberal Democrats",
+            "partySlug": "liberal-democrats",
+            "majority": 243,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Victoria Jane Nunn",
+                "party": "Liberal Democrats",
+                "partySlug": "liberal-democrats",
+                "votes": 1369,
+                "elected": true
+              },
+              {
+                "name": "Helyn Clack",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 1126,
+                "elected": false
+              },
+              {
+                "name": "Geoff Cox",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 844,
+                "elected": false
+              },
+              {
+                "name": "Lisa Claire Scott",
+                "party": "Green Party",
+                "partySlug": "green",
+                "votes": 153,
+                "elected": false
+              },
+              {
+                "name": "Noel Edward Humphrey",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": 66,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.east-surrey.dorking-rural.by.2026-12-10/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.east-surrey.dorking-rural.by.2026-12-10/"
@@ -2666,7 +2872,83 @@
               "partySlug": "restore-britain"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Luke Murrow",
+            "party": "Labour Party",
+            "partySlug": "labour",
+            "majority": 584,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Luke Murrow",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": 2004,
+                "elected": true
+              },
+              {
+                "name": "James Kendall",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 1420,
+                "elected": false
+              },
+              {
+                "name": "Rosemary Gaskell",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 436,
+                "elected": false
+              },
+              {
+                "name": "Victoria Claire Bowen",
+                "party": "Restore Britain",
+                "partySlug": "restore-britain",
+                "votes": 283,
+                "elected": false
+              },
+              {
+                "name": "Mark Nicholson",
+                "party": "Independent",
+                "partySlug": null,
+                "votes": 134,
+                "elected": false
+              },
+              {
+                "name": "Colin Lindsay Noble",
+                "party": "Green Party",
+                "partySlug": "green",
+                "votes": 102,
+                "elected": false
+              },
+              {
+                "name": "Noah Stephen Allerton",
+                "party": "Liberal Democrats",
+                "partySlug": "liberal-democrats",
+                "votes": 78,
+                "elected": false
+              },
+              {
+                "name": "Howard Graham Dews",
+                "party": "Yorkshire Party",
+                "partySlug": null,
+                "votes": 60,
+                "elected": false
+              },
+              {
+                "name": "Michael Edward Hunter",
+                "party": "Social Democratic Party",
+                "partySlug": null,
+                "votes": 6,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.leeds.cross-gates-whinmoor.by.2026-12-10/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.leeds.cross-gates-whinmoor.by.2026-12-10/"
@@ -2705,7 +2987,55 @@
               "partySlug": "green"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Mohtasem Billah",
+            "party": "Liberal Democrats",
+            "partySlug": "liberal-democrats",
+            "majority": 466,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Mohtasem Billah",
+                "party": "Liberal Democrats",
+                "partySlug": "liberal-democrats",
+                "votes": 707,
+                "elected": true
+              },
+              {
+                "name": "Ruth de Mierre",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 241,
+                "elected": false
+              },
+              {
+                "name": "Paul Vallis",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 140,
+                "elected": false
+              },
+              {
+                "name": "Wilf Shorrock",
+                "party": "Green Party",
+                "partySlug": "green",
+                "votes": 82,
+                "elected": false
+              },
+              {
+                "name": "Jason Edward Taylor",
+                "party": "Restore Britain",
+                "partySlug": "restore-britain",
+                "votes": 45,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.mid-sussex.haywards-heath-bentswood-heath.by.2026-12-10/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.mid-sussex.haywards-heath-bentswood-heath.by.2026-12-10/"
@@ -2749,7 +3079,62 @@
               "partySlug": "reform"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Don Thynne",
+            "party": "Liberal Democrats",
+            "partySlug": "liberal-democrats",
+            "majority": 40,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Don Thynne",
+                "party": "Liberal Democrats",
+                "partySlug": "liberal-democrats",
+                "votes": 679,
+                "elected": true
+              },
+              {
+                "name": "Nick Fardon",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 639,
+                "elected": false
+              },
+              {
+                "name": "Shankar Katekhaye",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 384,
+                "elected": false
+              },
+              {
+                "name": "Kate Mann",
+                "party": "Restore Britain",
+                "partySlug": "restore-britain",
+                "votes": 159,
+                "elected": false
+              },
+              {
+                "name": "Alison Suthers",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": 124,
+                "elected": false
+              },
+              {
+                "name": "Robin King",
+                "party": "Independent",
+                "partySlug": null,
+                "votes": 25,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.redcar-and-cleveland.hutton.by.2026-12-10/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.redcar-and-cleveland.hutton.by.2026-12-10/"
@@ -2793,7 +3178,62 @@
               "partySlug": "conservative"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Finvola Mary Dunphy",
+            "party": "Labour Party",
+            "partySlug": "labour",
+            "majority": 430,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Finvola Mary Dunphy",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": 778,
+                "elected": true
+              },
+              {
+                "name": "David Watson",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 348,
+                "elected": false
+              },
+              {
+                "name": "Amber-Page Marilyn Moss",
+                "party": "Independent",
+                "partySlug": null,
+                "votes": 37,
+                "elected": false
+              },
+              {
+                "name": "Katie Maria Burgess",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 35,
+                "elected": false
+              },
+              {
+                "name": "Ian Edward Smith",
+                "party": "Independent",
+                "partySlug": null,
+                "votes": 21,
+                "elected": false
+              },
+              {
+                "name": "Conor Anthony O'Neill",
+                "party": "Trade Unionist and Socialist Coalition",
+                "partySlug": null,
+                "votes": 7,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.sefton.netherton-north.by.2026-12-10/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.sefton.netherton-north.by.2026-12-10/"
@@ -2847,7 +3287,76 @@
               "partySlug": null
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Simon Gittus",
+            "party": "Green Party",
+            "partySlug": "green",
+            "majority": 697,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Simon Gittus",
+                "party": "Green Party",
+                "partySlug": "green",
+                "votes": 1101,
+                "elected": true
+              },
+              {
+                "name": "Paul David Gilson",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 404,
+                "elected": false
+              },
+              {
+                "name": "Frank Thomas Bird",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 359,
+                "elected": false
+              },
+              {
+                "name": "Lydia Ann Hyde",
+                "party": "Labour and Co-operative Party",
+                "partySlug": "labour",
+                "votes": 303,
+                "elected": false
+              },
+              {
+                "name": "Stephen Joseph Cummins",
+                "party": "Liberal Democrats",
+                "partySlug": "liberal-democrats",
+                "votes": 130,
+                "elected": false
+              },
+              {
+                "name": "Rio Holder",
+                "party": "Restore Britain",
+                "partySlug": "restore-britain",
+                "votes": 74,
+                "elected": false
+              },
+              {
+                "name": "Tyler Christian Tobin",
+                "party": "Confelicity",
+                "partySlug": null,
+                "votes": 15,
+                "elected": false
+              },
+              {
+                "name": "Jason Stephen Pilley",
+                "party": "Psychedelic Future",
+                "partySlug": null,
+                "votes": 3,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.southend-on-sea.leigh.by.2026-12-10/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.southend-on-sea.leigh.by.2026-12-10/"
