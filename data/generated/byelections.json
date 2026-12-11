@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-10T04:24:02.311Z",
+  "fetchedAt": "2026-12-11T06:44:05.149Z",
   "days": [
     {
       "date": "2026-08-20",
@@ -2492,7 +2492,83 @@
               "partySlug": "conservative"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Billy Cooper",
+            "party": "Labour Party",
+            "partySlug": "labour",
+            "majority": null,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Billy Cooper",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": null,
+                "elected": true
+              },
+              {
+                "name": "Colin James Aitken",
+                "party": "Liberal Democrats",
+                "partySlug": "liberal-democrats",
+                "votes": null,
+                "elected": false
+              },
+              {
+                "name": "Garry Campbell McClay",
+                "party": "Independent",
+                "partySlug": null,
+                "votes": null,
+                "elected": false
+              },
+              {
+                "name": "Jacqui Gracie-Todd",
+                "party": "Scottish National Party (SNP)",
+                "partySlug": null,
+                "votes": null,
+                "elected": false
+              },
+              {
+                "name": "Korin Matthew Vallance",
+                "party": "Scottish Green Party",
+                "partySlug": null,
+                "votes": null,
+                "elected": false
+              },
+              {
+                "name": "Stephen Bennett",
+                "party": "Restore Britain",
+                "partySlug": "restore-britain",
+                "votes": null,
+                "elected": false
+              },
+              {
+                "name": "Stephen McNamara",
+                "party": "Alliance for Democracy and Freedom",
+                "partySlug": null,
+                "votes": null,
+                "elected": false
+              },
+              {
+                "name": "Thomas Lynch",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": null,
+                "elected": false
+              },
+              {
+                "name": "Tracey Clark",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": null,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.east-ayrshire.cumnock-and-new-cumnock.by.2026-12-10/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.east-ayrshire.cumnock-and-new-cumnock.by.2026-12-10/"
