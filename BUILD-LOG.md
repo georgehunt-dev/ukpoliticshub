@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 11 December 2026
 
+- No "X-Powered-By: Next.js" header on fresh responses
+  Flagged by a seobility.net audit; George: "yes push it".
 - Head-to-head pages worded the way people search: "Reform UK vs Restore Britain: what's the difference?", the answer first (placement, leaders, poll average, sourced issues), the other order redirects, and every party page links to its five
   George: "build the vs pages", after Search Console showed queries like "reform uk vs restore uk" and "difference between labour and green party".
 - Build log started, back-filled from the history since 14 August
