@@ -5,9 +5,10 @@ import { credit, getPhoto, type PhotoSlug } from "@/lib/photos";
  * The opening of a page: a full-bleed photograph with the page's title, set
  * large in Times, sitting on a dark foot of the picture.
  *
- * It must be the first element a page returns. The header floats over it as
- * a pill of glass, and globals.css only drops the header clearance when it
- * finds `.page-hero` as the first child of `main`.
+ * It must be the first element a page returns (structured data, which is a
+ * <script> and takes no room, may come before it). The header floats over it
+ * as a pill of glass, and globals.css only drops the header clearance when it
+ * finds `.page-hero` first in `main`.
  *
  * The photograph is credited on the picture itself. A page with no suitable
  * photograph passes none and gets the same opening in plain ink.

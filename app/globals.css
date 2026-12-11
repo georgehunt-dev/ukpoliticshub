@@ -382,9 +382,14 @@ main#main {
   padding-top: var(--header-drop);
 }
 
-/* Also when the page wraps itself in an <article> or similar. */
+/* Also when the page wraps itself in an <article> or similar, and when the
+   page's structured data (a <script>, which takes no room) comes first: the
+   party, threat and news subject pages open that way, and were pushed down
+   under a strip of parchment until 11 Dec 2026. */
 main#main:has(> .page-hero:first-child),
-main#main:has(> :first-child > .page-hero:first-child) {
+main#main:has(> :first-child > .page-hero:first-child),
+main#main:has(> script:first-child + .page-hero),
+main#main:has(> :first-child > script:first-child + .page-hero) {
   padding-top: 0;
 }
 
