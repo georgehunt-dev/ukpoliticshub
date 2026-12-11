@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 11 December 2026
 
+- By-election results checked every hour on the night of a count and the morning after, not three times a day
+  George, on the SEO plan: "do all three in that order". The 10 December results reached the site at midday the next day.
 - Ask keeps the questions people type (no IP, cookie or account; postcodes, emails and phone numbers stripped; 90 days), switched on by the Supabase keys
   George: "yes please. this is huge."
 - No "X-Powered-By: Next.js" header on fresh responses

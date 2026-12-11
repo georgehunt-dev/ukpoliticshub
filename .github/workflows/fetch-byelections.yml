@@ -12,11 +12,17 @@ name: Fetch council by-elections
 
 on:
   schedule:
-    # Three times a day, so a result recorded on the Friday after polling day
-    # is on the site the same day. Times are UTC.
+    # Three times a day, for new by-elections and any result recorded late.
+    # Times are UTC.
     - cron: "30 6 * * *"
     - cron: "30 13 * * *"
     - cron: "30 19 * * *"
+    # Every hour through the night of a count and the morning after, when the
+    # results come in and people search for them (George, 11 Dec 2026: the
+    # 10 December results were not on the site until midday the next day).
+    # The gate below ends these runs after the checkout on any night that
+    # follows no poll, so they cost seconds.
+    - cron: "5 0-13,21-23 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -33,14 +39,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Only the hourly runs are gated. A poll is waiting if it closed (22:00
+      # UTC on polling day, near enough: polls close at 22:00 UK time) within
+      # the last 40 hours, or closes within the hour, and any of its ballots
+      # has no result yet.
+      - name: Is a recent poll waiting on its result?
+        id: gate
+        if: github.event.schedule == '5 0-13,21-23 * * *'
+        run: |
+          node -e '
+            const file = require("./data/generated/byelections.json");
+            const now = Date.now();
+            const waiting = file.days.some((day) => {
+              const close = Date.parse(day.date + "T22:00:00Z");
+              return now >= close - 3600e3 && now - close < 40 * 3600e3 && day.ballots.some((b) => !b.result);
+            });
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, "waiting=" + waiting + "\n");
+            console.log(waiting ? "A recent poll is still waiting on its result." : "No poll waiting on a result tonight.");
+          '
+
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.waiting != 'false'
         with:
           node-version: 22
 
       - name: Fetch by-elections and results
+        if: steps.gate.outputs.waiting != 'false'
         run: node scripts/fetch-byelections.mjs
 
       - name: Commit if the file changed
+        if: steps.gate.outputs.waiting != 'false'
         run: |
           set -euo pipefail
 
