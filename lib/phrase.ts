@@ -85,10 +85,13 @@ function numbers(text: string): string[] {
 /**
  * "Plenty of people do" sides with the reader and claims a count we have no
  * source for. The prompt forbids it, and Haiku still reaches for it, so an
- * opening like that is trimmed off here, in code.
+ * opening like that is trimmed off here, in code: but only a whole clause,
+ * ending in a full stop or in a comma and "and", "but" or "so". Anything
+ * messier would leave half a sentence behind, so the reply is refused and
+ * the passage is used instead.
  */
 const HEADCOUNT_OPENING =
-  /^(?:(?:plenty|lots|loads|a lot|many|most)(?: of)? (?:people|others|voters|folk)|you'?re (?:not alone|in good company))[^,.;:]*[,.;:]\s*(?:and |but |so )?/i;
+  /^(?:(?:plenty|lots|loads|a lot|many|most)(?: of)? (?:people|others|voters|folk)|you'?re (?:not alone|in good company))[^,.;:]*(?:[.;:]\s+|,\s+(?:and|but|so)\s+)/i;
 
 function withoutHeadcount(text: string): string {
   const trimmed = text.replace(HEADCOUNT_OPENING, "");

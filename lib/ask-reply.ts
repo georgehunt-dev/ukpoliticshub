@@ -224,7 +224,10 @@ function candidates(found: Answer, question: string): FollowUp[] {
   const party = href.match(/^\/parties\/([^/#?]+)/);
   if (party) {
     const shortName = partyBySlug[party[1] as keyof typeof partyBySlug]?.shortName ?? "";
-    const short = shortName === "Green" ? "the Greens" : shortName;
+    // As a sentence names them: "where the Conservatives stand", never "where Conservative stands".
+    const short =
+      ({ Conservative: "the Conservatives", Green: "the Greens", "Lib Dems": "the Lib Dems", Restore: "Restore Britain" } as Record<string, string>)[shortName] ??
+      shortName;
     const area = areaByName.get(label.split(": ")[1]?.toLowerCase() ?? "");
     if (area) {
       const subject = subjectOf(area.name);
