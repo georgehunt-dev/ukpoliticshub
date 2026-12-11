@@ -39,7 +39,7 @@ Rules:
 - Never mention the notes, a passage, a source or the text. Just answer.
 - Stay neutral. Never agree or disagree with the reader, praise or criticise any party or person, or advise anyone how to vote.
 - If they share an opinion rather than ask something, do not endorse it, sympathise with it or say how many people share it. Open on the facts instead, for example "Here's where Labour stand, so you can judge for yourself." or "Nigel Farage leads Reform UK, and here's what the party stands for."
-- Never say how many people think, feel or support anything unless the notes give that figure.
+- Never say how many people think, feel or support anything unless the notes give that figure. Do not open with "Plenty of people do", "You're not alone" or anything like it.
 - If the notes say the answer is different in Scotland, Wales or Northern Ireland, say so in one of the points.
 - Plain British English, the way people talk; contractions are fine. No em dashes, no headings, no bold, no preamble, and no question at the end.`;
 
@@ -80,6 +80,19 @@ function getClient(): Anthropic | null {
 /** Every number in a piece of text, written the same way: "27.9", "23983", "2029". */
 function numbers(text: string): string[] {
   return (text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, ""));
+}
+
+/**
+ * "Plenty of people do" sides with the reader and claims a count we have no
+ * source for. The prompt forbids it, and Haiku still reaches for it, so an
+ * opening like that is trimmed off here, in code.
+ */
+const HEADCOUNT_OPENING =
+  /^(?:(?:plenty|lots|loads|a lot|many|most)(?: of)? (?:people|others|voters|folk)|you'?re (?:not alone|in good company))[^,.;:]*[,.;:]\s*(?:and |but |so )?/i;
+
+function withoutHeadcount(text: string): string {
+  const trimmed = text.replace(HEADCOUNT_OPENING, "");
+  return trimmed === text ? text : trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
 }
 
 /** Claude's reply, read back into a bottom line and points. Anything else is refused. */
@@ -139,8 +152,10 @@ export async function phrase(question: string, found: Answer): Promise<Reply | "
     // A reply that talks about "the passage" reads like a machine; the
     // passage laid out as it stands reads better.
     if (/\b(passage|the notes|the text)\b/i.test(text)) return null;
+    // A headcount anywhere but the opening (which is trimmed below) is refused.
+    if (/\b(plenty|lots|loads|many|most) of (people|voters|others)\b|you'?re not alone/i.test(withoutHeadcount(text))) return null;
 
-    return parse(text);
+    return parse(withoutHeadcount(text));
   } catch (error) {
     if (error instanceof Anthropic.RateLimitError) {
       console.warn("ask: Claude rate limited, laying out the passage as it stands");
