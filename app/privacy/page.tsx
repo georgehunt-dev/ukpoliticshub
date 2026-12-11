@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { pageMeta } from "@/lib/seo";
+import { ASK_LOG_ON } from "@/lib/ask-log";
 
 export const metadata: Metadata = pageMeta({
   title: "Privacy and cookies",
@@ -96,14 +97,26 @@ export default function PrivacyPage() {
             a direct reply and, where our pages only touch on a subject, says whether the question
             is really about the rules as they stand. If it is, our server searches GOV.UK for a few
             words drawn from the question: GOV.UK sees those words and our server, never you or
-            your browser. Nothing else about you goes with any of them, and we do not keep your
-            questions. Anthropic does not use what it is sent this way to train its models.
+            your browser. Nothing else about you goes with any of them
+            {ASK_LOG_ON ? "." : ", and we do not keep your questions."} Anthropic does not use what
+            it is sent this way to train its models.
           </p>
+          {ASK_LOG_ON ? (
+            <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+              <strong className="font-semibold text-ink">We keep the questions themselves</strong>,
+              so we can see what Ask is used for and what it cannot answer yet. Nothing that
+              identifies you goes with them: no IP address, no cookie, no link to you or your
+              account, and the time only to the hour. Any postcode, email address or phone number
+              in a question is taken out before it is saved. They are held by Supabase, our
+              database provider, on servers in London, readable only by us, and deleted after 90
+              days.
+            </p>
+          ) : null}
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             A postcode typed into a question is looked up in your browser first, as above, and
             only the constituency&rsquo;s name is sent on. When you ask from the front page, the
             question is handed to the chat inside your browser, not in the page&rsquo;s address. The
-            conversation is not saved: close or reload the page and it is gone. There is no need to
+            conversation is not kept in your browser: close or reload the page and it is gone. There is no need to
             type anything about yourself: Ask answers questions about politics, not about you.
           </p>
         </section>

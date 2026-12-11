@@ -1,4 +1,6 @@
+import { after } from "next/server";
 import { answer as answerFor, type Answer } from "@/lib/ask";
+import { logQuestion } from "@/lib/ask-log";
 import { followUpsFor, imageFor, structure, type Reply } from "@/lib/ask-reply";
 import { aboutPolitics, fromGovUk, keywordQuery } from "@/lib/govuk";
 import { phrase, route } from "@/lib/phrase";
@@ -110,6 +112,15 @@ export async function POST(request: Request) {
 
   const { result, reply } = await find(question);
   const { followUp, also } = followUpsFor(question, result);
+
+  // Kept, with nothing about who asked, once the reply has gone (lib/ask-log.ts).
+  after(() =>
+    logQuestion({
+      question,
+      answeredBy: result.govuk ? "govuk" : result.advice ? "advice" : result.covered ? "ours" : "not-covered",
+      page: result.sources[0]?.href ?? null,
+    })
+  );
 
   return Response.json({
     ok: true,

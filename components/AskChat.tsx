@@ -56,7 +56,8 @@ function reduceMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export default function AskChat() {
+/** `logged`: questions are being kept (lib/ask-log.ts), so the footnote says so. */
+export default function AskChat({ logged = false }: { logged?: boolean }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
   const busy = messages.some((m) => m.role === "assistant" && m.status === "thinking");
@@ -321,6 +322,16 @@ export default function AskChat() {
           <p className="mt-2.5 text-center text-[0.74rem] leading-snug text-ink-faint sm:text-[0.8rem]">
             <span className="sm:hidden">Only our sourced pages and GOV.UK; AI may word it.</span>
             <span className="hidden sm:inline">Answers come only from our own sourced pages and GOV.UK, and AI may word them.</span>{" "}
+            {logged ? (
+              <>
+                <span className="sm:hidden">Questions are kept 90 days, not tied to you.</span>
+                <span className="hidden sm:inline">Questions are kept for 90 days, with nothing that ties them to you.</span>{" "}
+                <Link href="/privacy#search" className="underline decoration-[color:var(--rule-strong)] underline-offset-2 hover:text-ink">
+                  Privacy
+                </Link>
+                {" · "}
+              </>
+            ) : null}
             <Link href="/how-we-work#ask" className="underline decoration-[color:var(--rule-strong)] underline-offset-2 hover:text-ink">
               How this works
             </Link>

@@ -187,6 +187,14 @@ number the passage does not: that guard is code, not prompt. It runs only when
 `ANTHROPIC_API_KEY` is set in Vercel; without it the passage is split into the bottom
 line and points as it stands, so write passages with the answer in the first sentence.
 
+What readers ask is kept, once the Supabase keys are set (`lib/ask-log.ts`,
+`supabase/ask-log.sql`; George, 11 Dec 2026: "this is huge"): the question with any
+postcode, email address or phone number taken out, where the answer came from, and the
+hour, with no IP address, cookie or account, deleted after 90 days. It is how the weekly
+report sees what Ask is used for and what it cannot answer. `/privacy#search` and the
+chat's footnote say so only while it is on; any change to what it keeps needs
+`/privacy#search` rewritten first.
+
 ## The reader's profile
 
 `/you`, Your profile in the Menu and the "Who would you vote for?" question on

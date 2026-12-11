@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AskChat from "@/components/AskChat";
 import { pageMeta } from "@/lib/seo";
+import { ASK_LOG_ON } from "@/lib/ask-log";
 
 /* A conversation, not a page to be found in search: every answer in it lives
    on the page it came from, and those are what search engines should index. */
@@ -13,5 +14,5 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function AskPage() {
-  return <AskChat />;
+  return <AskChat logged={ASK_LOG_ON} />;
 }
