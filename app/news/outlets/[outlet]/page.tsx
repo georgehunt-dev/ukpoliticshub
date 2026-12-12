@@ -5,7 +5,6 @@ import CoverageBars from "@/components/CoverageBars";
 import MastheadPlate from "@/components/MastheadPlate";
 import PageHero from "@/components/PageHero";
 import { BreadcrumbStructuredData, OutletStructuredData } from "@/components/StructuredData";
-import EmailCapture from "@/components/EmailCapture";
 import StoryRow from "@/components/StoryRow";
 import { MoreLink, OurAssessment, SectionHeading } from "@/components/ui";
 import { outletById, outlets } from "@/data/news";
@@ -289,13 +288,6 @@ export default async function OutletPage({ params }: PageProps<"/news/outlets/[o
           <MoreLink href="/news/outlets">All of them, on one scale</MoreLink>
         </p>
       </section>
-
-      <EmailCapture
-        className="mt-16"
-        heading="See the split every morning"
-        blurb="The day's stories as the left and the right each told them, in one email before breakfast."
-        reason="The morning email"
-      />
 
       <footer className="mt-14 border-t border-rule pt-5">
         <p className="measure text-[0.9rem] leading-relaxed text-ink-soft">

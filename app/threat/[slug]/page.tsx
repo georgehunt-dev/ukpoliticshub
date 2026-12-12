@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import AssessmentCard from "@/components/AssessmentCard";
 import AssessmentNews from "@/components/AssessmentNews";
 import ScoreChanges from "@/components/ScoreChanges";
-import EmailCapture from "@/components/EmailCapture";
 import PageHero from "@/components/PageHero";
 import { MoreLink } from "@/components/ui";
 import {
@@ -138,13 +137,6 @@ export default async function AssessmentPage({ params }: PageProps<"/threat/[slu
             score does not move with the news, and this is where a reader
             checks whether that is true. */}
         <ScoreChanges slug={assessment.slug} />
-
-        <EmailCapture
-          className="mt-16"
-          heading="The threat picture, every morning"
-          blurb="The official terrorism level, our own read on state pressure, and the day's politics from both sides."
-          reason="The morning email"
-        />
 
         <p className="measure mt-14 border-t border-rule-strong pt-6 text-[0.95rem] leading-relaxed text-ink-soft">
           {STATES_CAVEAT}

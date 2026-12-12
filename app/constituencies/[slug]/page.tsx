@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ConstituencyResult from "@/components/ConstituencyResult";
-import EmailCapture from "@/components/EmailCapture";
+import ProfileCallout from "@/components/ProfileCallout";
 import MySeatButton from "@/components/MySeatButton";
 import PageHero from "@/components/PageHero";
 import PlaceHero from "@/components/PlaceHero";
@@ -265,6 +265,8 @@ export default async function ConstituencyPage({ params }: PageProps<"/constitue
 
   return (
     <>
+      {/* Names the place for the profile prompt: "Make __ yours". */}
+      <meta name="ukph-place" content={seat.name} />
       <BreadcrumbStructuredData
         trail={[
           { name: "Your area", path: "/constituencies" },
@@ -524,13 +526,7 @@ export default async function ConstituencyPage({ params }: PageProps<"/constitue
           <ShareRow url={url} title={`${seat.name} constituency`} text={shareText} kind="seat" className="mt-5" />
         </section>
 
-        <EmailCapture
-          className="mt-14"
-          heading={`The morning email, and ${seat.name} when it lands`}
-          blurb="One email each morning on where Britain stands, and news for your seat as soon as we build it."
-          reason={`Local news for ${seat.name}`}
-          constituency={seat.name}
-        />
+        <ProfileCallout place={seat.name} className="mt-14" />
 
         {/* ── Onward ─────────────────────────────────────────────────────── */}
         {nearby.length ? (

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
-import EmailCapture from "@/components/EmailCapture";
 import PageHero from "@/components/PageHero";
 import PageTabs from "@/components/PageTabs";
 import Portrait from "@/components/Portrait";
@@ -312,13 +311,6 @@ export default function ElectionsPage() {
             { id: "results", label: "Results" },
           ]}
           panels={[comingUp, results]}
-        />
-
-        <EmailCapture
-          className="mt-14"
-          reason="Elections and polling"
-          heading="Know the moment the numbers move"
-          blurb="The rolling poll average, by-elections as they are called, and what the results mean locally and nationally, in one email each morning."
         />
       </div>
     </>

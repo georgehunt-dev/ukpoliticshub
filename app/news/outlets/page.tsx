@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import EmailCapture from "@/components/EmailCapture";
 import PageHero from "@/components/PageHero";
 import { OurAssessment } from "@/components/ui";
 import { outlets } from "@/data/news";
@@ -96,13 +95,6 @@ export default function OutletsPage() {
         <span>Centre</span>
         <span>Right · +10</span>
       </div>
-
-      <EmailCapture
-        className="mt-16"
-        heading="Both sides, before your first coffee"
-        blurb="The day's stories as the left and the right each told them, in one email each morning."
-        reason="The morning email"
-      />
 
       <footer className="mt-14 border-t border-rule pt-5">
         <p className="measure text-[0.9rem] leading-relaxed text-ink-soft">

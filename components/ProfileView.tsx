@@ -14,7 +14,6 @@ import {
   type Profile,
 } from "@/lib/profile";
 import { ACCOUNTS_ON, clearSaved, closeAccount, signIn, signOut, useAccountEmail } from "@/lib/account";
-import { openSignupPrompt } from "@/lib/signup-prompt";
 import type { PartySlug } from "@/lib/types";
 
 /** What the profile needs about each party, sent once from the server. */
@@ -439,15 +438,6 @@ function Settings({ profile }: { profile: Profile }) {
         </ul>
 
         <div className="mt-6 flex flex-col items-start gap-3 lg:mt-0">
-          <button
-            type="button"
-            onClick={() =>
-              openSignupPrompt({ constituency: profile.seat?.name, reason: "The morning email" })
-            }
-            className="pill pill-ink"
-          >
-            {profile.seat ? `Morning email for ${profile.seat.name}` : "Get the morning email"}
-          </button>
           <button type="button" onClick={() => openOnboarding()} className="pill pill-outline">
             Change my answers
           </button>

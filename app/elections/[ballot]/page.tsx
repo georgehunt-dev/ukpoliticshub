@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import EmailCapture from "@/components/EmailCapture";
+import ProfileCallout from "@/components/ProfileCallout";
 import PageHero from "@/components/PageHero";
 import PlaceHero from "@/components/PlaceHero";
 import ShareRow from "@/components/ShareRow";
@@ -189,6 +189,8 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
 
   return (
     <>
+      {/* Names the place for the profile prompt: "Make __ yours". */}
+      <meta name="ukph-place" content={ballot.ward} />
       <BreadcrumbStructuredData
         trail={[
           { name: "Elections", path: "/elections" },
@@ -517,12 +519,7 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
           </Link>
         </div>
 
-        <EmailCapture
-          className="mt-14"
-          heading="Where Britain stands, every morning"
-          blurb="One email each morning: the polls, the news from both sides, and what is coming up."
-          reason="By-elections"
-        />
+        <ProfileCallout place={ballot.ward} className="mt-14" />
 
         <footer className="mt-14 border-t border-rule pt-6">
           <p className="eyebrow mb-2">Source</p>

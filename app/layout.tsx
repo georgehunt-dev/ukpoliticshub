@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import ConsentGate from "@/components/ConsentGate";
-import SignupModal from "@/components/SignupModal";
+import ProfilePrompt from "@/components/ProfilePrompt";
 import Onboarding from "@/components/Onboarding";
 import SiteFooter from "@/components/SiteFooter";
 import { SiteStructuredData } from "@/components/StructuredData";
@@ -86,7 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* GA4 is loaded only if the visitor accepts. */}
         <ConsentGate gaId={GA_ID} />
         {/* Shown once, well after arrival, and never again once answered. */}
-        <SignupModal />
+        <ProfilePrompt />
         {/* The profile questions, opened from the header, the front page and /you. */}
         <Onboarding />
       </body>

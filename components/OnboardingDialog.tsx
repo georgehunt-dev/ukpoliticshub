@@ -18,7 +18,6 @@ import {
   type VoteAnswer,
 } from "@/lib/profile";
 import { accountEmail, ACCOUNTS_ON, createAccount, syncProfile } from "@/lib/account";
-import { openSignupPrompt } from "@/lib/signup-prompt";
 import type { PolicyArea } from "@/lib/types";
 
 type Step = "vote" | "issues" | "seat" | "account" | "done";
@@ -252,13 +251,6 @@ export default function OnboardingDialog({
                 close();
                 router.push("/you");
               }}
-              onEmail={() => {
-                close();
-                openSignupPrompt({
-                  constituency: draft.seat?.name,
-                  reason: "The morning email",
-                });
-              }}
             />
           ) : null}
         </div>
@@ -457,14 +449,30 @@ function DoneStep({
   parties,
   areas,
   onProfile,
-  onEmail,
 }: {
   draft: Omit<Profile, "prefs">;
   parties: PartyOption[];
   areas: AreaOption[];
   onProfile: () => void;
-  onEmail: () => void;
 }) {
+  const [shared, setShared] = useState(false);
+
+  /** Word of mouth is how the site grows (George, 12 Dec 2026). */
+  async function tellAFriend() {
+    const url = "https://ukpoliticshub.com/";
+    const text = "Your MP, your seat and where every party stands, all sourced: ukpoliticshub";
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "ukpoliticshub", text, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setShared(true);
+    } catch {
+      // Share sheet closed, or the clipboard refused: nothing to undo.
+    }
+  }
+
   const party = parties.find((p) => p.slug === draft.vote);
   const vote = party ? party.shortName : draft.vote ? VOTE_WORDS[draft.vote as keyof typeof VOTE_WORDS] : null;
   const issues = (draft.issues ?? []).map((id) => areas.find((a) => a.id === id)?.name).filter(Boolean);
@@ -495,8 +503,8 @@ function DoneStep({
         <button type="button" onClick={onProfile} className="pill pill-ink w-full max-w-sm">
           See your profile <span aria-hidden="true">→</span>
         </button>
-        <button type="button" onClick={onEmail} className="pill pill-outline w-full max-w-sm">
-          {draft.seat ? `Morning email for ${draft.seat.name}` : "Get the morning email"}
+        <button type="button" onClick={tellAFriend} className="pill pill-outline w-full max-w-sm">
+          {shared ? "Link copied" : "Tell a friend about ukpoliticshub"}
         </button>
       </div>
 

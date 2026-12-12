@@ -171,17 +171,7 @@ nightly: coverage state moves over weeks, not hours.
 
 ## Known gaps to close before promoting the site widely
 
-**Email capture is built and needs one key to go live.** The form validates, rate-limits, carries a honeypot and shows proper states; `/privacy` covers the newsletter under UK GDPR. Until a provider is configured the endpoint returns 503 and the form says sign-ups aren't open. It never accepts an address and drops it.
-
-To switch it on, add to **Vercel → Environment Variables** and redeploy:
-
-| Key | Value |
-| --- | --- |
-| `NEWSLETTER_PROVIDER` | `buttondown` or `resend` |
-| `NEWSLETTER_API_KEY` | the provider's API key |
-| `NEWSLETTER_LIST_ID` | Resend audience id (Resend only) |
-
-Buttondown is the lighter option and has a free tier. Addresses go straight to the provider and are **never stored on this site**, so there is no subscriber list here to lose.
+**There is no newsletter.** The morning email was dropped on 12 December 2026 (George: get people a profile instead); its prompt, forms and `/api/subscribe` are gone. The one prompt the site shows unasked is `components/ProfilePrompt.tsx`, which opens the profile questions, and local pages end on `components/ProfileCallout.tsx`.
 
 **The briefing is now half live.** The top of `/briefing` is composed from the site's own sourced figures and regenerates with the feeds, so it cannot go stale. The editorial underneath is still hand-written, is labelled with its edition date, and shows a notice from the day after publication. Rewrite it when you have something to say; it will not mislead in the meantime.
 

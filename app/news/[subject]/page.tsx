@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import Portrait from "@/components/Portrait";
 import Storyline from "@/components/Storyline";
-import EmailCapture from "@/components/EmailCapture";
 import StoryRow from "@/components/StoryRow";
 import { MoreLink, SectionHeading, formatDate } from "@/components/ui";
 import { subjectBySlug, subjects } from "@/data/subjects";
@@ -195,13 +194,6 @@ export default async function SubjectPage({ params }: PageProps<"/news/[subject]
           </div>
         </section>
       ) : null}
-
-      <EmailCapture
-        className="mt-16"
-        heading={`Follow ${subject.name} from both sides`}
-        blurb="The day's stories as the left and the right each told them, in one email before breakfast."
-        reason={`Coverage of ${subject.name}`}
-      />
 
       <footer className="mt-14 border-t border-rule pt-5">
         <p className="measure text-[0.9rem] leading-relaxed text-ink-soft">

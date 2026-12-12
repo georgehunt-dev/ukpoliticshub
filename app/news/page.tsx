@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import EmailCapture from "@/components/EmailCapture";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Storyline from "@/components/Storyline";
@@ -167,13 +166,6 @@ export default async function NewsPage() {
             </Link>
           </p>
         </section>
-
-        <EmailCapture
-          className="mt-16"
-          heading="Both sides, before your first coffee"
-          blurb="The same stories you have just been reading, sorted the same way, in one email each morning."
-          reason="The morning email"
-        />
 
         <footer className="mt-14 border-t border-rule pt-5">
           <p className="measure text-[0.9rem] leading-relaxed text-ink-soft">

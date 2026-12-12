@@ -4,7 +4,6 @@ import Link from "next/link";
 import ByElectionBand from "@/components/ByElectionBand";
 import ElectionsStrip from "@/components/ElectionsStrip";
 import HeroRace from "@/components/HeroRace";
-import MorningEmail from "@/components/MorningEmail";
 import HeroAsk from "@/components/HeroAsk";
 import FrontPageNews from "@/components/FrontPageNews";
 import ProfilePromo from "@/components/ProfilePromo";
@@ -41,7 +40,7 @@ const today = () => new Date().toISOString().slice(0, 10);
  * the page never cuts from parchment to navy across the full width.
  *
  * On a wide screen the first view is the line, the Race for No.10 and the Ask
- * sheet, filling the window; then the news with the reader's seat and the morning email beside
+ * sheet, filling the window; then the news with the reader's seat beside
  * it, the profile question, the spectrum, the rest of the site as photographs,
  * and the election countdowns. About four and a half screens on a laptop,
  * where it used to run to seven and a half.
@@ -63,26 +62,21 @@ export default function Home() {
           so the front page is never carrying a dead countdown. */}
       <ByElectionBand />
 
-      {/* The news with the morning email under it, and the reader's own seat
-          in the column beside them: these used to be three full-width bands. */}
+      {/* The news, and the reader's own seat in the column beside it. */}
       <div className="frame grid gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(21rem,25rem)] lg:gap-x-12 lg:gap-y-10 lg:py-16 xl:gap-x-16">
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           <Suspense fallback={<NewsSkeleton />}>
             <FrontPageNews />
           </Suspense>
         </div>
-        {/* Second in the source, so a phone reaches the seat search before
-            the email; beside the news on a wide screen, and it stays in view
-            while the news scrolls past. */}
+        {/* Beside the news on a wide screen, where it stays in view while
+            the news scrolls past. */}
         <aside
           aria-label="Your seat"
-          className="lg:sticky lg:top-[var(--header-clear)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-6"
+          className="lg:sticky lg:top-[var(--header-clear)] lg:col-start-2 lg:row-start-1 lg:self-start lg:pt-6"
         >
           <YourSeat />
         </aside>
-        <div className="lg:col-start-1 lg:row-start-2">
-          <MorningEmail />
-        </div>
       </div>
 
       <ProfilePromo />

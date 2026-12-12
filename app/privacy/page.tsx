@@ -154,19 +154,12 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">If you sign up for the email</h2>
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Email</h2>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            We ask for one thing: your email address. It is passed straight to the mailing provider
-            that sends the newsletter and is{" "}
-            <strong className="font-semibold text-ink">not stored on this site</strong>, so there is
-            no subscriber list here to lose. It is used for the daily email and nothing else, never
-            sold, never shared, never used to build an advertising profile.
-          </p>
-          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            Every issue carries a one-click unsubscribe, which takes effect immediately and removes
-            your address from the provider. You can also email us to be removed. Under UK GDPR the
-            lawful basis is your consent, given by submitting the form, and you may withdraw it at
-            any time.
+            We do not send a newsletter. If you make an account, your email address is used to sign
+            you in and for nothing else:{" "}
+            <strong className="font-semibold text-ink">never sold, never shared</strong>, never used
+            to build an advertising profile.
           </p>
         </section>
 
