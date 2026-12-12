@@ -140,7 +140,7 @@ export default function CompareBoard({
                     type="button"
                     aria-pressed={on}
                     onClick={() => tapParty(party.slug)}
-                    className={`tap group flex w-[3.4rem] flex-col items-center gap-1.5 sm:w-20 ${on ? "" : "opacity-60 hover:opacity-100"}`}
+                    className={`tap group flex w-[3.6rem] flex-col items-center gap-1.5 sm:w-20 ${on ? "" : "opacity-60 hover:opacity-100"}`}
                   >
                     <span
                       className="block rounded-full p-[3px] transition-colors"
@@ -150,7 +150,7 @@ export default function CompareBoard({
                         {party.chip}
                       </span>
                     </span>
-                    <span className={`text-[0.76rem] leading-tight sm:text-[0.86rem] ${on ? "font-bold text-ink" : "font-semibold text-ink-soft"}`}>
+                    <span className={`whitespace-nowrap text-[0.66rem] leading-tight tracking-[-0.01em] sm:text-[0.86rem] sm:tracking-normal ${on ? "font-bold text-ink" : "font-semibold text-ink-soft"}`}>
                       {party.short}
                     </span>
                   </button>
