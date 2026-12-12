@@ -1,17 +1,19 @@
 "use client";
 
-import { useCallback, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
+import Segmented from "@/components/Segmented";
 
 export type PageTab = { id: string; label: string };
 
 /**
- * Two or more views of one page, picked from a row of pills: the elections
- * page's "Coming up" and "Results".
+ * Two or more views of one page, picked from a segmented control
+ * (components/Segmented.tsx, whose marker slides to the pick): the elections
+ * page's "Coming up" and "Results". Arrow keys move along it there.
  *
  * The same rules as PolicySwitcher. Every panel is rendered on the server, so
  * the whole page is in the HTML for search engines and for anyone reading
  * without JavaScript (the root layout's `<noscript>` block unhides the rest,
- * and the pills then jump to each panel). Panels are hidden by a data
+ * and the control, which then does nothing, is hidden). Panels are hidden by a data
  * attribute rather than `hidden`, which Tailwind pins with `!important`.
  *
  * The open tab is kept in the address as `#<id>`, so a link can open the
@@ -29,7 +31,6 @@ export default function PageTabs({
   label: string;
 }) {
   const [picked, setPicked] = useState<number | null>(null);
-  const pills = useRef<(HTMLAnchorElement | null)[]>([]);
 
   /* A link that lands on one of the tabs' hashes wins over an earlier pick. */
   const subscribe = useCallback(
@@ -58,55 +59,24 @@ export default function PageTabs({
     window.history.replaceState(null, "", `#${tabs[index].id}`);
   };
 
-  /* Arrow keys move along the row, as in any set of tabs. */
-  const onKey = (event: React.KeyboardEvent) => {
-    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-    if (!step) return;
-    event.preventDefault();
-    const index = (current + step + tabs.length) % tabs.length;
-    choose(index);
-    pills.current[index]?.focus();
-  };
-
   return (
     <div>
-      <div role="tablist" aria-label={label} onKeyDown={onKey} className="flex flex-wrap gap-2">
-        {tabs.map((tab, index) => {
-          const on = index === current;
-          return (
-            <a
-              key={tab.id}
-              ref={(node) => {
-                pills.current[index] = node;
-              }}
-              id={`${tab.id}-tab`}
-              href={`#${tab.id}`}
-              role="tab"
-              aria-selected={on}
-              aria-controls={tab.id}
-              tabIndex={on ? 0 : -1}
-              onClick={(event) => {
-                event.preventDefault();
-                choose(index);
-              }}
-              className={`tap inline-flex min-h-11 items-center rounded-full px-5 text-[1rem] ${
-                on
-                  ? "bg-ink font-bold text-[color:var(--paper)]"
-                  : "font-semibold text-ink-soft shadow-[inset_0_0_0_1.5px_var(--rule-strong)] hover:text-ink"
-              }`}
-            >
-              {tab.label}
-            </a>
-          );
-        })}
+      {/* Hidden without JavaScript, when every panel is shown in turn. */}
+      <div data-policy-js>
+        <Segmented
+          label={label}
+          options={tabs}
+          value={tabs[current].id}
+          onChange={(id) => choose(tabs.findIndex((tab) => tab.id === id))}
+        />
       </div>
 
       {panels.map((panel, index) => (
         <div
           key={tabs[index].id}
           id={tabs[index].id}
-          role="tabpanel"
-          aria-labelledby={`${tabs[index].id}-tab`}
+          role="region"
+          aria-label={tabs[index].label}
           data-tab-panel={index === current ? "on" : "off"}
           className={`scroll-mt-28 ${index === current && picked !== null ? "swap-in" : ""}`}
         >

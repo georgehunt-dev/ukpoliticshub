@@ -358,6 +358,31 @@ html {
   .seg { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
 }
 
+/* A month picked on the elections page (components/MonthSwitcher.tsx) comes
+   in from the side it lies on: a later month from the right, an earlier one
+   from the left. Transform and opacity only, on the same spring as the
+   marker above it. Under Reduce Motion it dissolves where it stands. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes month-from-right {
+    from { opacity: 0; transform: translateX(48px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes month-from-left {
+    from { opacity: 0; transform: translateX(-48px); }
+    to { opacity: 1; transform: none; }
+  }
+  .month-in-next { animation: month-from-right 0.5s var(--spring) both; }
+  .month-in-prev { animation: month-from-left 0.5s var(--spring) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes month-dissolve {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .month-in-next,
+  .month-in-prev { animation: month-dissolve 0.3s ease-out both; }
+}
+
 /* The opening of every page, composed once on load.
 
    Pure CSS, no observer and no JavaScript, so a crawler and a reader with

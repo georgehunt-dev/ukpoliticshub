@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MonthSwitcher from "@/components/MonthSwitcher";
 import Portrait from "@/components/Portrait";
 import { Cite } from "@/components/ui";
 import { recentResults, upcomingElections } from "@/data/elections";
@@ -7,9 +8,13 @@ import { getParty, partyBySlug } from "@/data/parties";
 import {
   type Ballot,
   ballotStatus,
+  BYELECTION_SOURCE,
+  BYELECTIONS_FETCHED_AT,
   daysUntil,
   londonToday,
   POLLING_DAYS,
+  POLLING_STATION_FINDER,
+  type PollingDay,
   pollsCloseAt,
   shortParty,
 } from "@/lib/byelections";
@@ -17,19 +22,22 @@ import { getPhoto, type PhotoSlug } from "@/lib/photos";
 import type { ElectionEvent } from "@/lib/types";
 
 /**
- * The elections page as a calendar (George, 12 Dec 2026: "a calendar look").
+ * The elections page as a calendar (George, 12 Dec 2026: "a calendar look"),
+ * second go.
  *
- * Coming up: a line from today to the general election deadline with every
- * polling day on it, then one block per month that has a polling day in it,
- * each with a small month grid beside the day's contests. Results: the same
- * months in reverse, newest first.
+ * Coming up opens on the next polling day, set large, with the general
+ * election deadline beside it as the smaller figure it is. Under them, a
+ * segmented row of only the months that have something on; picking one shows
+ * that month's grid with its polling days marked and its contests in one
+ * column. Results: the months newest first, the older ones folded behind a tap.
  *
  * Every date comes from a data file: the national dates from
  * data/elections.ts, the council by-elections from Democracy Club's export in
- * data/generated/byelections.json. A month with nothing listed is said to have
- * nothing listed, never that nothing is happening.
+ * data/generated/byelections.json. A stretch with nothing listed is said to
+ * have nothing listed, never that nothing is happening.
  *
- * Server-rendered throughout; the only script on the page is PageTabs.
+ * Server-rendered throughout; the scripts are PageTabs and MonthSwitcher, and
+ * without them every month is in the HTML.
  */
 
 /* ── Colour key ─────────────────────────────────────────────────────────── */
@@ -42,12 +50,6 @@ const KIND_COLOUR: Record<Kind, string> = {
   general: "var(--oxblood)",
   national: "var(--ink)",
   council: "var(--gold)",
-};
-
-const KIND_LABEL: Record<Kind, string> = {
-  general: "General election",
-  national: "Polling day",
-  council: "Council by-elections",
 };
 
 const CERTAINTY_LABEL: Record<string, string> = {
@@ -71,6 +73,7 @@ const format = (iso: string, opts: Intl.DateTimeFormatOptions) =>
 const weekdayShort = (iso: string) => format(iso, { weekday: "short" });
 const monthName = (ym: string) => format(`${ym}-01`, { month: "long" });
 const monthShort = (ym: string) => format(`${ym}-01`, { month: "short" });
+const dayMonth = (iso: string) => format(iso, { day: "numeric", month: "long" });
 
 /** 1,093 is a number nobody can feel. "About 3 years" is. */
 function roughly(days: number): string {
@@ -87,19 +90,42 @@ function away(days: number): string {
   return `In ${roughly(days)}`;
 }
 
-/** "January to April 2027", "June 2027 to July 2029". */
-function monthRange(from: string, to: string): string {
-  const [fy, ty] = [from.slice(0, 4), to.slice(0, 4)];
-  if (from === to) return `${monthName(from)} ${fy}`;
-  return fy === ty
-    ? `${monthName(from)} to ${monthName(to)} ${ty}`
-    : `${monthName(from)} ${fy} to ${monthName(to)} ${ty}`;
-}
-
 function nextMonth(ym: string, step = 1): string {
   const [y, m] = ym.split("-").map(Number);
   const d = new Date(Date.UTC(y, m - 1 + step, 1));
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+/** Whole months from one YYYY-MM to another. */
+function monthsBetween(from: string, to: string): number {
+  const [fy, fm] = from.split("-").map(Number);
+  const [ty, tm] = to.split("-").map(Number);
+  return (ty - fy) * 12 + (tm - fm);
+}
+
+/* ── The council by-election feed ───────────────────────────────────────── */
+
+/**
+ * Democracy Club's by-elections reach the page as a file a scheduled job
+ * commits (scripts/fetch-byelections.mjs), so there is no request to wait on.
+ * What can go wrong is the file: empty or malformed after a bad run. Then the
+ * page carries on with the national dates and says the council ones are
+ * missing, rather than showing an empty calendar as though nothing were on.
+ */
+const FEED_OK = Array.isArray(POLLING_DAYS) && !Number.isNaN(Date.parse(BYELECTIONS_FETCHED_AT ?? ""));
+const FEED: PollingDay[] = FEED_OK ? POLLING_DAYS : [];
+
+function FeedNote() {
+  if (FEED_OK) return null;
+  return (
+    <p className="mt-6 max-w-3xl border-l-2 border-rule-strong pl-4 text-[0.98rem] leading-relaxed text-ink-soft">
+      Council by-elections could not be loaded just now, so only the national dates are shown.{" "}
+      <a href={BYELECTION_SOURCE.url} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold text-ink">
+        Democracy Club
+      </a>{" "}
+      lists every one.
+    </p>
+  );
 }
 
 /* ── Building the calendar ──────────────────────────────────────────────── */
@@ -121,7 +147,7 @@ function upcomingDays(now: Date): CalendarDay[] {
     return days.get(date)!;
   };
   for (const event of upcomingElections) if (event.date >= today) day(event.date).events.push(event);
-  for (const polling of POLLING_DAYS) {
+  for (const polling of FEED) {
     if (pollsCloseAt(polling.date) > now) day(polling.date).ballots.push(...polling.ballots);
   }
   return [...days.values()].sort((a, b) => a.date.localeCompare(b.date));
@@ -135,6 +161,11 @@ function byMonth<T extends { date: string }>(items: T[]): { ym: string; items: T
   }
   return [...months.entries()].map(([ym, list]) => ({ ym, items: list }));
 }
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** "Plaid Cymru - The Party of Wales" reads as "Plaid Cymru" in a list. */
+const partyName = (party: string) => shortParty(party).replace(/ - .*$/, "");
 
 /* ── The small month grid ───────────────────────────────────────────────── */
 
@@ -204,137 +235,17 @@ function MonthGrid({ ym, today, marks }: { ym: string; today: string; marks: Map
   );
 }
 
-/* ── The line to the general election ───────────────────────────────────── */
+/* ── Small pieces ───────────────────────────────────────────────────────── */
 
-function BigCount({ label, days, colour, children }: { label: string; days: number; colour: string; children: React.ReactNode }) {
-  return (
-    <div className="min-w-0">
-      <p className="flex items-center gap-2 text-[0.74rem] font-bold uppercase tracking-[0.14em] text-ink-faint">
-        <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colour }} />
-        {label}
-      </p>
-      <p className="mt-2 flex items-baseline gap-2.5">
-        <span className="font-display text-[3rem] font-bold leading-[0.85] tracking-[-0.02em] tabular sm:text-[4rem]">
-          {days <= 0 ? "Today" : days.toLocaleString("en-GB")}
-        </span>
-        {days > 0 ? (
-          <span className="text-[0.95rem] font-semibold text-ink-soft">{days === 1 ? "day" : "days"}</span>
-        ) : null}
-      </p>
-      <p className="mt-2 text-[0.98rem] leading-snug text-ink-soft">{children}</p>
-    </div>
-  );
+function Dot({ colour }: { colour: string }) {
+  return <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colour }} />;
 }
 
-function describe(day: CalendarDay): string {
-  const names = day.events.map((e) => e.name);
-  if (day.ballots.length) {
-    names.push(
-      day.ballots.length === 1
-        ? `${day.ballots[0].ward} by-election`
-        : `${day.ballots.length} council by-elections`
-    );
-  }
-  return names.join(" and ");
-}
-
-function RoadAhead({ days, now }: { days: CalendarDay[]; now: Date }) {
-  const today = londonToday(now);
-  const end = days.at(-1)!;
-  const span = Math.max(1, daysUntil(end.date, now));
-  const pos = (iso: string) => Math.min(1, Math.max(0, daysUntil(iso, now) / span));
-  /* Clamped so a dot on today or on the deadline sits inside the bar. */
-  const left = (p: number) => `calc(0.5rem + (100% - 1rem) * ${p})`;
-
-  const next = days[0];
-  const general = days.find((d) => kindOf(d) === "general");
-  const months = byMonth(days);
-
-  const years: { year: string; from: number; to: number }[] = [];
-  for (let y = Number(today.slice(0, 4)); y <= Number(end.date.slice(0, 4)); y++) {
-    const from = pos(`${y}-01-01`);
-    const to = pos(`${y + 1}-01-01`);
-    if (to > from) years.push({ year: String(y), from, to });
-  }
-
+/** `group` names the <details> whose open state turns the chevron. */
+function Chevron({ group }: { group: "month" | "more" }) {
+  const turn = group === "month" ? "group-open/month:rotate-180" : "group-open/more:rotate-180";
   return (
-    <section aria-label="Polling days ahead" className="mt-8">
-      <div className="grid grid-cols-2 gap-6 sm:max-w-3xl sm:gap-12">
-        <BigCount label="Next polling day" days={daysUntil(next.date, now)} colour={KIND_COLOUR[kindOf(next)]}>
-          <span className="font-semibold text-ink">{format(next.date, { weekday: "long", day: "numeric", month: "long" })}</span>
-          <span className="hidden sm:inline">, {describe(next)}</span>
-        </BigCount>
-        {general && general !== next ? (
-          <BigCount label="General election" days={daysUntil(general.date, now)} colour={KIND_COLOUR.general}>
-            <span className="font-semibold text-ink">{format(general.date, { day: "numeric", month: "long", year: "numeric" })}</span>{" "}
-            at the latest<span className="hidden sm:inline">, or sooner if one is called</span>
-          </BigCount>
-        ) : null}
-      </div>
-
-      {/* The bar: today on the left, the last listed polling day on the right,
-          drawn to scale, a segment per year. */}
-      <div className="relative mb-3 mt-7 pb-12 pt-11 sm:pt-12" aria-hidden="true">
-        <div className="relative h-7 overflow-hidden rounded-full bg-[color:var(--paper-sunk)] shadow-[inset_0_0_0_1px_var(--rule)]">
-          {years.map(({ year, from, to }, index) => {
-            /* On a phone a year's label would sit on a nearby dot; there it
-               is left to the dots' own labels. */
-            const crowded = days.some((d) => Math.abs(pos(d.date) - (from + to) / 2) < 0.1);
-            return (
-              <span
-                key={year}
-                className={`absolute inset-y-0 flex items-center justify-center text-[0.7rem] font-bold tracking-[0.08em] text-ink-faint ${index ? "border-l-2 border-[color:var(--paper)]" : ""}`}
-                style={{ left: `${from * 100}%`, width: `${(to - from) * 100}%` }}
-              >
-                {to - from > 0.08 ? <span className={crowded ? "max-sm:hidden" : ""}>{year}</span> : null}
-              </span>
-            );
-          })}
-        </div>
-
-        {days.map((day) => (
-          <span
-            key={day.date}
-            className="absolute top-11 mt-1.5 h-4 w-4 -translate-x-1/2 rounded-full shadow-[0_0_0_2.5px_var(--paper)] sm:top-12"
-            style={{ left: left(pos(day.date)), background: KIND_COLOUR[kindOf(day)] }}
-          />
-        ))}
-
-        {months.map(({ ym, items }, index) => {
-          const p = pos(items[0].date);
-          const first = index === 0;
-          const last = index === months.length - 1 && months.length > 1;
-          const above = index % 2 === 0;
-          const kinds = new Set(items.map(kindOf));
-          const what = kinds.has("general")
-            ? "General election, latest date"
-            : [...new Set(items.flatMap((d) => [...d.events.map((e) => e.name), ...(d.ballots.length ? ["council by-elections"] : [])]))]
-                .join(" and ")
-                .replace(/^./, (c) => c.toUpperCase());
-          const dates = items.map((d) => Number(d.date.slice(8))).join(" & ");
-          return (
-            <span
-              key={ym}
-              className={`absolute whitespace-nowrap text-[0.82rem] leading-tight ${above ? "top-0" : "bottom-0"} ${first ? "" : last ? "-translate-x-full text-right" : "-translate-x-1/2 text-center"}`}
-              style={{ left: first ? 0 : last ? "100%" : left(p) }}
-            >
-              <span className="block font-bold text-ink">
-                {dates} {monthShort(ym)} {ym.slice(0, 4)}
-              </span>
-              <span className="hidden text-ink-soft sm:block">{what}</span>
-            </span>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-/* ── One polling day still to come ──────────────────────────────────────── */
-
-function Chevron() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 12 8" className="h-2 w-3 shrink-0 fill-none stroke-current stroke-[1.6] text-ink-faint transition-transform group-open:rotate-180">
+    <svg aria-hidden="true" viewBox="0 0 12 8" className={`h-2 w-3 shrink-0 fill-none stroke-current stroke-[1.6] text-ink-faint transition-transform ${turn}`}>
       <path d="M1 1.5l5 5 5-5" />
     </svg>
   );
@@ -343,7 +254,7 @@ function Chevron() {
 function DateStamp({ iso }: { iso: string }) {
   return (
     <div>
-      <span className="block font-display text-[2.9rem] font-bold leading-[0.85] tracking-[-0.02em] tabular sm:text-[3.4rem]">
+      <span className="block font-display text-[2.6rem] font-bold leading-[0.85] tracking-[-0.02em] tabular sm:text-[3rem]">
         {Number(iso.slice(8))}
       </span>
       <span className="mt-1.5 block text-[0.72rem] font-bold uppercase tracking-[0.16em] text-ink-faint">
@@ -353,28 +264,172 @@ function DateStamp({ iso }: { iso: string }) {
   );
 }
 
-function WardLink({ ballot }: { ballot: Ballot }) {
+function MonthHeading({ ym, as: Tag = "h3" }: { ym: string; as?: "h2" | "h3" }) {
   return (
-    <li className="border-t border-rule">
-      <Link href={`/elections/${ballot.slug}`} className="tap group block py-3.5">
-        <span className="block font-display text-[1.3rem] leading-tight group-hover:text-oxblood sm:text-[1.4rem]">
-          {ballot.ward}
+    <Tag className="font-display leading-none tracking-[-0.02em]">
+      <span className="text-[2rem] sm:text-[2.4rem]">{monthName(ym)}</span>{" "}
+      <span className="text-[1.25rem] text-ink-faint sm:text-[1.4rem]">{ym.slice(0, 4)}</span>
+    </Tag>
+  );
+}
+
+/* ── The next polling day, and the general election deadline ────────────── */
+
+function WardList({ ballots, date }: { ballots: Ballot[]; date: string }) {
+  const named = ballots.length > 3 ? ballots.slice(0, 2) : ballots;
+  const links = named.map((ballot) => (
+    <span key={ballot.slug}>
+      <Link href={`/elections/${ballot.slug}`} className="link-underline font-semibold text-ink">
+        {ballot.ward}
+      </Link>{" "}
+      <span className="whitespace-nowrap">({ballot.council})</span>
+    </span>
+  ));
+  const rest = ballots.length - named.length;
+  const parts: React.ReactNode[] = [...links];
+  if (rest) {
+    parts.push(
+      <a key="rest" href={`#day-${date}`} className="link-underline font-semibold text-ink">
+        {rest} more
+      </a>
+    );
+  }
+  return (
+    <>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {i === 0 ? "" : i === parts.length - 1 ? " and " : ", "}
+          {part}
         </span>
-        <span className="mt-0.5 block text-[0.9rem] text-ink-soft">{ballot.council}</span>
-        <span className="mt-2 flex items-center gap-2">
-          <span aria-hidden="true" className="flex gap-1">
-            {ballot.candidates.map((candidate) => (
-              <span
-                key={`${candidate.name}-${candidate.party}`}
-                title={candidate.party}
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ background: (candidate.partySlug && getParty(candidate.partySlug)?.colour) || "var(--rule-strong)" }}
-              />
+      ))}
+    </>
+  );
+}
+
+function NextDay({ day, now, generalAhead }: { day: CalendarDay | undefined; now: Date; generalAhead: boolean }) {
+  if (!day) {
+    return (
+      <div>
+        <p className="kicker kicker-ink">Next polling day</p>
+        <p className="mt-4 max-w-2xl font-display text-[1.6rem] leading-snug sm:text-[2rem]">
+          No polling day is on our calendar {generalAhead ? "before the general election deadline" : "yet"}.
+        </p>
+        <p className="mt-3 max-w-2xl text-[1.02rem] leading-relaxed text-ink-soft">
+          Council by-elections are added once their nominations close, and national dates once they
+          are set.
+        </p>
+      </div>
+    );
+  }
+
+  const days = daysUntil(day.date, now);
+  const sameYear = day.date.slice(0, 4) === londonToday(now).slice(0, 4);
+  const when = format(day.date, { weekday: "long", day: "numeric", month: "long", ...(sameYear ? {} : { year: "numeric" }) });
+  const kind = kindOf(day);
+  const council = day.ballots.length;
+
+  return (
+    <div>
+      <p className="kicker kicker-ink flex items-center gap-2">
+        <Dot colour={KIND_COLOUR[kind]} />
+        Next polling day
+      </p>
+      <div className="mt-4 flex items-start gap-5 sm:gap-9">
+        <p className="shrink-0">
+          {days <= 0 ? (
+            <span className="block font-display text-[3.4rem] font-bold leading-[0.85] tracking-[-0.02em] sm:text-[5rem]">Today</span>
+          ) : (
+            <>
+              <span className="block font-display text-[4.4rem] font-bold leading-[0.8] tracking-[-0.02em] tabular sm:text-[6.4rem]">
+                {days.toLocaleString("en-GB")}
+              </span>
+              <span className="mt-2 block text-[0.95rem] font-semibold text-ink-soft">{days === 1 ? "day to go" : "days to go"}</span>
+            </>
+          )}
+        </p>
+        <div className="min-w-0 pt-0.5 sm:pt-1.5">
+          <h2 id="next-heading" className="text-balance font-display text-[1.85rem] leading-[1.02] tracking-[-0.02em] sm:text-[2.9rem]">
+            {when}
+          </h2>
+          <p className="mt-2.5 max-w-2xl text-[1.02rem] leading-snug text-ink-soft sm:text-[1.15rem]">
+            {day.events.length ? <span className="font-semibold text-ink">{day.events.map((e) => e.name).join(" and ")}</span> : null}
+            {day.events.length && council ? ", and " : null}
+            {council === 1 ? (
+              <>
+                {day.events.length ? "a council by-election in " : "Council by-election in "}
+                <WardList ballots={day.ballots} date={day.date} />
+              </>
+            ) : council > 1 ? (
+              <>
+                {plural(council, "council by-election")}: <WardList ballots={day.ballots} date={day.date} />
+              </>
+            ) : null}
+            {days <= 0 ? ". Polls close at 10pm." : null}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function GeneralDeadline({ day, now }: { day: CalendarDay; now: Date }) {
+  const days = daysUntil(day.date, now);
+  return (
+    <div className="border-t border-rule pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+      <p className="kicker kicker-muted flex items-center gap-2">
+        <Dot colour={KIND_COLOUR.general} />
+        General election
+      </p>
+      <p className="mt-4 flex items-baseline gap-2.5">
+        <span className="font-display text-[2.6rem] font-bold leading-[0.85] tracking-[-0.02em] tabular sm:text-[3.2rem]">
+          {days.toLocaleString("en-GB")}
+        </span>
+        <span className="text-[0.95rem] font-semibold text-ink-soft">days at most</span>
+      </p>
+      <p className="mt-3 max-w-sm text-[1rem] leading-snug text-ink-soft">
+        <span className="font-semibold text-ink">{format(day.date, { day: "numeric", month: "long", year: "numeric" })}</span> is
+        the latest it can be held. A Prime Minister can call one sooner.
+      </p>
+    </div>
+  );
+}
+
+/* ── One polling day still to come, in its month ────────────────────────── */
+
+const colourOf = (slug: string | null) => (slug && getParty(slug)?.colour) || "var(--rule-strong)";
+
+function WardRow({ ballot }: { ballot: Ballot }) {
+  const parties = [...new Map(ballot.candidates.map((c) => [partyName(c.party), c])).entries()].sort(([a], [b]) => a.localeCompare(b));
+  return (
+    <li className="border-t border-rule first:border-t-0">
+      <Link href={`/elections/${ballot.slug}`} className="tap group block py-3.5">
+        <span className="flex items-baseline justify-between gap-4">
+          <span className="min-w-0">
+            <span className="font-display text-[1.3rem] leading-tight group-hover:text-oxblood sm:text-[1.4rem]">{ballot.ward}</span>
+            <span className="ml-2 text-[0.92rem] text-ink-soft">{ballot.council}</span>
+          </span>
+          <span aria-hidden="true" className="shrink-0 text-ink-faint transition-transform group-hover:translate-x-0.5">
+            →
+          </span>
+        </span>
+        {/* On a phone the parties are a row of dots, so a ward stays two lines;
+            from sm up there is room to name them, alphabetically. */}
+        <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.84rem] text-ink-soft">
+          <span aria-hidden="true" className="flex gap-1 sm:hidden">
+            {parties.map(([name, candidate]) => (
+              <span key={name} className="h-2.5 w-2.5 rounded-full" style={{ background: colourOf(candidate.partySlug) }} />
             ))}
           </span>
-          <span className="text-[0.8rem] font-semibold text-ink-faint">
-            {ballot.candidates.length} {ballot.candidates.length === 1 ? "candidate" : "candidates"}
+          <span className="font-semibold text-ink-faint">
+            {plural(ballot.candidates.length, "candidate")}
+            <span className="sr-only">: {parties.map(([name]) => name).join(", ")}</span>
           </span>
+          {parties.map(([name, candidate]) => (
+            <span key={name} aria-hidden="true" className="hidden items-center gap-1.5 sm:inline-flex">
+              <span className="h-2 w-2 rounded-full" style={{ background: colourOf(candidate.partySlug) }} />
+              {name}
+            </span>
+          ))}
         </span>
       </Link>
     </li>
@@ -383,50 +438,37 @@ function WardLink({ ballot }: { ballot: Ballot }) {
 
 function UpcomingDay({ day, now }: { day: CalendarDay; now: Date }) {
   const kind = kindOf(day);
+  const label = day.events.length ? (kind === "general" ? "General election" : "Polling day") : day.ballots.length === 1 ? "Council by-election" : plural(day.ballots.length, "council by-election");
   return (
-    <li id={`day-${day.date}`} className="grid scroll-mt-28 grid-cols-[4rem_minmax(0,1fr)] gap-x-5 border-t border-rule py-6 first:border-t-0 first:pt-0 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-x-7">
+    <li
+      id={`day-${day.date}`}
+      className="grid scroll-mt-28 grid-cols-[3.75rem_minmax(0,1fr)] gap-x-5 border-t border-rule py-6 first:border-t-0 first:pt-0 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-x-7"
+    >
       <DateStamp iso={day.date} />
       <div className="min-w-0">
         <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.78rem] font-bold uppercase tracking-[0.14em]">
-          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: KIND_COLOUR[kind] }} />
-          <span style={{ color: kind === "council" ? "var(--ink)" : KIND_COLOUR[kind] }}>
-            {day.events.length ? KIND_LABEL[kind] : day.ballots.length === 1 ? "Council by-election" : KIND_LABEL.council}
-          </span>
-          <span className="font-semibold normal-case tracking-normal text-ink-faint">
-            {away(daysUntil(day.date, now))}
-          </span>
+          <Dot colour={KIND_COLOUR[kind]} />
+          <span style={{ color: kind === "general" ? KIND_COLOUR.general : "var(--ink)" }}>{label}</span>
+          <span className="font-semibold normal-case tracking-normal text-ink-faint">{away(daysUntil(day.date, now))}</span>
         </p>
 
-        {day.events.length ? (
-          <div className="mt-1">
-            {day.events.map((event) => (
-              <details key={event.name} className="group border-b border-rule last:border-b-0">
-                <summary className="tap flex min-h-11 max-w-3xl cursor-pointer list-none items-center justify-between gap-4 py-2.5 [&::-webkit-details-marker]:hidden">
-                  <span className="min-w-0">
-                    <h3 className="font-display text-[1.6rem] leading-tight tracking-[-0.01em] sm:text-[2rem]">
-                      {event.name}
-                    </h3>
-                    <span className={`mt-0.5 block text-[0.72rem] font-bold uppercase tracking-[0.14em] ${CERTAINTY_CLASS[event.certainty] ?? "text-ink-soft"}`}>
-                      {CERTAINTY_LABEL[event.certainty]}
-                    </span>
-                  </span>
-                  <Chevron />
-                </summary>
-                <div className="pb-4">
-                  <p className="max-w-3xl text-[1rem] leading-relaxed text-ink-soft sm:text-[1.05rem]">{event.detail}</p>
-                  <p className="mt-2.5">
-                    <Cite source={event.source} />
-                  </p>
-                </div>
-              </details>
-            ))}
+        {day.events.map((event) => (
+          <div key={event.name} className="mt-3 border-b border-rule pb-4 last:border-b-0 last:pb-0">
+            <h4 className="font-display text-[1.55rem] leading-tight tracking-[-0.01em] sm:text-[1.8rem]">{event.name}</h4>
+            <p className={`mt-1 text-[0.72rem] font-bold uppercase tracking-[0.14em] ${CERTAINTY_CLASS[event.certainty] ?? "text-ink-soft"}`}>
+              {CERTAINTY_LABEL[event.certainty]}
+            </p>
+            <p className="mt-2 text-[1rem] leading-relaxed text-ink-soft sm:text-[1.05rem]">{event.detail}</p>
+            <p className="mt-2.5">
+              <Cite source={event.source} />
+            </p>
           </div>
-        ) : null}
+        ))}
 
         {day.ballots.length ? (
-          <ul className="mt-3 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className={day.events.length ? "mt-4 border-t border-rule" : "mt-2"}>
             {day.ballots.map((ballot) => (
-              <WardLink key={ballot.slug} ballot={ballot} />
+              <WardRow key={ballot.slug} ballot={ballot} />
             ))}
           </ul>
         ) : null}
@@ -437,74 +479,105 @@ function UpcomingDay({ day, now }: { day: CalendarDay; now: Date }) {
 
 /* ── Coming up ──────────────────────────────────────────────────────────── */
 
-function MonthHeading({ ym }: { ym: string }) {
-  return (
-    <h2 className="font-display leading-none tracking-[-0.02em]">
-      <span className="text-[2.2rem] sm:text-[2.6rem]">{monthName(ym)}</span>{" "}
-      <span className="text-[1.3rem] text-ink-faint sm:text-[1.5rem]">{ym.slice(0, 4)}</span>
-    </h2>
-  );
+/**
+ * The one line that gives a sense of scale: the longest stretch where the
+ * calendar runs dry, read from the data so it moves when dates are added.
+ * Short gaps between nearby months are left alone: council by-elections fill
+ * them as nominations close.
+ */
+function quietStretch(months: { ym: string; items: CalendarDay[] }[]): string | null {
+  let longest: { from: string; after: (typeof months)[number]; length: number } | null = null;
+  for (let i = 1; i < months.length; i++) {
+    const length = monthsBetween(months[i - 1].ym, months[i].ym);
+    if (length >= 6 && (!longest || length > longest.length)) {
+      longest = { from: nextMonth(months[i - 1].ym), after: months[i], length };
+    }
+  }
+  if (!longest) return null;
+  const { from, after } = longest;
+  const lastListed = nextMonth(from, -1);
+  const toGeneral = after.items.some((d) => kindOf(d) === "general");
+  const end = toGeneral ? "the general election deadline" : `${monthName(after.ym)} ${after.ym.slice(0, 4)}`;
+  return `Nothing else is on our calendar between ${monthName(from)} ${from.slice(0, 4)} and ${end}. Polling days after ${monthName(lastListed)} ${lastListed.slice(0, 4)} will be added as they are confirmed.`;
 }
 
-function Gap({ from, to }: { from: string; to: string }) {
+function WhereNext() {
+  const links = [
+    { href: POLLING_STATION_FINDER.url, label: "Find your polling station", note: `${POLLING_STATION_FINDER.label}, from Democracy Club`, external: true },
+    { href: "/elections/by-elections", label: "Every council by-election", note: "Ward by ward, with every candidate" },
+    { href: "#results", label: "Results so far", note: "Every contest this Parliament" },
+  ];
   return (
-    <li className="flex items-center gap-4 border-t border-rule py-5 text-[0.95rem] text-ink-faint">
-      <span aria-hidden="true" className="flex flex-col gap-1">
-        <span className="h-1 w-1 rounded-full bg-[color:var(--rule-strong)]" />
-        <span className="h-1 w-1 rounded-full bg-[color:var(--rule-strong)]" />
-        <span className="h-1 w-1 rounded-full bg-[color:var(--rule-strong)]" />
-      </span>
-      <span>
-        <span className="font-semibold text-ink-soft">{monthRange(from, to)}:</span> nothing on our calendar yet.
-      </span>
-    </li>
+    <aside aria-label="Where next" className="border-t border-rule pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-1">
+      <ul className="grid gap-1">
+        {links.map((link) => (
+          <li key={link.href}>
+            <a
+              href={link.href}
+              {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="tap group flex items-baseline justify-between gap-4 border-b border-rule py-3"
+            >
+              <span>
+                <span className="block font-semibold text-ink group-hover:text-oxblood">{link.label}</span>
+                <span className="block text-[0.88rem] text-ink-faint">{link.note}</span>
+              </span>
+              <span aria-hidden="true" className="text-ink-faint">
+                {link.external ? "↗" : "→"}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
   );
 }
 
 export function ComingUp({ now }: { now: Date }) {
   const today = londonToday(now);
   const days = upcomingDays(now);
+  const general = days.find((d) => kindOf(d) === "general");
+  const next = days.find((d) => kindOf(d) !== "general");
   const months = byMonth(days);
-
-  if (!days.length) {
-    return (
-      <p className="measure mt-8 text-[1.05rem] leading-relaxed text-ink-soft">
-        No polling day is on our calendar yet. Council by-elections are added once nominations
-        close.
-      </p>
-    );
-  }
 
   /* Contests already held this month stay on its grid, as rings that open the
      results. */
   const held = new Map<string, Mark>();
   const thisMonth = today.slice(0, 7);
-  for (const polling of POLLING_DAYS) {
+  for (const polling of FEED) {
     if (polling.date.startsWith(thisMonth) && pollsCloseAt(polling.date) <= now) {
-      held.set(polling.date, { kind: "council", href: "#results", label: `${format(polling.date, { day: "numeric", month: "long" })}: results`, held: true });
+      held.set(polling.date, { kind: "council", href: "#results", label: `${dayMonth(polling.date)}: results`, held: true });
     }
   }
   for (const result of recentResults) {
     if (result.date.startsWith(thisMonth) && result.date < today) {
-      held.set(result.date, { kind: "national", href: "#results", label: `${format(result.date, { day: "numeric", month: "long" })}: results`, held: true });
+      held.set(result.date, { kind: "national", href: "#results", label: `${dayMonth(result.date)}: results`, held: true });
     }
   }
 
-  const blocks: React.ReactNode[] = [];
-  months.forEach(({ ym, items }, index) => {
-    const prev = months[index - 1];
-    if (prev && nextMonth(prev.ym) !== ym) {
-      blocks.push(<Gap key={`gap-${ym}`} from={nextMonth(prev.ym)} to={nextMonth(ym, -1)} />);
-    }
+  const segments = months.map(({ ym, items }) => {
+    const short = `${monthShort(ym)} ${ym.slice(0, 4)}`;
+    const isGeneral = items.some((d) => kindOf(d) === "general");
+    return {
+      id: ym,
+      title: `${monthName(ym)} ${ym.slice(0, 4)}`,
+      label: isGeneral ? (
+        <>
+          {short} <span className="font-normal opacity-75">general election deadline</span>
+        </>
+      ) : (
+        short
+      ),
+    };
+  });
 
+  const panels = months.map(({ ym, items }) => {
     const marks = new Map<string, Mark>(ym === thisMonth ? held : []);
     for (const day of items) {
-      marks.set(day.date, { kind: kindOf(day), href: `#day-${day.date}`, label: `${format(day.date, { day: "numeric", month: "long" })}: ${describe(day)}` });
+      marks.set(day.date, { kind: kindOf(day), href: `#day-${day.date}`, label: `${dayMonth(day.date)}: ${day.events.map((e) => e.name).concat(day.ballots.length ? [plural(day.ballots.length, "council by-election")] : []).join(" and ")}` });
     }
     const heldHere = ym === thisMonth && held.size > 0;
-
-    blocks.push(
-      <li key={ym} className="grid gap-x-12 gap-y-6 border-t border-rule-strong py-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:py-10">
+    return (
+      <div key={ym} className="grid gap-x-12 gap-y-7 pb-10 md:grid-cols-[16rem_minmax(0,1fr)] xl:gap-x-16">
         <div>
           <MonthHeading ym={ym} />
           <div className="mt-5">
@@ -518,24 +591,35 @@ export function ComingUp({ now }: { now: Date }) {
             </p>
           ) : null}
         </div>
-        <ol>
+        <ol className="min-w-0 max-w-[52rem]">
           {items.map((day) => (
             <UpcomingDay key={day.date} day={day} now={now} />
           ))}
         </ol>
-      </li>
+      </div>
     );
   });
 
+  const quiet = quietStretch(months);
+
   return (
     <>
-      <RoadAhead days={days} now={now} />
-      <ol className="border-b border-rule">{blocks}</ol>
-      <p className="mt-8">
-        <Link href="/elections/by-elections" className="pill pill-outline pill-sm">
-          Every council by-election, ward by ward <span aria-hidden="true">→</span>
-        </Link>
-      </p>
+      <FeedNote />
+
+      <section
+        aria-labelledby="next-heading"
+        className={`mt-8 grid gap-y-7 pb-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-10 xl:grid-cols-[minmax(0,1fr)_26rem] ${months.length ? "border-b border-rule-strong" : ""}`}
+      >
+        <NextDay day={next} now={now} generalAhead={Boolean(general)} />
+        {general ? <GeneralDeadline day={general} now={now} /> : null}
+      </section>
+
+      {months.length ? (
+        <section aria-label="Month by month" className="mt-8 grid gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-10 xl:grid-cols-[minmax(0,1fr)_26rem]">
+          <MonthSwitcher months={segments} panels={panels} label="Months with a polling day" note={quiet} />
+          <WhereNext />
+        </section>
+      ) : null}
     </>
   );
 }
@@ -575,20 +659,24 @@ function ContestRow({ contest }: { contest: Contest }) {
   const seat = byElection ? contest.name.replace(/ by-election$/, "") : contest.name;
   const winner = contest.winner;
   const party = winner ? partyBySlug[winner.party] : undefined;
+  const image = contest.image;
 
   return (
     <div className="flex max-w-3xl gap-3.5 sm:gap-5">
-      {contest.image.kind === "portrait" ? (
-        <Portrait slug={contest.image.slug} name={contest.image.name} size="sm" party={party?.slug} accent={party?.colour} />
+      {image?.kind === "portrait" ? (
+        <Portrait slug={image.slug} name={image.name} size="sm" party={party?.slug} accent={party?.colour} />
+      ) : image?.kind === "photo" ? (
+        <ResultPhoto slug={image.slug} alt={image.alt} />
       ) : (
-        <ResultPhoto slug={contest.image.slug} alt={contest.image.alt} />
+        /* No picture: keep the words in line with the rows that have one. */
+        <span aria-hidden="true" className="h-12 w-12 shrink-0" />
       )}
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-2 text-[0.74rem] font-bold uppercase tracking-[0.14em] text-ink-faint">
-          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: KIND_COLOUR.national }} />
+          <Dot colour={KIND_COLOUR.national} />
           {byElection ? "Westminster by-election" : "Polling day"}
         </p>
-        <h3 className="mt-1 font-display text-[1.5rem] leading-tight tracking-[-0.01em] sm:text-[1.8rem]">{seat}</h3>
+        <h4 className="mt-1 font-display text-[1.5rem] leading-tight tracking-[-0.01em] sm:text-[1.8rem]">{seat}</h4>
         {winner && party ? (
           <>
             <p className="mt-1 text-[0.95rem] text-ink-soft">
@@ -606,10 +694,10 @@ function ContestRow({ contest }: { contest: Contest }) {
         ) : (
           <p className="mt-1 text-[0.95rem] text-ink-soft">{contest.headline}</p>
         )}
-        <details className="group mt-1">
+        <details className="group/more mt-1">
           <summary className="tap inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-[0.9rem] font-semibold text-ink-soft [&::-webkit-details-marker]:hidden">
             What happened
-            <Chevron />
+            <Chevron group="more" />
           </summary>
           {winner ? <p className="font-display text-[1.15rem] leading-snug">{contest.headline}</p> : null}
           <p className="mt-1.5 text-[1rem] leading-relaxed text-ink-soft">{contest.detail}</p>
@@ -627,10 +715,10 @@ function CouncilDay({ date, ballots, now }: { date: string; ballots: Ballot[]; n
   return (
     <div>
       <p className="flex items-center gap-2 text-[0.74rem] font-bold uppercase tracking-[0.14em] text-ink-faint">
-        <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: KIND_COLOUR.council }} />
-        {ballots.length === 1 ? "Council by-election" : `${ballots.length} council by-elections`}
+        <Dot colour={KIND_COLOUR.council} />
+        {ballots.length === 1 ? "Council by-election" : plural(ballots.length, "council by-election")}
       </p>
-      <ul className="mt-2 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="mt-2">
         {ballots.map((ballot) => {
           const result = ballot.result;
           const party = result?.partySlug ? getParty(result.partySlug) : undefined;
@@ -643,21 +731,18 @@ function CouncilDay({ date, ballots, now }: { date: string; ballots: Ballot[]; n
                   className="w-1.5 shrink-0 rounded-full"
                   style={{ background: result ? (party?.colour ?? "var(--ink-faint)") : "var(--rule)" }}
                 />
-                <span className="min-w-0">
-                  <span className="block font-display text-[1.2rem] leading-tight group-hover:text-oxblood sm:text-[1.3rem]">
-                    {ballot.ward}
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                  <span className="min-w-0">
+                    <span className="font-display text-[1.2rem] leading-tight group-hover:text-oxblood sm:text-[1.3rem]">{ballot.ward}</span>
+                    <span className="ml-2 text-[0.88rem] text-ink-soft">{ballot.council}</span>
                   </span>
-                  <span className="mt-0.5 block text-[0.86rem] text-ink-soft">
-                    {ballot.council}
-                    {" · "}
+                  <span className="shrink-0 text-[0.9rem]">
                     {result ? (
                       <span className="font-semibold text-ink">
-                        {/^independent$/i.test(result.party) ? "Independent" : shortParty(result.party)}
+                        {/^independent$/i.test(result.party) ? "Independent" : partyName(result.party)}
                       </span>
-                    ) : status === "counting" ? (
-                      "count under way"
                     ) : (
-                      "result not recorded"
+                      <span className="text-ink-faint">{status === "counting" ? "Count under way" : "Result not recorded"}</span>
                     )}
                   </span>
                 </span>
@@ -670,11 +755,28 @@ function CouncilDay({ date, ballots, now }: { date: string; ballots: Ballot[]; n
   );
 }
 
+/** "1 Westminster by-election and 11 council by-elections". */
+function monthTally(items: Held[]): string {
+  const westminster = items.filter((i) => i.kind === "contest" && i.contest.name.endsWith(" by-election")).length;
+  const days = items.filter((i) => i.kind === "contest" && !i.contest.name.endsWith(" by-election")).length;
+  const council = items.reduce((sum, i) => sum + (i.kind === "council" ? i.ballots.length : 0), 0);
+  return [
+    westminster ? plural(westminster, "Westminster by-election") : "",
+    days ? plural(days, "national polling day") : "",
+    council ? plural(council, "council by-election") : "",
+  ]
+    .filter(Boolean)
+    .join(" and ");
+}
+
+/** How many of the newest months open on arrival; older ones wait behind a tap. */
+const OPEN_MONTHS = 2;
+
 export function Results({ now }: { now: Date }) {
   const today = londonToday(now);
   const held: Held[] = [
     ...recentResults.map((contest) => ({ date: contest.date, kind: "contest" as const, contest })),
-    ...POLLING_DAYS.filter((day) => pollsCloseAt(day.date) <= now).map((day) => ({
+    ...FEED.filter((day) => pollsCloseAt(day.date) <= now).map((day) => ({
       date: day.date,
       kind: "council" as const,
       ballots: day.ballots,
@@ -685,59 +787,66 @@ export function Results({ now }: { now: Date }) {
 
   return (
     <>
+      <FeedNote />
       <p className="mt-8 max-w-3xl text-[1rem] leading-relaxed text-ink-soft">
         Newest first. Westminster contests show the winner&rsquo;s share of the vote; council wards
-        are ruled in the winning party&rsquo;s colour, and open on every candidate.
+        are ruled in the winning party&rsquo;s colour and open on every candidate.
       </p>
 
-      <ol className="mt-6 border-b border-rule">
-        {months.map(({ ym, items }) => {
+      <div className="mt-6 border-b border-rule">
+        {months.map(({ ym, items }, index) => {
           const marks = new Map<string, Mark>();
           for (const item of items) {
             if (!marks.has(item.date) || item.kind === "contest") {
               marks.set(item.date, {
                 kind: item.kind === "contest" ? "national" : "council",
                 href: `#held-${item.date}`,
-                label: `${format(item.date, { day: "numeric", month: "long" })}: ${item.kind === "contest" ? item.contest.name : "council by-elections"}`,
+                label: `${dayMonth(item.date)}: ${item.kind === "contest" ? item.contest.name : "council by-elections"}`,
               });
             }
           }
           const dates = [...new Set(items.map((item) => item.date))];
 
           return (
-            <li key={ym} className="grid gap-x-12 gap-y-5 border-t border-rule-strong py-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:py-10">
-              <div>
-                <MonthHeading ym={ym} />
-                <div className="mt-5 hidden lg:block">
+            <details key={ym} open={index < OPEN_MONTHS} className="group/month border-t border-rule-strong">
+              <summary className="tap flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+                <span className="flex min-w-0 flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-6">
+                  <MonthHeading ym={ym} />
+                  <span className="text-[0.95rem] text-ink-soft">{monthTally(items)}</span>
+                </span>
+                <Chevron group="month" />
+              </summary>
+              <div className="grid gap-x-12 pb-8 lg:grid-cols-[16rem_minmax(0,1fr)] xl:gap-x-16">
+                <div className="hidden pt-1 lg:block">
                   <MonthGrid ym={ym} today={today} marks={marks} />
                 </div>
+                <ol className="min-w-0 max-w-[56rem]">
+                  {dates.map((date) => (
+                    <li
+                      key={date}
+                      id={`held-${date}`}
+                      className="grid scroll-mt-28 grid-cols-[3.75rem_minmax(0,1fr)] gap-x-5 border-t border-rule py-6 first:border-t-0 first:pt-1 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-x-7"
+                    >
+                      <DateStamp iso={date} />
+                      <div className="grid min-w-0 gap-6">
+                        {items
+                          .filter((item) => item.date === date)
+                          .map((item) =>
+                            item.kind === "contest" ? (
+                              <ContestRow key={item.contest.name} contest={item.contest} />
+                            ) : (
+                              <CouncilDay key={`council-${date}`} date={date} ballots={item.ballots} now={now} />
+                            )
+                          )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <ol>
-                {dates.map((date) => (
-                  <li
-                    key={date}
-                    id={`held-${date}`}
-                    className="grid scroll-mt-28 grid-cols-[4rem_minmax(0,1fr)] gap-x-5 border-t border-rule py-6 first:border-t-0 first:pt-0 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-x-7"
-                  >
-                    <DateStamp iso={date} />
-                    <div className="grid min-w-0 gap-6">
-                      {items
-                        .filter((item) => item.date === date)
-                        .map((item) =>
-                          item.kind === "contest" ? (
-                            <ContestRow key={item.contest.name} contest={item.contest} />
-                          ) : (
-                            <CouncilDay key={`council-${date}`} date={date} ballots={item.ballots} now={now} />
-                          )
-                        )}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </li>
+            </details>
           );
         })}
-      </ol>
+      </div>
     </>
   );
 }

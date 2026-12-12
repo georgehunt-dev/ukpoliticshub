@@ -64,7 +64,8 @@ export const recentResults: {
   headline: string;
   detail: string;
   winner?: ResultWinner;
-  image: ResultImage;
+  /** Left out where no one picture carries the contest. */
+  image?: ResultImage;
   source: Source;
 }[] = [
   {
@@ -156,14 +157,9 @@ export const recentResults: {
     headline: "Three sets of elections on one day",
     detail:
       "UK local elections were held alongside the Scottish Parliament and Welsh Senedd elections: the first nationwide test of the post-2024 party landscape.",
-    // No single figure carries a three-nation polling day, so this one gets a
-    // polling station rather than a portrait.
-    image: {
-      kind: "photo",
-      slug: "polling-station",
-      alt: "A bilingual polling station sign outside a Welsh polling place",
-      caption: "A polling station in Swansea",
-    },
+    // No single figure carries a three-nation polling day, so this one has no
+    // picture. It used to carry the polling-station sign, which the house
+    // rules keep off the site as a weak picture.
     source: {
       label: "Wikipedia, 2026 United Kingdom local elections",
       url: "https://en.wikipedia.org/wiki/2026_United_Kingdom_local_elections",
