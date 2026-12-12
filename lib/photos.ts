@@ -21,6 +21,7 @@ const photos = photoData.photos as Record<string, Photo>;
 export type PhotoSlug =
   | "downing-street"
   | "westminster"
+  | "westminster-above"
   | "royal-navy"
   | "buckingham-palace"
   | "london"

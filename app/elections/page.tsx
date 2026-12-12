@@ -27,8 +27,8 @@ export default function ElectionsPage() {
   return (
     <>
       <PageHero
-        photo="election-count"
-        alt="Sealed ballot boxes waiting to be opened at a general election count"
+        photo="westminster-above"
+        alt="Big Ben and the Palace of Westminster from above, with the City of London behind"
         size="compact"
         eyebrow="This Parliament"
         title="UK elections"

@@ -41,6 +41,15 @@ const PHOTOS = {
     // are keyed on the address, and kept serving the old picture under it.
     name: "westminster-dusk",
   },
+  "westminster-above": {
+    // The Elections page's opening (George's pick of three, 12 Dec 2026: "love
+    // that, beats the polling one"). Big Ben, the Palace and the City behind,
+    // from the dome of Methodist Central Hall.
+    file: "Palace of Westminster from the dome on Methodist Central Hall.jpg",
+    use: "Elections page",
+    position: "50% 40%",
+    width: 2400,
+  },
   "royal-navy": {
     file: "Royal Navy Type 23 frigate HMS Kent MOD 45151431.jpg",
     use: "Threat levels section",

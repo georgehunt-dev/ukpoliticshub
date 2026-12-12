@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T13:32:28.400Z",
+  "fetchedAt": "2026-12-12T20:39:48.937Z",
   "photos": {
     "downing-street": {
       "slug": "downing-street",
@@ -322,6 +322,20 @@
       "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Cylindrical_stereotype_for_Rotary_printing_press.jpg",
       "width": 2000,
       "height": 1328
+    },
+    "westminster-above": {
+      "slug": "westminster-above",
+      "file": "/img/photos/westminster-above.jpg",
+      "use": "Elections page",
+      "position": "50% 40%",
+      "commonsFile": "Palace of Westminster from the dome on Methodist Central Hall.jpg",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Colin",
+      "description": "The Palace of Westminster (Houses of Parliament) from the dome on Methodist Central Hall , which is only open to the public once a year on Open House London weekend. Photographer's notes: Each of the 12 frames (2 columns, 6 rows, landscape)",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg",
+      "width": 2400,
+      "height": 1600
     }
   }
 }
