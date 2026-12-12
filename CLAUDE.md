@@ -74,7 +74,9 @@ look is a broadsheet set like a modern app:
   which is held to a centred `.frame` and sets the blocks that carry their own ground
   (navy, a photograph, sunk parchment) as rounded inset `.sheet`s, so it never cuts from
   parchment to navy across the full width of a wide screen. Do not carry sheets onto
-  inner pages. Buttons are pills (`.pill` with `-ink`,
+  inner pages. The news desk (`components/NewsDesk.tsx`) is the other exception: its
+  middle column sets each both-sides story as a rounded card with its photograph, the
+  design George picked from three (12 Dec 2026). Keep it to that column. Buttons are pills (`.pill` with `-ink`,
   `-light`, `-ghost`, `-outline`, `-sm`). Labels are `.kicker`; colour it with
   `.kicker-ink`, `.kicker-muted` or `.kicker-light`, because Tailwind text colours lose to it.
 - **The mark is the hub.** The centre of the Union Flag cropped to a circle, where every

@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import Storyline from "@/components/Storyline";
+import NewsDesk from "@/components/NewsDesk";
 import SubjectFinder from "@/components/SubjectFinder";
 import { NewsStructuredData } from "@/components/StructuredData";
 import { SectionHeading } from "@/components/ui";
-import { FEED_COUNT, outletById, outlets } from "@/data/news";
+import { FEED_COUNT, outlets } from "@/data/news";
 import { subjects } from "@/data/subjects";
 import { getNews } from "@/lib/news";
-import { coverageFor, labelFor, leanOf, subjectCounts } from "@/lib/subjects";
+import { subjectCounts } from "@/lib/subjects";
+import { buildDesk } from "@/lib/events";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -26,27 +27,7 @@ export default async function NewsPage() {
   const { items, live, usingFallback, fetchedAt } = await getNews();
 
   const counts = subjectCounts(items);
-  const covered = counts.filter((c) => c.count > 0);
-
-  // The best storylines across every subject, for the front of the desk.
-  const seen = new Set<string>();
-  const featured = covered
-    .slice(0, 8)
-    .flatMap(({ subject }) =>
-      coverageFor(subject, items)
-        .storylines.filter((line) => line.right > 0 && line.left + line.centre > 0)
-        .map((line) => ({ line, subject }))
-    )
-    .filter(({ line }) => {
-      if (seen.has(line.id)) return false;
-      seen.add(line.id);
-      return true;
-    })
-    .sort((a, b) => b.line.stories.length - a.line.stories.length)
-    .slice(0, 3);
-
-  const spread = { left: 0, centre: 0, right: 0 };
-  for (const item of items) spread[leanOf(outletById[item.outlet]?.bias ?? 0)] += 1;
+  const desk = buildDesk(items);
 
   return (
     <>
@@ -55,71 +36,23 @@ export default async function NewsPage() {
         alt="The Thames and the London skyline at sunset"
         eyebrow="The news desk"
         title="The same story, from both sides"
-        standfirst="Pick a person, a party or an issue and see how the left and the right have covered it: the same events, in their own words, with every masthead marked for where it sits."
+        standfirst="Every politics headline from the papers and broadcasters we read, set out by where each one sits: what only the left is running, what both sides are running in their own words, and what only the right is running."
       />
 
-      <div className="shell py-14 sm:py-16">
+      <div className="shell pb-14 sm:pb-16">
         <NewsStructuredData items={items} dateModified={fetchedAt} />
 
-        <div className="max-w-3xl">
-          <SubjectFinder
-            subjects={counts.map(({ subject, count }) => ({
-              slug: subject.slug,
-              name: subject.name,
-              role: subject.role,
-              count,
-            }))}
-          />
-        </div>
+        <NewsDesk desk={desk} />
 
-        {/* The day's spread, set like the front page's key numbers: hairlines
-            between the cells, no box round them. */}
-        <ul className="mt-10 grid grid-cols-2 gap-px border-y border-rule-strong bg-[color:var(--rule)] sm:grid-cols-4">
-          {[
-            { label: "Stories now", value: items.length },
-            { label: "Left of centre", value: spread.left },
-            { label: "Centre", value: spread.centre },
-            { label: "Right of centre", value: spread.right },
-          ].map((cell) => (
-            <li key={cell.label} className="bg-[color:var(--paper)] px-1 py-6 sm:px-6">
-              <p className="kicker text-ink-soft">{cell.label}</p>
-              <p className="mt-2 font-display text-5xl font-bold leading-none tracking-[-0.02em] tabular">
-                {cell.value}
-              </p>
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-3 text-[0.88rem] text-ink-faint">
+        <p className="mt-6 max-w-3xl text-[0.86rem] leading-relaxed text-ink-faint">
           {usingFallback ? (
-            <>Live feeds are unavailable, showing verified recent stories.</>
+            <>Live feeds are unavailable, showing verified recent stories. </>
           ) : (
-            <>
-              Pulled from {live.length} politics feeds, refreshed every 10 minutes.
-            </>
+            <>Pulled from {live.length} politics feeds, refreshed every 10 minutes. </>
           )}
+          Stories are matched by their wording, so &ldquo;only on the left&rdquo; means we found
+          no matching story from the right, not that none exists.
         </p>
-
-        {featured.length > 0 ? (
-          <section className="mt-16">
-            <SectionHeading
-              eyebrow="Both sides today"
-              title="Covered from both sides today"
-              standfirst="Where the left and the right are both running the same event, and wording it differently."
-            />
-            {featured.map(({ line, subject }) => (
-              <div key={line.id}>
-                <Storyline storyline={line} title={labelFor(line)} />
-                <p className="mt-1.5 text-[0.8rem] text-ink-faint">
-                  From{" "}
-                  <Link href={`/news/${subject.slug}`} className="link-underline font-medium">
-                    {subject.name}
-                  </Link>
-                </p>
-              </div>
-            ))}
-          </section>
-        ) : null}
 
         <section className="mt-16">
           <SectionHeading
@@ -127,6 +60,17 @@ export default async function NewsPage() {
             title="Every subject we track"
             standfirst="Leaders, parties and the issues they argue about. The number is how many stories the current feeds carry."
           />
+
+          <div className="mt-6 max-w-3xl">
+            <SubjectFinder
+              subjects={counts.map(({ subject, count }) => ({
+                slug: subject.slug,
+                name: subject.name,
+                role: subject.role,
+                count,
+              }))}
+            />
+          </div>
 
           <Reveal>
             <ul className="mt-7 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">

@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 12 December 2026
 
+- The news page is redesigned as a news desk: what only the left is running, the stories both sides are running with their headlines set against each other, and what only the right is running, under a left-to-right balance bar; on a phone, Left, Both sides and Right switch between them. Stories are now matched across papers by their wording rather than only by subject, and up to 50 a paper are read instead of 12 (217 headlines on the day, 9 stories found on both sides against 3). BBC and Guardian pictures load at full size. Outlet coverage counts rise from today because more of each paper is read
+  George picked this design from three: "I really like A… especially as it says both sides, left and right", and on matching: "we need to find as many as possible that match up".
 - The morning email is gone: the pop-up, the boxes on the front, news, election, seat, outlet and threat pages, and its endpoint (no mailing provider was ever set up, so it told everyone sign-ups were not open). In its place, one profile pop-up ("Create your free profile", shown once, after reading; plain parchment, swipe down to close on a phone, an X on a laptop, no "Not now") and a profile invitation at the foot of seat and by-election pages; the end of the profile questions offers "Tell a friend"
   George: "this one email each morning, I think that we should drop" and "the main thing is getting people a profile".
 - Sharing a seat or a by-election now leads with WhatsApp, dark, then small X and Facebook logos and Copy link; a phone gets WhatsApp and its own share sheet. Email and the written network names are gone

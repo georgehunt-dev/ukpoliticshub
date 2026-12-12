@@ -13,7 +13,12 @@ import type { NewsItem, NewsOutlet } from "@/lib/types";
  */
 
 const REVALIDATE_SECONDS = 600;
-const PER_OUTLET_LIMIT = 12;
+/**
+ * Up to this many stories a masthead. It was 12 until 12 December 2026; at 12
+ * the news desk could pair only 3 stories across left and right, and with every
+ * story the feeds carry (the BBC's runs to about 50) it found 9.
+ */
+const PER_OUTLET_LIMIT = 50;
 /** Anything older than this is stale for a daily politics table. */
 const MAX_AGE_DAYS = 21;
 
