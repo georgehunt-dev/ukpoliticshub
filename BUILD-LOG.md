@@ -20,12 +20,13 @@ Three jobs run on their own and are not logged one by one:
 
 ## 12 December 2026
 
-- The morning email is gone: the pop-up, the boxes on the front, news, election, seat, outlet and threat pages, and its endpoint (no mailing provider was ever set up, so it told everyone sign-ups were not open). In its place, one profile pop-up ("Create your free profile", shown once, after reading) and a profile invitation at the foot of seat and by-election pages; the end of the profile questions offers "Tell a friend"
+- The morning email is gone: the pop-up, the boxes on the front, news, election, seat, outlet and threat pages, and its endpoint (no mailing provider was ever set up, so it told everyone sign-ups were not open). In its place, one profile pop-up ("Create your free profile", shown once, after reading; plain parchment, swipe down to close on a phone, an X on a laptop, no "Not now") and a profile invitation at the foot of seat and by-election pages; the end of the profile questions offers "Tell a friend"
   George: "this one email each morning, I think that we should drop" and "the main thing is getting people a profile".
 - Sharing a seat or a by-election now leads with WhatsApp, dark, then small X and Facebook logos and Copy link; a phone gets WhatsApp and its own share sheet. Email and the written network names are gone
   George: "WhatsApp is the primary one", logos, no Instagram.
 - A by-election result shared on WhatsApp now sends the link with "Our local election results are in 👀" under it
   George's wording.
+- Resend set up for ukpoliticshub.com (account georgehuntpersonal, Ireland, tracking off), with its three DNS records added at GoDaddy, ready for the welcome email; nothing sends yet
 
 ## 11 December 2026
 
