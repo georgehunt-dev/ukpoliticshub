@@ -26,6 +26,7 @@ export type PhotoSlug =
   | "buckingham-palace"
   | "london"
   | "polling-station"
+  | "polling-station-kent"
   | "election-count"
   | "dover"
   | "economy"

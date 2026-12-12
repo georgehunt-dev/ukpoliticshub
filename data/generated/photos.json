@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T20:39:48.937Z",
+  "fetchedAt": "2026-12-12T20:41:09.454Z",
   "photos": {
     "downing-street": {
       "slug": "downing-street",
@@ -336,6 +336,20 @@
       "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg",
       "width": 2400,
       "height": 1600
+    },
+    "polling-station-kent": {
+      "slug": "polling-station-kent",
+      "file": "/img/photos/polling-station-kent.jpg",
+      "use": "Council by-elections page",
+      "position": "50% 42%",
+      "commonsFile": "Polling Station, Minster-in-Thanet, Kent, England, 2015-05-07-5156.jpg",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Slaunger",
+      "description": "Polling station in Minster-in-Thanet, Kent, England at the United Kingdom general election on May 7, 2015.",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Polling_Station,_Minster-in-Thanet,_Kent,_England,_2015-05-07-5156.jpg",
+      "width": 2000,
+      "height": 1805
     }
   }
 }

@@ -50,6 +50,14 @@ const PHOTOS = {
     position: "50% 40%",
     width: 2400,
   },
+  "polling-station-kent": {
+    // The council by-elections page (George's pick, 12 Dec 2026: "let's go
+    // for the polling image"). A different picture from the Swansea sign
+    // above, which stays off new pages.
+    file: "Polling Station, Minster-in-Thanet, Kent, England, 2015-05-07-5156.jpg",
+    use: "Council by-elections page",
+    position: "50% 42%",
+  },
   "royal-navy": {
     file: "Royal Navy Type 23 frigate HMS Kent MOD 45151431.jpg",
     use: "Threat levels section",

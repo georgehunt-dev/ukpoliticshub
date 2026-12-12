@@ -57,7 +57,9 @@ look is a broadsheet set like a modern app:
   returns: a full-bleed picture from the licensed set in `lib/photos.ts`, the title large in
   white Times on a dark foot of the picture, and the credit printed on it. A page with no
   suitable photograph passes none and gets the same opening in plain ink. The Dover cliffs
-  and the polling-station sign are weak pictures; keep them off new pages.
+  and the Swansea polling-station sign are weak pictures; keep them off new pages. The Kent
+  "Polling Station, way in" sign is a different picture, George's pick for the council
+  by-elections page (12 Dec 2026).
 - **The header floats.** A dark glass pill (`.glass-d`) over the photograph, set a touch
   less far down from the top than the shell is in from the side (`--header-drop`); level
   with it, George found it had dropped too far (8 Dec 2026). `main` keeps `--header-clear` of clearance for
