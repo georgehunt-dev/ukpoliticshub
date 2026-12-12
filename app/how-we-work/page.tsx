@@ -12,17 +12,20 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Methodology",
   description:
-    "How we rate news outlets, place parties on the left–right spectrum, report polls and build threat assessments, and what each method cannot tell you.",
+    "Who runs the site and pays for it, where every figure comes from, how we rate news outlets, place parties and compare policies, and what each method cannot tell you.",
   path: "/how-we-work",
 });
 
 const CONTENTS = [
   { id: "independence", label: "Independence" },
   { id: "polls", label: "Polling" },
-  { id: "bias", label: "How we rate news outlets" },
+  { id: "bias", label: "News and outlet ratings" },
   { id: "spectrum", label: "Placing parties" },
+  { id: "policies", label: "Comparing policies" },
+  { id: "elections", label: "Elections and your area" },
   { id: "russia", label: "The state assessments" },
   { id: "ask", label: "Ask" },
+  { id: "pictures", label: "Pictures and symbols" },
   { id: "corrections", label: "Corrections" },
 ];
 
@@ -50,10 +53,20 @@ export default function MethodologyPage() {
         <SectionHeading title="Independence" />
         <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">
           ukpoliticshub is not endorsed by, affiliated with, funded by or connected to any
-          political party, campaign or candidate. No party has any editorial input. Where we publish
-          a judgement of our own rather than a sourced fact, it is flagged{" "}
+          political party, campaign or candidate, and no party has any editorial input. It is not
+          a government site either, and nothing on it carries official standing unless it is
+          marked as an official figure. The site carries no advertising, sells nothing and has
+          never taken money from a party, campaign or candidate; readers can{" "}
+          <Link href="/mission" className="link-underline">put something in the tin</Link>, and that
+          buys no say over what is published.
+        </p>
+        <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+          Every figure carries its source, one click away. Where we publish a judgement of our own
+          rather than a sourced fact, it is flagged{" "}
           <strong className="font-semibold text-oxblood">Our assessment</strong> so you can weigh it
-          differently from an official figure.
+          differently from an official figure. Where a clean published figure does not exist, we
+          print a sourced sentence or a dash rather than an estimate. Wherever you pick a party, the
+          parties are listed alphabetically, never by poll position.
         </p>
       </section>
 
@@ -62,24 +75,44 @@ export default function MethodologyPage() {
         <SectionHeading title="Polling" />
         <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
           <p>
-            The Race for No.10 reports an existing published rolling average of British Polling
-            Council members&rsquo; voting-intention polls, rather than computing an average of our
-            own. That is deliberate: you can check our headline number against its source in one
-            click, and we cannot quietly put a thumb on the scale by choosing which polls to include.
+            The Race for No.10 reports a published polling average rather than computing one of our
+            own: PollCheck&rsquo;s 7-poll moving average, the average of the seven most recent
+            Westminster voting-intention polls from the major UK pollsters. That is deliberate: you
+            can check our headline number against its source in one click, and we cannot quietly put
+            a thumb on the scale by choosing which polls to include. We do not work out our own
+            movement figures either; a change is described only where a pollster has published the
+            comparison itself.
           </p>
           <p>
-            The individual polls behind the average are listed on the front page with their
-            pollster, fieldwork dates and a link to the pollster&rsquo;s own write-up. Not every poll
+            The individual polls are listed on the{" "}
+            <Link href="/polls" className="link-underline">polls page</Link> with their pollster,
+            fieldwork dates and a link to the pollster&rsquo;s own write-up. Not every poll
             in the average appears: some pollsters release to clients and aggregators without
             publishing a write-up of their own, and we would rather list fewer polls than cite a
             source that is not where the figure came from. Where a pollster did not publish a figure
-            for a party, we print an em dash rather than a zero or an estimate.
+            for a party, we print a dash rather than a zero or an estimate.
+          </p>
+          <p>
+            Restore Britain&rsquo;s figure is not on quite the same footing as the other five. Not
+            every pollster asks about it, and those that do ask in one of two ways: some name it in
+            the main list of parties, others show it only after a respondent picks &ldquo;another
+            party&rdquo;, and its share is markedly higher in the first. We print it because leaving
+            the party off would be the larger distortion, and we say so wherever the gap matters.
           </p>
           <p>
             <strong className="font-semibold text-ink">What this cannot tell you:</strong> vote share
-            is not seats. Under first-past-the-post a party on 12% nationally may hold five seats
-            while a party on 21% holds over a hundred. We do not publish a seat projection, because
-            the available models diverge sharply and get quoted as fact. Movements of a point or two
+            is not seats. In 2024 Reform UK won more votes than the Liberal Democrats but five seats
+            to their 72 (
+            <a
+              href="https://commonslibrary.parliament.uk/research-briefings/cbp-10009/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline"
+            >
+              House of Commons Library, General election 2024 results
+            </a>
+            ). We do not publish a seat projection, because the available models diverge sharply
+            and get quoted as fact. Movements of a point or two
             between polls are usually noise, not news.
           </p>
         </div>
@@ -87,20 +120,32 @@ export default function MethodologyPage() {
 
       {/* ── Outlet bias ─────────────────────────────────────────────────── */}
       <section id="bias" className="mt-16">
-        <SectionHeading title="How we rate news outlets" />
+        <SectionHeading title="News, and how we rate outlets" />
         <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
           <p>
             Each masthead carries a fixed position on a −10 (left) to +10 (right) scale. The rating
             describes the outlet, not the individual article, and it does not change from story to
             story. Positions draw on Ofcom&rsquo;s news-consumption research, the Reuters Institute
-            Digital News Report&rsquo;s left–right placement of news audiences, and published
+            Digital News Report&rsquo;s left–right placement of news audiences, and published YouGov
             perception surveys. Where those sources disagree, we take the midpoint.
           </p>
           <p>
-            We rate the outlet rather than the article on purpose. The news table is filled from live
-            RSS feeds with no human in the loop, so per-article scoring would mean having a model
-            judge the slant of every headline: precisely the point at which a site promising
-            neutrality becomes the story.
+            We rate the outlet rather than the article on purpose. The news page is filled from the
+            outlets&rsquo; own live feeds with no human choosing stories and no AI reading them, so
+            per-article scoring would mean having a model judge the slant of every headline:
+            precisely the point at which a site promising neutrality becomes the story. Headlines
+            and links belong to their publishers; we show the headline and, where an outlet&rsquo;s
+            feed supplies one, its picture, loaded from the outlet itself, and link to the story.
+          </p>
+          <p>
+            The news desk sets stories in three columns. An outlet rated −3 or further left counts as
+            the left, +3 or further right as the right, and anything between as the centre. Two
+            headlines from different outlets are treated as the same story when they were published
+            within three days of each other and share enough of their distinctive words; a story
+            carried by the right and by the left or centre goes in the middle as &ldquo;both
+            sides&rdquo;. Matching is by wording, so a story reworded beyond recognition is missed:
+            &ldquo;only on the left&rdquo; means only as far as we can match it, never a finding that
+            the other side ignored it.
           </p>
           <p>
             <strong className="font-semibold text-ink">What this cannot tell you:</strong> a
@@ -193,11 +238,58 @@ export default function MethodologyPage() {
                   {party.spectrum}
                 </span>
                 <span className="min-w-0 flex-1 text-[0.95rem] leading-snug text-ink-soft">
-                  {party.spectrumNote}
+                  {/* The note is written for the party's own page; here "below" would point nowhere. */}
+                  {party.spectrumNote.replace(/ Both are set out under Credibility and concerns below\.$/, " Both are set out on its page.")}
                 </span>
               </li>
             ))}
         </ul>
+      </section>
+
+      {/* ── Policies ────────────────────────────────────────────────────── */}
+      <section id="policies" className="mt-16">
+        <SectionHeading title="Comparing policies" />
+        <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
+          <p>
+            Every party answers the same ten questions, in the same order, so any two can be read
+            side by side. Each position is what the party has published or its leaders have said on
+            the record, taken from the party itself or from a named outlet reporting it, and links
+            to where it was found. We summarise; we do not grade a policy as good or bad.
+          </p>
+          <p>
+            Where we could not find a current position, the row still appears and says so, worded
+            to admit the gap may be ours rather than the party&rsquo;s. A newer or smaller party
+            will often have fewer sourced rows, and that reflects how much it has published, not
+            how hard we looked.
+          </p>
+          <p>
+            <strong className="font-semibold text-ink">Words that are themselves contested</strong>{" "}
+            are handled in the open. On small-boat crossings, for example, we use the Home
+            Office&rsquo;s own statistical term, explain that claiming asylum is not in itself
+            illegal, and note that much of the press and several parties use different words.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Elections ───────────────────────────────────────────────────── */}
+      <section id="elections" className="mt-16">
+        <SectionHeading title="Elections, seats and your area" />
+        <div className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
+          <p>
+            Council by-election dates, candidates and results come from Democracy Club&rsquo;s
+            candidates and elections database, which records them against each council&rsquo;s
+            published statement of persons nominated. A ward appears only once nominations have
+            closed; we never print a provisional list. Every other date and result carries its own
+            source.
+          </p>
+          <p>
+            MPs and the 2024 general election results for every seat come from the UK
+            Parliament&rsquo;s own Members API. When you look up a postcode, it goes from your
+            browser straight to postcodes.io, which publishes the Office for National
+            Statistics&rsquo; lookup; it never reaches our server, and only the constituency that
+            comes back is used.
+          </p>
+        </div>
       </section>
 
       {/* ── Russia ──────────────────────────────────────────────────────── */}
@@ -210,7 +302,7 @@ export default function MethodologyPage() {
             <strong className="font-semibold text-ink tabular">{russiaScore}/100</strong>, alongside
             Iran and China. Three measure the opposite: what the UK can currently rely on from the
             United States, NATO, and France and the EU. None of them measures the likelihood of open
-            war, which remains low.
+            war.
           </p>
           <p>
             The three threat assessments answer the <em>same six questions</em>, with the same
@@ -224,10 +316,10 @@ export default function MethodologyPage() {
           <p>
             Each factor is still scored 0–100 on its own evidence, and each shows the reporting
             behind it. Where a state has no evidence against one of the six, the factor still
-            appears, scores low, and says the evidence is absent, dropping the inconvenient
+            appears, scores low, and says the evidence is absent: dropping the inconvenient
             question is what broke the old model. Where the UK government has made a formal
-            designation. Russia and Iran sit on the enhanced tier of the Foreign Influence
-            Registration Scheme and China does not. We print it and score against it rather than
+            designation (Russia and Iran sit on the enhanced tier of the Foreign Influence
+            Registration Scheme, and China does not), we print it and score against it rather than
             around it. Where the state rejects the characterisation, the rejection is printed
             beside our assessment.
           </p>
@@ -241,7 +333,7 @@ export default function MethodologyPage() {
             not a meaning, and one rail carrying both would invite the reading that a strong
             alliance cancels out a hostile state.
           </p>
-          <p>The six questions and the weights every threat assessment carries:</p>
+          <p>The six questions and the weights every threat assessment carries, with Russia&rsquo;s current score on each:</p>
         </div>
 
         <ul className="panel mt-8 divide-y divide-[color:var(--rule)]">
@@ -328,7 +420,7 @@ export default function MethodologyPage() {
         <SectionHeading title="Ask, and what answers it" />
         <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">
           The Ask box on the front page and at the foot of every page opens a chat that answers
-          questions, and AI helps word the answers. It is worth being precise about what that
+          questions, and AI (Anthropic&rsquo;s Claude Haiku) helps word the answers. It is worth being precise about what that
           does and does not mean here, because the phrase covers a lot of very different things.
         </p>
 
@@ -354,7 +446,14 @@ export default function MethodologyPage() {
             question falls outside what we publish, it says the site does not cover that and
             offers the nearest pages we do hold. It is built to decline rather than to produce a
             confident guess: a plausible invented figure is the one failure this site cannot
-            absorb.
+            absorb. As a check that does not rely on the AI behaving, any answer that carries a
+            number the source page does not is thrown away, and the page&rsquo;s own words are shown
+            instead.
+          </p>
+          <p>
+            <span className="font-semibold text-ink">It will not tell you how to vote.</span> Asked
+            who to vote for, it says so plainly and points you to where every party stands on the
+            subjects people ask about most.
           </p>
           <p>
             <span className="font-semibold text-ink">It answers the same way every time.</span>{" "}
@@ -366,8 +465,24 @@ export default function MethodologyPage() {
             It can still be wrong, in the ordinary way that a summary of a longer page can be
             wrong. Where an answer and a page disagree, the page is the record. If you find one
             that is off, the correction note below applies to it as much as to any figure here.
+            What we keep from the questions people ask is set out in the{" "}
+            <Link href="/privacy#search" className="link-underline">privacy notice</Link>.
           </p>
         </div>
+      </section>
+
+      {/* ── Pictures ────────────────────────────────────────────────────── */}
+      <section id="pictures" className="mt-16">
+        <SectionHeading title="Pictures and symbols" />
+        <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">
+          Photographs and portraits are freely licensed, almost all from Wikimedia Commons, and each
+          is credited on the{" "}
+          <Link href="/colophon" className="link-underline">photo credits page</Link>. Party logos
+          and newspaper mastheads are their owners&rsquo; trademarks and are not reproduced: each
+          party&rsquo;s crest is the site&rsquo;s own drawing in that party&rsquo;s colour, and each
+          outlet is named in our own type. The crown on this site is our own ornament, not a
+          government or royal mark, and it never sits beside a party.
+        </p>
       </section>
 
       {/* ── Corrections ─────────────────────────────────────────────────── */}
@@ -376,8 +491,8 @@ export default function MethodologyPage() {
         <p className="mt-5 text-[1.05rem] leading-relaxed text-ink-soft">
           If a figure here is wrong or out of date, we want to fix it rather than defend it. Every
           number on this site carries a link to its source precisely so that errors are easy to
-          catch. Sourced data is refreshed on a rolling basis and each section states the date it
-          was last assessed.
+          catch. Figures are refreshed on a rolling basis, and dated figures say when they were
+          last checked.
         </p>
       </section>
       </div>
