@@ -576,7 +576,7 @@ export function ComingUp({ now }: { now: Date }) {
     }
     const heldHere = ym === thisMonth && held.size > 0;
     return (
-      <div key={ym} className="grid gap-x-12 gap-y-7 pb-10 md:grid-cols-[16rem_minmax(0,1fr)] xl:gap-x-16">
+      <div key={ym} className="grid gap-x-12 gap-y-7 pb-2 md:grid-cols-[16rem_minmax(0,1fr)] xl:gap-x-16">
         <div>
           <MonthHeading ym={ym} />
           <div className="mt-5">

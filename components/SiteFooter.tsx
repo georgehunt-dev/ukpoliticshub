@@ -25,7 +25,7 @@ const ABOUT = [
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-10 overflow-hidden">
+    <footer className="mt-6 overflow-hidden">
       <div className="frame pt-8 lg:pt-10">
         {/* The nameplate, set like a broadsheet's: an Oxford rule above and
             below, and the four nations of the United Kingdom between them. */}

@@ -36,7 +36,7 @@ export default function ElectionsPage() {
         standfirst="Every polling day ahead, set out by date, and how each contest went."
       />
 
-      <div className="shell pb-6 pt-8 sm:pb-8 sm:pt-10">
+      <div className="shell pb-2 pt-8 sm:pb-4 sm:pt-10">
         <PageTabs
           label="Elections"
           tabs={[
@@ -47,8 +47,10 @@ export default function ElectionsPage() {
           panels={[<ComingUp key="coming-up" now={now} />, <Results key="results" now={now} />]}
         />
 
-        <footer className="mt-12 border-t border-rule pt-5">
-          <p className="measure text-[0.9rem] leading-relaxed text-ink-soft">
+        <footer className="mt-6 border-t border-rule pt-4">
+          {/* Full width, two lines on a wide screen (George, 12 Dec 2026: "kill some
+              of that dead space"). */}
+          <p className="text-[0.9rem] leading-relaxed text-ink-soft">
             Council by-election dates, candidates and results come from{" "}
             <a
               href={BYELECTION_SOURCE.url}
