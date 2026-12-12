@@ -296,6 +296,68 @@ html {
   transform: scale(0.97);
 }
 
+/* Springs, written as CSS curves (worked out from Apple's damping and
+   response): --spring settles without overshoot, for anything that moves
+   because of a tap; --spring-bounce overshoots a touch, kept for things a
+   finger has thrown. Both read best over about 0.6s. */
+:root {
+  --spring: linear(0, 0.102, 0.293, 0.48, 0.634, 0.75, 0.833, 0.89, 0.929, 0.954, 0.971, 0.981, 0.988, 0.993, 0.995, 0.997, 0.998, 0.999, 1);
+  --spring-bounce: linear(0, 0.103, 0.311, 0.526, 0.705, 0.836, 0.922, 0.974, 1.001, 1.012, 1.015, 1.014, 1.01, 1.007, 1.004, 1.002, 1.001, 1);
+}
+
+/* A segmented control (components/Segmented.tsx): one marker slides to the
+   choice. Solid, not glass: it sits on parchment, and glass is for what
+   floats over content. */
+.seg {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--paper-sunk);
+  overflow-x: auto;
+  scrollbar-width: none;
+  isolation: isolate;
+}
+.seg::-webkit-scrollbar { display: none; }
+.seg-thumb {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: 0 1px 2px rgba(15, 31, 56, 0.18), 0 6px 16px -8px rgba(15, 31, 56, 0.45);
+}
+.seg-item {
+  flex: none;
+  border-radius: 999px;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+.seg-item:hover { color: var(--ink); }
+.seg-item.seg-on { color: #fff; }
+.seg-sm .seg-item { padding: 0.4rem 0.8rem; font-size: 0.86rem; }
+.seg-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .seg-thumb {
+    transition:
+      transform 0.6s var(--spring),
+      width 0.6s var(--spring),
+      opacity 0.2s ease;
+  }
+  .seg-item { transition: color 0.25s ease, transform 120ms ease-out; }
+}
+@media (prefers-contrast: more) {
+  .seg { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
+}
+
 /* The opening of every page, composed once on load.
 
    Pure CSS, no observer and no JavaScript, so a crawler and a reader with
