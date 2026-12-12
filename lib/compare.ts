@@ -1,5 +1,6 @@
 import { parties, partyBySlug } from "@/data/parties";
 import { POLICY_AREAS, policyAreaById } from "@/data/policy-areas";
+import type { PhotoSlug } from "@/lib/photos";
 import type { Party, PartySlug, Policy, PolicyArea } from "@/lib/types";
 
 /**
@@ -150,3 +151,32 @@ export function coverageFor(area: PolicyArea): { stated: number; total: number }
   const stated = parties.filter((p) => p.policies.some((x) => x.area === area)).length;
   return { stated, total: parties.length };
 }
+
+/**
+ * A photograph per issue, from the site's own licensed set, shared by the
+ * issue pages and the comparison board. Dover and the polling-station sign
+ * are left out: neither reads well at this size. An issue with no photograph
+ * here gets the plain ink ground, as a page with no suitable picture does.
+ */
+export const ISSUE_PHOTO: Partial<Record<PolicyArea, PhotoSlug>> = {
+  economy: "economy",
+  health: "health",
+  housing: "england",
+  crime: "justice",
+  energy: "energy",
+  defence: "royal-navy",
+  europe: "europe-eu",
+};
+
+export const ISSUE_ALT: Partial<Record<PolicyArea, string>> = {
+  economy: "The Bank of England and the City of London",
+  health: "St Thomas' Hospital beside the Thames",
+  housing: "Castle Combe, a Cotswold village in Wiltshire",
+  crime: "The Royal Courts of Justice on the Strand",
+  energy: "Offshore wind turbines at Barrow, off Walney Island",
+  defence: "HMS Kent, a Royal Navy Type 23 frigate",
+  europe: "European flags outside the Berlaymont, the European Commission in Brussels",
+};
+
+/** The ten issues in the comparison's own words: "ten", not "10". */
+export const ISSUE_COUNT_WORD = POLICY_AREAS.length === 10 ? "ten" : String(POLICY_AREAS.length);

@@ -1,126 +1,120 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import PartyEmblem from "@/components/PartyEmblem";
+import Link from "next/link";
+import CompareBoard, { type BoardIssue, type BoardParty, type BoardPolicy } from "@/components/CompareBoard";
+import { ChipFace, StageFace } from "@/components/LeaderFace";
 import PageHero from "@/components/PageHero";
-import PairPicker from "@/components/PairPicker";
+import { IssueLinks, PairLinks } from "@/components/PairLinks";
 import { SectionHeading } from "@/components/ui";
-import { POLICY_AREAS } from "@/data/policy-areas";
+import { NO_POSITION, POLICY_AREAS } from "@/data/policy-areas";
 import { pollAverage } from "@/data/polls";
-import { allPairs, coverageFor, partiesBySpectrum, vsName } from "@/lib/compare";
+import { ISSUE_ALT, ISSUE_PHOTO, allPairs, partiesBySpectrum, vsName } from "@/lib/compare";
+import { credit, getPhoto } from "@/lib/photos";
 import { pageMeta } from "@/lib/seo";
+import type { PartySlug, PolicyArea } from "@/lib/types";
 
 export const metadata: Metadata = pageMeta({
   title: "Compare UK party policies side by side",
   description:
-    "Every major UK party on the same ten questions, side by side and sourced, or any two parties compared across all of them.",
+    "Any two UK parties set against each other on any of ten issues, in their own published words and sourced, or all six on one question.",
   path: "/compare",
 });
 
 export default function CompareIndex() {
-  const pairs = allPairs();
-  const options = partiesBySpectrum.map((p) => ({
-    slug: p.slug,
-    name: p.shortName,
-    colour: p.colour,
-    spectrum: p.spectrum,
-  }));
   // Start on the two parties leading the polls: the contest most readers
   // come to see, and a choice the numbers make rather than us.
   const [lead, second] = [...pollAverage].sort((x, y) => y.pct - x.pct);
-  const initial: [string, string] = [lead.party, second.party];
+  const initial: [PartySlug, PartySlug] = [lead.party, second.party];
+
+  const parties: BoardParty[] = partiesBySpectrum.map((party) => ({
+    slug: party.slug,
+    name: vsName(party),
+    short: party.shortName,
+    colour: party.colour,
+    leader: party.leader.name,
+    chip: <ChipFace party={party} />,
+    stage: <StageFace party={party} />,
+  }));
+
+  const issues: BoardIssue[] = POLICY_AREAS.map((area) => {
+    const slug = ISSUE_PHOTO[area.id];
+    const photo = slug ? getPhoto(slug) : undefined;
+    return {
+      id: area.id,
+      name: area.name,
+      question: area.question,
+      photo: photo
+        ? { file: photo.file, alt: ISSUE_ALT[area.id] ?? "", position: photo.position, credit: credit(photo) }
+        : undefined,
+    };
+  });
+
+  // Only the fields the board shows, so the rest of each party's file stays
+  // on the server.
+  const policies = Object.fromEntries(
+    partiesBySpectrum.map((party) => [
+      party.slug,
+      Object.fromEntries(
+        party.policies.map((p) => [
+          p.area,
+          { summary: p.summary, position: p.position, caveat: p.caveat, source: p.source } satisfies BoardPolicy,
+        ]),
+      ) as Partial<Record<PolicyArea, BoardPolicy>>,
+    ]),
+  ) as Record<PartySlug, Partial<Record<PolicyArea, BoardPolicy>>>;
 
   return (
     <>
       <PageHero
-        photo="london"
-        alt="The Thames and the London skyline at dusk, looking east to Tower Bridge"
+        photo="westminster"
+        alt="The Palace of Westminster at night, seen across the Thames"
+        size="compact"
         eyebrow="Side by side"
         title="Compare the parties"
-        standfirst="All six answer the same ten questions, so their answers can be read against each other rather than one at a time. Pick an issue, or put two parties head to head."
+        titleClassName="text-[2.2rem] sm:text-5xl lg:text-[3.4rem]"
+        standfirst="Pick any two parties and any issue, in their own published words."
       />
 
-    <div className="shell py-14 sm:py-16">
-      {/* Head to head: two pickers rather than fifteen buttons. */}
-      <section>
-        <SectionHeading
-          title="Head to head"
-          standfirst="Any two parties across all ten areas, one line each."
-        />
-        <PairPicker options={options} initial={initial} />
-
-        {/* Every pairing is still a real link in the page, for readers
-            without JavaScript and for search engines, just folded away. */}
-        <details className="group mt-6">
-          <summary className="tap inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-[0.95rem] font-semibold text-ink-soft [&::-webkit-details-marker]:hidden">
-            All fifteen pairings
-            <svg aria-hidden="true" viewBox="0 0 12 8" className="h-2 w-3 fill-none stroke-current stroke-[1.6] transition-transform group-open:rotate-180">
-              <path d="M1 1.5l5 5 5-5" />
-            </svg>
-          </summary>
-          <ul className="mt-2 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-            {pairs.map((pair) => (
-              <li key={pair.slug} className="border-b border-rule">
-                <Link
-                  href={`/compare/${pair.slug}`}
-                  className="tap flex min-h-11 items-center gap-2.5 py-2 text-[1rem] transition-colors hover:text-oxblood"
-                >
-                  <PartyEmblem slug={pair.left.slug} colour={pair.left.colour} size={18} />
-                  {vsName(pair.left)} <span className="text-[0.85rem] text-ink-faint">vs</span> {vsName(pair.right)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </details>
-      </section>
-
-      {/* By issue */}
-      <section className="mt-12">
-        <SectionHeading
-          title="By issue"
-          standfirst="All six on one question, ordered left to right by where we place them."
+      <div className="shell pb-14 sm:pb-16">
+        <CompareBoard
+          parties={parties}
+          issues={issues}
+          policies={policies}
+          initial={initial}
+          noPosition={NO_POSITION}
         />
 
-        {/* Hairlines are borders on the cells rather than a gap over a ruled
-            background, so ten issues in rows of three leave no grey block.
-            On a phone each issue is one line; the question it asks is on the
-            issue's own page. */}
-        <ul className="mt-6 grid border-t border-rule-strong sm:grid-cols-2 lg:grid-cols-3">
-          {POLICY_AREAS.map((area, i) => {
-            const { stated, total } = coverageFor(area.id);
-            return (
-              <li
-                key={area.id}
-                className={`border-b border-rule ${i % 2 === 0 ? "sm:border-r" : ""} ${
-                  i % 3 === 2 ? "lg:border-r-0" : "lg:border-r"
-                }`}
-              >
-                <Link
-                  href={`/compare/${area.id}`}
-                  className="tap group flex h-full flex-col px-1 py-3.5 transition-colors hover:bg-[color:var(--paper-sunk)]/60 sm:px-5 sm:py-6"
-                >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-display text-[1.3rem] leading-tight group-hover:text-oxblood sm:text-[1.6rem]">
-                      {area.name}
-                    </h3>
-                    {/* Only worth saying when a party is missing. */}
-                    {stated < total ? (
-                      <span className="shrink-0 text-[0.85rem] text-ink-faint tabular">
-                        {stated} of {total} sourced
-                      </span>
-                    ) : (
-                      <span aria-hidden="true" className="text-ink-faint sm:hidden">›</span>
-                    )}
-                  </div>
-                  <p className="measure mt-1.5 hidden line-clamp-2 text-[0.95rem] leading-snug text-ink-soft sm:block">
-                    {area.question}
-                  </p>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    </div>
+        <section className="mt-16">
+          <SectionHeading
+            title="Every head to head"
+            standfirst="Two parties across all ten issues, each pairing on its own page."
+          />
+          <div className="mt-6">
+            <PairLinks pairs={allPairs()} />
+          </div>
+        </section>
+
+        <section className="mt-16">
+          <SectionHeading
+            title="All six on one issue"
+            standfirst="Every party on the same question, ordered left to right by where we place them."
+          />
+          <div className="mt-6">
+            <IssueLinks />
+          </div>
+        </section>
+
+        <footer className="mt-14 border-t border-rule pt-5">
+          <p className="measure text-[0.9rem] leading-relaxed text-ink-soft">
+            Each line is a party&rsquo;s position in brief, summarised from its own published
+            material; &ldquo;In full&rdquo; gives the detail and the source. Parties run left to
+            right by our placement, explained at{" "}
+            <Link href="/how-we-work#spectrum" className="link-underline font-medium">
+              how we place parties
+            </Link>
+            .
+          </p>
+        </footer>
+      </div>
     </>
   );
 }

@@ -1,13 +1,17 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import type { PhotoSlug } from "@/lib/photos";
 import type { Metadata } from "next";
 import ComparePicker from "@/components/ComparePicker";
+import FaceoffBand from "@/components/FaceoffBand";
+import { StageFace } from "@/components/LeaderFace";
+import { IssueLinks, PairLinks } from "@/components/PairLinks";
 import PolicyIcon from "@/components/PolicyIcon";
 import { IssueComparison, PairComparison, PairInBrief } from "@/components/CompareViews";
 import { MoreLink } from "@/components/ui";
 import {
+  ISSUE_ALT,
+  ISSUE_PHOTO,
   allCompareSlugs,
   allPairs,
   canonicalPairSlug,
@@ -23,29 +27,7 @@ export function generateStaticParams() {
   return allCompareSlugs().map((slug) => ({ slug }));
 }
 
-/* A photograph per issue, from the site's own licensed set. Dover and the
-   polling-station sign are left out: neither reads well at this size. */
-const ISSUE_PHOTO: Partial<Record<string, PhotoSlug>> = {
-  economy: "economy",
-  health: "health",
-  housing: "england",
-  crime: "justice",
-  energy: "energy",
-  defence: "royal-navy",
-  europe: "europe-eu",
-};
-
 const WESTMINSTER_ALT = "The Palace of Westminster seen across the Thames";
-
-const ISSUE_ALT: Partial<Record<string, string>> = {
-  economy: "The Bank of England and the City of London",
-  health: "St Thomas' Hospital beside the Thames",
-  housing: "Castle Combe, a Cotswold village in Wiltshire",
-  crime: "The Royal Courts of Justice on the Strand",
-  energy: "Offshore wind turbines at Barrow, off Walney Island",
-  defence: "HMS Kent, a Royal Navy Type 23 frigate",
-  europe: "European flags outside the Berlaymont, the European Commission in Brussels",
-};
 
 function sentenceStart(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
@@ -101,11 +83,12 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
         photo={view.kind === "issue" ? ISSUE_PHOTO[view.area.id] ?? "westminster" : "westminster"}
         alt={view.kind === "issue" ? ISSUE_ALT[view.area.id] ?? WESTMINSTER_ALT : WESTMINSTER_ALT}
         size="compact"
+        titleClassName="text-[2.2rem] sm:text-5xl lg:text-[3.4rem]"
         eyebrow={view.kind === "issue" ? "Where they stand" : "Head to head"}
         title={
           view.kind === "issue" ? (
             <span className="flex items-center gap-4">
-              <PolicyIcon area={view.area.id} className="h-10 w-10 shrink-0 sm:h-14 sm:w-14" />
+              <PolicyIcon area={view.area.id} className="h-9 w-9 shrink-0 sm:h-12 sm:w-12" />
               {view.area.name}
             </span>
           ) : (
@@ -127,80 +110,87 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
         }
       />
 
-    <div className="shell py-12 sm:py-14">
+    <div className="shell pb-14 sm:pb-16">
       {view.kind === "pair" ? (
-        <div className="mb-12">
-          <PairInBrief view={view} />
-        </div>
-      ) : null}
-
-      {view.kind === "issue" ? (
-        <ComparePicker issue={view.area.id} />
-      ) : (
-        <ComparePicker left={view.left.slug} right={view.right.slug} />
-      )}
-
-      {view.kind === "issue" ? (
         <>
-          <p className="measure mt-8 text-[1.05rem] leading-relaxed text-ink-soft">
-            Parties are ordered left to right by our placement on the spectrum, and each line is
-            the position in brief.
-          </p>
+          <FaceoffBand
+            className="mt-8 rounded-[22px] lg:mt-10"
+            left={{
+              name: vsName(view.left),
+              leader: view.left.leader.name,
+              colour: view.left.colour,
+              face: <StageFace party={view.left} />,
+              href: `/parties/${view.left.slug}`,
+            }}
+            right={{
+              name: vsName(view.right),
+              leader: view.right.leader.name,
+              colour: view.right.colour,
+              face: <StageFace party={view.right} />,
+              href: `/parties/${view.right.slug}`,
+            }}
+          />
+          <div className="mt-8">
+            <PairComparison view={view} />
+          </div>
+          <div className="mt-14">
+            <PairInBrief view={view} />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="mt-8">
+            <ComparePicker issue={view.area.id} />
+          </div>
           <IssueComparison view={view} />
-          <p className="mt-5 text-[0.9rem] text-ink-faint">
-            {coverageFor(view.area.id).stated} of {coverageFor(view.area.id).total} parties have a
-            position we could source on this. A blank row may mean the party has said little, or that
-            we have not found what it has said.
+          <p className="mt-3 text-[0.9rem] text-ink-faint">
+            Parties run left to right by our placement on the spectrum.
+            {coverageFor(view.area.id).stated < coverageFor(view.area.id).total
+              ? ` ${coverageFor(view.area.id).stated} of ${coverageFor(view.area.id).total} have a position we could source on this; a blank row may mean the party has said little, or that we have not found what it has said.`
+              : null}
           </p>
-        </>
-      ) : (
-        <>
-          <div className="mt-12" />
-          <PairComparison view={view} />
         </>
       )}
 
-      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-rule-strong pt-6">
-        <p className="text-[0.95rem] leading-relaxed text-ink-soft">
+      {/* Every other comparison, one tap away. On a pairing page the ones
+          sharing a party with this page come first: they are what a reader
+          comparing these two asks next. */}
+      <nav aria-label="Other comparisons" className="mt-16">
+        <h2 className="kicker mb-3">Head to head</h2>
+        <PairLinks
+          pairs={
+            view.kind === "pair"
+              ? allPairs()
+                  .filter((p) => p.slug !== slug)
+                  .map((pair) => ({
+                    pair,
+                    shared: [pair.left.slug, pair.right.slug].some(
+                      (s) => s === view.left.slug || s === view.right.slug,
+                    ),
+                  }))
+                  .sort((a, b) => Number(b.shared) - Number(a.shared))
+                  .map(({ pair }) => pair)
+              : allPairs()
+          }
+        />
+        {view.kind === "pair" ? (
+          <>
+            <h2 className="kicker mb-3 mt-12">All six on one issue</h2>
+            <IssueLinks />
+          </>
+        ) : null}
+      </nav>
+
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5">
+        <p className="text-[0.9rem] leading-relaxed text-ink-soft">
           Positions are summarised from each party&rsquo;s published material.{" "}
           <Link href="/how-we-work#spectrum" className="link-underline">
             How we place parties
           </Link>
           .
         </p>
-        <MoreLink href="/compare">Compare something else</MoreLink>
+        <MoreLink href="/compare">Compare any two on any issue</MoreLink>
       </div>
-
-      {/* Only the pairings need this now. The ten issues used to be listed
-          here as well as being the only other way to change issue; they are
-          the picker at the top of the page instead. */}
-      {view.kind === "pair" ? (
-      <nav aria-label="Other comparisons" className="mt-12">
-        <p className="kicker mb-4">Other pairings</p>
-        <div className="flex flex-wrap gap-2">
-          {/* All fourteen others, the ones sharing a party with this page
-              first: they are what a reader comparing these two asks next. */}
-          {allPairs()
-                .filter((p) => p.slug !== slug)
-                .map((pair) => ({
-                  pair,
-                  shared: [pair.left.slug, pair.right.slug].some(
-                    (s) => s === view.left.slug || s === view.right.slug,
-                  ),
-                }))
-                .sort((a, b) => Number(b.shared) - Number(a.shared))
-                .map(({ pair }) => (
-                  <Link
-                    key={pair.slug}
-                    href={`/compare/${pair.slug}`}
-                    className="pill pill-outline pill-sm"
-                  >
-                    {vsName(pair.left)} vs {vsName(pair.right)}
-                  </Link>
-                ))}
-        </div>
-      </nav>
-      ) : null}
     </div>
     </>
   );
