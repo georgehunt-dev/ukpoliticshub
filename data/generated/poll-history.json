@@ -1874,13 +1874,13 @@
     },
     {
       "recordedOn": "2026-12-12",
-      "averageAsOf": "2026-12-11",
+      "averageAsOf": "2026-12-12",
       "shares": {
-        "labour": 27.7,
-        "conservative": 21.9,
+        "labour": 28.4,
+        "conservative": 21.4,
         "reform": 20.7,
-        "green": 10.1,
-        "liberal-democrats": 9.7,
+        "green": 10,
+        "liberal-democrats": 9.6,
         "restore-britain": 4.9
       },
       "source": {
@@ -1889,5 +1889,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-12T00:32:33.269Z"
+  "updatedAt": "2026-12-12T23:07:42.922Z"
 }
