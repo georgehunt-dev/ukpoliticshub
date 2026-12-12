@@ -72,7 +72,7 @@ export function IssueComparison({ view }: { view: IssueView }) {
                   <p className="font-display text-[1.2rem] leading-[1.25] sm:text-[1.5rem]">
                     <Explain text={policy.summary} />
                   </p>
-                  <PolicyDetail policy={policy} className="mt-2" />
+                  <PolicyDetail policy={policy} partyHref={`/parties/${party.slug}`} className="mt-2" />
                 </>
               ) : (
                 <Missing />
@@ -191,9 +191,9 @@ export function PairInBrief({ view }: { view: PairView }) {
  * party's colour, the further-left party always on the left. Side by side on
  * a phone too: the point of the page is reading one against the other.
  *
- * There used to be a sticky header of the two names over the rows; the band
- * of the two leaders above says which side is which, and each rule carries
- * the colour, so nothing follows the reader down the page.
+ * There used to be a sticky header of the two names over the rows; the two
+ * faces heading the columns above (PartyHead) say which side is which, and
+ * each rule carries the colour, so nothing follows the reader down the page.
  */
 export function PairComparison({ view }: { view: PairView }) {
   const { left, right, rows } = view;
@@ -233,7 +233,7 @@ export function PairComparison({ view }: { view: PairView }) {
                     <p className="font-display text-[1.08rem] leading-[1.25] sm:text-[1.4rem]">
                       <Explain text={policy.summary} />
                     </p>
-                    <PolicyDetail policy={policy} className="mt-2.5" />
+                    <PolicyDetail policy={policy} partyHref={`/parties/${party.slug}`} className="mt-2.5" />
                   </>
                 ) : (
                   <Missing />

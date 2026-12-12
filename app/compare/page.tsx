@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CompareBoard, { type BoardIssue, type BoardParty, type BoardPolicy } from "@/components/CompareBoard";
-import { ChipFace, StageFace } from "@/components/LeaderFace";
+import { ChipFace, HeadFace } from "@/components/LeaderFace";
 import PageHero from "@/components/PageHero";
 import { IssueLinks, PairLinks } from "@/components/PairLinks";
 import { SectionHeading } from "@/components/ui";
 import { NO_POSITION, POLICY_AREAS } from "@/data/policy-areas";
 import { pollAverage } from "@/data/polls";
-import { ISSUE_ALT, ISSUE_PHOTO, allPairs, partiesBySpectrum, vsName } from "@/lib/compare";
-import { credit, getPhoto } from "@/lib/photos";
+import { allPairs, partiesBySpectrum, vsName } from "@/lib/compare";
 import { pageMeta } from "@/lib/seo";
 import type { PartySlug, PolicyArea } from "@/lib/types";
 
@@ -32,21 +31,14 @@ export default function CompareIndex() {
     colour: party.colour,
     leader: party.leader.name,
     chip: <ChipFace party={party} />,
-    stage: <StageFace party={party} />,
+    head: <HeadFace party={party} />,
   }));
 
-  const issues: BoardIssue[] = POLICY_AREAS.map((area) => {
-    const slug = ISSUE_PHOTO[area.id];
-    const photo = slug ? getPhoto(slug) : undefined;
-    return {
-      id: area.id,
-      name: area.name,
-      question: area.question,
-      photo: photo
-        ? { file: photo.file, alt: ISSUE_ALT[area.id] ?? "", position: photo.position, credit: credit(photo) }
-        : undefined,
-    };
-  });
+  const issues: BoardIssue[] = POLICY_AREAS.map((area) => ({
+    id: area.id,
+    name: area.name,
+    question: area.question,
+  }));
 
   // Only the fields the board shows, so the rest of each party's file stays
   // on the server.
@@ -83,31 +75,34 @@ export default function CompareIndex() {
           noPosition={NO_POSITION}
         />
 
-        <section className="mt-16">
-          <SectionHeading
-            title="Every head to head"
-            standfirst="Two parties across all ten issues, each pairing on its own page."
-          />
-          <div className="mt-6">
-            <PairLinks pairs={allPairs()} />
-          </div>
-        </section>
-
-        <section className="mt-16">
-          <SectionHeading
-            title="All six on one issue"
-            standfirst="Every party on the same question, ordered left to right by where we place them."
-          />
-          <div className="mt-6">
-            <IssueLinks />
-          </div>
-        </section>
+        {/* Every pairing and every issue as its own page: plain links, for
+            readers who want the whole set and for search engines. */}
+        <div className="mt-14 grid gap-12 sm:mt-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14">
+          <section>
+            <SectionHeading
+              title="Every head to head"
+              standfirst="Two parties across all ten issues, each pairing on its own page."
+            />
+            <div className="mt-5">
+              <PairLinks pairs={allPairs()} className="xl:grid-cols-3" />
+            </div>
+          </section>
+          <section>
+            <SectionHeading
+              title="All six on one issue"
+              standfirst="Every party on the same question, left to right."
+            />
+            <div className="mt-5">
+              <IssueLinks className="" />
+            </div>
+          </section>
+        </div>
 
         <footer className="mt-14 border-t border-rule pt-5">
           <p className="measure text-[0.9rem] leading-relaxed text-ink-soft">
             Each line is a party&rsquo;s position in brief, summarised from its own published
-            material; &ldquo;In full&rdquo; gives the detail and the source. Parties run left to
-            right by our placement, explained at{" "}
+            material, with its source under it; &ldquo;In full&rdquo; gives the detail. Parties run
+            left to right by our placement, explained at{" "}
             <Link href="/how-we-work#spectrum" className="link-underline font-medium">
               how we place parties
             </Link>

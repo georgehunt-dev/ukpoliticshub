@@ -3,8 +3,8 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import type { Metadata } from "next";
 import ComparePicker from "@/components/ComparePicker";
-import FaceoffBand from "@/components/FaceoffBand";
-import { StageFace } from "@/components/LeaderFace";
+import { HeadFace } from "@/components/LeaderFace";
+import PartyHead from "@/components/PartyHead";
 import { IssueLinks, PairLinks } from "@/components/PairLinks";
 import PolicyIcon from "@/components/PolicyIcon";
 import { IssueComparison, PairComparison, PairInBrief } from "@/components/CompareViews";
@@ -113,24 +113,28 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
     <div className="shell pb-14 sm:pb-16">
       {view.kind === "pair" ? (
         <>
-          <FaceoffBand
-            className="mt-8 rounded-[22px] lg:mt-10"
-            left={{
-              name: vsName(view.left),
-              leader: view.left.leader.name,
-              colour: view.left.colour,
-              face: <StageFace party={view.left} />,
-              href: `/parties/${view.left.slug}`,
-            }}
-            right={{
-              name: vsName(view.right),
-              leader: view.right.leader.name,
-              colour: view.right.colour,
-              face: <StageFace party={view.right} />,
-              href: `/parties/${view.right.slug}`,
-            }}
-          />
-          <div className="mt-8">
+          {/* The two faces head the two columns of every issue below, set on
+              the same grid; the title above already says who is set against
+              whom, so there is no banner repeating it. */}
+          <div className="mt-8 grid gap-x-10 lg:mt-10 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)]">
+            <div aria-hidden className="hidden lg:block" />
+            <div className="grid grid-cols-2 gap-4 sm:gap-8">
+              {[view.left, view.right].map((party) => (
+                <PartyHead
+                  key={party.slug}
+                  side={{
+                    slug: party.slug,
+                    name: vsName(party),
+                    leader: party.leader.name,
+                    colour: party.colour,
+                    face: <HeadFace party={party} />,
+                    href: `/parties/${party.slug}`,
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="mt-5">
             <PairComparison view={view} />
           </div>
           <div className="mt-14">

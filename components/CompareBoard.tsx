@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState, useSyncExternalStore } from "react";
 import Explain from "@/components/Explain";
-import FaceoffBand, { type FaceoffPhoto } from "@/components/FaceoffBand";
+import PartyHead from "@/components/PartyHead";
 import PolicyDetail from "@/components/PolicyDetail";
-import PolicyIcon from "@/components/PolicyIcon";
+import Segmented from "@/components/Segmented";
 import { useProfile } from "@/lib/profile";
 import type { PartySlug, Policy, PolicyArea } from "@/lib/types";
 
@@ -18,29 +18,64 @@ export type BoardParty = {
   colour: string;
   leader: string;
   chip: ReactNode;
-  stage: ReactNode;
+  head: ReactNode;
 };
 
 export type BoardIssue = {
   id: PolicyArea;
   name: string;
   question: string;
-  photo?: FaceoffPhoto;
 };
+
+export type BoardPolicy = Pick<Policy, "summary" | "position" | "caveat" | "source">;
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const inWords = (n: number) => WORDS[n] ?? String(n);
 
-export type BoardPolicy = Pick<Policy, "summary" | "position" | "caveat" | "source">;
+/* The view lives in the address's hash, so any view can be linked:
+   /compare#housing, /compare#labour-vs-reform/housing. The pair is written in
+   the order it was picked (the older first), which is what a third tap needs
+   to know; the board always sets the two out left to right whatever the
+   order. Nothing is sent to the server: a hash never leaves the browser. */
+const HASH_EVENT = "ukph-compare-hash";
+const subscribeHash = (onChange: () => void) => {
+  window.addEventListener("hashchange", onChange);
+  window.addEventListener(HASH_EVENT, onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener(HASH_EVENT, onChange);
+  };
+};
+const readHash = () => window.location.hash;
+function writeHash(picked: PartySlug[], issue: PolicyArea) {
+  const who = picked.length === 2 ? `${picked[0]}-vs-${picked[1]}` : picked[0];
+  history.replaceState(null, "", `#${who}/${issue}`);
+  window.dispatchEvent(new Event(HASH_EVENT));
+}
+
+type Motion = "next" | "prev" | "fade";
+
+/** Apple's rubber band: the further past the end, the less it gives. */
+function rubber(offset: number, width: number) {
+  const sign = Math.sign(offset);
+  return sign * (1 - 1 / ((Math.abs(offset) * 0.55) / width + 1)) * width;
+}
 
 /**
- * The comparison board: any two parties on any one issue, a tap to change
- * either.
+ * The comparison board: two parties, one issue, both positions side by side
+ * with their sources, and a tap to change any of the three.
  *
  * The six faces run left to right by our placement, and the two picked are
- * always set out in that order, so the left of the board is always the party
+ * always set out in that order, so the left column is always the party
  * further left, as on every pairing page. Tapping a third face replaces the
- * one picked first; tapping a picked face lets it go.
+ * one picked longest ago; tapping a picked face lets it go, leaving one.
+ *
+ * The issue is picked from one segmented row (Segmented). When it changes,
+ * the positions come in from the side the new issue lies on. On a touch
+ * screen the positions can also be swiped to the next or previous issue: the
+ * row follows the finger, gives like a rubber band at either end, and the
+ * decision is made on where the throw would carry it, not where the finger
+ * lifted.
  *
  * The first screen is rendered on the server (the two leading parties in the
  * polls, on the first issue), and every pairing and issue it can show has its
@@ -65,18 +100,29 @@ export default function CompareBoard({
   noPosition: string;
 }) {
   const profile = useProfile();
-  // In the order picked, so the oldest is the one a third tap replaces.
-  const [picked, setPicked] = useState<PartySlug[]>(initial);
-  const [chosenIssue, setChosenIssue] = useState<PolicyArea | null>(null);
+  const hash = useSyncExternalStore(subscribeHash, readHash, () => "");
+  const [motion, setMotion] = useState<Motion | null>(null);
 
-  const issueId = chosenIssue ?? profile?.issues?.[0] ?? issues[0].id;
+  // Read the view from the hash, falling back to the server's first screen.
+  const isParty = (s: string): s is PartySlug => parties.some((p) => p.slug === s);
+  const isIssue = (s: string): s is PolicyArea => issues.some((i) => i.id === s);
+  let picked: PartySlug[] = initial;
+  let hashIssue: PolicyArea | null = null;
+  for (const part of decodeURIComponent(hash.replace(/^#/, "")).split("/")) {
+    const [a, b] = part.split("-vs-");
+    if (b && a !== b && isParty(a) && isParty(b)) picked = [a, b];
+    else if (!b && isParty(part)) picked = [part];
+    else if (isIssue(part)) hashIssue = part;
+  }
+  const profileIssue = profile?.issues?.find(isIssue) ?? null;
+  const issueId = hashIssue ?? profileIssue ?? issues[0].id;
   const index = Math.max(0, issues.findIndex((i) => i.id === issueId));
   const issue = issues[index];
-  const next = issues[(index + 1) % issues.length];
+  const last = issues.length - 1;
 
   const order = (slug: PartySlug) => parties.findIndex((p) => p.slug === slug);
   const chosen = [...picked].sort((a, b) => order(a) - order(b)).map((slug) => parties[order(slug)]);
-  // One picked: it stands on the side of the board its placement puts it.
+  // One picked: it stands on the side its placement puts it.
   const [left, right] =
     chosen.length === 2
       ? chosen
@@ -84,149 +130,244 @@ export default function CompareBoard({
         ? [chosen[0], null]
         : [null, chosen[0]];
 
-  function tapParty(slug: PartySlug) {
-    setPicked((now) => {
-      if (now.includes(slug)) return now.length > 1 ? now.filter((s) => s !== slug) : now;
-      return now.length < 2 ? [...now, slug] : [now[1], slug];
-    });
+  function goToIssue(next: number, how: Motion) {
+    const target = issues[(next + issues.length) % issues.length];
+    if (target.id === issue.id) return;
+    setMotion(how);
+    writeHash(picked, target.id);
   }
 
+  function tapParty(slug: PartySlug) {
+    let next: PartySlug[];
+    if (picked.includes(slug)) {
+      if (picked.length === 1) return;
+      next = picked.filter((s) => s !== slug);
+    } else {
+      next = picked.length < 2 ? [...picked, slug] : [picked[1], slug];
+    }
+    setMotion("fade");
+    writeHash(next, issue.id);
+  }
+
+  /* ── Swipe between issues (touch only) ─────────────────────────────── */
+  const track = useRef<HTMLDivElement>(null);
+  const drag = useRef<{
+    id: number;
+    x0: number;
+    y0: number;
+    axis: "x" | "y" | null;
+    dx: number;
+    samples: { t: number; x: number }[];
+  } | null>(null);
+  const dragged = useRef(false);
+
+  const settle = (animate: boolean) => {
+    const el = track.current;
+    if (!el) return;
+    el.style.transition = animate ? "transform 0.45s var(--spring)" : "";
+    el.style.transform = "";
+  };
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType !== "touch" || !track.current) return;
+    dragged.current = false;
+    drag.current = { id: e.pointerId, x0: e.clientX, y0: e.clientY, axis: null, dx: 0, samples: [] };
+    track.current.style.transition = "none";
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    const el = track.current;
+    if (!d || !el || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x0;
+    const dy = e.clientY - d.y0;
+    if (!d.axis) {
+      // Wait for ten pixels of travel before deciding which way the finger means.
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+        d.axis = "x";
+        el.setPointerCapture(e.pointerId);
+      } else if (Math.abs(dy) > 10) {
+        d.axis = "y";
+      }
+    }
+    if (d.axis !== "x") return;
+    d.dx = dx;
+    const now = performance.now();
+    d.samples.push({ t: now, x: e.clientX });
+    while (d.samples.length > 2 && now - d.samples[0].t > 100) d.samples.shift();
+    const atEnd = (dx > 0 && index === 0) || (dx < 0 && index === last);
+    el.style.transform = `translateX(${atEnd ? rubber(dx, el.offsetWidth) : dx}px)`;
+  };
+
+  const onPointerEnd = (e: React.PointerEvent) => {
+    const d = drag.current;
+    const el = track.current;
+    drag.current = null;
+    if (!d || !el || e.pointerId !== d.id || d.axis !== "x") return;
+    dragged.current = true;
+    if (e.type === "pointercancel") return settle(true);
+    // Where a throw would come to rest: current offset plus the distance its
+    // speed would carry it under a deceleration rate of 0.998 per millisecond.
+    const first = d.samples[0];
+    const lastSample = d.samples[d.samples.length - 1];
+    const dt = lastSample && first ? lastSample.t - first.t : 0;
+    const velocity = dt > 0 ? ((lastSample.x - first.x) / dt) * 1000 : 0;
+    const projected = d.dx + (velocity / 1000) * (0.998 / (1 - 0.998));
+    const half = el.offsetWidth / 2;
+    if (projected < -half && index < last) {
+      settle(false);
+      goToIssue(index + 1, "next");
+    } else if (projected > half && index > 0) {
+      settle(false);
+      goToIssue(index - 1, "prev");
+    } else {
+      settle(true);
+    }
+  };
+
+  // A swipe that ends on a link or "In full" must not also open it.
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (dragged.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragged.current = false;
+    }
+  };
+
   const pairHref = left && right ? `/compare/${left.slug}-vs-${right.slug}` : null;
+  const next = issues[(index + 1) % issues.length];
 
   return (
-    <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[17rem_minmax(0,1fr)]">
-      {/* The ten issues: a column down the side on a wide screen, a row that
-          swipes on a phone. */}
-      <div className="min-w-0 lg:order-1">
-        <p className="kicker kicker-muted mb-2.5 hidden lg:block">The issue</p>
-        <ul aria-label="Issues" className="swipe-row swipe-wrap gap-2 lg:flex-col lg:gap-0.5">
-          {issues.map((item) => {
-            const on = item.id === issue.id;
+    <div className="mt-5 sm:mt-7 lg:mt-9">
+      {/* The six, left to right: the picker. */}
+      <div className="flex items-start gap-2 sm:gap-5">
+        <span aria-hidden className="mt-[1.05rem] hidden text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-faint sm:block">
+          Left
+        </span>
+        <ul aria-label="Parties, left to right. Pick two." className="relative flex flex-1 justify-between">
+          <span aria-hidden className="absolute inset-x-7 top-[1.7rem] -z-10 h-px bg-[color:var(--rule-strong)]" />
+          {parties.map((party) => {
+            const on = picked.includes(party.slug);
             return (
-              <li key={item.id}>
+              <li key={party.slug}>
                 <button
                   type="button"
                   aria-pressed={on}
-                  onClick={() => setChosenIssue(item.id)}
-                  className={`tap flex min-h-11 w-full items-center gap-2.5 whitespace-nowrap rounded-full px-4 text-left text-[0.95rem] transition-colors lg:min-h-[2.85rem] lg:text-[1rem] ${
-                    on
-                      ? "bg-ink font-bold text-[color:var(--paper)]"
-                      : "font-semibold text-ink-soft shadow-[inset_0_0_0_1.5px_var(--rule)] hover:bg-[color:var(--paper-sunk)] hover:text-ink lg:shadow-none"
-                  }`}
+                  aria-label={`${party.name}, led by ${party.leader}`}
+                  onClick={() => tapParty(party.slug)}
+                  className="tap group flex w-[3.6rem] flex-col items-center gap-1.5 sm:w-24"
                 >
-                  <PolicyIcon area={item.id} className="h-[18px] w-[18px] shrink-0" />
-                  {item.name}
+                  <span
+                    className="block rounded-full p-[3px] transition-colors duration-200"
+                    style={{ backgroundColor: on ? party.colour : "var(--rule)" }}
+                  >
+                    <span className="block rounded-full bg-[color:var(--paper)] p-[2px] transition-transform duration-200 group-hover:scale-[1.04]">
+                      {party.chip}
+                    </span>
+                  </span>
+                  <span
+                    className={`whitespace-nowrap text-[0.68rem] leading-tight tracking-[-0.01em] sm:text-[0.9rem] sm:tracking-normal ${
+                      on ? "font-bold text-ink" : "font-medium text-ink-soft group-hover:text-ink"
+                    }`}
+                  >
+                    {party.short}
+                  </span>
                 </button>
               </li>
             );
           })}
         </ul>
+        <span aria-hidden className="mt-[1.05rem] hidden text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-faint sm:block">
+          Right
+        </span>
       </div>
 
-      <div className="min-w-0 lg:order-2">
-        {/* The six, left to right. */}
-        <p className="kicker kicker-muted mb-2.5">Pick any two</p>
-        <div className="flex items-center gap-2 sm:gap-4">
-          <span aria-hidden className="hidden text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-faint sm:block">
-            Left
-          </span>
-          <ul aria-label="Parties, left to right. Pick two." className="relative flex flex-1 justify-between">
-            <span aria-hidden className="absolute inset-x-6 top-6 -z-10 h-px bg-[color:var(--rule-strong)]" />
-            {parties.map((party) => {
-              const on = picked.includes(party.slug);
+      {/* The issue: one row, one marker. */}
+      <div className="mt-4 sm:mt-7">
+        <Segmented
+          label="Issue"
+          value={issue.id}
+          onChange={(id) => goToIssue(issues.findIndex((i) => i.id === id), issues.findIndex((i) => i.id === id) > index ? "next" : "prev")}
+          options={issues.map((item) => ({ id: item.id, label: item.name }))}
+        />
+        <h2 className="sr-only">{issue.name}</h2>
+        <p className="mt-3 hidden text-[1.02rem] leading-snug text-ink-soft sm:block">{issue.question}</p>
+      </div>
+
+      {/* The two positions, under their two faces. The wrapper runs to the
+          screen's edges so a swipe is clipped there, not at the text. */}
+      <div className="-mx-[clamp(1.25rem,2.6vw,3.5rem)] overflow-x-clip px-[clamp(1.25rem,2.6vw,3.5rem)]">
+        <div
+          ref={track}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onClickCapture={onClickCapture}
+          className="mt-4 grid touch-pan-y grid-cols-2 gap-x-4 sm:mt-7 sm:gap-x-10 xl:gap-x-16"
+        >
+          {[left, right].map((party, i) => {
+            if (!party) {
               return (
-                <li key={party.slug}>
-                  <button
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => tapParty(party.slug)}
-                    className={`tap group flex w-[3.6rem] flex-col items-center gap-1.5 sm:w-20 ${on ? "" : "opacity-60 hover:opacity-100"}`}
-                  >
-                    <span
-                      className="block rounded-full p-[3px] transition-colors"
-                      style={{ backgroundColor: on ? party.colour : "var(--paper)" }}
-                    >
-                      <span className={`block rounded-full bg-[color:var(--paper)] p-[2px] ${on ? "" : "grayscale-[35%]"}`}>
-                        {party.chip}
-                      </span>
-                    </span>
-                    <span className={`whitespace-nowrap text-[0.66rem] leading-tight tracking-[-0.01em] sm:text-[0.86rem] sm:tracking-normal ${on ? "font-bold text-ink" : "font-semibold text-ink-soft"}`}>
-                      {party.short}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          <span aria-hidden className="hidden text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-faint sm:block">
-            Right
-          </span>
-        </div>
-
-        {/* The stage. */}
-        <article className="mt-5 overflow-hidden rounded-[22px] bg-[color:var(--paper-raised)] shadow-[0_1px_0_var(--rule),0_22px_48px_-30px_rgba(15,31,56,0.55)]">
-          <FaceoffBand
-            photo={issue.photo}
-            left={left ? { name: left.name, leader: left.leader, colour: left.colour, face: left.stage } : null}
-            right={right ? { name: right.name, leader: right.leader, colour: right.colour, face: right.stage } : null}
-          />
-
-          <div className="px-4 pb-2 pt-5 sm:px-8 sm:pt-7">
-            <h2 className="flex items-center gap-3 font-display text-[1.45rem] leading-tight sm:text-[2rem]">
-              <PolicyIcon area={issue.id} className="h-7 w-7 shrink-0 sm:h-9 sm:w-9" />
-              {issue.name}
-            </h2>
-            <p className="mt-1.5 max-w-3xl text-[0.95rem] leading-snug text-ink-soft sm:text-[1.05rem]">
-              {issue.question}
-            </p>
-          </div>
-
-          <div key={`${issue.id}:${left?.slug}:${right?.slug}`} className="swap-in grid grid-cols-2 gap-4 px-4 pb-6 pt-4 sm:gap-8 sm:px-8 sm:pb-8">
-            {[left, right].map((party, i) => {
-              if (!party) {
-                return (
-                  <p key={`empty-${i}`} className="border-t-[3px] border-dashed border-rule pt-3 text-[0.95rem] italic leading-relaxed text-ink-faint">
-                    Tap a second party above to set it against this one.
+                <div key={`empty-${i}`} className="min-w-0">
+                  <PartyHead side={null} />
+                  <p className="mt-3 border-t-[3px] border-dashed border-rule pt-3 text-[0.92rem] leading-relaxed text-ink-faint sm:mt-4">
+                    Tap another face above to set it against this one.
                   </p>
-                );
-              }
-              const policy = policies[party.slug]?.[issue.id];
-              return (
-                <div key={party.slug} className="min-w-0 border-t-[3px] pt-3" style={{ borderColor: party.colour }}>
-                  {policy ? (
-                    <>
-                      <p className="font-display text-[1.12rem] leading-[1.25] sm:text-[1.5rem] xl:text-[1.7rem]">
-                        <Explain text={policy.summary} />
-                      </p>
-                      <PolicyDetail policy={policy} className="mt-2.5" />
-                    </>
-                  ) : (
-                    <p className="text-[0.86rem] leading-relaxed text-ink-faint">{noPosition}</p>
-                  )}
                 </div>
               );
-            })}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule px-4 py-3.5 sm:px-8">
-            <p className="text-[0.84rem] text-ink-faint">In each party&rsquo;s own published terms.</p>
-            <button type="button" onClick={() => setChosenIssue(next.id)} className="pill pill-outline pill-sm">
-              Next: {next.name} →
-            </button>
-          </div>
-        </article>
-
-        {/* Each view on the board has its own page: these follow it. */}
-        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[0.98rem] font-semibold">
-          {pairHref && left && right ? (
-            <Link href={pairHref} className="tap link-underline">
-              {left.name} vs {right.name} on all {inWords(issues.length)} issues
-            </Link>
-          ) : null}
-          <Link href={`/compare/${issue.id}`} className="tap link-underline">
-            All {inWords(parties.length)} parties on {issue.name}
-          </Link>
+            }
+            const policy = policies[party.slug]?.[issue.id];
+            return (
+              <div key={`${party.slug}:${issue.id}`} className={`min-w-0 ${motion ? `slide-${motion}` : ""}`}>
+                <PartyHead
+                  side={{
+                    slug: party.slug,
+                    name: party.name,
+                    leader: party.leader,
+                    colour: party.colour,
+                    face: party.head,
+                    href: `/parties/${party.slug}`,
+                  }}
+                />
+                <div
+                  className="mt-2.5 border-t-[3px] pt-2.5 sm:mt-4 sm:pt-4"
+                  style={{ borderColor: policy ? party.colour : "var(--rule)" }}
+                >
+                  {policy ? (
+                    <>
+                      <p className="max-w-[42rem] font-display text-[1.12rem] leading-[1.22] tracking-[-0.01em] sm:text-[1.5rem] xl:text-[1.75rem]">
+                        <Explain text={policy.summary} />
+                      </p>
+                      <PolicyDetail
+                        policy={{ position: policy.position, caveat: policy.caveat, source: policy.source }}
+                        partyHref={`/parties/${party.slug}`}
+                        className="mt-2.5 max-w-[42rem] sm:mt-3"
+                      />
+                    </>
+                  ) : (
+                    <p className="max-w-[42rem] text-[0.92rem] leading-relaxed text-ink-faint">{noPosition}</p>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
+      </div>
+
+      {/* Where next: the next issue, and the pages this view belongs to. */}
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-4 sm:mt-8">
+        <button type="button" onClick={() => goToIssue(index + 1, "next")} className="pill pill-outline pill-sm">
+          Next: {next.name} →
+        </button>
+        {pairHref && left && right ? (
+          <Link href={pairHref} className="tap link-underline text-[0.95rem] font-semibold">
+            {left.name} vs {right.name} on all {inWords(issues.length)} issues
+          </Link>
+        ) : null}
+        <Link href={`/compare/${issue.id}`} className="tap link-underline text-[0.95rem] font-semibold">
+          All {inWords(parties.length)} parties on {issue.name}
+        </Link>
       </div>
     </div>
   );
