@@ -36,13 +36,13 @@ export default function Segmented({
   const row = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const [box, setBox] = useState<{ x: number; w: number } | null>(null);
+  /* Which ends of a row too wide for the screen have more to swipe to. */
+  const [more, setMore] = useState({ start: false, end: false });
   const index = Math.max(
     0,
     options.findIndex((option) => option.id === value)
   );
 
-  /* Until the marker has been measured (and for anyone without JavaScript)
-     the picked choice fills itself, so it is never white on parchment. */
   /* Measure the picked button so the marker can sit under it, and bring it
      into view when the row is wider than the screen and swipes sideways. */
   useLayoutEffect(() => {
@@ -57,9 +57,26 @@ export default function Segmented({
       const left = button.offsetLeft - (scroller.clientWidth - button.offsetWidth) / 2;
       scroller.scrollTo({ left, behavior: "smooth" });
     }
-    const observer = new ResizeObserver(measure);
-    if (row.current) observer.observe(row.current);
-    return () => observer.disconnect();
+    const edges = () => {
+      const el = row.current;
+      if (!el) return;
+      const start = el.scrollLeft > 2;
+      const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+      setMore((was) => (was.start === start && was.end === end ? was : { start, end }));
+    };
+    edges();
+    const observer = new ResizeObserver(() => {
+      measure();
+      edges();
+    });
+    if (scroller) {
+      observer.observe(scroller);
+      scroller.addEventListener("scroll", edges, { passive: true });
+    }
+    return () => {
+      observer.disconnect();
+      scroller?.removeEventListener("scroll", edges);
+    };
   }, [index, options.length]);
 
   const onKey = (event: React.KeyboardEvent) => {
@@ -77,7 +94,10 @@ export default function Segmented({
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKey}
-      className={`seg ${box ? "seg-ready" : ""} ${size === "sm" ? "seg-sm" : ""} ${className}`}
+      // Until the marker has been measured (and without JavaScript) the picked
+      // choice fills itself, so it is never white on parchment; a row wider
+      // than the screen fades at an end with more to swipe to.
+      className={`seg ${box ? "seg-ready" : ""} ${more.start ? "seg-more-start" : ""} ${more.end ? "seg-more-end" : ""} ${size === "sm" ? "seg-sm" : ""} ${className}`}
     >
       <span
         aria-hidden

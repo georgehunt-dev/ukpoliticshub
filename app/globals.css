@@ -344,6 +344,9 @@ html {
 .seg-item:hover { color: var(--ink); }
 .seg-item.seg-on { color: #fff; }
 .seg:not(.seg-ready) .seg-item.seg-on { background: var(--ink); }
+.seg-more-end { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+.seg-more-start { mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent); }
+.seg-more-start.seg-more-end { mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
 .seg-sm .seg-item { padding: 0.4rem 0.8rem; font-size: 0.86rem; }
 .seg-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
