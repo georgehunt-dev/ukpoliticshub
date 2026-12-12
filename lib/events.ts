@@ -170,7 +170,7 @@ export function buildDesk(items: NewsItem[]): NewsDesk {
  */
 export function largerImage(url: string | undefined): string | undefined {
   if (!url) return url;
-  return url
-    .replace("/ace/standard/240/", "/ace/standard/976/")
-    .replace(/([?&])width=140\b/, "$1width=1000");
+  // Only the BBC's: the Guardian signs each picture address, and asking it for
+  // another width is refused (401), which left a broken picture (12 Dec 2026).
+  return url.replace("/ace/standard/240/", "/ace/standard/976/");
 }

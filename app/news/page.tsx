@@ -34,9 +34,11 @@ export default async function NewsPage() {
       <PageHero
         photo="london"
         alt="The Thames and the London skyline at sunset"
+        size="compact"
         eyebrow="The news desk"
         title="The same story, from both sides"
-        standfirst="Every politics headline from the papers and broadcasters we read, set out by where each one sits: what only the left is running, what both sides are running in their own words, and what only the right is running."
+        titleClassName="text-[2.2rem] sm:text-5xl lg:text-[3.4rem]"
+        standfirst="Every politics headline, set out by where each paper sits."
       />
 
       <div className="shell pb-14 sm:pb-16">

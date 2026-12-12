@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useRef, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useState, useSyncExternalStore } from "react";
 
 type Side = "left" | "both" | "right";
 
@@ -26,14 +26,8 @@ export default function NewsDeskSwitch({
   right: ReactNode;
 }) {
   const [side, setSide] = useState<Side>("both");
-  const columns = useRef<HTMLDivElement>(null);
 
-  // Switching halfway down a long column starts the new one from its top.
-  const choose = (next: Side) => {
-    setSide(next);
-    const top = columns.current?.getBoundingClientRect().top ?? 0;
-    if (top < 0) columns.current?.scrollIntoView({ block: "start" });
-  };
+  const choose = (next: Side) => setSide(next);
   // False on the server, true once hydrated: columns are only hidden once the
   // switch that shows them again is working.
   const ready = useSyncExternalStore(
@@ -46,7 +40,7 @@ export default function NewsDeskSwitch({
 
   return (
     <>
-      <div className="sticky top-[var(--header-clear)] z-20 -mx-[clamp(1.25rem,2.6vw,3.5rem)] border-b border-rule bg-[color:var(--paper)]/92 px-[clamp(1.25rem,2.6vw,3.5rem)] py-3 backdrop-blur-md sm:mx-0 sm:px-0">
+      <div className="border-b border-rule py-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
           <div
             role="tablist"
@@ -72,10 +66,7 @@ export default function NewsDeskSwitch({
         </div>
       </div>
 
-      <div
-        ref={columns}
-        className="mt-8 grid scroll-mt-[calc(var(--header-clear)+8.5rem)] gap-10 lg:grid-cols-[1fr_1.55fr_1fr] lg:gap-9"
-      >
+      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1.55fr_1fr] lg:gap-9">
         <section aria-label="Only on the left" className={`${hide("left")} lg:order-1`}>
           {left}
         </section>

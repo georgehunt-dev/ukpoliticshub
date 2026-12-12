@@ -164,18 +164,14 @@ function EventCard({ event }: { event: NewsEvent }) {
 
   const pictured = event.stories.find((s) => s.imageUrl);
   const src = largerImage(pictured?.imageUrl) ?? fallback();
-  const outlets = new Set(event.stories.map((s) => s.outlet)).size;
 
   return (
     <article className="overflow-hidden rounded-[22px] bg-[color:var(--paper-raised,#fbf9f4)] shadow-[0_1px_0_var(--rule),0_18px_40px_-28px_rgba(15,31,56,0.5)]">
-      <div className="relative h-[190px] bg-[color:var(--paper-sunk)] sm:h-[220px]">
+      <div className="h-[190px] bg-[color:var(--paper-sunk)] sm:h-[220px]">
         {src ? (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
         ) : null}
-        <span className="absolute left-3.5 top-3.5 rounded-full bg-[rgba(15,31,56,0.78)] px-2.5 py-1.5 text-[0.7rem] font-extrabold uppercase tracking-[0.12em] text-white backdrop-blur">
-          {outlets} outlets · {event.bothSides ? "both sides" : `${event.left ? "left" : event.right ? "right" : "centre"} only`}
-        </span>
       </div>
       <div className="px-5 pb-5 pt-4">
         <Split counts={event} />
