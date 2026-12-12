@@ -615,7 +615,7 @@ export function ComingUp({ now }: { now: Date }) {
       </section>
 
       {months.length ? (
-        <section aria-label="Month by month" className="mt-8 grid gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-10 xl:grid-cols-[minmax(0,1fr)_26rem]">
+        <section aria-label="Month by month" className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-10 xl:grid-cols-[minmax(0,1fr)_26rem]">
           <MonthSwitcher months={segments} panels={panels} label="Months with a polling day" note={quiet} />
           <WhereNext />
         </section>

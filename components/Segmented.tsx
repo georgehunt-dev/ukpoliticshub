@@ -41,6 +41,8 @@ export default function Segmented({
     options.findIndex((option) => option.id === value)
   );
 
+  /* Until the marker has been measured (and for anyone without JavaScript)
+     the picked choice fills itself, so it is never white on parchment. */
   /* Measure the picked button so the marker can sit under it, and bring it
      into view when the row is wider than the screen and swipes sideways. */
   useLayoutEffect(() => {
@@ -75,7 +77,7 @@ export default function Segmented({
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKey}
-      className={`seg ${size === "sm" ? "seg-sm" : ""} ${className}`}
+      className={`seg ${box ? "seg-ready" : ""} ${size === "sm" ? "seg-sm" : ""} ${className}`}
     >
       <span
         aria-hidden
