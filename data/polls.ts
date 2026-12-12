@@ -9,20 +9,20 @@ import type { Poll, PollEntry, Source } from "@/lib/types";
  * reader can independently check.
  */
 
-export const POLL_AVERAGE_AS_OF = "2026-12-11";
+export const POLL_AVERAGE_AS_OF = "2026-12-12";
 
 export const POLL_AVERAGE_SOURCE: Source = {
   label: "PollCheck, 7-poll moving average",
   url: "https://www.pollcheck.co.uk/gb-polls",
-  date: "2026-12-11",
+  date: "2026-12-12",
 };
 
 export const pollAverage: PollEntry[] = [
-  { party: "labour", pct: 27.7, change: 0 },
-  { party: "conservative", pct: 21.9, change: 0 },
+  { party: "labour", pct: 28.4, change: 0 },
+  { party: "conservative", pct: 21.4, change: 0 },
   { party: "reform", pct: 20.7, change: 0 },
-  { party: "green", pct: 10.1, change: 0 },
-  { party: "liberal-democrats", pct: 9.7, change: 0 },
+  { party: "green", pct: 10.0, change: 0 },
+  { party: "liberal-democrats", pct: 9.6, change: 0 },
   /* Not on the same basis as the five above, and the source says so. It is a
      7-poll average of only the polls that report the party at all, and the
      figure depends heavily on how the question is put: in the 30 days to
@@ -55,11 +55,11 @@ export const trendNotes: { text: string; source: Source }[] = [
   },
   {
     text:
-      "Opinium's poll of 18-20 November put Labour on 30%, up two points and eight ahead, with Reform UK second on 22% and the Conservatives on 21%, both up one.",
+      "Opinium's poll of 9-11 December put Labour on 29%, down one point and seven ahead of Reform UK on 22%, unchanged, with the Conservatives down one to 20%.",
     source: {
-      label: "Opinium, Voting intention 18th November 2026",
-      url: "https://www.opinium.com/resource-center/voting-intention-18th-november-2026/",
-      date: "2026-11-21",
+      label: "Opinium, Voting intention: 9th December 2026",
+      url: "https://www.opinium.com/resource-center/voting-intention-9th-december-2026/",
+      date: "2026-12-12",
     },
   },
 ];
@@ -85,6 +85,19 @@ export const trendNotes: { text: string; source: Source }[] = [
  * detailed result, so that is what is printed here.
  */
 export const recentPolls: Poll[] = [
+  {
+    pollster: "Opinium",
+    fieldwork: "9-11 December 2026",
+    sampleSize: 2050,
+    url: "https://www.opinium.com/resource-center/voting-intention-9th-december-2026/",
+    results: {
+      labour: 29,
+      reform: 22,
+      conservative: 20,
+      green: 10,
+      "liberal-democrats": 9,
+    },
+  },
   {
     pollster: "YouGov",
     fieldwork: "29-30 November 2026",

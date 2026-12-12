@@ -751,7 +751,7 @@ export const parties: Party[] = [
     concerns: [
       "A sustained haemorrhage of senior figures to Reform UK: Nadhim Zahawi on 12 January 2026, Robert Jenrick on 15 January after losing the whip for what the party called plotting to defect, and Suella Braverman on 26 January.",
       "Ruth Davidson and Andy Street launched a rival centrist grouping, Prosper UK, on 26 January 2026: pressure from the other flank.",
-      "Almost six points behind Labour in the PollCheck seven-poll average at 11 December 2026, and just over a point ahead of Reform UK.",
+      "Seven points behind Labour in the PollCheck seven-poll average at 12 December 2026, and less than a point ahead of Reform UK.",
       "Finished behind Restore Britain (a party months old) in the Makerfield by-election in June 2026.",
     ],
     leader: {
@@ -1007,7 +1007,7 @@ export const parties: Party[] = [
     credibility: [
       "First Westminster by-election victory in the party's history, on 41% with a majority above 4,000, pushing Labour into third.",
       "Membership passed 200,000 in March 2026, up from roughly 184,000 in December 2025.",
-      "Polling 10.1% in the PollCheck seven-poll average at 11 December 2026, with five MPs and two peers.",
+      "Polling 10.0% in the PollCheck seven-poll average at 12 December 2026, with five MPs and two peers.",
     ],
     concerns: [
       "Recent averages show the Greens slipping back from their spring peak alongside Reform UK.",
@@ -1252,7 +1252,7 @@ export const parties: Party[] = [
       "A large and effective ground operation in southern English seats taken from the Conservatives.",
     ],
     concerns: [
-      "Polling 9.7% in the PollCheck seven-poll average at 11 December 2026, below its 2024 vote share and just behind the Greens, in fifth place.",
+      "Polling 9.6% in the PollCheck seven-poll average at 12 December 2026, below its 2024 vote share and just behind the Greens, in fifth place.",
       "The heavy focus on Farage, by one count, more than 30 references at the party's conference, far more than to the Prime Minister: has drawn criticism that it crowds out a distinct offer of its own.",
       "The party's seat total rests on tactical anti-Conservative voting in southern seats, a coalition that a three-way national race makes harder to hold.",
       "In October 2026 the Treasury frontbencher Charlie Maynard resigned, reportedly to force a confidence vote in Davey; after a meeting of Lib Dem MPs on 13 October no vote was held and Davey remained leader.",
@@ -1366,7 +1366,7 @@ export const parties: Party[] = [
     // and 9 for Great Yarmouth First, its local affiliate.
     councillors: "30, plus 9 for the affiliated Great Yarmouth First",
     summary:
-      "Founded by Rupert Lowe after his departure from Reform UK, Restore Britain registered as a party in February 2026 and polls at around 4%. It is the newest of the six parties tracked here and the only one whose classification is itself contested: academics describe it as far-right and ethno-nationalist, and the party calls that a smear.",
+      "Founded by Rupert Lowe after his departure from Reform UK, Restore Britain registered as a party in February 2026 and polls at around 5%. It is the newest of the six parties tracked here and the only one whose classification is itself contested: academics describe it as far-right and ethno-nationalist, and the party calls that a smear.",
     ideology: ["Further right", "Immigration restriction", "British nationalism"],
     policies: [
       {
