@@ -156,24 +156,22 @@ export default async function ComparePage(props: PageProps<"/compare/[slug]">) {
         </>
       )}
 
-      {/* Every other comparison, one tap away. On a pairing page the ones
-          sharing a party with this page come first: they are what a reader
-          comparing these two asks next. */}
+      {/* Where to go next. On a pairing page, only the pairings that share a
+          party with it: they are what a reader comparing these two asks next,
+          and all fourteen others made a long list (George, 12 Dec 2026). The
+          rest are a tap away on /compare. */}
       <nav aria-label="Other comparisons" className="mt-16">
         <h2 className="kicker mb-3">Head to head</h2>
         <PairLinks
           pairs={
             view.kind === "pair"
-              ? allPairs()
-                  .filter((p) => p.slug !== slug)
-                  .map((pair) => ({
-                    pair,
-                    shared: [pair.left.slug, pair.right.slug].some(
+              ? allPairs().filter(
+                  (pair) =>
+                    pair.slug !== slug &&
+                    [pair.left.slug, pair.right.slug].some(
                       (s) => s === view.left.slug || s === view.right.slug,
                     ),
-                  }))
-                  .sort((a, b) => Number(b.shared) - Number(a.shared))
-                  .map(({ pair }) => pair)
+                )
               : allPairs()
           }
         />

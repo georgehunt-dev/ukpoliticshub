@@ -3,11 +3,9 @@ import Link from "next/link";
 import CompareBoard, { type BoardIssue, type BoardParty, type BoardPolicy } from "@/components/CompareBoard";
 import { ChipFace, HeadFace } from "@/components/LeaderFace";
 import PageHero from "@/components/PageHero";
-import { IssueLinks, PairLinks } from "@/components/PairLinks";
-import { SectionHeading } from "@/components/ui";
 import { NO_POSITION, POLICY_AREAS } from "@/data/policy-areas";
 import { pollAverage } from "@/data/polls";
-import { allPairs, partiesBySpectrum, vsName } from "@/lib/compare";
+import { partiesBySpectrum, vsName } from "@/lib/compare";
 import { pageMeta } from "@/lib/seo";
 import type { PartySlug, PolicyArea } from "@/lib/types";
 
@@ -74,29 +72,6 @@ export default function CompareIndex() {
           initial={initial}
           noPosition={NO_POSITION}
         />
-
-        {/* Every pairing and every issue as its own page: plain links, for
-            readers who want the whole set and for search engines. */}
-        <div className="mt-14 grid gap-12 sm:mt-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14">
-          <section>
-            <SectionHeading
-              title="Every head to head"
-              standfirst="Two parties across all ten issues, each pairing on its own page."
-            />
-            <div className="mt-5">
-              <PairLinks pairs={allPairs()} className="xl:grid-cols-3" />
-            </div>
-          </section>
-          <section>
-            <SectionHeading
-              title="All six on one issue"
-              standfirst="Every party on the same question, left to right."
-            />
-            <div className="mt-5">
-              <IssueLinks className="" />
-            </div>
-          </section>
-        </div>
 
         <footer className="mt-14 border-t border-rule pt-5">
           <p className="measure text-[0.9rem] leading-relaxed text-ink-soft">
