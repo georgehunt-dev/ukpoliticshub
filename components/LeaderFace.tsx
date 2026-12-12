@@ -12,10 +12,10 @@ export function HeadFace({ party }: { party: Party }) {
   const props = { slug: party.leader.slug, name: party.leader.name, party: party.slug, accent: party.colour };
   return (
     <>
-      <span className="block sm:hidden">
+      <span className="flex sm:hidden">
         <Portrait size="xs" {...props} />
       </span>
-      <span className="hidden sm:block">
+      <span className="hidden sm:flex">
         <Portrait size="md" {...props} />
       </span>
     </>

@@ -46,7 +46,7 @@ export function IssueComparison({ view }: { view: IssueView }) {
           >
             <div className="flex min-w-0 items-center gap-3.5">
               <span className="shrink-0 rounded-full p-[2.5px]" style={{ backgroundColor: party.colour }}>
-                <span className="block rounded-full bg-[color:var(--paper)] p-[2px]">
+                <span className="flex rounded-full bg-[color:var(--paper)] p-[2px]">
                   <Portrait slug={party.leader.slug} name={party.leader.name} size="md" party={party.slug} accent={party.colour} />
                 </span>
               </span>

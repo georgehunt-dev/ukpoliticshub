@@ -261,7 +261,7 @@ export default function CompareBoard({
                     className="block rounded-full p-[3px] transition-colors duration-200"
                     style={{ backgroundColor: on ? party.colour : "var(--rule)" }}
                   >
-                    <span className="block rounded-full bg-[color:var(--paper)] p-[2px] transition-transform duration-200 group-hover:scale-[1.04]">
+                    <span className="flex rounded-full bg-[color:var(--paper)] p-[2px] transition-transform duration-200 group-hover:scale-[1.04]">
                       {party.chip}
                     </span>
                   </span>

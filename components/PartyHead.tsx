@@ -52,7 +52,7 @@ export default function PartyHead({ side }: { side: HeadSide | null }) {
   return (
     <div className="flex min-w-0 items-center gap-2 sm:gap-4">
       <span className="shrink-0 rounded-full p-[2px] sm:p-[3px]" style={{ backgroundColor: side.colour }}>
-        <span className="block rounded-full bg-[color:var(--paper)] p-[2px]">{side.face}</span>
+        <span className="flex rounded-full bg-[color:var(--paper)] p-[2px]">{side.face}</span>
       </span>
       <div className="min-w-0">
         {side.href ? (
