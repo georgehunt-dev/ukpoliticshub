@@ -36,7 +36,7 @@ export default function ElectionsPage() {
         standfirst="Every polling day ahead, set out by date, and how each contest went."
       />
 
-      <div className="shell pb-14 pt-8 sm:pb-16 sm:pt-10">
+      <div className="shell pb-6 pt-8 sm:pb-8 sm:pt-10">
         <PageTabs
           label="Elections"
           tabs={[

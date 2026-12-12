@@ -44,12 +44,14 @@ import type { ElectionEvent } from "@/lib/types";
 
 type Kind = "general" | "national" | "council";
 
-/** Red for the general election, navy for national and local polling days,
- *  gold for council by-elections. The same three on both tabs. */
+/** One red, the Union Flag's, for every polling day of every kind (George,
+ *  12 Dec 2026: drop the gold; "general and by-elections don't need
+ *  different colours"). The words say what kind a day is. The same on both
+ *  tabs; kept as a map so a kind can be told apart again in one place. */
 const KIND_COLOUR: Record<Kind, string> = {
   general: "var(--oxblood)",
-  national: "var(--ink)",
-  council: "var(--gold)",
+  national: "var(--oxblood)",
+  council: "var(--oxblood)",
 };
 
 const CERTAINTY_LABEL: Record<string, string> = {
@@ -61,7 +63,7 @@ const CERTAINTY_LABEL: Record<string, string> = {
 const CERTAINTY_CLASS: Record<string, string> = {
   scheduled: "text-ink-soft",
   deadline: "text-oxblood",
-  expected: "text-gold",
+  expected: "text-ink-soft",
 };
 
 /* ── Dates ──────────────────────────────────────────────────────────────── */
@@ -212,7 +214,8 @@ function MonthGrid({ ym, today, marks }: { ym: string; today: string; marks: Map
                 className={`tap ${base} font-bold ${mark.held ? "text-ink" : "text-white"}`}
                 style={
                   mark.held
-                    ? { boxShadow: `inset 0 0 0 2px ${colour}` }
+                    ? // A day already polled: a red ring; a day ahead is filled red.
+                      { boxShadow: `inset 0 0 0 2px ${colour}` }
                     : { background: colour, boxShadow: isToday ? "0 0 0 2px var(--paper), 0 0 0 4px var(--ink)" : undefined }
                 }
               >
@@ -554,19 +557,13 @@ export function ComingUp({ now }: { now: Date }) {
     }
   }
 
-  const segments = months.map(({ ym, items }) => {
+  const segments = months.map(({ ym }) => {
     const short = `${monthShort(ym)} ${ym.slice(0, 4)}`;
-    const isGeneral = items.some((d) => kindOf(d) === "general");
     return {
       id: ym,
       title: `${monthName(ym)} ${ym.slice(0, 4)}`,
-      label: isGeneral ? (
-        <>
-          {short} <span className="font-normal opacity-75">general election deadline</span>
-        </>
-      ) : (
-        short
-      ),
+      // Just the month: the panel says what is on (George, 12 Dec 2026).
+      label: short,
     };
   });
 
