@@ -25,7 +25,10 @@ const ABOUT = [
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-6 overflow-hidden">
+    // Drawn at nine tenths from tablet width up: George found it the right size
+    // with his browser at 90% (12 Dec 2026). CSS zoom scales the nameplate,
+    // the type, the gaps and the London frieze together, as the browser does.
+    <footer className="mt-6 overflow-hidden md:[zoom:0.9]">
       <div className="frame pt-8 lg:pt-10">
         {/* The nameplate, set like a broadsheet's: an Oxford rule above and
             below, and the four nations of the United Kingdom between them. */}
