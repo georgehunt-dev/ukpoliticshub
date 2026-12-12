@@ -162,7 +162,11 @@ export type NationalScale = {
 export function nationalScale(): NationalScale {
   const ranked = CONSTITUENCIES.filter(
     (seat) => seat.slug !== SPEAKER_SEAT && seat.election?.majorityPct != null
-  ).sort((a, b) => a.election!.majorityPct! - b.election!.majorityPct!);
+  ).sort(
+    (a, b) =>
+      a.election!.majorityPct! - b.election!.majorityPct! ||
+      (a.election!.majority ?? 0) - (b.election!.majority ?? 0)
+  );
   const stop = (label: string, seat: Constituency) => ({
     label,
     slug: seat.slug,

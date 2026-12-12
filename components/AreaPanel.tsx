@@ -100,7 +100,7 @@ function YourSeatSide({ seat }: { seat: SeatCompare }) {
 
       {seat.mp ? (
         <div className="mt-6 flex items-center gap-4">
-          <Face mp={seat.mp} />
+          {seat.mp.portrait ? <Face mp={seat.mp} /> : null}
           <div className="min-w-0">
             <p className="font-display text-[1.45rem] font-bold leading-tight">{seat.mp.name}</p>
             <p className="mt-0.5 text-[0.95rem] text-ink-soft">
@@ -196,10 +196,16 @@ function CompareSide({ seat }: { seat: SeatCompare }) {
 
       <div className="mt-5 border-t border-rule-strong pt-4">
         <p className="font-display text-[1.75rem] font-bold leading-tight">
-          Safer than {fmt.format(c.saferThan)}
-          <span className="ml-1.5 font-body text-[1rem] font-normal text-ink-soft">
-            of {fmt.format(c.total)} seats
-          </span>
+          {c.saferThan === 0 ? (
+            "Among the closest seats in the country"
+          ) : (
+            <>
+              Safer than {fmt.format(c.saferThan)}
+              <span className="ml-1.5 font-body text-[1rem] font-normal text-ink-soft">
+                of {fmt.format(c.total)} seats
+              </span>
+            </>
+          )}
         </p>
         <div className="relative mt-4 h-2 rounded-full bg-[linear-gradient(90deg,#efe3d4,var(--ink)_140%)]">
           <span
