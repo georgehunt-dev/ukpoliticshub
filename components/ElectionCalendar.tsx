@@ -270,8 +270,10 @@ function DateStamp({ iso }: { iso: string }) {
 function MonthHeading({ ym, as: Tag = "h3" }: { ym: string; as?: "h2" | "h3" }) {
   return (
     <Tag className="font-display leading-none tracking-[-0.02em]">
-      <span className="text-[2rem] sm:text-[2.4rem]">{monthName(ym)}</span>{" "}
-      <span className="text-[1.25rem] text-ink-faint sm:text-[1.4rem]">{ym.slice(0, 4)}</span>
+      {/* Just the month: the switch above already names the year, and the
+          small grey year beside it looked sloppy (George, 12 Dec 2026). */}
+      <span className="text-[2rem] sm:text-[2.4rem]">{monthName(ym)}</span>
+      <span className="sr-only"> {ym.slice(0, 4)}</span>
     </Tag>
   );
 }
