@@ -18,6 +18,11 @@ Three jobs run on their own and are not logged one by one:
 - council by-elections and their results are fetched three times a day from
   Democracy Club (`fetch-byelections.yml`).
 
+## 12 December 2026
+
+- Sharing a seat or a by-election now leads with WhatsApp, dark, then small X and Facebook logos and Copy link; a phone gets WhatsApp and its own share sheet. Email and the written network names are gone
+  George: "WhatsApp is the primary one", logos, no Instagram.
+
 ## 11 December 2026
 
 - New page, /parties/left-to-right: the six parties in order with our placement and note for each, and the questions people search for (most left-wing, most right-wing, the centre), linked from the parties page and each party's quick facts
