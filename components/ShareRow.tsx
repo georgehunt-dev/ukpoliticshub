@@ -23,6 +23,7 @@ export default function ShareRow({
   title,
   text,
   kind,
+  whatsappText,
   label = "Share",
   tone = "light",
   compact = false,
@@ -35,6 +36,9 @@ export default function ShareRow({
   text: string;
   /** What is being shared, for the count: "seat" or "by-election". */
   kind: string;
+  /** A friendlier line for WhatsApp, sent under the link (George, 12 Dec 2026:
+   *  "Our local election results are in 👀"). Otherwise `text`, then the link. */
+  whatsappText?: string;
   label?: string;
   /** "dark" over a photograph. */
   tone?: "light" | "dark";
@@ -67,7 +71,9 @@ export default function ShareRow({
     }
   }
 
-  const whatsapp = `https://wa.me/?text=${encodeURIComponent(message)}`;
+  const whatsapp = `https://wa.me/?text=${encodeURIComponent(
+    whatsappText ? `${url}\n\n${whatsappText}` : message,
+  )}`;
   const networks = [
     {
       name: "X",

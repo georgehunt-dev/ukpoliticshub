@@ -486,6 +486,7 @@ export default async function BallotPage({ params }: PageProps<"/elections/[ball
             url={url}
             title={`${ballot.ward} by-election`}
             text={shareText}
+            whatsappText={ballot.result ? "Our local election results are in 👀" : undefined}
             kind="by-election"
             className="mt-5"
           />

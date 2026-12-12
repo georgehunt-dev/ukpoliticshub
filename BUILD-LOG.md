@@ -22,6 +22,8 @@ Three jobs run on their own and are not logged one by one:
 
 - Sharing a seat or a by-election now leads with WhatsApp, dark, then small X and Facebook logos and Copy link; a phone gets WhatsApp and its own share sheet. Email and the written network names are gone
   George: "WhatsApp is the primary one", logos, no Instagram.
+- A by-election result shared on WhatsApp now sends the link with "Our local election results are in 👀" under it
+  George's wording.
 
 ## 11 December 2026
 
