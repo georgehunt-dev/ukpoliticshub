@@ -127,6 +127,15 @@ export const VOTE_WORDS: Record<Exclude<VoteAnswer, PartySlug>, string> = {
   private: "Prefer not to say",
 };
 
+/**
+ * The answers offered beside the parties, wherever the vote question is
+ * asked: two, no more (George, 12 Dec 2026). "Not sure yet" and "Prefer not to
+ * say" are no longer offered, but older profiles may still hold them, so
+ * VOTE_WORDS keeps their wording. The question can be skipped instead, so no
+ * one has to give a political opinion to go on.
+ */
+export const VOTE_OFFERED = ["other", "wont-vote"] as const;
+
 /** What /api/seat returns: enough for a card, not the whole result. */
 export type SeatSummary = {
   slug: string;

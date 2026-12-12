@@ -12,6 +12,7 @@ import {
   isParty,
   saveProfile,
   useProfile,
+  VOTE_OFFERED,
   VOTE_WORDS,
   type OnboardingDetail,
   type Profile,
@@ -30,7 +31,7 @@ const MAX_ISSUES = 3;
 
 /**
  * The profile questions: who you would vote for, what matters most, and where
- * you vote. Three questions, one at a time, every one skippable bar the first,
+ * you vote. Three questions, one at a time, every one skippable,
  * then an email and a password and that is it (George, 8 Dec 2026: the
  * left-to-right question went, and the order became vote, issues, seat).
  *
@@ -210,6 +211,10 @@ export default function OnboardingDialog({
             <VoteStep
               parties={parties}
               value={draft.vote}
+              onSkip={() => {
+                setDirection("forward");
+                setStep("issues");
+              }}
               onPick={(vote) => {
                 setDraft((d) => ({ ...d, vote }));
                 // A single choice moves on by itself, after the reader has
@@ -296,10 +301,12 @@ function VoteStep({
   parties,
   value,
   onPick,
+  onSkip,
 }: {
   parties: PartyOption[];
   value: VoteAnswer | undefined;
   onPick: (vote: VoteAnswer) => void;
+  onSkip: () => void;
 }) {
   return (
     <div>
@@ -331,7 +338,7 @@ function VoteStep({
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2">
-        {(Object.keys(VOTE_WORDS) as (keyof typeof VOTE_WORDS)[]).map((key) => (
+        {VOTE_OFFERED.map((key) => (
           <button
             key={key}
             type="button"
@@ -342,6 +349,13 @@ function VoteStep({
             {VOTE_WORDS[key]}
           </button>
         ))}
+      </div>
+
+      {/* A political opinion is never the price of going on. */}
+      <div className="mt-7 flex justify-end">
+        <button type="button" onClick={onSkip} className="text-[0.92rem] font-semibold text-ink-soft underline decoration-[color:var(--rule-strong)] underline-offset-4 hover:text-ink">
+          Skip for now
+        </button>
       </div>
     </div>
   );

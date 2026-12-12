@@ -78,7 +78,7 @@ look is a broadsheet set like a modern app:
   parchment to navy across the full width of a wide screen. Do not carry sheets onto
   inner pages. The news desk (`components/NewsDesk.tsx`) is the other exception: its
   middle column sets each both-sides story as a rounded card with its photograph, the
-  design George picked from three (12 Dec 2026). Keep it to that column. Buttons are pills (`.pill` with `-ink`,
+  design George picked from three (12 Dec 2026). Keep it to that column. The Your area page's vote question is the third: a small navy sheet beside the national scale, until the reader's seat is known (`components/AreaPanel.tsx`, George, 12 Dec 2026). Buttons are pills (`.pill` with `-ink`,
   `-light`, `-ghost`, `-outline`, `-sm`). Labels are `.kicker`; colour it with
   `.kicker-ink`, `.kicker-muted` or `.kicker-light`, because Tailwind text colours lose to it.
 - **The mark is the hub.** The centre of the Union Flag cropped to a circle, where every
@@ -216,7 +216,9 @@ refuses a vote without it. Close my account on `/you` deletes the account throug
 and the questions end on a summary, until `NEXT_PUBLIC_SUPABASE_URL`,
 `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are set in Vercel. Any
 change to what an account keeps needs `/privacy#your-profile` rewritten first. Party
-options are listed alphabetically, never by poll position.
+options are listed alphabetically, never by poll position. Beside the parties the vote question offers only
+"Someone else" and "I wouldn't vote" (`VOTE_OFFERED`; George, 12 Dec 2026), and it can be
+skipped, so nobody has to give a political opinion to go on.
 
 A party's policies are read one issue at a time (`components/PolicySwitcher.tsx`): an
 index of the ten areas, one position set large, and a Next button. Every panel is still

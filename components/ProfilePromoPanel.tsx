@@ -4,7 +4,7 @@ import Link from "next/link";
 import FaintFlag from "@/components/FaintFlag";
 import Reveal from "@/components/Reveal";
 import type { AreaOption, PartyOption } from "@/components/party-options";
-import { isParty, openOnboarding, useProfile, VOTE_WORDS } from "@/lib/profile";
+import { isParty, openOnboarding, useProfile, VOTE_OFFERED, VOTE_WORDS } from "@/lib/profile";
 
 /**
  * The front page's invitation to set up a profile, asked as the first question
@@ -88,7 +88,7 @@ export default function ProfilePromoPanel({
               If there were an election tomorrow, who would you vote for?
             </h2>
             <p className="mt-4 max-w-md text-[1.02rem] leading-relaxed text-white/85">
-              Four quick questions and the site works around you: your MP and how safe your
+              Three quick questions and the site works around you: your MP and how safe your
               seat is, and your party set against the others on what you care about.
             </p>
             <p className="mt-4 flex items-center gap-2 text-[0.85rem] text-white/70">
@@ -120,7 +120,7 @@ export default function ProfilePromoPanel({
               ))}
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
-              {(["other", "unsure", "wont-vote"] as const).map((key) => (
+              {VOTE_OFFERED.map((key) => (
                 <button
                   key={key}
                   type="button"
