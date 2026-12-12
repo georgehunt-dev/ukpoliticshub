@@ -387,6 +387,34 @@ html {
   .month-in-prev { animation: month-dissolve 0.3s ease-out both; }
 }
 
+/* Content that changes because of a choice in a row (Compare's positions when
+   the issue changes) comes in from the side the choice lies on: a later issue
+   from the right, an earlier one from the left. Only transform and opacity
+   move. `--from` lets a swipe that has already carried the old content part
+   of the way start the new one further out. Under Reduce Motion it dissolves
+   in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes v-slide-in {
+    from { opacity: 0; transform: translateX(var(--from, 0px)); }
+    to { opacity: 1; transform: none; }
+  }
+  .slide-next,
+  .slide-prev,
+  .slide-fade { animation: v-slide-in 0.5s var(--spring) both; }
+  .slide-next { --from: 3rem; }
+  .slide-prev { --from: -3rem; }
+  .slide-fade { animation-duration: 0.35s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes v-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .slide-next,
+  .slide-prev,
+  .slide-fade { animation: v-fade-in 0.3s ease-out both !important; }
+}
+
 /* The opening of every page, composed once on load.
 
    Pure CSS, no observer and no JavaScript, so a crawler and a reader with
