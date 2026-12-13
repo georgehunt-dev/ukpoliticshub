@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 13 December 2026
 
+- Reader accounts switched on: a Supabase project in London (profiles and the Ask log set up, sign-up without a confirmation email, links pointing at ukpoliticshub.com), its three keys in Vercel beside the Resend key. Sign-up, the welcome email and the Ask log now run for real.
+  George: "set it up so it actually works".
 - Welcome email: one email when a reader makes an account, with London at the top, "You're in.", their MP and how their seat voted, the issues they picked with every party's position, and Ask. A part they skipped becomes a way in instead. Never carries their vote. Sent once, only to the signed-in reader's own address, by Resend; off until `RESEND_API_KEY` and the Supabase keys are in Vercel. /privacy#email rewritten to say so (`lib/welcome-email.ts`, `app/api/account/welcome`)
   George: picked B2 of five drafts, "get the Union Jack and the... logo... in line with the photo credit", and "don't put the party they vote for on them".
 
