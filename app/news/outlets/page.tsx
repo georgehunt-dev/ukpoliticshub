@@ -80,8 +80,12 @@ export default async function OutletsPage() {
           <OurAssessment />
         </div>
 
-        {/* The fallback set is old stories, so the covers go back to names alone. */}
+        {/* The fallback set is old stories, so every cover takes a library photograph. */}
         <Newsstand outlets={ordered} items={usingFallback ? [] : items} />
+        <p className="mt-6 text-[0.85rem] leading-relaxed text-ink-faint">
+          Each picture is from the outlet&apos;s latest stories. Where a feed has none, or we cannot read one, it is a
+          photograph from our own library.
+        </p>
 
         {subjects.length ? (
           <section className="mt-16 sm:mt-20" aria-label="Who covers what">
