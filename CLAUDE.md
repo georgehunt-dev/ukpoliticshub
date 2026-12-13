@@ -243,6 +243,15 @@ carries who the reader would vote for (George: "don't put the party they vote fo
 The London photograph at its top has the mark, the name and its credit drawn into it
 (`public/img/email/welcome-london.jpg`), because mail apps cannot be trusted with text over a
 picture. Email clients ignore most CSS: tables, inline styles, no web fonts, no SVG.
+
+Three more emails are designed and not yet switched on (George, 13 Dec 2026; mockups 66 to
+68): the weekly briefing, an election reminder and an MP alert, built in
+`lib/opt-in-emails.ts` from the reader's seat and the site's own data, never their vote.
+Until they start, Settings on `/you` lists them as coming soon and a signed-in reader can
+press "Email me a sample of each": `/api/account/samples` sends one of each to the
+account's own address through Resend, at most once an hour (`samples_sent_at` on the
+account). Switching them on needs a stored choice per reader, a schedule, a one-click stop
+and `/privacy#email` checked again first.
 `/privacy#email` describes it; change that first if the email changes what it carries.
 
 A party's policies are read one issue at a time (`components/PolicySwitcher.tsx`): an

@@ -167,17 +167,25 @@ export default function PrivacyPage() {
         <section id="email" className="scroll-mt-28">
           <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Email</h2>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            We do not send a newsletter. If you make an account, your email address is used to sign
-            you in, and for one welcome email when you join: your MP and how your seat voted, and
-            where to read up on the issues you picked. Who you would vote for is never put in it.
-            After that we write only if you ask, for example to reset your password. Your address
-            is{" "}
+            If you make an account, your email address is used to sign you in, and for one welcome
+            email when you join: your MP and how your seat voted, and where to read up on the issues
+            you picked. Who you would vote for is never put in any email we send. Your address is{" "}
             <strong className="font-semibold text-ink">never sold, never shared</strong>, never used
             to build an advertising profile.
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            The welcome email is sent by Resend, our email provider, from its servers in Ireland.
-            It is given your address and the email itself, and nothing else about you.
+            Three more emails are coming, each off until you switch it on in your profile, and each
+            with a one-click way to stop it: a weekly briefing (the polls, the week&rsquo;s stories
+            from both sides, your seat and what&rsquo;s coming up), a reminder before a vote where
+            you live, and a note when your MP changes. They use only your seat and the issues you
+            picked. Until they start, the Settings tab of your profile can send you a sample of each,
+            once, when you press it; we note the time so it can&rsquo;t be pressed over and over,
+            and nothing else. Beyond those, we write only if you ask, for example to reset your
+            password.
+          </p>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+            Every email is sent by Resend, our email provider, from its servers in Ireland. It is
+            given your address and the email itself, and nothing else about you.
           </p>
         </section>
 

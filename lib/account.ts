@@ -391,6 +391,23 @@ export async function removePhoto(): Promise<boolean> {
 }
 
 /** Saves a file with everything the account holds, as the reader's right of access allows. */
+/** Asks the server to email the signed-in reader one sample of each opt-in email. */
+export async function sendSamples(): Promise<{ ok: true } | { ok: false; error: string }> {
+  const session = await token();
+  if (!session) return { ok: false, error: "Sign in first." };
+  try {
+    const res = await fetch("/api/account/samples", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${session.access_token}` },
+    });
+    if (res.ok) return { ok: true };
+    const json = (await res.json().catch(() => ({}))) as { error?: string };
+    return { ok: false, error: json.error ?? "We couldn't send them just now. Try again in a minute." };
+  } catch {
+    return { ok: false, error: "We couldn't send them just now. Try again in a minute." };
+  }
+}
+
 export async function downloadEverything(): Promise<boolean> {
   const session = await token();
   if (!session) return false;

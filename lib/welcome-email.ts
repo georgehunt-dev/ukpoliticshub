@@ -17,36 +17,36 @@ import type { PolicyArea } from "@/lib/types";
  * into it (public/img/email/welcome-london.jpg), so every client shows them.
  */
 
-const INK = "#0f1f38";
-const PAPER = "#f5f1e8";
-const RAISED = "#fbf9f4";
-const SUNK = "#ece6d8";
-const RED = "#c8102e";
-const RULE = "rgba(15,31,56,.16)";
-const FAINT = "#5b6577";
-const SERIF = "'Times New Roman',Times,serif";
-const SANS = "-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif";
+export const INK = "#0f1f38";
+export const PAPER = "#f5f1e8";
+export const RAISED = "#fbf9f4";
+export const SUNK = "#ece6d8";
+export const RED = "#c8102e";
+export const RULE = "rgba(15,31,56,.16)";
+export const FAINT = "#5b6577";
+export const SERIF = "'Times New Roman',Times,serif";
+export const SANS = "-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif";
 
 const STANDFIRST =
   "Every party, side by side, and every figure linked to where it came from. Here's where to start with what you told us.";
 
 export type WelcomeInput = { seatSlug?: string | null; issues?: string[] | null };
 
-function esc(text: string): string {
+export function esc(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-const url = (path: string) => `${SITE_URL}${path}`;
+export const url = (path: string) => `${SITE_URL}${path}`;
 
-function kicker(text: string): string {
+export function kicker(text: string): string {
   return `<div style="font:700 11px ${SANS};letter-spacing:2px;text-transform:uppercase;color:${RED}">${esc(text)}</div>`;
 }
 
-function button(href: string, label: string): string {
+export function button(href: string, label: string): string {
   return `<a href="${href}" style="display:block;text-align:center;background:${INK};color:#ffffff;text-decoration:none;font:700 16px ${SANS};padding:15px;border-radius:99px">${esc(label)}</a>`;
 }
 
-function figure(value: string, label: string): string {
+export function figure(value: string, label: string): string {
   return `<td width="33%" style="padding:18px;vertical-align:top"><div class="fig" style="font:700 30px ${SERIF};color:${INK}">${esc(value)}</div><div style="font:13px ${SANS};color:${FAINT}">${esc(label)}</div></td>`;
 }
 

@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 13 December 2026
 
+- Emails, step one. /privacy#email now covers the three opt-in emails (weekly briefing, election reminder, MP alert) and samples. Settings on /you lists them as coming soon, with "Email me a sample of each", sent from ukpoliticshub.com through Resend, once an hour at most. Fixed the phone profile running off the side: the "full positions" button label was wider than the screen.
+  George: "please update that. And then also send those three test emails from the actual UK Politics Hub service"; "mobile UI is off on the profile page".
 - Your profile, design B, and the reader's circle in the header. The circle sits left of Menu on every page: photo or initials (navy, white ring) signed in, a plain figure signed out. Your area leaves the header pill for the Menu, and the pill's sections are centred on it. /you has the reader on the photograph and three tabs: Overview, Settings, Account, with an optional name and photo, password change and a download of everything held. /privacy covers the name and photo first.
   George: "I think B's the best ... add like a little profile circle that goes to the left of menu"; "needs to be navy with the white text ... with the white ring around it"; "the top bar needs to be centralised".
 - Reader accounts switched on: a Supabase project in London (profiles and the Ask log set up, sign-up without a confirmation email, links pointing at ukpoliticshub.com), its three keys in Vercel beside the Resend key. Sign-up, the welcome email and the Ask log now run for real.

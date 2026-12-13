@@ -24,6 +24,7 @@ import {
   removePhoto,
   saveName,
   savePhoto,
+  sendSamples,
   signIn,
   signOut,
   useAccount,
@@ -399,7 +400,7 @@ function Issues({
       </ul>
       <p className="mt-4">
         <Link href={`/compare/${area.id}`} className="pill pill-outline pill-sm">
-          The full positions on {area.name.toLowerCase()}, with sources <span aria-hidden="true">→</span>
+          Full positions, with sources <span aria-hidden="true">→</span>
         </Link>
       </p>
     </section>
@@ -480,7 +481,66 @@ function SettingsTab({ profile, areas, briefs }: { profile: Profile | null; area
           .
         </p>
       </section>
+
+      <EmailsSection />
     </div>
+  );
+}
+
+const COMING_EMAILS = [
+  { name: "The weekly briefing", note: "Monday mornings: the polls, the week from both sides, your seat." },
+  { name: "Election reminders", note: "Before a vote where you live: the deadlines and who's standing." },
+  { name: "When your MP changes", note: "The same day, with what it means for your seat." },
+];
+
+/** The three opt-in emails, not switched on yet; a signed-in reader can ask for a sample. */
+function EmailsSection() {
+  const account = useAccount();
+  const [state, setState] = useState<"idle" | "busy" | "sent">("idle");
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <section aria-labelledby="emails-title" className="lg:col-span-2">
+      <p className="kicker">Emails</p>
+      <h2 id="emails-title" className="mt-2 font-display text-[1.9rem] leading-tight">From us, if you want them</h2>
+      <ul className="mt-4 divide-y divide-[color:var(--rule)] border-y border-rule">
+        {COMING_EMAILS.map((email) => (
+          <li key={email.name} className="flex items-baseline justify-between gap-6 py-4">
+            <span>
+              <span className="block font-display text-[1.15rem] leading-snug">{email.name}</span>
+              <span className="block text-[0.88rem] text-ink-soft">{email.note}</span>
+            </span>
+            <span className="shrink-0 text-[0.82rem] font-semibold text-ink-faint">Coming soon</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4 text-[0.92rem] text-ink-soft">
+        Each will be off until you switch it on here, with a one-click way to stop it.{" "}
+        {ACCOUNTS_ON && account ? (
+          state === "sent" ? (
+            <span className="font-semibold text-ink">Sent to {account.email}. Check Promotions too.</span>
+          ) : (
+            <button
+              type="button"
+              disabled={state === "busy"}
+              onClick={async () => {
+                setState("busy");
+                setError(null);
+                const result = await sendSamples();
+                if (result.ok) setState("sent");
+                else {
+                  setState("idle");
+                  setError(result.error);
+                }
+              }}
+              className="link-underline font-semibold text-ink disabled:opacity-60"
+            >
+              {state === "busy" ? "Sending…" : "Email me a sample of each"}
+            </button>
+          )
+        ) : null}
+      </p>
+      {error ? <p role="alert" className="mt-2 text-[0.85rem] font-semibold text-oxblood">{error}</p> : null}
+    </section>
   );
 }
 
