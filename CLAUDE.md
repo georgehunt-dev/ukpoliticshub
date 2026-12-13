@@ -258,7 +258,7 @@ A party's policies are read one issue at a time (`components/PolicySwitcher.tsx`
 index of the ten areas, one position set large, and a Next button. Every panel is still
 rendered on the server, and `#policy-<area>` opens a party page at one issue. The
 elections page is split the same way into Coming up and Results (`components/PageTabs.tsx`),
-and `/elections#results` opens it on the results. A choice between a few views is `components/Segmented.tsx`:
+and `/elections#results` opens it on the results. The Channel crossings page (`/immigration`, design A, George, 13 Dec 2026) opens on this year's figure and the same point in earlier years, then puts "The full picture" on `PageTabs` with its heading beside the switcher: By year, Asylum system, The parties, Explained. A choice between a few views is `components/Segmented.tsx`:
 one dark marker that slides to the picked item, arrow keys, and a fade at an edge when the
 row scrolls; use it rather than a new row of pills. Every polling day on the elections pages
 is the one red, general or by-election (George, 12 Dec 2026: no gold).

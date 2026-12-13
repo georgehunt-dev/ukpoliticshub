@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 13 December 2026
 
+- Channel crossings, design A. A compact photograph, then this year's figure with the same point in 2025 and 2024 beside it, then "The full picture" one view at a time on the switcher (By year, Asylum system, The parties, Explained) instead of one long scroll. `#by-year`, `#asylum-system`, `#parties` and `#explained` open a view; every view is still in the page for search. The parties are now in alphabetical order. Every figure and source is unchanged.
+  George: "channel crossings A".
 - /you Overview tidied: the seat card is now a band across the top (seat and MP, majority, full result), with every party's position on your issues full width under it, three to a row. On a phone the issue buttons swipe sideways instead of stacking.
   George: "this UI is a little scrambled, and needs tidying up a bit. design is good, but spacing and positioning is poor".
 - Emails, step one. /privacy#email now covers the three opt-in emails (weekly briefing, election reminder, MP alert) and samples. Settings on /you lists them as coming soon, with "Email me a sample of each", sent from ukpoliticshub.com through Resend, once an hour at most. Fixed the phone profile running off the side: the "full positions" button label was wider than the screen.

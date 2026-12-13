@@ -19,12 +19,13 @@ export default function ImmigrationPage() {
         photo="dover"
         alt="The white cliffs and the Strait of Dover"
         position="50% 24%"
+        size="compact"
         eyebrow="Tracker"
         title="Channel crossings"
-        standfirst="Small boat arrivals, the asylum backlog and returns: the official figures, updated as the Home Office publishes them."
+        standfirst="Small boat arrivals and the asylum system, in the Home Office's own figures."
       />
 
-      <div className="shell py-14 sm:py-16">
+      <div className="shell py-10 sm:py-14">
         <ImmigrationTracker />
       </div>
     </>

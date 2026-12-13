@@ -8,7 +8,8 @@ export type PageTab = { id: string; label: string };
 /**
  * Two or more views of one page, picked from a segmented control
  * (components/Segmented.tsx, whose marker slides to the pick): the elections
- * page's "Coming up" and "Results". Arrow keys move along it there.
+ * page's "Coming up" and "Results", and the four views of the Channel
+ * crossings page. Arrow keys move along it there.
  *
  * The same rules as PolicySwitcher. Every panel is rendered on the server, so
  * the whole page is in the HTML for search engines and for anyone reading
@@ -23,12 +24,15 @@ export default function PageTabs({
   tabs,
   panels,
   label,
+  head,
 }: {
   tabs: PageTab[];
   /** One rendered panel per tab, in the same order as `tabs`. */
   panels: React.ReactNode[];
   /** What the row of tabs chooses between, for screen readers. */
   label: string;
+  /** A heading set on the same line as the tabs, at the left (the crossings page). */
+  head?: React.ReactNode;
 }) {
   const [picked, setPicked] = useState<number | null>(null);
 
@@ -61,15 +65,30 @@ export default function PageTabs({
 
   return (
     <div>
-      {/* Hidden without JavaScript, when every panel is shown in turn. */}
-      <div data-policy-js>
-        <Segmented
-          label={label}
-          options={tabs}
-          value={tabs[current].id}
-          onChange={(id) => choose(tabs.findIndex((tab) => tab.id === id))}
-        />
-      </div>
+      {head ? (
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          {head}
+          {/* Hidden without JavaScript, when every panel is shown in turn. */}
+          <div data-policy-js className="min-w-0 max-w-full">
+            <Segmented
+              label={label}
+              options={tabs}
+              value={tabs[current].id}
+              onChange={(id) => choose(tabs.findIndex((tab) => tab.id === id))}
+            />
+          </div>
+        </div>
+      ) : (
+        /* Hidden without JavaScript, when every panel is shown in turn. */
+        <div data-policy-js>
+          <Segmented
+            label={label}
+            options={tabs}
+            value={tabs[current].id}
+            onChange={(id) => choose(tabs.findIndex((tab) => tab.id === id))}
+          />
+        </div>
+      )}
 
       {panels.map((panel, index) => (
         <div
