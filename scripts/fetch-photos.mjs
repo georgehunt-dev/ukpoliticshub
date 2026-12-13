@@ -58,6 +58,14 @@ const PHOTOS = {
     use: "Council by-elections page",
     position: "50% 42%",
   },
+  "the-sun-bus": {
+    // The Sun's cover on /news/outlets, always (George's pick of four, 13 Dec
+    // 2026: "Use the bus"). Their logo is on the bus; the name on the cover is
+    // in our own type like every other.
+    file: "'The Sun' bus (9661587335).jpg",
+    use: "The Sun, on the newsstand",
+    position: "38% 60%",
+  },
   "royal-navy": {
     file: "Royal Navy Type 23 frigate HMS Kent MOD 45151431.jpg",
     use: "Threat levels section",

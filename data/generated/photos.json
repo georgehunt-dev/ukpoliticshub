@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T20:41:09.454Z",
+  "fetchedAt": "2026-12-13T16:25:32.081Z",
   "photos": {
     "downing-street": {
       "slug": "downing-street",
@@ -350,6 +350,20 @@
       "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Polling_Station,_Minster-in-Thanet,_Kent,_England,_2015-05-07-5156.jpg",
       "width": 2000,
       "height": 1805
+    },
+    "the-sun-bus": {
+      "slug": "the-sun-bus",
+      "file": "/img/photos/the-sun-bus.jpg",
+      "use": "The Sun, on the newsstand",
+      "position": "38% 60%",
+      "commonsFile": "'The Sun' bus (9661587335).jpg",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "author": "grassrootsgroundswell",
+      "description": "The prototype Dennis Trident 3 , seen here in its new life as a promotional open top bus belonging to The Sun newspaper. It's parked up on the pavement of a country road close to the border with Kent (sign right) near Hawkhurst. As indicate",
+      "descriptionUrl": "https://commons.wikimedia.org/wiki/File:%27The_Sun%27_bus_(9661587335).jpg",
+      "width": 2000,
+      "height": 1154
     }
   }
 }

@@ -273,7 +273,7 @@ more visual (George, 13 Dec 2026): `components/Newsstand.tsx` sets every outlet 
 right on one identical cover, piled where they share a score: the name in our own type, the
 same for all, never a logo or a masthead style (George: "extremely inconsistent"), over the
 newest picture from its own feed, or a library photograph where there is none, which the
-page says. These covers are drawings, not cards, and stay
+page says. The Sun always shows its bus (`PINNED`). These covers are drawings, not cards, and stay
 on this page. Below, `components/WhoCoversWhat.tsx` takes one subject at a time, picked by a
 round photograph, and sets every outlet we can count against the press average, with its
 story count printed. Issues only, never a party or leader, and it opens on whichever the

@@ -14,7 +14,8 @@ import type { NewsItem, NewsOutlet } from "@/lib/types";
  * and George read the names as logos: "Make it say their name and not the
  * logo. It looks extremely inconsistent" (13 Dec). Keep them identical.
  *
- * The picture is the newest from the outlet's own feed. One without pictures,
+ * The picture is the newest from the outlet's own feed, except The Sun's, which
+ * is always its bus (see PINNED). One without pictures,
  * or without a feed, gets a photograph from our own library, and
  * the page says so beneath.
  *
@@ -29,6 +30,9 @@ import type { NewsItem, NewsOutlet } from "@/lib/types";
 const LIBRARY: PhotoSlug[] = [
   "westminster-above", "downing-street", "westminster", "buckingham-palace", "london", "polling-station-kent",
 ];
+
+/** One licensed picture, whatever the feed has (George, 13 Dec 2026: "Use the bus"). */
+const PINNED: Record<string, PhotoSlug> = { sun: "the-sun-bus" };
 
 const ORDER: Lean[] = ["left", "centre", "right"];
 const PILES: Record<number, string> = {
@@ -69,9 +73,9 @@ function Cover({ name, picture, library }: { name: string; picture?: string; lib
 
 export default function Newsstand({ outlets, items }: { outlets: NewsOutlet[]; items: NewsItem[] }) {
   const pictures = Object.fromEntries(
-    outlets.map((o) => [o.id, newestPicture(items.filter((item) => item.outlet === o.id))])
+    outlets.map((o) => [o.id, PINNED[o.id] ? undefined : newestPicture(items.filter((item) => item.outlet === o.id))])
   );
-  const bare = outlets.filter((o) => !pictures[o.id]).map((o) => o.id);
+  const bare = outlets.filter((o) => !pictures[o.id] && !PINNED[o.id]).map((o) => o.id);
 
   const groups = ORDER.map((lean) => {
     const members = outlets.filter((o) => leanOf(o.bias) === lean).sort((a, b) => a.bias - b.bias);
@@ -105,7 +109,7 @@ export default function Newsstand({ outlets, items }: { outlets: NewsOutlet[]; i
                       <Cover
                         name={outlet.name}
                         picture={pictures[outlet.id]}
-                        library={LIBRARY[Math.max(bare.indexOf(outlet.id), 0) % LIBRARY.length]}
+                        library={PINNED[outlet.id] ?? LIBRARY[Math.max(bare.indexOf(outlet.id), 0) % LIBRARY.length]}
                       />
                       <span className="block border-t-[1.5px] border-ink pt-1 text-center font-display text-[0.95rem] font-bold leading-tight tabular lg:hidden">
                         {signed(bias)}

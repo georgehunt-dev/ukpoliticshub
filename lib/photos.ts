@@ -28,6 +28,7 @@ export type PhotoSlug =
   | "polling-station"
   | "polling-station-kent"
   | "election-count"
+  | "the-sun-bus"
   | "dover"
   | "economy"
   | "health"

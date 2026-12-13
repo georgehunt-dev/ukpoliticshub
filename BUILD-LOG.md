@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 13 December 2026
 
+- The Sun's cover on the newsstand is now always a photograph of its own red bus, from Wikimedia Commons and credited on the photo credits page, rather than whatever its feed has. The line under the newsstand says so.
+  George: "Maybe find a licence sun image?"; "Use the bus. Then ship."
 - Which papers are left wing, design C, made more visual. Every outlet now stands on a newsstand from left to right, on one identical cover: its name in the same lettering, then the newest picture from its own feed, or a library photograph where it has none, piled up where they share a score. Below it, "Who covers what": pick a subject by its photograph and see every outlet against the press average, with the story counts. It opens on the subject the press covered most in the last 30 days. The placements, the figures and how they are worked out are unchanged; a new helper, `attentionBySubject`, turns the same index round to show one subject across every outlet.
   George: "I like C. Build it"; "Anyway to make it more visual?"; "Make it say their name and not the logo. It looks extremely inconsistent"; "Change the sun image to smt else. Then ship that".
 - Menu, design B. The Ask box leads, then the six places as tiles (News, Parties, Compare, Elections, Your area, Your profile; names alone on a phone), then the trackers as short links (Polls, Prime Minister, Threats, Crossings, The papers, Left to right, By-elections, 650 seats), then the small print. The trackers were missing from the Menu before, and on a phone its foot ran off the screen; it now fits a 360 by 640 screen and scrolls inside itself on anything shorter.

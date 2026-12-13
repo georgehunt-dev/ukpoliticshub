@@ -83,8 +83,8 @@ export default async function OutletsPage() {
         {/* The fallback set is old stories, so every cover takes a library photograph. */}
         <Newsstand outlets={ordered} items={usingFallback ? [] : items} />
         <p className="mt-6 text-[0.85rem] leading-relaxed text-ink-faint">
-          Each picture is from the outlet&apos;s latest stories. Where a feed has none, or we cannot read one, it is a
-          photograph from our own library.
+          Most pictures are from the outlet&apos;s latest stories. The Sun&apos;s, and any whose feed has none or cannot
+          be read, are photographs from our own library.
         </p>
 
         {subjects.length ? (
