@@ -44,7 +44,8 @@ export default function PageHero({
   aside?: React.ReactNode;
   /** Anything else under the standfirst, before the actions. */
   meta?: React.ReactNode;
-  size?: "tall" | "standard" | "compact";
+  /** "slim" is for a page whose picture is further down, such as the newsstand. */
+  size?: "tall" | "standard" | "compact" | "slim";
   titleClassName?: string;
   id?: string;
 }) {
@@ -53,6 +54,7 @@ export default function PageHero({
     tall: "min-h-[44rem] lg:min-h-[47rem]",
     standard: "min-h-[30rem] sm:min-h-[34rem] lg:min-h-[38rem]",
     compact: "min-h-[22rem] sm:min-h-[25rem]",
+    slim: "min-h-[17rem] sm:min-h-[18.5rem]",
   }[size];
 
   return (
@@ -75,7 +77,7 @@ export default function PageHero({
         </>
       ) : null}
 
-      <div className="shell relative w-full pb-8 pt-32 sm:pb-10 lg:pb-12">
+      <div className={`shell relative w-full ${size === "slim" ? "pb-6 pt-28 lg:pt-32" : "pb-8 pt-32 sm:pb-10 lg:pb-12"}`}>
         <div
           className={
             aside
@@ -118,7 +120,7 @@ export default function PageHero({
         </div>
 
         {photo ? (
-          <p className="rise mt-6 text-right text-[0.78rem] text-white/75" style={{ animationDelay: "0.9s" }}>
+          <p className={`rise text-right text-[0.78rem] text-white/75 ${size === "slim" ? "mt-4 lg:-mt-5" : "mt-6"}`} style={{ animationDelay: "0.9s" }}>
             Photo: {credit(photo)}
           </p>
         ) : null}

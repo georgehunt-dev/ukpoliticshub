@@ -127,6 +127,66 @@ export function coverageOf(outletId: string, days = 30): OutletCoverage {
   };
 }
 
+export type SubjectRow = { id: string; stories: number; total: number; index: number };
+
+export type SubjectAttention = {
+  slug: string;
+  /** Share of every outlet's stories together. */
+  pressShare: number;
+  /** One per outlet with recorded stories, in no particular order. */
+  rows: SubjectRow[];
+};
+
+/**
+ * The same index turned round: one subject, every outlet. Issues only, so a
+ * party or its leader is never the thing the papers are ranked on. The most
+ * covered subject comes first, which is the one /news/outlets opens on: the
+ * month's news decides it, not us.
+ */
+export function attentionBySubject(days = 30): {
+  from?: string;
+  to?: string;
+  days: number;
+  subjects: SubjectAttention[];
+} {
+  const recent = window(days);
+  let pressTotal = 0;
+  const totals: Record<string, number> = {};
+  const counts: Record<string, Record<string, number>> = {};
+
+  for (const day of recent) {
+    pressTotal += day.stories;
+    for (const [id, record] of Object.entries(day.outlets)) {
+      totals[id] = (totals[id] ?? 0) + record.total;
+      for (const [slug, n] of Object.entries(record.subjects)) {
+        (counts[slug] ??= {})[id] = (counts[slug][id] ?? 0) + n;
+      }
+    }
+  }
+
+  const subjects = Object.entries(counts)
+    .filter(([slug]) => subjectBySlug[slug]?.kind === "issue")
+    .map(([slug, byOutlet]) => {
+      const press = Object.values(byOutlet).reduce((sum, n) => sum + n, 0);
+      const pressShare = pressTotal ? press / pressTotal : 0;
+      return {
+        slug,
+        pressShare,
+        rows: Object.entries(totals)
+          .filter(([, total]) => total > 0)
+          .map(([id, total]) => {
+            const stories = byOutlet[id] ?? 0;
+            return { id, stories, total, index: pressShare ? stories / total / pressShare : 0 };
+          }),
+      };
+    })
+    // The same floor as coverageOf: below it a ratio means nothing.
+    .filter((subject) => subject.pressShare > 0.02)
+    .sort((a, b) => b.pressShare - a.pressShare);
+
+  return { from: recent[0]?.date, to: recent[recent.length - 1]?.date, days: recent.length, subjects };
+}
+
 export const HISTORY_DAYS = DAYS.length;
 
 /**

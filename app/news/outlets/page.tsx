@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Newsstand from "@/components/Newsstand";
 import PageHero from "@/components/PageHero";
-import { OurAssessment } from "@/components/ui";
+import WhoCoversWhat, { type CoverSubject } from "@/components/WhoCoversWhat";
+import { OurAssessment, SectionHeading, formatShortDate } from "@/components/ui";
 import { outlets } from "@/data/news";
-import { HISTORY_DAYS } from "@/lib/outlet-coverage";
+import { getNews } from "@/lib/news";
+import { attentionBySubject, withArticle } from "@/lib/outlet-coverage";
+import { getPhoto, type PhotoSlug } from "@/lib/photos";
 import { leanOf, LEAN_LABEL } from "@/lib/subjects";
+import { subjectBySlug } from "@/data/subjects";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -16,85 +21,97 @@ export const metadata: Metadata = pageMeta({
 
 export const revalidate = 600;
 
-function position(bias: number) {
-  return ((bias + 10) / 20) * 100;
-}
+/** A one-word name for under the picture, and how it reads mid-sentence. */
+const WORDS: Record<string, { label: string; phrase: string; photo?: PhotoSlug }> = {
+  immigration: { label: "Immigration", phrase: "immigration and asylum" },
+  economy: { label: "Economy", phrase: "tax and the economy" },
+  nhs: { label: "Health", phrase: "the NHS and health" },
+  energy: { label: "Energy", phrase: "energy and net zero" },
+  crime: { label: "Crime", phrase: "crime and justice" },
+  // Houses, rather than the skyline the subject's own page opens on.
+  housing: { label: "Housing", phrase: "housing", photo: "england" },
+  defence: { label: "Defence", phrase: "defence and foreign policy" },
+  europe: { label: "Europe", phrase: "Europe and the ECHR" },
+};
 
-export default function OutletsPage() {
+const list = new Intl.ListFormat("en-GB", { type: "conjunction" });
+
+export default async function OutletsPage() {
+  const { items, usingFallback } = await getNews();
   const ordered = [...outlets].sort((a, b) => a.bias - b.bias);
+  const attention = attentionBySubject();
+  const uncounted = ordered.filter((o) => o.notCarried);
+
+  const subjects: CoverSubject[] = attention.subjects.map(({ slug, rows }) => {
+    const subject = subjectBySlug[slug];
+    const words = WORDS[slug] ?? { label: subject.name, phrase: subject.name };
+    const photoSlug = words.photo ?? subject.photo;
+    const photo = photoSlug ? getPhoto(photoSlug) : undefined;
+    return {
+      slug,
+      label: words.label,
+      phrase: words.phrase,
+      photo: photo ? { file: photo.file, position: photo.position } : null,
+      rows,
+    };
+  });
 
   return (
     <>
       <PageHero
-        size="compact"
+        photo="london"
+        alt="Tower Bridge and the City of London at dusk"
+        size="slim"
+        titleClassName="text-[1.95rem] sm:text-5xl lg:text-[3.4rem]"
         eyebrow={
           <Link href="/news" className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
             The news desk
           </Link>
         }
         title="Which papers are left wing, and which are right"
-        standfirst="Every masthead whose politics feed we read, on one scale. The placement applies to the paper rather than to any single article."
+        standfirst="The whole newsstand, from left to right. Then see who covers what."
       />
 
-      <div className="shell py-14 sm:py-16">
-      <p className="measure text-[1.05rem] leading-relaxed text-ink-soft">
-        Each masthead has a page showing what it actually chose to write about, measured against
-        the rest of the press.
-      </p>
+      <div className="shell pb-14 pt-7 sm:pb-16">
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:mb-3">
+          <p className="text-[1.05rem] leading-relaxed text-ink-soft">
+            Where we place each one, from −10 (left) to +10 (right). Tap any to open it.
+          </p>
+          <OurAssessment />
+        </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-        <OurAssessment />
-        <p className="text-[0.9rem] text-ink-soft">
-          Placements are ours. Coverage figures are counted from the outlets&rsquo; own output,{" "}
-          {HISTORY_DAYS} {HISTORY_DAYS === 1 ? "day" : "days"} recorded so far.
-        </p>
-      </div>
+        {/* The fallback set is old stories, so the covers go back to names alone. */}
+        <Newsstand outlets={ordered} items={usingFallback ? [] : items} />
 
-      <ol className="mt-10 border-t border-rule-strong">
-        {ordered.map((outlet) => {
-          const lean = leanOf(outlet.bias);
-          return (
-            <li key={outlet.id} className="border-b border-rule">
-              <Link
-                href={`/news/outlets/${outlet.id}`}
-                className="group grid items-center gap-x-6 gap-y-1.5 py-4 sm:grid-cols-[minmax(0,17rem)_1fr_auto]"
-              >
-                <span className="min-w-0">
-                  <span className="block font-display text-[1.45rem] leading-tight group-hover:text-oxblood">
-                    {outlet.name}
-                  </span>
-                  <span className="mt-0.5 block text-[0.68rem] font-bold uppercase tracking-[0.14em] text-ink-faint">
-                    {LEAN_LABEL[lean]}
-                  </span>
-                </span>
-
-                {/* One axis running down the list, so the spread reads at a glance. */}
-                <span aria-hidden="true" className="relative block h-5">
-                  <span className="absolute inset-x-0 top-1/2 h-px bg-ink/20" />
-                  <span className="absolute left-1/2 top-1 h-3 w-px bg-gold/70" />
-                  <span
-                    className="absolute top-[6px] -translate-x-1/2"
-                    style={{ left: `${position(outlet.bias)}%` }}
-                  >
-                    <span className="block h-3 w-3 rounded-full bg-oxblood outline outline-2 outline-[color:var(--paper)]" />
-                  </span>
-                </span>
-
-                <span className="shrink-0 text-right font-display text-[1.6rem] font-bold tabular">
-                  {outlet.bias > 0 ? "+" : ""}
-                  {outlet.bias}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
-
-      <div className="mt-3 flex justify-between text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink-faint">
-        <span>−10 · Left</span>
-        <span>Centre</span>
-        <span>Right · +10</span>
-      </div>
+        {subjects.length ? (
+          <section className="mt-16 sm:mt-20" aria-label="Who covers what">
+            <SectionHeading
+              title="Who covers what"
+              standfirst={`Pick a subject. Counted from their own feeds${
+                attention.from && attention.to
+                  ? `, ${formatShortDate(attention.from)} to ${formatShortDate(attention.to)}`
+                  : ""
+              }.`}
+            />
+            <div className="mt-8">
+            <WhoCoversWhat
+              subjects={subjects}
+              outlets={ordered.map((o) => ({
+                id: o.id,
+                name: o.name,
+                inSentence: withArticle(o.name).replace(/^The /, "the "),
+                lean: LEAN_LABEL[leanOf(o.bias)],
+              }))}
+            />
+            </div>
+            {uncounted.length ? (
+              <p className="mt-6 text-[0.85rem] leading-relaxed text-ink-faint">
+                {list.format(uncounted.map((o) => o.name))} {uncounted.length === 1 ? "has" : "have"} no feed we can
+                read, so {uncounted.length === 1 ? "it is" : "they are"} not counted.
+              </p>
+            ) : null}
+          </section>
+        ) : null}
 
       <footer className="mt-14 border-t border-rule pt-5">
         <p className="measure text-[0.9rem] leading-relaxed text-ink-soft">

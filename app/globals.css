@@ -897,3 +897,9 @@ body:has(.ask-page) > footer {
     35% { opacity: 1; }
   }
 }
+
+/* The newsstand on /news/outlets: each group as wide as its piles are many,
+   so every pile is the same width (components/Newsstand.tsx). */
+@media (min-width: 64rem) {
+  .stand { grid-template-columns: var(--stand); }
+}

@@ -12,9 +12,9 @@
  * character without borrowing anyone's identity.
  */
 
-type Face = "broadsheet" | "tabloid" | "broadcast";
+export type Face = "broadsheet" | "tabloid" | "broadcast";
 
-const FACES: Record<string, Face> = {
+export const FACES: Record<string, Face> = {
   guardian: "broadsheet",
   telegraph: "broadsheet",
   times: "broadsheet",

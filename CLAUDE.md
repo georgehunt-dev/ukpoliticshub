@@ -268,7 +268,16 @@ row scrolls; use it rather than a new row of pills. /threat is design C (George,
 `components/StatesPicker.tsx`): the official level as a pill on the photograph, a row of
 six round pictures (threats, a rule, then alliances), and the picked one opened below as
 its photograph and every factor; `#<slug>` opens one, and on a phone `Segmented` switches
-between Threats and Alliances so three faces show at a time with no sideways swipe. Every polling day on the elections pages
+between Threats and Alliances so three faces show at a time with no sideways swipe. /news/outlets is design C made
+more visual (George, 13 Dec 2026): `components/Newsstand.tsx` sets every outlet out left to
+right as a small front page or screen, piled where they share a score, with the newest
+picture from its own feed and its name in our own type (`FACES` in
+`components/MastheadPlate.tsx`), never a logo. These covers are drawings, not cards, and stay
+on this page. Below, `components/WhoCoversWhat.tsx` takes one subject at a time, picked by a
+round photograph, and sets every outlet we can count against the press average, with its
+story count printed. Issues only, never a party or leader, and it opens on whichever the
+press covered most in the last 30 days, so the news picks the subject and we do not;
+`#covers-<slug>` opens one. Every polling day on the elections pages
 is the one red, general or by-election (George, 12 Dec 2026: no gold).
 
 ## Motion
