@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
+import { ProfileStandfirst, ProfileTitle } from "@/components/ProfileHeading";
 import ProfileView, { type PartyBrief } from "@/components/ProfileView";
-import { areaOptions, partyOptions } from "@/components/party-options";
-import { formatDate } from "@/components/ui";
+import { areaOptions } from "@/components/party-options";
 import { parties } from "@/data/parties";
 import { NO_POSITION } from "@/data/policy-areas";
-import { POLL_AVERAGE_AS_OF, POLL_AVERAGE_SOURCE, pollAverage } from "@/data/polls";
+import { pollAverage } from "@/data/polls";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -20,12 +20,11 @@ export const metadata: Metadata = pageMeta({
 
 /**
  * The reader's own page. Everything personal on it comes from their browser
- * (lib/profile.ts), so the server sends the same page to everyone: the
- * parties, their positions and the polling average, and ProfileView picks
- * out what applies.
+ * (lib/profile.ts, and lib/account.ts for a reader signed in), so the server
+ * sends the same page to everyone: the parties and their positions, and
+ * ProfileView picks out what applies.
  */
 export default function YouPage() {
-  const options = partyOptions("md");
   const briefs: PartyBrief[] = parties.map((party) => {
     const poll = pollAverage.find((entry) => entry.party === party.slug);
     return {
@@ -48,16 +47,10 @@ export default function YouPage() {
         alt="The London skyline from the south bank of the Thames"
         size="compact"
         eyebrow="Your profile"
-        title="Your politics"
-        standfirst="Your vote, your seat and what you care about, set against what every party says. Kept on this device, and nowhere else."
+        title={<ProfileTitle />}
+        standfirst={<ProfileStandfirst />}
       />
-      <ProfileView
-        parties={options}
-        briefs={briefs}
-        areas={areaOptions()}
-        pollSource={`${POLL_AVERAGE_SOURCE.label}, ${formatDate(POLL_AVERAGE_AS_OF)}`}
-        pollUrl={POLL_AVERAGE_SOURCE.url}
-      />
+      <ProfileView briefs={briefs} areas={areaOptions()} />
     </>
   );
 }

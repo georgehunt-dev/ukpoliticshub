@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 13 December 2026
 
+- Your profile, design B, and the reader's circle in the header. The circle sits left of Menu on every page: photo or initials (navy, white ring) signed in, a plain figure signed out. Your area leaves the header pill for the Menu, and the pill's sections are centred on it. /you has the reader on the photograph and three tabs: Overview, Settings, Account, with an optional name and photo, password change and a download of everything held. /privacy covers the name and photo first.
+  George: "I think B's the best ... add like a little profile circle that goes to the left of menu"; "needs to be navy with the white text ... with the white ring around it"; "the top bar needs to be centralised".
 - Reader accounts switched on: a Supabase project in London (profiles and the Ask log set up, sign-up without a confirmation email, links pointing at ukpoliticshub.com), its three keys in Vercel beside the Resend key. Sign-up, the welcome email and the Ask log now run for real.
   George: "set it up so it actually works".
 - Welcome email: one email when a reader makes an account, with London at the top, "You're in.", their MP and how their seat voted, the issues they picked with every party's position, and Ask. A part they skipped becomes a way in instead. Never carries their vote. Sent once, only to the signed-in reader's own address, by Resend; off until `RESEND_API_KEY` and the Supabase keys are in Vercel. /privacy#email rewritten to say so (`lib/welcome-email.ts`, `app/api/account/welcome`)

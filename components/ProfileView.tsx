@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import type { AreaOption, PartyOption } from "@/components/party-options";
+import { useEffect, useRef, useState } from "react";
+import type { AreaOption } from "@/components/party-options";
+import ReaderAvatar from "@/components/ReaderAvatar";
+import Segmented from "@/components/Segmented";
 import { useSeatSummary } from "@/components/YourSeat";
 import {
   clearProfile,
@@ -13,7 +15,20 @@ import {
   VOTE_WORDS,
   type Profile,
 } from "@/lib/profile";
-import { ACCOUNTS_ON, clearSaved, closeAccount, signIn, signOut, useAccountEmail } from "@/lib/account";
+import {
+  ACCOUNTS_ON,
+  changePassword,
+  clearSaved,
+  closeAccount,
+  downloadEverything,
+  removePhoto,
+  saveName,
+  savePhoto,
+  signIn,
+  signOut,
+  useAccount,
+  type Account,
+} from "@/lib/account";
 import type { PartySlug } from "@/lib/types";
 
 /** What the profile needs about each party, sent once from the server. */
@@ -30,71 +45,88 @@ export type PartyBrief = {
 };
 
 /**
- * The reader's profile, read from this browser. Four blocks: tomorrow's vote,
- * the seat, the issues they picked with every party's position on each, and
- * the two settings that change the rest of the site.
+ * The reader's profile, in three tabs (design B, George, 13 Dec 2026):
+ * Overview (their seat and where every party stands on their issues),
+ * Settings (what the site shows them, and their answers) and Account (name,
+ * photo, password, a copy of their data, sign out and close). `#settings`
+ * and `#account` open it on those tabs.
  */
-export default function ProfileView({
-  parties,
-  briefs,
-  areas,
-  pollSource,
-  pollUrl,
-}: {
-  parties: PartyOption[];
-  briefs: PartyBrief[];
-  areas: AreaOption[];
-  pollSource: string;
-  pollUrl: string;
-}) {
+const TABS = [
+  { id: "overview", label: "Overview" },
+  { id: "settings", label: "Settings" },
+  { id: "account", label: "Account" },
+] as const;
+type Tab = (typeof TABS)[number]["id"];
+
+export default function ProfileView({ briefs, areas }: { briefs: PartyBrief[]; areas: AreaOption[] }) {
   const profile = useProfile();
+  const account = useAccount();
+  const [tab, setTab] = useState<Tab>("overview");
 
-  if (!profile?.answeredAt) return <Empty />;
+  useEffect(() => {
+    const open = () => {
+      const hash = window.location.hash.slice(1);
+      if (TABS.some((item) => item.id === hash)) setTab(hash as Tab);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
 
-  const mine = isParty(profile.vote) ? briefs.find((b) => b.slug === profile.vote) : undefined;
-  const option = mine ? parties.find((p) => p.slug === mine.slug) : undefined;
+  if (!profile?.answeredAt && !account) return <Empty />;
+
+  const pick = (id: string) => {
+    setTab(id as Tab);
+    window.history.replaceState(null, "", id === "overview" ? window.location.pathname : `#${id}`);
+  };
 
   return (
-    <div className="frame pb-20 pt-10 lg:pt-14">
-      <div className="grid gap-4 lg:grid-cols-3">
-        {/* Tomorrow's vote */}
-        <section aria-labelledby="vote-title" className="sheet bg-[color:var(--paper-raised)] p-6 shadow-[inset_0_0_0_1px_var(--rule)] lg:p-7">
-          <p className="kicker">Tomorrow&rsquo;s vote</p>
-          <div className="mt-4 flex items-center gap-4">
-            {option?.portrait}
-            <div className="min-w-0">
-              <h2 id="vote-title" className="font-display text-[1.9rem] leading-tight">
-                {mine?.shortName ?? VOTE_WORDS[profile.vote as keyof typeof VOTE_WORDS] ?? "Not answered"}
-              </h2>
-              {option ? <p className="text-[0.92rem] text-ink-soft">Led by {option.leader}</p> : null}
-            </div>
-          </div>
-          {mine && mine.pct != null ? (
-            <p className="mt-5 border-t border-rule pt-4 text-[0.95rem] leading-relaxed text-ink-soft">
-              On <b className="font-display text-[1.35rem] text-ink">{mine.pct.toFixed(1)}%</b> in the
-              polling average.{" "}
-              <a href={pollUrl} target="_blank" rel="noopener noreferrer" className="link-underline text-[0.82rem]">
-                {pollSource}
-              </a>
-            </p>
-          ) : null}
-          {mine ? (
-            <Link href={`/parties/${mine.slug}`} className="pill pill-outline pill-sm mt-5">
-              {mine.shortName}&rsquo;s full dossier <span aria-hidden="true">→</span>
-            </Link>
-          ) : null}
-        </section>
+    <div className="frame pb-20 pt-8 lg:pt-10">
+      <Segmented options={[...TABS]} value={tab} onChange={pick} label="Your profile" />
 
-        <SeatCard seat={profile.seat} />
-
-        {/* Only for an answer given before the question was dropped (8 Dec 2026). */}
-        {profile.lean != null ? <Spectrum briefs={briefs} lean={profile.lean} mine={mine?.slug} /> : null}
+      <div key={tab} className="swap-in mt-8">
+        {tab === "overview" ? <Overview profile={profile} briefs={briefs} areas={areas} /> : null}
+        {tab === "settings" ? <SettingsTab profile={profile} areas={areas} briefs={briefs} /> : null}
+        {tab === "account" ? <AccountTab account={account} /> : null}
       </div>
-
-      <Issues profile={profile} briefs={briefs} areas={areas} />
-
-      <Settings profile={profile} />
     </div>
+  );
+}
+
+function Overview({ profile, briefs, areas }: { profile: Profile | null; briefs: PartyBrief[]; areas: AreaOption[] }) {
+  if (!profile?.answeredAt) {
+    return (
+      <section className="max-w-xl">
+        <p className="kicker">Three questions</p>
+        <h2 className="mt-3 font-display text-[2rem] leading-tight">Make the site yours</h2>
+        <p className="mt-3 text-[1.02rem] leading-relaxed text-ink-soft">
+          Who you would vote for, what matters most and where you vote. Then this page shows your MP
+          and how safe your seat is, and every party&rsquo;s position on your issues side by side.
+        </p>
+        <button type="button" onClick={() => openOnboarding()} className="pill pill-ink mt-6">
+          Start <span aria-hidden="true">→</span>
+        </button>
+      </section>
+    );
+  }
+  const mine = isParty(profile.vote) ? profile.vote : undefined;
+  return (
+    <>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)]">
+        <div className="space-y-4">
+          <SeatCard seat={profile.seat} />
+          {/* Only for an answer given before the question was dropped (8 Dec 2026). */}
+          {profile.lean != null ? <Spectrum briefs={briefs} lean={profile.lean} mine={mine} /> : null}
+        </div>
+        <Issues profile={profile} briefs={briefs} areas={areas} />
+      </div>
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6">
+        <p className="font-display text-[1.35rem] font-bold leading-tight">Got a question about any of it?</p>
+        <Link href="/ask" className="pill pill-ink pill-sm">
+          Ask <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </>
   );
 }
 
@@ -117,7 +149,7 @@ function Empty() {
         </p>
         {ACCOUNTS_ON ? (
           <div className="mx-auto mt-8 max-w-sm border-t border-rule pt-6 text-left">
-            <AccountPanel />
+            <SignInForm />
           </div>
         ) : null}
       </div>
@@ -125,51 +157,13 @@ function Empty() {
   );
 }
 
-/** Signed in: who as, sign out, close the account. Signed out: sign in. */
-function AccountPanel() {
-  const email = useAccountEmail();
+/** Signing in, for a reader with an account on another device. */
+function SignInForm() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [closing, setClosing] = useState(false);
 
   if (!ACCOUNTS_ON) return null;
-
-  if (email) {
-    return (
-      <div className="flex flex-col items-start gap-3">
-        <p className="text-[0.95rem] text-ink-soft">
-          Signed in as <b className="font-semibold text-ink">{email}</b>
-        </p>
-        <button type="button" onClick={() => void signOut()} className="pill pill-outline pill-sm">
-          Sign out
-        </button>
-        {closing ? (
-          <div className="flex flex-wrap items-center gap-3 text-[0.92rem]">
-            <span className="text-ink-soft">Close your account and delete everything in it?</span>
-            <button
-              type="button"
-              onClick={async () => {
-                if (!(await closeAccount())) setError("We couldn't close it just now. Try again in a minute.");
-                setClosing(false);
-              }}
-              className="pill pill-sm bg-[color:var(--oxblood)] text-white"
-            >
-              Close account
-            </button>
-            <button type="button" onClick={() => setClosing(false)} className="link-underline font-semibold">
-              Keep it
-            </button>
-          </div>
-        ) : (
-          <button type="button" onClick={() => setClosing(true)} className="link-underline text-[0.92rem] font-semibold text-ink-soft">
-            Close my account
-          </button>
-        )}
-        {error ? <p role="alert" className="text-[0.88rem] font-semibold text-oxblood">{error}</p> : null}
-      </div>
-    );
-  }
 
   const field =
     "mt-1 h-11 w-full rounded-[0.9rem] bg-[color:var(--paper)] px-3.5 text-[0.98rem] text-ink shadow-[inset_0_0_0_1.5px_var(--rule-strong)] focus:shadow-[inset_0_0_0_1.5px_var(--ink)] focus:outline-none";
@@ -332,7 +326,7 @@ function Issues({
 
   if (!picked.length) {
     return (
-      <section className="mt-12 border-t border-rule-strong pt-6">
+      <section>
         <p className="kicker">What matters to you</p>
         <p className="mt-3 text-[1.02rem] text-ink-soft">
           Pick up to three issues and every party&rsquo;s position on them shows here.{" "}
@@ -351,7 +345,7 @@ function Issues({
   const area = picked[Math.min(open, picked.length - 1)];
 
   return (
-    <section aria-labelledby="issues-title" className="mt-12 border-t border-rule-strong pt-6">
+    <section aria-labelledby="issues-title">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="kicker">What matters to you</p>
@@ -379,7 +373,7 @@ function Issues({
         </div>
       </div>
 
-      <ul key={area.id} role="tabpanel" className="swap-in mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul key={area.id} role="tabpanel" className="swap-in mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {order.map((party) => {
           const yours = party.slug === profile.vote;
           return (
@@ -412,74 +406,355 @@ function Issues({
   );
 }
 
-function Settings({ profile }: { profile: Profile }) {
+function SettingsTab({ profile, areas, briefs }: { profile: Profile | null; areas: AreaOption[]; briefs: PartyBrief[] }) {
   const [confirming, setConfirming] = useState(false);
+  const party = briefs.find((brief) => brief.slug === profile?.vote);
+  const vote = party?.shortName ?? (profile?.vote ? VOTE_WORDS[profile.vote as keyof typeof VOTE_WORDS] : undefined);
+  const issues = (profile?.issues ?? []).map((id) => areas.find((area) => area.id === id)?.name).filter(Boolean);
   return (
-    <section aria-labelledby="settings-title" className="mt-14 border-t border-rule-strong pt-6">
-      <p className="kicker">Make it work for you</p>
-      <h2 id="settings-title" className="mt-2 font-display text-[2rem] leading-tight">
-        Settings
-      </h2>
-
-      <div className="mt-5 grid gap-x-12 lg:grid-cols-2">
-        <ul className="divide-y divide-[color:var(--rule)] border-y border-rule">
+    <div className="grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-12 lg:grid-cols-2">
+      <section aria-labelledby="site-title">
+        <p className="kicker">On the site</p>
+        <h2 id="site-title" className="mt-2 font-display text-[1.9rem] leading-tight">The front page</h2>
+        <ul className="mt-4 divide-y divide-[color:var(--rule)] border-y border-rule">
           <Toggle
             label="Mark my party in the Race for No.10"
             note="A small ‘You’ beside it on the front page."
-            on={profile.prefs.markParty}
+            on={profile?.prefs.markParty ?? true}
             onChange={(markParty) => updatePrefs({ markParty })}
           />
           <Toggle
             label="Show my seat on the front page"
             note="Your MP and majority, in place of the search box."
-            on={profile.prefs.pinSeat}
+            on={profile?.prefs.pinSeat ?? true}
             onChange={(pinSeat) => updatePrefs({ pinSeat })}
           />
         </ul>
+      </section>
 
-        <div className="mt-6 flex flex-col items-start gap-3 lg:mt-0">
-          <button type="button" onClick={() => openOnboarding()} className="pill pill-outline">
+      <section aria-labelledby="answers-title">
+        <p className="kicker">Your answers</p>
+        <h2 id="answers-title" className="mt-2 font-display text-[1.9rem] leading-tight">What you told us</h2>
+        <dl className="mt-4 divide-y divide-[color:var(--rule)] border-y border-rule">
+          <Answer label="Who you would vote for" value={vote ?? "Not answered"} />
+          <Answer label="What matters to you" value={issues.length ? issues.join(", ") : "Not answered"} />
+          <Answer label="Where you vote" value={profile?.seat?.name ?? "Not answered"} />
+        </dl>
+        <div className="mt-5 flex flex-wrap items-center gap-4">
+          <button type="button" onClick={() => openOnboarding()} className="pill pill-outline pill-sm">
             Change my answers
           </button>
-          {confirming ? (
-            <div className="flex flex-wrap items-center gap-3 text-[0.92rem]">
-              <span className="text-ink-soft">Delete every answer{ACCOUNTS_ON ? "" : " from this device"}?</span>
-              <button
-                type="button"
-                onClick={() => {
-                  clearProfile();
-                  void clearSaved();
-                }}
-                className="pill pill-sm bg-[color:var(--oxblood)] text-white"
-              >
-                Delete
+          {profile?.answeredAt ? (
+            confirming ? (
+              <span className="flex flex-wrap items-center gap-3 text-[0.92rem]">
+                <span className="text-ink-soft">Delete every answer{ACCOUNTS_ON ? "" : " from this device"}?</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearProfile();
+                    void clearSaved();
+                    setConfirming(false);
+                  }}
+                  className="pill pill-sm bg-[color:var(--oxblood)] text-white"
+                >
+                  Delete
+                </button>
+                <button type="button" onClick={() => setConfirming(false)} className="link-underline font-semibold">
+                  Keep them
+                </button>
+              </span>
+            ) : (
+              <button type="button" onClick={() => setConfirming(true)} className="link-underline text-[0.92rem] font-semibold text-ink-soft">
+                Delete my answers
               </button>
-              <button type="button" onClick={() => setConfirming(false)} className="link-underline font-semibold">
-                Keep them
-              </button>
-            </div>
-          ) : (
-            <button type="button" onClick={() => setConfirming(true)} className="link-underline text-[0.92rem] font-semibold text-ink-soft">
-              Delete my answers
-            </button>
-          )}
-          {ACCOUNTS_ON ? (
-            <div className="mt-3 w-full max-w-md border-t border-rule pt-5">
-              <AccountPanel />
-            </div>
+            )
           ) : null}
-          <p className="max-w-md text-[0.82rem] leading-snug text-ink-faint">
-            {ACCOUNTS_ON
-              ? "Your answers are kept in this browser, and with your account if you have one. Who you'd vote for goes to the account only if you ticked the box."
-              : "Your answers are kept in this browser\u2019s storage and never sent to us. Another phone or computer will not have them."}{" "}
-            <Link href="/privacy#your-profile" className="link-underline">
-              Privacy
-            </Link>
-            .
+        </div>
+        <p className="mt-5 max-w-md text-[0.82rem] leading-snug text-ink-faint">
+          {ACCOUNTS_ON
+            ? "Your answers are kept in this browser, and with your account if you have one. Who you'd vote for goes to the account only if you ticked the box."
+            : "Your answers are kept in this browser\u2019s storage and never sent to us. Another phone or computer will not have them."}{" "}
+          <Link href="/privacy#your-profile" className="link-underline">
+            Privacy
+          </Link>
+          .
+        </p>
+      </section>
+    </div>
+  );
+}
+
+function Answer({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-6 py-4">
+      <dt className="font-display text-[1.15rem] leading-snug">{label}</dt>
+      <dd className="text-right text-[0.95rem] text-ink-soft">{value}</dd>
+    </div>
+  );
+}
+
+const FIELD =
+  "mt-1.5 h-12 w-full rounded-[1rem] bg-[color:var(--paper)] px-4 text-[1rem] text-ink shadow-[inset_0_0_0_1.5px_var(--rule-strong)] placeholder:text-ink-faint focus:shadow-[inset_0_0_0_1.5px_var(--ink)] focus:outline-none";
+const LABEL = "block text-[0.72rem] font-bold uppercase tracking-[0.12em] text-ink-faint";
+
+function AccountTab({ account }: { account: Account | null }) {
+  if (!ACCOUNTS_ON) {
+    return <p className="max-w-xl text-[1.02rem] text-ink-soft">Accounts aren&rsquo;t switched on yet. Your answers stay on this device.</p>;
+  }
+  if (!account) {
+    return (
+      <div className="grid max-w-4xl grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-10 lg:grid-cols-2">
+        <SignInForm />
+        <section>
+          <p className="font-display text-[1.25rem] leading-tight">No account yet?</p>
+          <p className="mt-2 text-[0.98rem] leading-relaxed text-ink-soft">
+            Answer the three questions and make one at the end, so your answers are there on any
+            device.
           </p>
+          <button type="button" onClick={() => openOnboarding()} className="pill pill-ink pill-sm mt-4">
+            Start <span aria-hidden="true">→</span>
+          </button>
+        </section>
+      </div>
+    );
+  }
+  return (
+    <div className="grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-12 lg:grid-cols-2">
+      <section aria-labelledby="details-title">
+        <p className="kicker">Account</p>
+        <h2 id="details-title" className="mt-2 font-display text-[1.9rem] leading-tight">Your details</h2>
+        <p className="mt-2 text-[0.95rem] text-ink-soft">Your name and photo are only shown to you.</p>
+        <PhotoRow account={account} />
+        <NameForm account={account} />
+        <div className="mt-5">
+          <p className={LABEL}>Email</p>
+          <p className="mt-1.5 text-[1.02rem] text-ink">{account.email}</p>
+        </div>
+        <PasswordForm />
+      </section>
+
+      <section aria-labelledby="data-title">
+        <p className="kicker">Privacy</p>
+        <h2 id="data-title" className="mt-2 font-display text-[1.9rem] leading-tight">Your data</h2>
+        <AccountActions />
+      </section>
+    </div>
+  );
+}
+
+function PhotoRow({ account }: { account: Account }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <div className="mt-6 flex items-center gap-5 rounded-[1.4rem] bg-[color:var(--paper-sunk)] p-5">
+      <ReaderAvatar account={account} className="h-20 w-20 text-[1.8rem]" ring="ring-[3px]" />
+      <div className="min-w-0">
+        <p className="font-display text-[1.15rem] font-bold leading-tight">Your photo</p>
+        <p className="mt-0.5 text-[0.85rem] text-ink-faint">Any picture; we crop it to a small square. Or keep your initials.</p>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <button type="button" disabled={busy} onClick={() => input.current?.click()} className="pill pill-outline pill-sm disabled:opacity-60">
+            {busy ? "Saving…" : account.photo ? "Change photo" : "Upload a photo"}
+          </button>
+          {account.photo && !busy ? (
+            <button
+              type="button"
+              onClick={async () => {
+                setError(null);
+                if (!(await removePhoto())) setError("We couldn't remove it just now. Try again in a minute.");
+              }}
+              className="link-underline text-[0.9rem] font-semibold text-ink-soft"
+            >
+              Remove
+            </button>
+          ) : null}
+        </div>
+        {error ? <p role="alert" className="mt-2 text-[0.85rem] font-semibold text-oxblood">{error}</p> : null}
+        <input
+          ref={input}
+          type="file"
+          accept="image/*"
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden="true"
+          onChange={async (event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (!file) return;
+            setBusy(true);
+            setError(null);
+            const result = await savePhoto(file);
+            setBusy(false);
+            if (!result.ok) setError(result.error);
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function NameForm({ account }: { account: Account }) {
+  const [name, setName] = useState(account.name);
+  const [state, setState] = useState<"idle" | "busy" | "saved" | "error">("idle");
+  return (
+    <form
+      className="mt-6"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        setState("busy");
+        setState((await saveName(name)) ? "saved" : "error");
+      }}
+    >
+      <label htmlFor="account-name" className={LABEL}>
+        Name
+      </label>
+      <div className="flex gap-3">
+        <input
+          id="account-name"
+          autoComplete="name"
+          maxLength={80}
+          value={name}
+          placeholder="Optional"
+          onChange={(event) => {
+            setName(event.target.value);
+            setState("idle");
+          }}
+          className={FIELD}
+        />
+        <button
+          type="submit"
+          disabled={state === "busy" || name.trim() === account.name}
+          className="pill pill-ink pill-sm mt-1.5 h-12 shrink-0 disabled:opacity-40"
+        >
+          {state === "busy" ? "Saving…" : state === "saved" ? "Saved ✓" : "Save"}
+        </button>
+      </div>
+      {state === "error" ? <p role="alert" className="mt-2 text-[0.85rem] font-semibold text-oxblood">We couldn&rsquo;t save it just now. Try again in a minute.</p> : null}
+    </form>
+  );
+}
+
+function PasswordForm() {
+  const [open, setOpen] = useState(false);
+  const [password, setPassword] = useState("");
+  const [state, setState] = useState<"idle" | "busy" | "saved">("idle");
+  const [error, setError] = useState<string | null>(null);
+  if (!open) {
+    return (
+      <div className="mt-5">
+        <p className={LABEL}>Password</p>
+        <div className="mt-1.5 flex items-center gap-4">
+          <span className="text-[1.02rem] tracking-[0.2em] text-ink-soft">••••••••</span>
+          <button type="button" onClick={() => setOpen(true)} className="pill pill-outline pill-sm">
+            {state === "saved" ? "Changed ✓" : "Change password"}
+          </button>
         </div>
       </div>
-    </section>
+    );
+  }
+  return (
+    <form
+      className="mt-5"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        setState("busy");
+        setError(null);
+        const result = await changePassword(password);
+        if (!result.ok) {
+          setError(result.error);
+          setState("idle");
+          return;
+        }
+        setPassword("");
+        setState("saved");
+        setOpen(false);
+      }}
+    >
+      <label htmlFor="account-new-password" className={LABEL}>
+        New password
+      </label>
+      <div className="flex gap-3">
+        <input
+          id="account-new-password"
+          type="password"
+          required
+          minLength={8}
+          autoComplete="new-password"
+          placeholder="At least 8 characters"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          className={FIELD}
+        />
+        <button type="submit" disabled={state === "busy"} className="pill pill-ink pill-sm mt-1.5 h-12 shrink-0 disabled:opacity-60">
+          {state === "busy" ? "Saving…" : "Save"}
+        </button>
+      </div>
+      {error ? <p role="alert" className="mt-2 text-[0.85rem] font-semibold text-oxblood">{error}</p> : null}
+      <button type="button" onClick={() => setOpen(false)} className="link-underline mt-3 text-[0.9rem] font-semibold text-ink-soft">
+        Cancel
+      </button>
+    </form>
+  );
+}
+
+function AccountActions() {
+  const [closing, setClosing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <>
+      <ul className="mt-4 divide-y divide-[color:var(--rule)] border-y border-rule">
+        <li>
+          <button
+            type="button"
+            onClick={async () => {
+              setError(null);
+              if (!(await downloadEverything())) setError("We couldn't fetch it just now. Try again in a minute.");
+            }}
+            className="tap flex w-full items-center justify-between gap-6 py-4 text-left"
+          >
+            <span>
+              <span className="block font-display text-[1.15rem] leading-snug">Download everything we hold</span>
+              <span className="block text-[0.88rem] text-ink-soft">A file with your account and your saved answers.</span>
+            </span>
+            <span aria-hidden="true" className="text-[1.3rem] text-ink-faint">↓</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" onClick={() => void signOut()} className="tap flex w-full items-center justify-between gap-6 py-4 text-left">
+            <span className="block font-display text-[1.15rem] leading-snug">Sign out</span>
+            <span aria-hidden="true" className="text-[1.3rem] text-ink-faint">›</span>
+          </button>
+        </li>
+      </ul>
+      <div className="mt-6">
+        {closing ? (
+          <div className="flex flex-wrap items-center gap-3 text-[0.92rem]">
+            <span className="text-ink-soft">Close your account and delete everything in it?</span>
+            <button
+              type="button"
+              onClick={async () => {
+                if (!(await closeAccount())) setError("We couldn't close it just now. Try again in a minute.");
+                setClosing(false);
+              }}
+              className="pill pill-sm bg-[color:var(--oxblood)] text-white"
+            >
+              Close account
+            </button>
+            <button type="button" onClick={() => setClosing(false)} className="link-underline font-semibold">
+              Keep it
+            </button>
+          </div>
+        ) : (
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <button type="button" onClick={() => setClosing(true)} className="link-underline font-bold text-oxblood">
+              Close my account
+            </button>
+            <span className="text-[0.85rem] text-ink-faint">Deletes everything, straight away.</span>
+          </p>
+        )}
+        {error ? <p role="alert" className="mt-3 text-[0.88rem] font-semibold text-oxblood">{error}</p> : null}
+      </div>
+    </>
   );
 }
 

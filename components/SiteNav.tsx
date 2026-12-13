@@ -28,7 +28,7 @@ export function HeaderNav() {
   const pathname = usePathname();
   return (
     <ul className="flex items-center gap-0.5">
-      {NAV.map((item) => {
+      {NAV.filter((item) => item.pill).map((item) => {
         const current = isCurrent(pathname, item.href);
         return (
           <li key={item.href}>

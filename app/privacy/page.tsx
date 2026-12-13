@@ -137,6 +137,16 @@ export default function PrivacyPage() {
             the database will not show one reader&rsquo;s answers to anyone else.
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+            <strong className="font-semibold text-ink">You can add your name and a photo</strong> to
+            your account. Both are optional and only you see them: on your profile, and in the
+            small circle at the top of each page when you are signed in. Your photo is shrunk to a
+            small square on your own device before it is sent, which also strips anything else kept
+            in the picture file, such as where it was taken. Both are held by Supabase in London
+            with the rest of your account, and a copy of the photo is kept in your browser so it
+            shows straight away. Remove the photo from your profile any time; closing your account
+            deletes both.
+          </p>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             Who you would vote for is a political opinion, which the law treats with particular
             care. <strong className="font-semibold text-ink">It goes to your account only if you tick
             the box that says so</strong>, and we record when you did. Leave it unticked and it
@@ -148,8 +158,9 @@ export default function PrivacyPage() {
             <Link href="/you" className="link-underline font-medium">
               your profile
             </Link>
-            , or by clearing this site&rsquo;s data in your browser. Close my account, on the same
-            page, deletes the account and everything in it straight away.
+            , or by clearing this site&rsquo;s data in your browser. On the same page you can
+            download everything your account holds, and Close my account deletes the account and
+            everything in it straight away.
           </p>
         </section>
 

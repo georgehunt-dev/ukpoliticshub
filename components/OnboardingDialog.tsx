@@ -531,6 +531,7 @@ function DoneStep({
 }
 
 function AccountStep({ draft, onDone }: { draft: Omit<Profile, "prefs">; onDone: () => void }) {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -566,7 +567,7 @@ function AccountStep({ draft, onDone }: { draft: Omit<Profile, "prefs">; onDone:
         if (state === "busy" || state === "made") return;
         setError(null);
         setState("busy");
-        const result = await createAccount(email.trim(), password, draft, keepVote);
+        const result = await createAccount(email.trim(), password, draft, keepVote, name);
         if (!result.ok) {
           setError(result.error);
           setState("idle");
@@ -582,10 +583,23 @@ function AccountStep({ draft, onDone }: { draft: Omit<Profile, "prefs">; onDone:
     >
       <Title kicker="Last step">Save it to your account</Title>
       <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
-        So your answers are there on any device. Just an email and a password.
+        So your answers are there on any device. An email and a password; a name if you like.
       </p>
 
       <div className="mt-5 space-y-3.5">
+        <div>
+          <label htmlFor="account-name" className={label}>
+            Your name <span className="font-semibold normal-case tracking-normal">(optional, only you see it)</span>
+          </label>
+          <input
+            id="account-name"
+            autoComplete="name"
+            maxLength={80}
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            className={field}
+          />
+        </div>
         <div>
           <label htmlFor="account-email" className={label}>
             Email

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/Logo";
+import ProfileCircle from "@/components/ProfileCircle";
 import { HeaderNav, SiteMenu } from "@/components/SiteNav";
 
 /**
@@ -34,13 +35,18 @@ export default function SiteHeader() {
               </span>
             </Link>
 
-            <nav aria-label="Primary" className="hidden min-w-0 flex-1 justify-center lg:flex">
+            {/* Centred on the pill itself, not on the room between the name
+                and the buttons, which would pull it to one side (George,
+                13 Dec 2026). */}
+            <nav aria-label="Primary" className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:flex">
               <HeaderNav />
             </nav>
 
-            {/* Only the Menu, on every screen. Asking lives on the front page,
-                in the footer and at /ask, which the Menu also opens. */}
-            <div className="ml-auto flex items-center lg:ml-0">
+            {/* The reader's circle and the Menu, on every screen. Asking lives
+                on the front page, in the footer and at /ask, which the Menu
+                also opens. */}
+            <div className="ml-auto flex items-center gap-1.5">
+              <ProfileCircle />
               <SiteMenu />
             </div>
           </div>

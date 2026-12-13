@@ -64,10 +64,14 @@ look is a broadsheet set like a modern app:
   less far down from the top than the shell is in from the side (`--header-drop`); level
   with it, George found it had dropped too far (8 Dec 2026). `main` keeps `--header-clear` of clearance for
   it unless the page opens on a `.page-hero`; sticky things under it use the same
-  variable. On a wide screen the pill carries the sections. At every size its right end
-  carries only the Menu button, which drops the sections down from the header, each with
-  one line saying what is there, then Ask a question, Your profile and the small print
-  (Questions, How we work, What we stand for, Privacy). There is no search in the header:
+  variable. On a wide screen the pill carries News, Parties, Compare and Elections,
+  centred on the pill itself (Your area is in the Menu only: `pill: false` in
+  `lib/nav.ts`). At every size its right end carries the reader's circle
+  (`components/ProfileCircle.tsx`: their photo or initials, white on navy with a white
+  ring, when signed in; a plain figure when not; both open /you) and the Menu button,
+  which drops the sections down from the header, each with one line saying what is
+  there, then Ask a question, Your profile and the small print (Questions, How we work,
+  What we stand for, Privacy). George, 13 Dec 2026, for the circle and the centring. There is no search in the header:
   George took it out (8 Dec 2026) in favour of the Ask sheet on the front page. Nothing is fixed to the foot of a phone's screen: there used to be an app-style tab bar there, and in a phone
   browser it sat straight on top of the browser's own bars. Navigation lives in the
   header, as on any website. The wordmark is the way to the front page.
@@ -219,6 +223,16 @@ change to what an account keeps needs `/privacy#your-profile` rewritten first. P
 options are listed alphabetically, never by poll position. Beside the parties the vote question offers only
 "Someone else" and "I wouldn't vote" (`VOTE_OFFERED`; George, 12 Dec 2026), and it can be
 skipped, so nobody has to give a political opinion to go on.
+
+`/you` is design B (George, 13 Dec 2026): the reader's circle and name on the London
+photograph, then three tabs on `Segmented` (Overview: their seat and every party on their
+issues; Settings: the front-page switches and their answers; Account: name, photo,
+password, a download of everything the account holds, sign out, close). `#settings` and
+`#account` open those tabs. The name is kept in the account's own metadata and the photo in
+a private Supabase bucket (`supabase/avatars.sql`), shrunk in the browser to a 256-pixel
+JPEG first, which drops the file's location and camera details; only the reader can read
+either, and closing the account deletes the photo too. A copy of the photo sits in
+`localStorage` (`ukph-photo`) so the header shows it at once.
 
 One email is sent without being asked: the welcome, once, when a reader makes an account
 (`lib/welcome-email.ts`, design B2, George, 13 Dec 2026). `/api/account/welcome` takes the

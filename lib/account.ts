@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { DEFAULT_PREFS, readProfile, saveProfile, type Profile, type VoteAnswer } from "@/lib/profile";
 
 /**
@@ -31,8 +31,11 @@ const SESSION_KEY = "ukph-session";
 /** "1" when the reader ticked the box to keep their vote with the account. */
 const CONSENT_KEY = "ukph-vote-consent";
 const CHANGE = "ukph:account";
+/** The reader's photo as a small JPEG data URL, so the header shows it without asking the server. */
+const PHOTO_KEY = "ukph-photo";
 
-type Session = { access_token: string; refresh_token: string; expires_at: number; user: { id: string; email?: string } };
+type User = { id: string; email?: string; created_at?: string; user_metadata?: { name?: string } };
+type Session = { access_token: string; refresh_token: string; expires_at: number; user: User };
 
 export type AccountResult = { ok: true; confirm: boolean } | { ok: false; error: string };
 
@@ -82,9 +85,9 @@ function plain(body: { error_code?: string; msg?: string; error_description?: st
   return body.msg ?? body.error_description ?? body.message ?? "Something went wrong. Try again.";
 }
 
-async function call(path: string, body: unknown, token?: string) {
+async function call(path: string, body: unknown, token?: string, method = "POST") {
   const response = await fetch(`${URL_BASE}${path}`, {
-    method: "POST",
+    method,
     headers: headers(token),
     body: JSON.stringify(body),
   });
@@ -144,11 +147,16 @@ export async function createAccount(
   email: string,
   password: string,
   profile: Omit<Profile, "prefs">,
-  keepVote: boolean
+  keepVote: boolean,
+  name = ""
 ): Promise<AccountResult> {
   if (!ACCOUNTS_ON) return { ok: false, error: "Accounts aren't switched on yet." };
   try {
-    const { ok, json } = await call("/auth/v1/signup", { email, password });
+    const { ok, json } = await call("/auth/v1/signup", {
+      email,
+      password,
+      ...(name.trim() ? { data: { name: name.trim().slice(0, 80) } } : {}),
+    });
     if (!ok) return { ok: false, error: plain(json) };
     window.localStorage.setItem(CONSENT_KEY, keepVote ? "1" : "0");
     if (!json.access_token) {
@@ -177,6 +185,7 @@ export async function signIn(email: string, password: string): Promise<AccountRe
     if (!ok || !json.access_token) return { ok: false, error: plain(json) };
     const session = json as Session;
     store(session);
+    void fetchPhoto(session);
 
     const local = readProfile();
     if (window.localStorage.getItem("ukph-pending-profile") && local) {
@@ -209,8 +218,17 @@ export async function signIn(email: string, password: string): Promise<AccountRe
   }
 }
 
+function forgetPhoto() {
+  try {
+    window.localStorage.removeItem(PHOTO_KEY);
+  } catch {
+    /* Nothing was kept. */
+  }
+}
+
 export async function signOut() {
   const session = stored();
+  forgetPhoto();
   store(null);
   if (session && ACCOUNTS_ON) {
     await fetch(`${URL_BASE}/auth/v1/logout`, { method: "POST", headers: headers(session.access_token) }).catch(() => {});
@@ -247,9 +265,202 @@ export async function closeAccount(): Promise<boolean> {
     headers: { Authorization: `Bearer ${session.access_token}` },
   }).catch(() => null);
   if (!response?.ok) return false;
+  forgetPhoto();
   store(null);
   window.localStorage.removeItem(CONSENT_KEY);
   return true;
+}
+
+/* ---------- Name, photo, password and a copy of everything ---------- */
+
+/** Up to two letters for the reader's circle: from the name, or the email's first letter. */
+export function initials(name: string | undefined, email: string | undefined): string {
+  const words = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  if (words.length) return (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase();
+  return (email?.[0] ?? "").toUpperCase();
+}
+
+/** Changes the name kept with the account. An empty name removes it. */
+export async function saveName(name: string): Promise<boolean> {
+  const session = await token();
+  if (!session) return false;
+  const { ok, json } = await call("/auth/v1/user", { data: { name: name.trim().slice(0, 80) } }, session.access_token, "PUT");
+  if (!ok) return false;
+  store({ ...session, user: { ...session.user, ...(json as User) } });
+  return true;
+}
+
+export async function changePassword(password: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  const session = await token();
+  if (!session) return { ok: false, error: "Sign in again first." };
+  const { ok, json } = await call("/auth/v1/user", { password }, session.access_token, "PUT");
+  return ok ? { ok: true } : { ok: false, error: plain(json) };
+}
+
+function photoUrl(session: Session, read = false) {
+  return `${URL_BASE}/storage/v1/object/${read ? "authenticated/" : ""}avatars/${session.user.id}/avatar.jpg`;
+}
+
+function keepPhoto(dataUrl: string | null) {
+  try {
+    if (dataUrl) window.localStorage.setItem(PHOTO_KEY, dataUrl);
+    else window.localStorage.removeItem(PHOTO_KEY);
+  } catch {
+    /* Storage full or private: it shows on the profile once fetched again. */
+  }
+  window.dispatchEvent(new Event(CHANGE));
+}
+
+/** Brings the account's photo to this browser, if it has one. */
+async function fetchPhoto(session: Session) {
+  try {
+    const response = await fetch(photoUrl(session, true), { headers: headers(session.access_token) });
+    if (!response.ok) return;
+    const blob = await response.blob();
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+    keepPhoto(dataUrl);
+  } catch {
+    /* No photo, or offline: the initials stand in. */
+  }
+}
+
+/**
+ * Shrinks a picture to a 256-pixel square, cropped from the middle, as a
+ * JPEG. Drawing it afresh keeps nothing of the original file but the
+ * picture: no location, no camera details.
+ */
+async function square(file: File): Promise<Blob> {
+  const url = URL.createObjectURL(file);
+  try {
+    const image = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const element = new Image();
+      element.onload = () => resolve(element);
+      element.onerror = () => reject(new Error("unreadable"));
+      element.src = url;
+    });
+    const side = Math.min(image.naturalWidth, image.naturalHeight);
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 256;
+    const context = canvas.getContext("2d");
+    if (!context || !side) throw new Error("unreadable");
+    context.drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
+    return await new Promise<Blob>((resolve, reject) =>
+      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("unreadable"))), "image/jpeg", 0.86)
+    );
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+export async function savePhoto(file: File): Promise<{ ok: true } | { ok: false; error: string }> {
+  const session = await token();
+  if (!session) return { ok: false, error: "Sign in again first." };
+  let blob: Blob;
+  try {
+    blob = await square(file);
+  } catch {
+    return { ok: false, error: "We couldn't read that picture. Try a JPEG or PNG." };
+  }
+  const response = await fetch(photoUrl(session), {
+    method: "POST",
+    headers: { apikey: KEY ?? "", Authorization: `Bearer ${session.access_token}`, "Content-Type": "image/jpeg", "x-upsert": "true" },
+    body: blob,
+  }).catch(() => null);
+  if (!response?.ok) return { ok: false, error: "We couldn't save it just now. Try again in a minute." };
+  const dataUrl = await new Promise<string>((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.readAsDataURL(blob);
+  });
+  keepPhoto(dataUrl);
+  return { ok: true };
+}
+
+export async function removePhoto(): Promise<boolean> {
+  const session = await token();
+  if (!session) return false;
+  const response = await fetch(photoUrl(session), { method: "DELETE", headers: headers(session.access_token) }).catch(() => null);
+  if (!response?.ok) return false;
+  keepPhoto(null);
+  return true;
+}
+
+/** Saves a file with everything the account holds, as the reader's right of access allows. */
+export async function downloadEverything(): Promise<boolean> {
+  const session = await token();
+  if (!session) return false;
+  const [userResponse, rowResponse] = await Promise.all([
+    fetch(`${URL_BASE}/auth/v1/user`, { headers: headers(session.access_token) }),
+    fetch(`${URL_BASE}/rest/v1/profiles?select=*&id=eq.${session.user.id}`, { headers: headers(session.access_token) }),
+  ]).catch(() => [null, null]);
+  if (!userResponse?.ok || !rowResponse?.ok) return false;
+  const user = (await userResponse.json()) as User & { last_sign_in_at?: string };
+  const [saved] = (await rowResponse.json()) as Record<string, unknown>[];
+  const copy = {
+    about: "Everything ukpoliticshub.com holds in your account, as of the time below. See ukpoliticshub.com/privacy.",
+    exported_at: new Date().toISOString(),
+    account: {
+      email: user.email,
+      name: user.user_metadata?.name ?? null,
+      created_at: user.created_at,
+      last_sign_in_at: user.last_sign_in_at,
+      photo: window.localStorage.getItem(PHOTO_KEY) ? "Kept: a 256-pixel square, shown only to you." : "None",
+    },
+    profile: saved ?? null,
+  };
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(copy, null, 2)], { type: "application/json" }));
+  link.download = "ukpoliticshub-my-data.json";
+  link.click();
+  URL.revokeObjectURL(link.href);
+  return true;
+}
+
+export type Account = { email: string; name: string; photo: string | null; since: string | null };
+
+function accountSnapshot(): string {
+  try {
+    return `${window.localStorage.getItem(SESSION_KEY) ?? ""}\u0000${window.localStorage.getItem(PHOTO_KEY) ?? ""}`;
+  } catch {
+    return "";
+  }
+}
+
+/** The signed-in reader (email, name, photo), or null; kept in step across tabs. */
+export function useAccount(): Account | null {
+  const snapshot = useSyncExternalStore(
+    (onChange) => {
+      window.addEventListener(CHANGE, onChange);
+      window.addEventListener("storage", onChange);
+      return () => {
+        window.removeEventListener(CHANGE, onChange);
+        window.removeEventListener("storage", onChange);
+      };
+    },
+    () => (ACCOUNTS_ON ? accountSnapshot() : ""),
+    () => ""
+  );
+  return useMemo(() => {
+    const [raw, photo] = snapshot.split("\u0000");
+    if (!raw) return null;
+    try {
+      const session = JSON.parse(raw) as Session;
+      if (!session.user?.email) return null;
+      return {
+        email: session.user.email,
+        name: session.user.user_metadata?.name ?? "",
+        photo: photo || null,
+        since: session.user.created_at ?? null,
+      };
+    } catch {
+      return null;
+    }
+  }, [snapshot]);
 }
 
 /** The signed-in reader's email, kept in step with sign-in and sign-out. */
