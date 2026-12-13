@@ -287,9 +287,10 @@ export function SiteMenu() {
 
             <TrackersFold pathname={pathname} onPick={() => setOpen(false)} />
 
-            <ul className="mt-1.5 flex flex-wrap justify-between gap-x-2 px-1 text-[0.8rem] text-white/70 sm:justify-start sm:gap-x-5 sm:text-[0.9rem]">
-              {MENU_SMALL.map((item) => (
-                <li key={item.href}>
+            <ul className="mt-1.5 flex flex-wrap items-center px-1 text-[0.9rem] text-white/70">
+              {MENU_SMALL.map((item, i) => (
+                <li key={item.href} className="flex items-center">
+                  {i > 0 ? <span aria-hidden="true" className="mx-3.5 h-3.5 w-px bg-white/25" /> : null}
                   <Link href={item.href} onClick={() => setOpen(false)} className="tap inline-flex min-h-10 items-center hover:text-white">
                     {item.label}
                   </Link>
