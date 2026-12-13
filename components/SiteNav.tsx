@@ -25,7 +25,6 @@ const MENU_PLACES = [
 const MENU_SMALL = [
   { href: "/faq", label: "Questions" },
   { href: "/how-we-work", label: "How we work" },
-  { href: "/mission", label: "What we stand for" },
   { href: "/privacy", label: "Privacy" },
 ];
 

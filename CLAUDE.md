@@ -74,7 +74,7 @@ look is a broadsheet set like a modern app:
   and Your profile; names alone on a phone, each with its line from `sm` up), then the
   trackers (`TRACKERS` in `lib/nav.ts`) folded under one row, closed each time the Menu
   opens (George: "less visually cluttered"), then the small
-  print (Questions, How we work, What we stand for, Privacy). It fits one phone screen
+  print (Questions, How we work, Privacy; What we stand for is in the footer only). It fits one phone screen
   and scrolls inside itself on a shorter one, so the foot can always be reached. George, 13 Dec 2026, for the circle and the centring. There is no search in the header:
   George took it out (8 Dec 2026) in favour of the Ask sheet on the front page. Nothing is fixed to the foot of a phone's screen: there used to be an app-style tab bar there, and in a phone
   browser it sat straight on top of the browser's own bars. Navigation lives in the
