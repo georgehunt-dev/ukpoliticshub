@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 13 December 2026
 
+- /you Overview tidied: the seat card is now a band across the top (seat and MP, majority, full result), with every party's position on your issues full width under it, three to a row. On a phone the issue buttons swipe sideways instead of stacking.
+  George: "this UI is a little scrambled, and needs tidying up a bit. design is good, but spacing and positioning is poor".
 - Emails, step one. /privacy#email now covers the three opt-in emails (weekly briefing, election reminder, MP alert) and samples. Settings on /you lists them as coming soon, with "Email me a sample of each", sent from ukpoliticshub.com through Resend, once an hour at most. Fixed the phone profile running off the side: the "full positions" button label was wider than the screen.
   George: "please update that. And then also send those three test emails from the actual UK Politics Hub service"; "mobile UI is off on the profile page".
 - Your profile, design B, and the reader's circle in the header. The circle sits left of Menu on every page: photo or initials (navy, white ring) signed in, a plain figure signed out. Your area leaves the header pill for the Menu, and the pill's sections are centred on it. /you has the reader on the photograph and three tabs: Overview, Settings, Account, with an optional name and photo, password change and a download of everything held. /privacy covers the name and photo first.

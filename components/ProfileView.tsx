@@ -113,14 +113,18 @@ function Overview({ profile, briefs, areas }: { profile: Profile | null; briefs:
   const mine = isParty(profile.vote) ? profile.vote : undefined;
   return (
     <>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)]">
-        <div className="space-y-4">
-          <SeatCard seat={profile.seat} />
-          {/* Only for an answer given before the question was dropped (8 Dec 2026). */}
-          {profile.lean != null ? <Spectrum briefs={briefs} lean={profile.lean} mine={mine} /> : null}
-        </div>
+      {/* One column, top to bottom (George, 13 Dec 2026: the seat card beside the
+          issues left a hole under it and nothing lined up). */}
+      <SeatCard seat={profile.seat} />
+      <div className="mt-12">
         <Issues profile={profile} briefs={briefs} areas={areas} />
       </div>
+      {/* Only for an answer given before the question was dropped (8 Dec 2026). */}
+      {profile.lean != null ? (
+        <div className="mt-12 max-w-xl">
+          <Spectrum briefs={briefs} lean={profile.lean} mine={mine} />
+        </div>
+      ) : null}
       <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6">
         <p className="font-display text-[1.35rem] font-bold leading-tight">Got a question about any of it?</p>
         <Link href="/ask" className="pill pill-ink pill-sm">
@@ -200,49 +204,60 @@ function SignInForm() {
 function SeatCard({ seat }: { seat: Profile["seat"] }) {
   const summary = useSeatSummary(seat?.slug);
   return (
-    <section aria-labelledby="seat-title" className="sheet bg-ink p-6 text-white lg:p-7">
-      <p className="kicker kicker-light">Your seat</p>
+    <section
+      aria-labelledby="seat-title"
+      className="sheet bg-ink p-6 text-white sm:p-8 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center lg:gap-x-12"
+    >
       {seat ? (
         <>
-          <h2 id="seat-title" className="mt-3 text-balance font-display text-[1.9rem] leading-tight">
-            {seat.name}
-          </h2>
-          {summary?.mp ? (
-            <p className="mt-2 flex items-center gap-2.5 text-[0.98rem] text-white/90">
-              <span
-                aria-hidden="true"
-                className="h-2.5 w-2.5 shrink-0 rounded-full shadow-[0_0_0_1.5px_rgba(255,255,255,0.6)]"
-                style={{ background: summary.mp.colour ?? "#9aa3b2" }}
-              />
-              <span>
-                <b className="text-white">{summary.mp.name}</b>
-                {summary.mp.party ? `, ${summary.mp.party}` : ""}
-              </span>
-            </p>
-          ) : null}
+          <div className="min-w-0">
+            <p className="kicker kicker-light">Your seat</p>
+            <h2 id="seat-title" className="mt-3 text-balance font-display text-[1.9rem] leading-tight sm:text-[2.2rem]">
+              {seat.name}
+            </h2>
+            {summary?.mp ? (
+              <p className="mt-2 flex items-center gap-2.5 text-[0.98rem] text-white/90">
+                <span
+                  aria-hidden="true"
+                  className="h-2.5 w-2.5 shrink-0 rounded-full shadow-[0_0_0_1.5px_rgba(255,255,255,0.6)]"
+                  style={{ background: summary.mp.colour ?? "#9aa3b2" }}
+                />
+                <span>
+                  <b className="text-white">{summary.mp.name}</b>
+                  {summary.mp.party ? `, ${summary.mp.party}` : ""}
+                </span>
+              </p>
+            ) : null}
+          </div>
           {summary && summary.majorityPct != null ? (
-            <p className="mt-5 flex items-baseline gap-2 border-t border-white/20 pt-4">
-              <span className="font-display text-[2.2rem] font-bold leading-none tabular">
+            <p className="mt-5 flex items-baseline gap-2 border-t border-white/20 pt-4 lg:mt-0 lg:border-l lg:border-t-0 lg:py-1 lg:pl-12 lg:pt-1">
+              <span className="font-display text-[2.6rem] font-bold leading-none tabular">
                 {summary.majorityPct.toFixed(1)}
               </span>
-              <span className="text-[0.9rem] text-white/80">
+              <span className="text-[0.95rem] text-white/80">
                 point majority: <b className="text-white">{summary.safety.toLowerCase()}</b>
               </span>
             </p>
-          ) : null}
-          <Link href={`/constituencies/${seat.slug}`} className="pill pill-light pill-sm mt-5">
+          ) : (
+            <span className="hidden lg:block" />
+          )}
+          <Link href={`/constituencies/${seat.slug}`} className="pill pill-light pill-sm mt-5 lg:mt-0">
             The full result <span aria-hidden="true">→</span>
           </Link>
         </>
       ) : (
         <>
-          <h2 id="seat-title" className="mt-3 font-display text-[1.6rem] leading-tight">
-            Not set
-          </h2>
-          <p className="mt-2 text-[0.95rem] text-white/80">
-            Add your postcode to see your MP and how safely your seat is held.
-          </p>
-          <button type="button" onClick={() => openOnboarding()} className="pill pill-light pill-sm mt-5">
+          <div>
+            <p className="kicker kicker-light">Your seat</p>
+            <h2 id="seat-title" className="mt-3 font-display text-[1.6rem] leading-tight">
+              Not set
+            </h2>
+            <p className="mt-2 text-[0.95rem] text-white/80">
+              Add your postcode to see your MP and how safely your seat is held.
+            </p>
+          </div>
+          <span className="hidden lg:block" />
+          <button type="button" onClick={() => openOnboarding()} className="pill pill-light pill-sm mt-5 lg:mt-0">
             Add your seat
           </button>
         </>
@@ -354,7 +369,8 @@ function Issues({
             Where every party stands
           </h2>
         </div>
-        <div role="tablist" aria-label="Your issues" className="flex flex-wrap gap-2">
+        <div className="w-full sm:w-auto">
+        <div role="tablist" aria-label="Your issues" className="swipe-row swipe-wrap gap-2">
           {picked.map((item, index) => (
             <button
               key={item.id}
@@ -372,15 +388,16 @@ function Issues({
             </button>
           ))}
         </div>
+        </div>
       </div>
 
-      <ul key={area.id} role="tabpanel" className="swap-in mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <ul key={area.id} role="tabpanel" className="swap-in mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {order.map((party) => {
           const yours = party.slug === profile.vote;
           return (
             <li
               key={party.slug}
-              className={`sheet p-5 ${yours ? "bg-ink text-white" : "bg-[color:var(--paper-raised)] shadow-[inset_0_0_0_1px_var(--rule)]"}`}
+              className={`sheet p-6 ${yours ? "bg-ink text-white" : "bg-[color:var(--paper-raised)] shadow-[inset_0_0_0_1px_var(--rule)]"}`}
             >
               <p className="flex items-center gap-2">
                 <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: party.colour }} />
@@ -391,14 +408,14 @@ function Issues({
                   </span>
                 ) : null}
               </p>
-              <p className={`mt-2 text-[0.98rem] leading-snug ${yours ? "text-white/90" : "text-ink-soft"}`}>
+              <p className={`mt-2.5 text-[0.98rem] leading-normal ${yours ? "text-white/90" : "text-ink-soft"}`}>
                 {party.positions[area.id] ?? "No current published position located."}
               </p>
             </li>
           );
         })}
       </ul>
-      <p className="mt-4">
+      <p className="mt-5">
         <Link href={`/compare/${area.id}`} className="pill pill-outline pill-sm">
           Full positions, with sources <span aria-hidden="true">→</span>
         </Link>
