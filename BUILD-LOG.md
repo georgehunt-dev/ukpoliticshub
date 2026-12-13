@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 13 December 2026
 
+- Create account: the tick box for saving a vote now reads "Save who I'd vote for to my account (optional)". It still starts unticked, and what is kept has not changed.
+  George: "This needs re wording to be simplified".
 - The Sun's cover on the newsstand is now always a photograph of its own red bus, from Wikimedia Commons and credited on the photo credits page, rather than whatever its feed has. The line under the newsstand says so.
   George: "Maybe find a licence sun image?"; "Use the bus. Then ship."
 - Which papers are left wing, design C, made more visual. Every outlet now stands on a newsstand from left to right, on one identical cover: its name in the same lettering, then the newest picture from its own feed, or a library photograph where it has none, piled up where they share a score. Below it, "Who covers what": pick a subject by its photograph and see every outlet against the press average, with the story counts. It opens on the subject the press covered most in the last 30 days. The placements, the figures and how they are worked out are unchanged; a new helper, `attentionBySubject`, turns the same index round to show one subject across every outlet.

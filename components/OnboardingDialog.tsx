@@ -654,10 +654,7 @@ function AccountStep({ draft, onDone }: { draft: Omit<Profile, "prefs">; onDone:
             onChange={(event) => setKeepVote(event.target.checked)}
             className="mt-0.5 h-5 w-5 shrink-0 accent-[color:var(--ink)]"
           />
-          <span>
-            Keep who I&rsquo;d vote for with my account too. Leave this unticked and it stays on
-            this device only.
-          </span>
+          <span>Save who I&rsquo;d vote for to my account (optional)</span>
         </label>
       ) : null}
 
