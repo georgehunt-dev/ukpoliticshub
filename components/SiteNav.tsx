@@ -63,12 +63,75 @@ export function HeaderNav() {
 }
 
 /**
+ * The trackers, folded under one row so the Menu opens on the Ask box and the
+ * six places alone (George, 13 Dec 2026: "less visually cluttered"). It folds
+ * again each time the Menu closes, because it unmounts with the panel.
+ */
+function TrackersFold({ pathname, onPick }: { pathname: string; onPick: () => void }) {
+  const [unfolded, setUnfolded] = useState(false);
+  return (
+    <div className="mt-3 border-y border-white/[0.1] px-1 lg:mt-3.5">
+      <button
+        type="button"
+        aria-expanded={unfolded}
+        aria-controls="menu-trackers"
+        onClick={() => setUnfolded(!unfolded)}
+        className="tap flex min-h-12 w-full items-center justify-between text-left text-base font-semibold text-white"
+      >
+        Trackers
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className={`text-white/70 motion-safe:transition-transform motion-safe:duration-300 ${unfolded ? "rotate-180" : ""}`}
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+      <div
+        id="menu-trackers"
+        inert={!unfolded}
+        className={`grid motion-safe:transition-[grid-template-rows] motion-safe:duration-300 ${
+          unfolded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <ul className="grid min-h-0 grid-cols-2 gap-x-5 overflow-hidden">
+          {TRACKERS.map((item) => {
+            const current = isCurrent(pathname, item.href);
+            return (
+              <li key={item.href} className="border-t border-white/[0.1]">
+                <Link
+                  href={item.href}
+                  aria-current={current ? "page" : undefined}
+                  onClick={onPick}
+                  className={`tap flex min-h-10 items-center text-[0.95rem] lg:min-h-11 lg:text-base ${
+                    current ? "font-bold text-white" : "font-semibold text-white/85 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/**
  * The Menu button in the header pill, at every size. It drops a panel down
  * from the header and dims the page behind: design B (George, 13 Dec 2026).
  * The Ask box leads, because asking is the quickest way to anything on the
  * site; then the six places as tiles (names alone on a phone, each with its
- * line from `sm` up); then the trackers as short links in two columns; then
- * the small print. It fits one phone screen, and if a screen is too short it
+ * line from `sm` up); then the trackers, folded under one row; then the small
+ * print. It fits one phone screen, and if a screen is too short it
  * scrolls inside itself, so the foot can always be reached: the page behind
  * is held still while it is open.
  *
@@ -208,13 +271,13 @@ export function SiteMenu() {
                       // Tapping the page you are already on still closes it.
                       onClick={() => setOpen(false)}
                       className={`tap flex h-full min-h-12 flex-col justify-center rounded-2xl px-3.5 py-2.5 transition-colors sm:px-4 sm:py-3 ${
-                        current ? "bg-[color:var(--paper)] text-ink" : "bg-white/[0.07] hover:bg-white/[0.12]"
+                        current ? "bg-white/[0.18]" : "bg-white/[0.07] hover:bg-white/[0.12]"
                       }`}
                     >
                       <span className="block font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] sm:text-[1.4rem]">
                         {item.label}
                       </span>
-                      <span className={`mt-0.5 hidden text-[0.85rem] leading-snug sm:block ${current ? "text-ink-soft" : "text-white/70"}`}>
+                      <span className="mt-0.5 hidden text-[0.85rem] leading-snug text-white/70 sm:block">
                         {item.blurb}
                       </span>
                     </Link>
@@ -223,30 +286,9 @@ export function SiteMenu() {
               })}
             </ul>
 
-            <div className="mt-4 px-1 lg:mt-5">
-              <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-white/60">The trackers</p>
-              <ul className="mt-1 grid grid-cols-2 gap-x-5">
-                {TRACKERS.map((item) => {
-                  const current = isCurrent(pathname, item.href);
-                  return (
-                    <li key={item.href} className="border-b border-white/[0.1]">
-                      <Link
-                        href={item.href}
-                        aria-current={current ? "page" : undefined}
-                        onClick={() => setOpen(false)}
-                        className={`tap flex min-h-10 items-center text-[0.95rem] lg:min-h-11 lg:text-base ${
-                          current ? "font-bold text-white" : "font-semibold text-white/85 hover:text-white"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+            <TrackersFold pathname={pathname} onPick={() => setOpen(false)} />
 
-            <ul className="mt-2 flex flex-wrap gap-x-5 px-1 text-[0.9rem] text-white/70">
+            <ul className="mt-1.5 flex flex-wrap justify-between gap-x-2 px-1 text-[0.8rem] text-white/70 sm:justify-start sm:gap-x-5 sm:text-[0.9rem]">
               {MENU_SMALL.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} onClick={() => setOpen(false)} className="tap inline-flex min-h-10 items-center hover:text-white">
