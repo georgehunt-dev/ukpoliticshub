@@ -27,7 +27,7 @@ import type { NewsItem, NewsOutlet } from "@/lib/types";
 
 /** Ours, dealt out in turn to the outlets with no picture of their own. */
 const LIBRARY: PhotoSlug[] = [
-  "westminster-above", "downing-street", "westminster", "buckingham-palace", "london", "election-count",
+  "westminster-above", "downing-street", "westminster", "buckingham-palace", "london", "polling-station-kent",
 ];
 
 const ORDER: Lean[] = ["left", "centre", "right"];
