@@ -5,9 +5,21 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { NAV } from "@/lib/nav";
+import { Crown } from "@/components/Engravings";
+import { useStartAsk } from "@/components/useStartAsk";
+import { NAV, TRACKERS } from "@/lib/nav";
 
 export { NAV };
+
+/**
+ * The Menu's six places, as tiles: the sections, then the reader's own page.
+ * The circle in the header opens /you too, but a reader looking for their
+ * profile looks in the Menu first.
+ */
+const MENU_PLACES = [
+  ...NAV.map(({ href, label, blurb }) => ({ href, label, blurb })),
+  { href: "/you", label: "Your profile", blurb: "Your seat and what you care about" },
+];
 
 /** The small print under the sections in the menu. */
 const MENU_SMALL = [
@@ -51,8 +63,14 @@ export function HeaderNav() {
 }
 
 /**
- * Below `lg`, a Menu button in the header pill. It drops the sections down
- * from the header, each with its line, and dims the page behind.
+ * The Menu button in the header pill, at every size. It drops a panel down
+ * from the header and dims the page behind: design B (George, 13 Dec 2026).
+ * The Ask box leads, because asking is the quickest way to anything on the
+ * site; then the six places as tiles (names alone on a phone, each with its
+ * line from `sm` up); then the trackers as short links in two columns; then
+ * the small print. It fits one phone screen, and if a screen is too short it
+ * scrolls inside itself, so the foot can always be reached: the page behind
+ * is held still while it is open.
  *
  * This replaced a tab bar fixed to the foot of the screen. That is an app's
  * pattern: in a phone browser it sat straight on top of the browser's own
@@ -70,6 +88,8 @@ export function SiteMenu() {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
+  const [question, setQuestion] = useState("");
+  const startAsk = useStartAsk();
 
   /* Arriving on a new page closes it. Reset while rendering rather than in an
      effect, so the next page never paints with the menu still open. */
@@ -81,8 +101,10 @@ export function SiteMenu() {
 
   useEffect(() => {
     if (!open) return;
-    // Focus the first section, so a keyboard lands in the menu it opened.
-    panel.current?.querySelector("a")?.focus({ preventScroll: true });
+    // Focus the panel itself, so a keyboard lands in the menu it opened and
+    // the next Tab reaches the Ask box. Focusing the box would raise the
+    // keyboard on a phone and cover the menu.
+    panel.current?.focus({ preventScroll: true });
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
@@ -136,85 +158,98 @@ export function SiteMenu() {
             ref={panel}
             id="site-menu"
             aria-label="Sections"
-            className="menu-drop absolute inset-x-0 top-[calc(100%+0.5rem)] rounded-[1.75rem] bg-[rgba(15,31,56,0.96)] px-5 pb-4 pt-1.5 text-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] lg:left-auto lg:w-[26rem]"
+            tabIndex={-1}
+            className="menu-drop absolute inset-x-0 top-[calc(100%+0.5rem)] max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-[1.75rem] bg-[rgba(15,31,56,0.96)] p-3 text-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] outline-none sm:p-4 lg:left-auto lg:w-[37.5rem] lg:p-5"
           >
-            <ul>
-              {NAV.map((item, index) => {
+            <form
+              role="search"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (!question.trim()) return;
+                setOpen(false);
+                startAsk(question);
+              }}
+              className="flex h-12 items-center gap-2 rounded-full bg-[color:var(--paper-raised)] pl-4 pr-1.5 text-ink lg:h-[3.4rem] lg:pl-5"
+            >
+              <Crown className="h-4 w-auto shrink-0 text-ink lg:h-[18px]" />
+              <label htmlFor="menu-ask" className="sr-only">
+                Ask anything about UK politics
+              </label>
+              <input
+                id="menu-ask"
+                type="text"
+                value={question}
+                onChange={(event) => setQuestion(event.target.value)}
+                placeholder="Ask anything about UK politics…"
+                autoComplete="off"
+                enterKeyHint="send"
+                className="h-full min-w-0 flex-1 bg-transparent text-[1rem] text-ink placeholder:text-ink-faint focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Ask"
+                disabled={!question.trim()}
+                className="tap grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-[color:var(--paper)] transition-opacity disabled:opacity-40 lg:h-10 lg:w-10"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 19V5M6 11l6-6 6 6" />
+                </svg>
+              </button>
+            </form>
+
+            <ul className="mt-3 grid grid-cols-2 gap-2 lg:mt-3.5 lg:gap-2.5">
+              {MENU_PLACES.map((item) => {
                 const current = isCurrent(pathname, item.href);
                 return (
-                  <li key={item.href} className={index ? "border-t border-white/[0.12]" : undefined}>
+                  <li key={item.href}>
                     <Link
                       href={item.href}
                       aria-current={current ? "page" : undefined}
                       // Tapping the page you are already on still closes it.
                       onClick={() => setOpen(false)}
-                      className="tap flex min-h-[4.25rem] items-center justify-between gap-4 rounded-xl py-3"
+                      className={`tap flex h-full min-h-12 flex-col justify-center rounded-2xl px-3.5 py-2.5 transition-colors sm:px-4 sm:py-3 ${
+                        current ? "bg-[color:var(--paper)] text-ink" : "bg-white/[0.07] hover:bg-white/[0.12]"
+                      }`}
                     >
-                      <span className="min-w-0">
-                        <span className="block font-display text-[1.45rem] font-bold leading-tight tracking-[-0.01em]">
-                          {item.label}
-                        </span>
-                        <span className="mt-0.5 block text-[0.9rem] text-white/70">{item.blurb}</span>
+                      <span className="block font-display text-[1.2rem] font-bold leading-tight tracking-[-0.01em] sm:text-[1.4rem]">
+                        {item.label}
                       </span>
-                      {current ? (
-                        <span className="shrink-0 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-white/70">
-                          Here
-                        </span>
-                      ) : (
-                        <span aria-hidden="true" className="shrink-0 text-[1.4rem] leading-none text-white/50">
-                          ›
-                        </span>
-                      )}
+                      <span className={`mt-0.5 hidden text-[0.85rem] leading-snug sm:block ${current ? "text-ink-soft" : "text-white/70"}`}>
+                        {item.blurb}
+                      </span>
                     </Link>
                   </li>
                 );
               })}
-              {/* Asking, and the reader's own page, after the sections. */}
-              <li className="border-t border-white/[0.12]">
-                <Link
-                  href="/ask"
-                  aria-current={isCurrent(pathname, "/ask") ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                  className="tap flex min-h-[4.25rem] items-center justify-between gap-4 rounded-xl py-3"
-                >
-                  <span className="min-w-0">
-                    <span className="block font-display text-[1.45rem] font-bold leading-tight tracking-[-0.01em]">
-                      Ask a question
-                    </span>
-                    <span className="mt-0.5 block text-[0.9rem] text-white/70">
-                      Straight answers from our sourced pages
-                    </span>
-                  </span>
-                  <span aria-hidden="true" className="shrink-0 text-[1.4rem] leading-none text-white/50">
-                    ›
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/you"
-                  aria-current={isCurrent(pathname, "/you") ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                  className="tap flex min-h-[4.25rem] items-center justify-between gap-4 rounded-xl py-3"
-                >
-                  <span className="min-w-0">
-                    <span className="block font-display text-[1.45rem] font-bold leading-tight tracking-[-0.01em]">
-                      Your profile
-                    </span>
-                    <span className="mt-0.5 block text-[0.9rem] text-white/70">
-                      Your vote, your seat, what you care about
-                    </span>
-                  </span>
-                  <span aria-hidden="true" className="shrink-0 text-[1.4rem] leading-none text-white/50">
-                    ›
-                  </span>
-                </Link>
-              </li>
             </ul>
-            <ul className="flex flex-wrap gap-x-5 gap-y-1 border-t border-white/[0.12] pt-3 text-[0.92rem] text-white/75">
+
+            <div className="mt-4 px-1 lg:mt-5">
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-white/60">The trackers</p>
+              <ul className="mt-1 grid grid-cols-2 gap-x-5">
+                {TRACKERS.map((item) => {
+                  const current = isCurrent(pathname, item.href);
+                  return (
+                    <li key={item.href} className="border-b border-white/[0.1]">
+                      <Link
+                        href={item.href}
+                        aria-current={current ? "page" : undefined}
+                        onClick={() => setOpen(false)}
+                        className={`tap flex min-h-10 items-center text-[0.95rem] lg:min-h-11 lg:text-base ${
+                          current ? "font-bold text-white" : "font-semibold text-white/85 hover:text-white"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <ul className="mt-2 flex flex-wrap gap-x-5 px-1 text-[0.9rem] text-white/70">
               {MENU_SMALL.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} onClick={() => setOpen(false)} className="tap inline-flex min-h-9 items-center hover:text-white">
+                  <Link href={item.href} onClick={() => setOpen(false)} className="tap inline-flex min-h-10 items-center hover:text-white">
                     {item.label}
                   </Link>
                 </li>

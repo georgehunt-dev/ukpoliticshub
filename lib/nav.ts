@@ -15,3 +15,19 @@ export const NAV = [
   { href: "/elections", label: "Elections", blurb: "What is coming up, and the results so far", pill: true },
   { href: "/constituencies", label: "Your area", blurb: "Your MP, and how your seat voted", pill: false },
 ] as const;
+
+/**
+ * The trackers, as short links under the sections in the Menu (design B,
+ * George, 13 Dec 2026). Before this the Menu had none of them, so most were
+ * reached only from the front page. Each points at a page that exists.
+ */
+export const TRACKERS = [
+  { href: "/polls", label: "Polls" },
+  { href: "/prime-minister", label: "Prime Minister" },
+  { href: "/threat", label: "Threats" },
+  { href: "/immigration", label: "Crossings" },
+  { href: "/news/outlets", label: "The papers" },
+  { href: "/parties/left-to-right", label: "Left to right" },
+  { href: "/elections/by-elections", label: "By-elections" },
+  { href: "/constituencies/all", label: "650 seats" },
+] as const;

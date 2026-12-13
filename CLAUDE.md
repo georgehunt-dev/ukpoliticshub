@@ -69,9 +69,12 @@ look is a broadsheet set like a modern app:
   `lib/nav.ts`). At every size its right end carries the reader's circle
   (`components/ProfileCircle.tsx`: their photo or initials, white on navy with a white
   ring, when signed in; a plain figure when not; both open /you) and the Menu button,
-  which drops the sections down from the header, each with one line saying what is
-  there, then Ask a question, Your profile and the small print (Questions, How we work,
-  What we stand for, Privacy). George, 13 Dec 2026, for the circle and the centring. There is no search in the header:
+  which drops a panel down from the header: design B (George, 13 Dec 2026: "Build menu
+  B"). The Ask box leads (`useStartAsk`, as every Ask box), then six tiles (the sections
+  and Your profile; names alone on a phone, each with its line from `sm` up), then the
+  trackers as short links in two columns (`TRACKERS` in `lib/nav.ts`), then the small
+  print (Questions, How we work, What we stand for, Privacy). It fits one phone screen
+  and scrolls inside itself on a shorter one, so the foot can always be reached. George, 13 Dec 2026, for the circle and the centring. There is no search in the header:
   George took it out (8 Dec 2026) in favour of the Ask sheet on the front page. Nothing is fixed to the foot of a phone's screen: there used to be an app-style tab bar there, and in a phone
   browser it sat straight on top of the browser's own bars. Navigation lives in the
   header, as on any website. The wordmark is the way to the front page.
