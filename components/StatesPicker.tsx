@@ -251,7 +251,7 @@ export default function StatesPicker({
         className="swap-in mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
       >
         {/* The picture, with the score on it. */}
-        <div className="relative isolate flex min-h-[20rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-ink p-6 text-white sm:min-h-[26rem] sm:p-8 lg:sticky lg:top-28 lg:min-h-[30rem] lg:self-start">
+        <div className="relative isolate flex min-h-[20rem] flex-col justify-end overflow-hidden rounded-[1.75rem] bg-ink p-6 text-white sm:min-h-[26rem] sm:p-8 lg:min-h-[30rem] lg:self-start">
           {item.photo ? (
             <>
               <Image
