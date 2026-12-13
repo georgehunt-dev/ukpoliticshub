@@ -119,6 +119,14 @@ function row(userId: string, profile: Omit<Profile, "prefs">, keepVote: boolean)
   };
 }
 
+/** Asks the server to send the welcome email. It sends one only to a new account, once. */
+function welcome(session: Session) {
+  void fetch("/api/account/welcome", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${session.access_token}` },
+  }).catch(() => {});
+}
+
 async function saveRow(session: Session, profile: Omit<Profile, "prefs">, keepVote: boolean) {
   await fetch(`${URL_BASE}/rest/v1/profiles`, {
     method: "POST",
@@ -149,6 +157,7 @@ export async function createAccount(
     }
     store(json as Session);
     await saveRow(json as Session, profile, keepVote);
+    welcome(json as Session);
     return { ok: true, confirm: false };
   } catch {
     return { ok: false, error: "We couldn't reach the server. Check your connection and try again." };
@@ -173,6 +182,7 @@ export async function signIn(email: string, password: string): Promise<AccountRe
     if (window.localStorage.getItem("ukph-pending-profile") && local) {
       await saveRow(session, local, window.localStorage.getItem(CONSENT_KEY) === "1");
       window.localStorage.removeItem("ukph-pending-profile");
+      welcome(session);
       return { ok: true, confirm: false };
     }
 
@@ -190,6 +200,9 @@ export async function signIn(email: string, password: string): Promise<AccountRe
         answeredAt: local?.answeredAt ?? new Date().toISOString(),
       });
     }
+    // An account confirmed by email and signed into here for the first time
+    // still gets its welcome; the server sends nothing to one already welcomed.
+    welcome(session);
     return { ok: true, confirm: false };
   } catch {
     return { ok: false, error: "We couldn't reach the server. Check your connection and try again." };

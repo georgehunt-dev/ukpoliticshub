@@ -212,13 +212,24 @@ row-level security so a reader can only touch their own row. A voting intention 
 political opinion, special category data under UK GDPR: it goes to the account only when
 the reader ticks the unticked box on the last step, the time is recorded, and the table
 refuses a vote without it. Close my account on `/you` deletes the account through
-`/api/account/close`, the one place the Supabase secret key is used. Accounts stay off,
+`/api/account/close`, one of the two places the Supabase secret key is used (the other marks a welcome email sent). Accounts stay off,
 and the questions end on a summary, until `NEXT_PUBLIC_SUPABASE_URL`,
 `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are set in Vercel. Any
 change to what an account keeps needs `/privacy#your-profile` rewritten first. Party
 options are listed alphabetically, never by poll position. Beside the parties the vote question offers only
 "Someone else" and "I wouldn't vote" (`VOTE_OFFERED`; George, 12 Dec 2026), and it can be
 skipped, so nobody has to give a political opinion to go on.
+
+One email is sent without being asked: the welcome, once, when a reader makes an account
+(`lib/welcome-email.ts`, design B2, George, 13 Dec 2026). `/api/account/welcome` takes the
+address from Supabase, never from the request, reads the reader's own row for their seat and
+issues, marks the account welcomed with the admin key so it never sends twice, and skips
+accounts over a week old; Resend sends it (Ireland), once `RESEND_API_KEY` is set. It never
+carries who the reader would vote for (George: "don't put the party they vote for on them").
+The London photograph at its top has the mark, the name and its credit drawn into it
+(`public/img/email/welcome-london.jpg`), because mail apps cannot be trusted with text over a
+picture. Email clients ignore most CSS: tables, inline styles, no web fonts, no SVG.
+`/privacy#email` describes it; change that first if the email changes what it carries.
 
 A party's policies are read one issue at a time (`components/PolicySwitcher.tsx`): an
 index of the ten areas, one position set large, and a Next button. Every panel is still

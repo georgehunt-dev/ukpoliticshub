@@ -18,6 +18,11 @@ Three jobs run on their own and are not logged one by one:
 - council by-elections and their results are fetched three times a day from
   Democracy Club (`fetch-byelections.yml`).
 
+## 13 December 2026
+
+- Welcome email: one email when a reader makes an account, with London at the top, "You're in.", their MP and how their seat voted, the issues they picked with every party's position, and Ask. A part they skipped becomes a way in instead. Never carries their vote. Sent once, only to the signed-in reader's own address, by Resend; off until `RESEND_API_KEY` and the Supabase keys are in Vercel. /privacy#email rewritten to say so (`lib/welcome-email.ts`, `app/api/account/welcome`)
+  George: picked B2 of five drafts, "get the Union Jack and the... logo... in line with the photo credit", and "don't put the party they vote for on them".
+
 ## 12 December 2026
 
 - A face for every MP: 597 official portraits added, so 647 of the 650 sitting MPs now have one wherever the site shows them (Your area, seat pages, Ask). Each comes from the MP's Wikimedia Commons entry, matched by their parliament.uk member ID, and only freely licensed files were kept (almost all CC BY 3.0, credited ©House of Commons, as Parliament asks); every credit is on /colophon. Mark Hendrick's picture is a European Parliament one, not free to reuse, and Cathal Mallaghan and Alison Taylor have none on Commons, so those three keep no face (`scripts/fetch-mp-portraits.mjs`)
