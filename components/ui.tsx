@@ -117,10 +117,19 @@ export function OurAssessment({ className = "" }: { className?: string }) {
   );
 }
 
-export function OfficialFigure({ className = "" }: { className?: string }) {
+export function OfficialFigure({
+  className = "",
+  tone = "ink",
+}: {
+  className?: string;
+  /** "light" for a photograph or navy ground. */
+  tone?: "ink" | "light";
+}) {
+  const colours =
+    tone === "light" ? "border-white/40 bg-white/[0.1] text-white" : "border-ink/25 bg-ink/[0.05] text-ink";
   return (
     <span
-      className={`inline-flex items-center gap-1.5 border border-ink/25 bg-ink/[0.05] px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-ink ${className}`}
+      className={`inline-flex items-center gap-1.5 border px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] ${colours} ${className}`}
     >
       Official figure
     </span>

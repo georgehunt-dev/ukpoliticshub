@@ -20,6 +20,8 @@ Three jobs run on their own and are not logged one by one:
 
 ## 13 December 2026
 
+- Threats & alliances, design C. The official terrorism level is a small pill on the photograph (Severe, GOV.UK, marked official), with its full five-rung scale lower down. Below, a row of six round pictures, three state threats then three alliances; picking one opens its photograph and score beside every factor, each a tap away from its evidence and sources, with a link on to its full page. `#russia`, `#nato` and the rest open the page on that one, and the arrow keys move along the row. On a phone a Threats | Alliances switch sits above the faces so all three of a group fit without swiping.
+  George: "threats & alliances C"; "on mobile for C t&a's, add a toggle between ts and As so you dont need to scroll left & right to see all 6".
 - Channel crossings, design A. A compact photograph, then this year's figure with the same point in 2025 and 2024 beside it, then "The full picture" one view at a time on the switcher (By year, Asylum system, The parties, Explained) instead of one long scroll. `#by-year`, `#asylum-system`, `#parties` and `#explained` open a view; every view is still in the page for search. The parties are now in alphabetical order. Every figure and source is unchanged.
   George: "channel crossings A".
 - /you Overview tidied: the seat card is now a band across the top (seat and MP, majority, full result), with every party's position on your issues full width under it, three to a row. On a phone the issue buttons swipe sideways instead of stacking.
