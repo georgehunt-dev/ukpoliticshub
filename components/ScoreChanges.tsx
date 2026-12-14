@@ -29,22 +29,23 @@ export default function ScoreChanges({ slug }: { slug: string }) {
 
       <ol className="mt-6 border-t border-rule">
         {changes.map((change) => {
-          const factor = factorById(change.factor);
+          const alliance = typeof change.factor === "object";
+          const name = typeof change.factor === "object" ? change.factor.name : factorById(change.factor).name;
           const up = change.to > change.from;
           return (
             <li
-              key={`${change.date}-${change.factor}`}
+              key={`${change.date}-${name}`}
               className="grid gap-x-8 gap-y-2 border-b border-rule py-6 sm:grid-cols-[180px_minmax(0,1fr)]"
             >
               <div>
                 <p className="text-[0.78rem] font-bold uppercase tracking-[0.13em] text-ink-faint">
                   {formatDate(change.date)}
                 </p>
-                <p className="mt-1 font-display text-[1.25rem] leading-tight">{factor.name}</p>
+                <p className="mt-1 font-display text-[1.25rem] leading-tight">{name}</p>
                 <p className="mt-1 font-display text-[1.15rem] tabular text-ink-soft">
                   {change.from}
                   <span aria-hidden="true"> → </span>
-                  <span className={up ? "text-oxblood" : "text-ink"}>{change.to}</span>
+                  <span className={up !== alliance ? "text-oxblood" : "text-ink"}>{change.to}</span>
                   <span className="sr-only">
                     {up ? " raised to " : " lowered to "}
                     {change.to}

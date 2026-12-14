@@ -121,7 +121,8 @@ export type Reading = {
  */
 export type ScoreChange = {
   date: string;
-  factor: FactorId;
+  /** One of the six shared questions, or the name of an alliance's own factor. */
+  factor: FactorId | { name: string };
   from: number;
   to: number;
   reason: string;

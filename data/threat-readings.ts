@@ -70,10 +70,15 @@ export const russiaReadings: Reading[] = [
   },
   {
     factor: "cyber",
-    score: 58,
+    score: 68,
     evidence:
-      "Persistent Russian state and state-tolerated criminal activity against UK energy, water, health and telecoms networks. Through 2026 the activity has been attributed on the record rather than inferred: in July the UK sanctioned 24 people and organisations over Russian cyber operations and blamed the FSB's Centre 16 for an attack on Poland's power grid. On 14 December it said the same unit was “almost certainly” behind a June cyber attack on UK energy infrastructure, the first of its kind here, and sanctioned it; the impact was limited and supplies were not at risk. Russia calls the claim baseless. The NCSC's 2026 Annual Review calls Russia “the most audacious cyber threat to the UK”.",
+      "Persistent Russian state and state-tolerated criminal activity against UK energy, water, health and telecoms networks. Through 2026 the activity has been attributed on the record rather than inferred: in July the UK sanctioned 24 people and organisations over Russian cyber operations and blamed the FSB's Centre 16 for an attack on Poland's power grid. On 14 December it said the same unit was “almost certainly” behind an attack on a target in Britain's energy sector in June, the first known offensive cyber attack by the Russian state against the UK, and sanctioned it. The impact was limited and supplies were never at risk, which is what holds this short of the top of the scale. Russia calls the claim baseless. The NCSC's 2026 Annual Review calls Russia “the most audacious cyber threat to the UK”.",
     sources: [
+      {
+        label: "GOV.UK, UK sanctions Russian spies behind cyber-attack on Britain",
+        url: "https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain",
+        date: "2026-12-14",
+      },
       {
         label: "Infosecurity Magazine, UK blames Russia's FSB for June cyber attack on energy sector",
         url: "https://www.infosecurity-magazine.com/news/uk-fsb-centre-16-energy-cyber/",
@@ -106,8 +111,13 @@ export const russiaReadings: Reading[] = [
     factor: "military",
     score: 64,
     evidence:
-      "In April 2026 the then Defence Secretary said the UK had tracked an Akula-class submarine and two surveillance submarines from Russia's GUGI deep-sea unit for more than a month, as they spent time over undersea cables and pipelines. There was no evidence of damage. The government has stood up an Undersea Infrastructure Security Oversight Board in response. Separately the Royal Navy was activated 116 times during 2025–26 to shadow 61 Russian warships and 28 merchant vessels inside the UK Exclusive Economic Zone, and through October 2026 it tracked the intelligence ship Viktor Leonov off the Outer Hebrides and Russian warships escorting sanctioned cargo ships through the Channel. The naval activity is monitored transit; the undersea mapping is not. Russia's embassy denied it, having called earlier cable claims “completely groundless” in January 2025. On 27 August 2026 the Russian Foreign Ministry threatened to strike UK military targets “inside and outside Ukraine”, as it first had in May 2024, after Britain declassified Storm Shadow component designs for Ukrainian production. This is declared posture rather than action, and nothing has been struck, which is why the score sits well short of the top of the band.",
+      "In April 2026 the then Defence Secretary said the UK had tracked an Akula-class submarine and two surveillance submarines from Russia's GUGI deep-sea unit for more than a month, as they spent time over undersea cables and pipelines. There was no evidence of damage. In September Reuters reported, citing two Western officials, that during that operation the submarines had been rehearsing a weapon for disabling seabed cables near Svalbard before Britain, Norway and the United States intervened; it is the same operation, so it is not counted twice. The government has stood up an Undersea Infrastructure Security Oversight Board in response. Separately the Royal Navy was activated 116 times during 2025–26 to shadow 61 Russian warships and 28 merchant vessels inside the UK Exclusive Economic Zone, and through October 2026 it tracked the intelligence ship Viktor Leonov off the Outer Hebrides and Russian warships escorting sanctioned cargo ships through the Channel. The naval activity is monitored transit; the undersea mapping is not. Russia's embassy denied it, having called earlier cable claims “completely groundless” in January 2025. On 27 August 2026 the Russian Foreign Ministry threatened to strike UK military targets “inside and outside Ukraine”, as it first had in May 2024, after Britain declassified Storm Shadow component designs for Ukrainian production. This is declared posture rather than action, and nothing has been struck, which is why the score sits well short of the top of the band.",
     sources: [
+      {
+        label: "Reuters via Defense News, NATO allies foil Russian subsea cable sabotage plot",
+        url: "https://www.defensenews.com/global/europe/2026/09/10/nato-allies-foil-russian-subsea-cable-sabotage-plot/",
+        date: "2026-09-10",
+      },
       {
         label: "Royal Navy, Royal Navy intercepts Russian intelligence vessel and warships across three intensive operations",
         url: "https://www.royalnavy.mod.uk/news/2026/november/02/20261102-royal-navy-tracks-russian-vessels-across-october",
@@ -143,10 +153,20 @@ export const russiaReadings: Reading[] = [
   },
   {
     factor: "designation",
-    score: 74,
+    score: 77,
     evidence:
-      "Russia is a specified foreign power under the enhanced tier of the Foreign Influence Registration Scheme, one of only two states so designated. On 13 July 2026 the UK designated 24 individuals and entities over Russian cyber operations, and the same day announced it was designating the GRU Volunteer Corps under the new National Security (State Threats) Act. Ministers attribute plainly, as the then Defence Secretary did over the submarines in April 2026: “we see you”. In October 2026 the MI5 Director General called Russia “aggressor number one”. No national threat level has been raised on account of Russia, which is the strongest available signal that the UK does not assess an attack as imminent.",
+      "Russia is a specified foreign power under the enhanced tier of the Foreign Influence Registration Scheme, one of only two states so designated. On 13 July 2026 the UK designated 24 individuals and entities over Russian cyber operations, and the same day announced it was designating the GRU Volunteer Corps under the new National Security (State Threats) Act. Ministers attribute plainly, as the then Defence Secretary did over the submarines in April 2026: “we see you”. In October 2026 the MI5 Director General called Russia “aggressor number one”, and on 14 December the Prime Minister publicly blamed and sanctioned a unit of the FSB, Russia's security service, on the same day the Ministry of Defence published a declassified intelligence assessment of Russia's intentions. No national threat level has been raised on account of Russia, which is the strongest available signal that the UK does not assess an attack as imminent.",
     sources: [
+      {
+        label: "GOV.UK, UK sanctions Russian spies behind cyber-attack on Britain",
+        url: "https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain",
+        date: "2026-12-14",
+      },
+      {
+        label: "AP via ABC News, Russia likely to escalate attacks on Ukraine, avoid war with NATO: UK intelligence",
+        url: "https://abcnews.com/International/wireStory/russia-escalate-attacks-ukraine-avoid-war-nato-uk-138898979",
+        date: "2026-12-14",
+      },
       {
         label: "The Independent via AOL, UK proscribes Iran's IRGC as national security threat",
         url: "https://www.aol.com/articles/uk-proscribes-iran-irgc-terror-113551000.html",
@@ -172,10 +192,25 @@ export const russiaReadings: Reading[] = [
   },
   {
     factor: "direction",
-    score: 70,
+    score: 78,
     evidence:
-      "Russian naval activity around the UK is up roughly 30% over two years, and the government has created new machinery to watch undersea infrastructure. Against that, the war in Ukraine continues to absorb the bulk of Russian conventional capacity, and two short truces in 2026 were humanitarian pauses rather than settlements. The trajectory sharpened in August 2026: an explicit threat against UK military targets, Britain told it was “one step away” from legal complicity and warned of “catastrophic consequences”. In October MI5 said Russian services were “once again escalating their attempts at hybrid warfare”, and in December the UK blamed the FSB for a June cyber attack on its energy infrastructure. Nor is there easing: there is no lasting ceasefire in Ukraine, only two short truces agreed for the new year and Orthodox Christmas.",
+      "Russian naval activity around the UK is up roughly 30% over two years, and the government has created new machinery to watch undersea infrastructure. Against that, the war in Ukraine continues to absorb the bulk of Russian conventional capacity, and two short truces in 2026 were humanitarian pauses rather than settlements. The trajectory sharpened in August 2026: an explicit threat against UK military targets, Britain told it was “one step away” from legal complicity and warned of “catastrophic consequences”. In October MI5 said Russian services were “once again escalating their attempts at hybrid warfare”, in December the head of MI6 said Russia had “recklessly escalated across Europe”, and the UK blamed the FSB for a June cyber attack on its energy sector. On 14 December British intelligence judged that in 2027 Russia will probably undertake “increasingly assertive” activity against NATO states just below the threshold of war. The same assessment says Russia “almost certainly does not want war with NATO”. The Defence Secretary's 1,000 days is a target for Britain to be ready, not a forecast of war, and is not scored here as one. Nor is there easing: there is no lasting ceasefire in Ukraine, only two short truces agreed for the new year and Orthodox Christmas.",
     sources: [
+      {
+        label: "GOV.UK, Speech by Blaise Metreweli, Chief of SIS",
+        url: "https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026",
+        date: "2026-12-05",
+      },
+      {
+        label: "AP via ABC News, Russia likely to escalate attacks on Ukraine, avoid war with NATO: UK intelligence",
+        url: "https://abcnews.com/International/wireStory/russia-escalate-attacks-ukraine-avoid-war-nato-uk-138898979",
+        date: "2026-12-14",
+      },
+      {
+        label: "LBC, Britain 'will not be ready for war in 1,000 days', MPs and peers warn",
+        url: "https://www.lbc.co.uk/article/wes-streeting-war-britain-russia-fail-1000-days-mp-5HjdpNK_2/",
+        date: "2026-12-14",
+      },
       {
         label: "Al Jazeera, Russia, Ukraine agree holiday ceasefire: will it hold?",
         url: "https://www.aljazeera.com/news/2026/12/12/russia-ukraine-agree-holiday-ceasefire-will-it-hold",
@@ -286,8 +321,13 @@ export const chinaReadings: Reading[] = [
     factor: "designation",
     score: 33,
     evidence:
-      "China is not on the enhanced tier of the Foreign Influence Registration Scheme; the government lists only Russia and Iran there, which is the clearest official signal available that it does not place China in the same category. It has acted publicly against Chinese state conduct twice since September 2026: MI5's alert naming a body funded by China's intelligence ministry, followed by the Security Minister's letter to universities, and the summoning of China's ambassador in December. The Prime Minister's first call with Xi Jinping, in September, stressed “pragmatic cooperation”.",
+      "China is not on the enhanced tier of the Foreign Influence Registration Scheme; the government lists only Russia and Iran there, which is the clearest official signal available that it does not place China in the same category. It has acted publicly against Chinese state conduct twice since September 2026: MI5's alert naming a body funded by China's intelligence ministry, followed by the Security Minister's letter to universities, and the summoning of China's ambassador in December. The Prime Minister's first call with Xi Jinping, in September, stressed “pragmatic cooperation”. The two met for the first time at the G20 in Miami on 14 December, with Burnham calling China “a country that we want to work in partnership with us”.",
     sources: [
+      {
+        label: "The Guardian via AOL, Burnham begins push at G20 summit in Miami for global agreement on AI safety",
+        url: "https://www.aol.co.uk/articles/burnham-begins-push-g20-summit-170056000.html",
+        date: "2026-12-14",
+      },
       {
         label: "MI5, MI5 issues Espionage Alert: CGTRI",
         url: "https://www.mi5.gov.uk/mi5-issues-espionage-alert-cgtri",
@@ -310,8 +350,13 @@ FIRS_ENHANCED
     factor: "direction",
     score: 55,
     evidence:
-      "The MI5 director general said in October 2025 that state threat activity had risen by around a third in a year and was now comparable to, or greater than, the terrorism caseload. Through 2026 the signals have run both ways: a Five Eyes bulletin in June, a further MI5 espionage alert in September and an ambassador summoned in December, against a first call between the Prime Minister and Xi Jinping that stressed cooperation. MI5's October 2026 update used escalation language about Russia and Iran, not China.",
+      "The MI5 director general said in October 2025 that state threat activity had risen by around a third in a year and was now comparable to, or greater than, the terrorism caseload. Through 2026 the signals have run both ways: a Five Eyes bulletin in June, a further MI5 espionage alert in September and an ambassador summoned in December, against a first call between the Prime Minister and Xi Jinping that stressed cooperation, and a first meeting at the G20 on 14 December, before which Burnham said countries had to act on a growing number of cyber attacks. MI5's October 2026 update used escalation language about Russia and Iran, not China.",
     sources: [
+      {
+        label: "Reuters via Duke FM, UK's Burnham to tell China's Xi it's time to act on cyberattacks, AI",
+        url: "https://duke.fm/2026/12/14/uks-burnham-to-tell-chinas-xi-its-time-to-act-on-cyberattacks-ai/",
+        date: "2026-12-14",
+      },
       {
         label: "MI5, Director General's annual threat update",
         url: "https://www.mi5.gov.uk/mi5-director-general-delivers-annual-threat-update",
@@ -334,10 +379,20 @@ FIRS_ENHANCED
 export const iranReadings: Reading[] = [
   {
     factor: "uk-soil",
-    score: 74,
+    score: 76,
     evidence:
-      "In October 2026 the Prime Minister told the Commons that a plot against RAF Fairford, the Gloucestershire base used by US bombers, was “almost certainly” directed by Iran's Islamic Revolutionary Guard Corps (IRGC); two men have been charged and the case is untested. In July the then Foreign Secretary said IRGC Qods Force members “almost certainly directed” an arson campaign claimed against Jewish and Israeli-linked sites in Britain, including four Hatzola ambulances in Golders Green. MI5 says Iran-linked operations led to more than fifty arrests in the UK in the twelve months to October 2026, with targeting widening to military sites. Iran works extensively through criminal proxies, which widens its reach while blurring attribution. The highest score any state carries on this factor, held short of the top of the band because most of the known plots were disrupted.",
+      "In October 2026 the Prime Minister told the Commons that a plot against RAF Fairford, the Gloucestershire base used by US bombers, was “almost certainly” directed by Iran's Islamic Revolutionary Guard Corps (IRGC); two men have been charged and the case is untested. In July the then Foreign Secretary said IRGC Qods Force members “almost certainly directed” an arson campaign claimed against Jewish and Israeli-linked sites in Britain, including four Hatzola ambulances in Golders Green. MI5 says Iran-linked operations led to more than fifty arrests in the UK in the twelve months to October 2026, with targeting widening to military sites. In November two Iranian men were convicted of spying for Iran on journalists and others in Britain, one of them also of planning a violent attack; Iran's embassy rejects any state involvement. Police said in December that Iran makes up the largest share of their national security casework. Iran works extensively through criminal proxies, which widens its reach while blurring attribution. The highest score any state carries on this factor, held short of the top of the band because most of the known plots were disrupted.",
     sources: [
+      {
+        label: "Al Jazeera, UK court finds two Iranian men guilty of spying for Iran",
+        url: "https://www.aljazeera.com/news/2026/11/12/uk-court-finds-two-iranian-men-guilty-of-spying-for-iran",
+        date: "2026-11-12",
+      },
+      {
+        label: "Iran International, Iran tops UK counter-terror police's national security caseload",
+        url: "https://www.iranintl.com/en/202612091472",
+        date: "2026-12-09",
+      },
       {
         label: "The National, Burnham challenged over IRGC after airbase plot",
         url: "https://www.thenationalnews.com/news/uk/2026/10/12/iran-smells-weakness-burnham-challenged-over-irgc-after-airbase-plot/",
@@ -367,10 +422,15 @@ export const iranReadings: Reading[] = [
   },
   {
     factor: "institutions",
-    score: 30,
+    score: 33,
     evidence:
-      "The documented Iranian activity in the UK is overwhelmingly directed at individuals (dissidents, journalists and Jewish and Israeli-linked targets) through criminal proxies, rather than at recruiting inside Parliament, government or universities. MI5's October 2026 update describes the same pattern. Scored well below China on that basis.",
+      "The documented Iranian activity in the UK is still mostly directed at individuals (dissidents, journalists and Jewish and Israeli-linked targets) through criminal proxies, rather than at recruiting inside Parliament, government or universities. MI5's October 2026 update describes the same pattern. In December a British-Iranian man was charged with carrying out surveillance of Foreign Office staff for Iran's intelligence services, and the Foreign Secretary summoned Iran's ambassador; the charge is untested. Scored well below China on that basis.",
     sources: [
+      {
+        label: "GOV.UK, Foreign Secretary statement on an individual charged for surveillance of FCDO staff in the UK",
+        url: "https://www.gov.uk/government/news/foreign-secretary-statement-on-an-individual-charged-for-surveillance-of-fcdo-staff-in-the-uk",
+        date: "2026-12-09",
+      },
       {
         label: "MI5, Director General's annual threat update",
         url: "https://www.mi5.gov.uk/mi5-director-general-delivers-annual-threat-update",
@@ -385,10 +445,15 @@ export const iranReadings: Reading[] = [
   },
   {
     factor: "cyber",
-    score: 42,
+    score: 50,
     evidence:
-      "In September 2026 the NCSC, the FBI and the Netherlands' AIVD exposed spyware used by “Iranian state-backed cyber actors” against dissidents, activists and journalists, including in the UK. The NCSC's 2026 Annual Review says Iran-linked groups show how cyber operations “can be used to create indiscriminate disruption at scale”. A reported attack that shut down a small UK power generator in July has not been officially attributed and is not counted here. Still well below the scale of Russian or Chinese activity against UK critical national infrastructure.",
+      "In September 2026 the NCSC, the FBI and the Netherlands' AIVD exposed spyware used by “Iranian state-backed cyber actors” against dissidents, activists and journalists, including in the UK. The NCSC's 2026 Annual Review says Iran-linked groups show how cyber operations “can be used to create indiscriminate disruption at scale”. On 9 December the Security Minister said Iranian state actors were “highly likely” behind a July attack on industrial devices around the world that disrupted a UK company. He did not name it, and whether it was the small power generator reported to have been shut down that month is not confirmed. Still below the scale of Russian or Chinese activity against UK critical national infrastructure.",
     sources: [
+      {
+        label: "Reuters via Yahoo News, Britain says Iran highly likely behind cyberattack on UK company",
+        url: "https://www.yahoo.com/news/articles/uk-security-minister-says-iran-094042845.html",
+        date: "2026-12-09",
+      },
       {
         label: "NCSC, UK and allies expose spyware used by Iranian state actors to target dissidents, activists and journalists",
         url: "https://www.ncsc.gov.uk/news/uk-allies-expose-spyware-iranian-state-actors-target-dissidents-activists-journalists",
@@ -450,10 +515,20 @@ FIRS_ENHANCED
   },
   {
     factor: "direction",
-    score: 66,
+    score: 70,
     evidence:
-      "MI5 said in October 2026 that Iran, like Russia, was “attempting to expand their hybrid campaign” in Britain, with more than fifty Iran-linked arrests in twelve months and a shift towards harder targets such as military sites. The regional war that drives it has not ended: a June ceasefire collapsed in July, and indirect talks between the US and Iran had produced no agreement by December. Held below Russia because a negotiating track remains open.",
+      "MI5 said in October 2026 that Iran, like Russia, was “attempting to expand their hybrid campaign” in Britain, with more than fifty Iran-linked arrests in twelve months and a shift towards harder targets such as military sites. In December police described a “sustained increase” in Iran-related investigations since 2022, and the government blamed Iranian state actors for a cyber attack that disrupted a UK company. The regional war that drives it has not ended: a June ceasefire collapsed in July, and indirect talks between the US and Iran had produced no agreement by December. Held below Russia because a negotiating track remains open.",
     sources: [
+      {
+        label: "Iran International, Iran tops UK counter-terror police's national security caseload",
+        url: "https://www.iranintl.com/en/202612091472",
+        date: "2026-12-09",
+      },
+      {
+        label: "Reuters via Yahoo News, Britain says Iran highly likely behind cyberattack on UK company",
+        url: "https://www.yahoo.com/news/articles/uk-security-minister-says-iran-094042845.html",
+        date: "2026-12-09",
+      },
       {
         label: "MI5, Director General's annual threat update",
         url: "https://www.mi5.gov.uk/mi5-director-general-delivers-annual-threat-update",
@@ -477,6 +552,45 @@ FIRS_ENHANCED
  */
 export const scoreChanges: Record<string, ScoreChange[]> = {
   russia: [
+    {
+      date: "2026-12-14",
+      factor: "cyber",
+      from: 58,
+      to: 68,
+      reason:
+        "The government attributed a June attack on Britain's energy sector to Russia's FSB, calling it the first known offensive cyber attack by the Russian state against the UK. When this score last moved, the named target was Poland's grid; now it is ours. The impact was limited and supplies were never at risk, which is why it does not go higher.",
+      source: {
+        label: "GOV.UK, UK sanctions Russian spies behind cyber-attack on Britain",
+        url: "https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain",
+        date: "2026-12-14",
+      },
+    },
+    {
+      date: "2026-12-14",
+      factor: "direction",
+      from: 70,
+      to: 78,
+      reason:
+        "MI5, MI6 and the Joint Intelligence Committee have now each said in public that Russia's activity against Europe is escalating, and the committee expects more of it in 2027. It stops short of 80 because the same assessment says Russia almost certainly does not want war with NATO.",
+      source: {
+        label: "AP via ABC News, Russia likely to escalate attacks on Ukraine, avoid war with NATO: UK intelligence",
+        url: "https://abcnews.com/International/wireStory/russia-escalate-attacks-ukraine-avoid-war-nato-uk-138898979",
+        date: "2026-12-14",
+      },
+    },
+    {
+      date: "2026-12-14",
+      factor: "designation",
+      from: 74,
+      to: 77,
+      reason:
+        "The Prime Minister publicly blamed and sanctioned an FSB unit, and the Ministry of Defence published a declassified assessment of Russia's intentions. A small rise, because Russia was already on the enhanced tier and no national threat level has been raised on its account.",
+      source: {
+        label: "GOV.UK, UK sanctions Russian spies behind cyber-attack on Britain",
+        url: "https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain",
+        date: "2026-12-14",
+      },
+    },
     {
       date: "2026-12-06",
       factor: "uk-soil",
@@ -599,6 +713,58 @@ export const scoreChanges: Record<string, ScoreChange[]> = {
   ],
   iran: [
     {
+      date: "2026-12-14",
+      factor: "cyber",
+      from: 42,
+      to: 50,
+      reason:
+        "We had left out a July attack on UK industry because nobody official had blamed Iran. On 9 December the Security Minister did, saying Iranian state actors were highly likely behind an attack that disrupted a UK company.",
+      source: {
+        label: "Reuters via Yahoo News, Britain says Iran highly likely behind cyberattack on UK company",
+        url: "https://www.yahoo.com/news/articles/uk-security-minister-says-iran-094042845.html",
+        date: "2026-12-09",
+      },
+    },
+    {
+      date: "2026-12-14",
+      factor: "direction",
+      from: 66,
+      to: 70,
+      reason:
+        "Police said in December that Iran is now the largest part of their national security casework, after a sustained increase since 2022. Kept below Russia because a negotiating track remains open.",
+      source: {
+        label: "Iran International, Iran tops UK counter-terror police's national security caseload",
+        url: "https://www.iranintl.com/en/202612091472",
+        date: "2026-12-09",
+      },
+    },
+    {
+      date: "2026-12-14",
+      factor: "institutions",
+      from: 30,
+      to: 33,
+      reason:
+        "A man was charged with carrying out surveillance of Foreign Office staff for Iran, and Iran's ambassador was summoned. It is an untested charge, so the move is small.",
+      source: {
+        label: "GOV.UK, Foreign Secretary statement on an individual charged for surveillance of FCDO staff in the UK",
+        url: "https://www.gov.uk/government/news/foreign-secretary-statement-on-an-individual-charged-for-surveillance-of-fcdo-staff-in-the-uk",
+        date: "2026-12-09",
+      },
+    },
+    {
+      date: "2026-12-14",
+      factor: "uk-soil",
+      from: 74,
+      to: 76,
+      reason:
+        "Two men were convicted in November of spying for Iran on journalists and others in Britain, one of them also of planning a violent attack. That is a jury's verdict rather than an allegation.",
+      source: {
+        label: "Al Jazeera, UK court finds two Iranian men guilty of spying for Iran",
+        url: "https://www.aljazeera.com/news/2026/11/12/uk-court-finds-two-iranian-men-guilty-of-spying-for-iran",
+        date: "2026-11-12",
+      },
+    },
+    {
       date: "2026-12-06",
       factor: "uk-soil",
       from: 65,
@@ -661,6 +827,34 @@ export const scoreChanges: Record<string, ScoreChange[]> = {
         label: "MI5, Director General's annual threat update",
         url: "https://www.mi5.gov.uk/mi5-director-general-delivers-annual-threat-update",
         date: "2026-10-13",
+      },
+    },
+  ],
+  nato: [
+    {
+      date: "2026-12-14",
+      factor: { name: "Alliance cohesion" },
+      from: 50,
+      to: 45,
+      reason:
+        "On 7 December the US President said a budget dispute in Congress could force him to move American troops out of Europe. The dispute was settled four days later, but a threat to the alliance's main force over domestic politics is new, and the US review of its forces in Europe has missed its provisional deadline.",
+      source: {
+        label: "Reuters via CBC, Trump administration ready to halt Ukraine intelligence support, move troops from Europe if shutdown occurs",
+        url: "https://www.cbc.ca/news/world/us-defence-memo-shutdown-ukraine-war-9.7452167",
+        date: "2026-12-08",
+      },
+    },
+    {
+      date: "2026-12-14",
+      factor: { name: "Operational contribution" },
+      from: 75,
+      to: 70,
+      reason:
+        "A cross-party group of MPs and peers reported that only around half the RAF's fighter jets are ready to fly and that the UK could not send an armoured battlegroup of 1,000 troops at pace. The government points to troops in Estonia and a brigade at high readiness, so the score stays in the upper range.",
+      source: {
+        label: "LBC, Britain 'will not be ready for war in 1,000 days', MPs and peers warn",
+        url: "https://www.lbc.co.uk/article/wes-streeting-war-britain-russia-fail-1000-days-mp-5HjdpNK_2/",
+        date: "2026-12-14",
       },
     },
   ],

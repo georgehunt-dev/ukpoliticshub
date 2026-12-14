@@ -24,7 +24,7 @@ export const officialTerrorismThreat = {
   source: {
     label: "GOV.UK, Terrorism threat levels",
     url: "https://www.gov.uk/terrorism-national-emergency/terrorism-threat-levels",
-    date: "2026-12-06",
+    date: "2026-12-14",
   } satisfies Source,
 };
 
@@ -74,7 +74,7 @@ export const russiaBand =
 export const RUSSIA_ASSESSED_ON = "2026-12-14";
 
 export const russiaSummary =
-  "Sustained, documented grey-zone pressure: survey and submarine activity around UK undersea cables, a high tempo of naval transits shadowed in UK waters, and continuing sabotage and cyber activity. It is not a warning of imminent attack: the Ukraine war still absorbs most Russian conventional capacity, and no UK national threat level has been raised on account of Russia.";
+  "Documented and rising pressure: a cyber attack on Britain's energy sector that the government blames on the FSB, submarine activity around UK undersea cables, a high tempo of naval transits shadowed in UK waters, and continuing sabotage. It is not a warning of war: British intelligence judges that Russia almost certainly does not want one with NATO, and no UK national threat level has been raised on account of Russia.";
 
 export const russiaCaveat =
   "This score is ukpoliticshub's own editorial assessment. It is not produced, endorsed or reviewed by the UK government, JTAC, MI5 or any intelligence agency. The only official figure on this page is the terrorism threat level above.";

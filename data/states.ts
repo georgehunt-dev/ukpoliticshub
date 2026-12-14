@@ -165,8 +165,18 @@ const usFactors: ThreatFactor[] = [
     score: 30,
     weight: 20,
     evidence:
-      "The President has criticised NATO allies over Iran and singled out the UK, denigrating its military and its policies and questioning its loyalty. The tone between leaders warmed after the change of Prime Minister: at their first meeting, in September 2026, the President called Burnham a “great prime minister”. In the same month he said he would “review” the US position on the Falklands and called the Chagos deal “terrible”, and the Defence Secretary said the deal would not go ahead without US support. Rhetoric is not policy, but sustained public criticism from the head of the allied government is a real cost to the relationship and is scored as one.",
+      "The President has criticised NATO allies over Iran and singled out the UK, denigrating its military and its policies and questioning its loyalty. The tone between leaders warmed after the change of Prime Minister: at their first meeting, in September 2026, the President called Burnham a “great prime minister”. In the same month he said he would “review” the US position on the Falklands and called the Chagos deal “terrible”, and the Defence Secretary said the deal would not go ahead without US support; in December the US said it would reopen talks on it in the new year. Before that month's G20 in Miami, asked about Burnham's plan to confront Vladimir Putin over Ukraine, the President said he was “sure they'll be respectful”. Rhetoric is not policy, but sustained public criticism from the head of the allied government is a real cost to the relationship and is scored as one.",
     sources: [
+      {
+        label: "Fox News, Trump urges respectful G20 summit as UK Prime Minister vows to confront Putin",
+        url: "https://www.foxnews.com/world/trump-urges-respectful-g20-summit-uk-prime-minister-vows-confront-putin-zoom",
+        date: "2026-12-14",
+      },
+      {
+        label: "The Telegraph via Yahoo News, US to reopen Chagos negotiations with Britain in new year",
+        url: "https://www.yahoo.com/news/politics/articles/us-reopen-chagos-negotiations-britain-113647238.html",
+        date: "2026-12-10",
+      },
       {
         label: "Euronews, Burnham touts 'good connection' with Trump as pair meet for first time in New York",
         url: "https://euronews.com/2026/09/22/burnham-touts-good-connection-with-trump-as-pair-meet-for-first-time-in-new-york",
@@ -242,11 +252,16 @@ const natoFactors: ThreatFactor[] = [
   },
   {
     name: "Operational contribution",
-    score: 75,
+    score: 70,
     weight: 25,
     evidence:
-      "The UK remains one of the alliance's principal contributors of deployable capability, and its own naval activity around UK waters (116 Royal Navy activations in 2025–26) is conducted as part of that posture. In autumn 2026 HMS Prince of Wales led Operation Firecrest in the Arctic and North Atlantic under NATO command, and NATO's Secretary General named the UK among allies acting against Russia's shadow fleet.",
+      "The UK remains one of the alliance's principal contributors of deployable capability, and its own naval activity around UK waters (116 Royal Navy activations in 2025–26) is conducted as part of that posture. In autumn 2026 HMS Prince of Wales led Operation Firecrest in the Arctic and North Atlantic under NATO command, and NATO's Secretary General named the UK among allies acting against Russia's shadow fleet. How much more it could send is in doubt: in December the All-Party Parliamentary Group on Rearmament reported that only around half the RAF's fighter jets are ready to fly, that munitions stockpiles are too low, and that the UK could not deploy an armoured battlegroup of 1,000 troops at pace. The Ministry of Defence points to its troops in Estonia and a brigade held at high readiness.",
     sources: [
+      {
+        label: "LBC, Britain 'will not be ready for war in 1,000 days', MPs and peers warn",
+        url: "https://www.lbc.co.uk/article/wes-streeting-war-britain-russia-fail-1000-days-mp-5HjdpNK_2/",
+        date: "2026-12-14",
+      },
       {
         label: "Forces News, Firecrest 2.0: HMS Prince of Wales sails for High North",
         url: "https://www.forcesnews.com/services/navy/firecrest-20-hms-prince-wales-sails-high-north-f-35s-and-submarine-hunters",
@@ -266,11 +281,26 @@ const natoFactors: ThreatFactor[] = [
   },
   {
     name: "Alliance cohesion",
-    score: 50,
+    score: 45,
     weight: 20,
     evidence:
-      "Public criticism of allies by the US administration over the Iran conflict, and questions raised about the UK specifically, are a strain on cohesion at the political level even where military integration is unaffected. In November 2026, when Russian missiles and a drone came down in Poland, NATO's Secretary General called it a “grave violation” while the President said they had landed “by mistake”; in December the Secretary General said there was “no consensus” on intercepting Russian missiles before they reach allied airspace. A US review of its forces in Europe is pending.",
+      "Public criticism of allies by the US administration over the Iran conflict, and questions raised about the UK specifically, are a strain on cohesion at the political level even where military integration is unaffected. In November 2026, when Russian missiles and a drone came down in Poland, NATO's Secretary General called it a “grave violation” while the President said they had landed “by mistake”; in December the Secretary General said there was “no consensus” on intercepting Russian missiles before they reach allied airspace. On 7 December the President said a budget dispute in Congress could force him to move US troops out of Europe; Congress settled it four days later. A US review of its forces in Europe has missed its provisional December deadline, with no new date.",
     sources: [
+      {
+        label: "Reuters via CBC, Trump administration ready to halt Ukraine intelligence support, move troops from Europe if shutdown occurs",
+        url: "https://www.cbc.ca/news/world/us-defence-memo-shutdown-ukraine-war-9.7452167",
+        date: "2026-12-08",
+      },
+      {
+        label: "Stars and Stripes, Pentagon review of US troop levels in Europe delayed, reports say",
+        url: "https://www.stripes.com/theaters/europe/2026-11-27/europe-force-posture-review-delayed-23593261.html",
+        date: "2026-11-27",
+      },
+      {
+        label: "NPR, Senate passes stopgap bill to extend government funding, averting a shutdown",
+        url: "https://www.npr.org/2026/12/11/nx-s1-6071977/government-funding-shutdown-deadline-senate-vote",
+        date: "2026-12-11",
+      },
       {
         label: "Al Jazeera, Russian missiles hit Poland: what happened, and could NATO respond?",
         url: "https://www.aljazeera.com/news/2026/11/21/russian-missiles-hit-poland-what-happened-and-could-nato-respond",
@@ -442,9 +472,9 @@ export const assessments: Assessment[] = [
     photo: "russia",
     photoAlt: "The walls of the Moscow Kremlin and the Spasskaya Tower",
     kind: "threat",
-    summary: "Sustained grey-zone pressure on infrastructure, at sea and online.",
+    summary: "Rising pressure on infrastructure, at sea and online, including an attack on UK energy.",
     standfirst:
-      "Survey and submarine activity around UK undersea cables, a high tempo of naval transits shadowed in UK waters, and continuing sabotage and cyber activity. Not a warning of imminent attack: the Ukraine war still absorbs most Russian conventional capacity, and no UK national threat level has been raised on account of Russia.",
+      "A cyber attack on Britain's energy sector that the government blames on Russia's FSB, submarine activity around UK undersea cables, a high tempo of naval transits shadowed in UK waters, and continuing sabotage. Not a warning of war: British intelligence judges that Russia “almost certainly does not want war with NATO”, the Ukraine war still absorbs most Russian conventional capacity, and no UK national threat level has been raised on account of Russia.",
     factors: factorsFrom(READINGS_BY_SLUG.russia),
     assessedOn: RUSSIA_ASSESSED_ON,
     official: {
@@ -474,7 +504,7 @@ export const assessments: Assessment[] = [
     kind: "threat",
     summary: "The most direct pressure of the three: plots against people living here.",
     standfirst:
-      "The Prime Minister has attributed a plot against RAF Fairford to Iran's Revolutionary Guard, and MI5 reports more than fifty Iran-linked arrests in the UK in a year, the work run substantially through criminal proxies. Iran sits alongside Russia on the enhanced tier of the Foreign Influence Registration Scheme, and the Revolutionary Guard was designated under new state-threats law in July 2026. The score is held down by the disruption record: most of the known plots were stopped, though an arson campaign was carried out.",
+      "The Prime Minister has attributed a plot against RAF Fairford to Iran's Revolutionary Guard, and MI5 reports more than fifty Iran-linked arrests in the UK in a year, the work run substantially through criminal proxies. Police say Iran is now the largest part of their national security casework. Iran sits alongside Russia on the enhanced tier of the Foreign Influence Registration Scheme, and the Revolutionary Guard was designated under new state-threats law in July 2026. The score is held down by the disruption record: most of the known plots were stopped, though an arson campaign was carried out.",
     factors: factorsFrom(READINGS_BY_SLUG.iran),
     assessedOn: ASSESSED_ON,
     official: {
@@ -536,7 +566,7 @@ export const assessments: Assessment[] = [
     kind: "partnership",
     summary: "A leading contributor on a stated path to the new spending target.",
     standfirst:
-      "The UK is one of three nuclear powers in the alliance and a principal contributor of deployable capability. NATO estimates it will spend 2.56% of GDP on core defence in 2026, against a target of 3.5% by 2035. The government's funded plan reaches 2.7% from 2027-28, with 3% targeted for 2030 but not yet funded: a credible path on paper, most of it falling beyond this Parliament, and the National Audit Office has only limited assurance the plan behind it can be delivered in full.",
+      "The UK is one of three nuclear powers in the alliance and a principal contributor of deployable capability. NATO estimates it will spend 2.56% of GDP on core defence in 2026, against a target of 3.5% by 2035. The government's funded plan reaches 2.7% from 2027-28, with 3% targeted for 2030 but not yet funded: a credible path on paper, most of it falling beyond this Parliament, and the National Audit Office has only limited assurance the plan behind it can be delivered in full. How much of the force is ready to deploy today is in question too.",
     factors: natoFactors,
     assessedOn: ASSESSED_ON,
   },
