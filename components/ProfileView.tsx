@@ -25,9 +25,11 @@ import {
   saveName,
   savePhoto,
   sendSamples,
+  setWeekly,
   signIn,
   signOut,
   useAccount,
+  weeklyOn,
   type Account,
 } from "@/lib/account";
 import type { PartySlug } from "@/lib/types";
@@ -505,12 +507,60 @@ function SettingsTab({ profile, areas, briefs }: { profile: Profile | null; area
 }
 
 const COMING_EMAILS = [
-  { name: "The weekly briefing", note: "Monday mornings: the polls, the week from both sides, your seat." },
   { name: "Election reminders", note: "Before a vote where you live: the deadlines and who's standing." },
   { name: "When your MP changes", note: "The same day, with what it means for your seat." },
 ];
 
-/** The three opt-in emails, not switched on yet; a signed-in reader can ask for a sample. */
+/** The weekly email's own switch. It shows the account's answer, never a guess: nothing until the server has said. */
+function WeeklyRow({ account }: { account: Account | null }) {
+  const [on, setOn] = useState<boolean | null>(null);
+  const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
+  const email = account?.email;
+  useEffect(() => {
+    if (!email) return;
+    let live = true;
+    void weeklyOn().then((value) => {
+      if (!live) return;
+      setOn(value);
+      if (value === null) setState("failed");
+    });
+    return () => {
+      live = false;
+    };
+  }, [email]);
+  const name = "The weekly email";
+  const note = "Sunday mornings: the top three stories, the polls, your seat and the elections coming up.";
+  if (email && on !== null) {
+    return (
+      <Toggle
+        label={name}
+        note={state === "failed" ? "We couldn\u2019t save that just now. Try again in a minute." : note}
+        on={on}
+        onChange={async (next) => {
+          if (state === "busy") return;
+          setOn(next);
+          setState("busy");
+          const saved = await setWeekly(next);
+          if (!saved) setOn(!next);
+          setState(saved ? "idle" : "failed");
+        }}
+      />
+    );
+  }
+  return (
+    <li className="flex items-baseline justify-between gap-6 py-4">
+      <span>
+        <span className="block font-display text-[1.15rem] leading-snug">{name}</span>
+        <span className="block text-[0.88rem] text-ink-soft">{note}</span>
+      </span>
+      <span className="shrink-0 text-[0.82rem] font-semibold text-ink-faint">
+        {!email ? "Needs an account" : state === "failed" ? "Can\u2019t reach it just now" : ""}
+      </span>
+    </li>
+  );
+}
+
+/** The weekly email, with its switch, and the two still to come; a signed-in reader can ask for a sample of each. */
 function EmailsSection() {
   const account = useAccount();
   const [state, setState] = useState<"idle" | "busy" | "sent">("idle");
@@ -520,6 +570,7 @@ function EmailsSection() {
       <p className="kicker">Emails</p>
       <h2 id="emails-title" className="mt-2 font-display text-[1.9rem] leading-tight">From us, if you want them</h2>
       <ul className="mt-4 divide-y divide-[color:var(--rule)] border-y border-rule">
+        <WeeklyRow key={account?.email ?? ""} account={account} />
         {COMING_EMAILS.map((email) => (
           <li key={email.name} className="flex items-baseline justify-between gap-6 py-4">
             <span>
@@ -531,7 +582,7 @@ function EmailsSection() {
         ))}
       </ul>
       <p className="mt-4 text-[0.92rem] text-ink-soft">
-        Each will be off until you switch it on here, with a one-click way to stop it.{" "}
+        Each is off until you switch it on, with a link in every one to stop it.{" "}
         {ACCOUNTS_ON && account ? (
           state === "sent" ? (
             <span className="font-semibold text-ink">Sent to {account.email}. Check Promotions too.</span>

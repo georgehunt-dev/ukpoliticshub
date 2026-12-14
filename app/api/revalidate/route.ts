@@ -1,6 +1,6 @@
 import { revalidatePath } from "next/cache";
-import { timingSafeEqual } from "node:crypto";
 import type { NextRequest } from "next/server";
+import { bearer, fromScheduler } from "@/lib/scheduler";
 
 /**
  * Refresh endpoint.
@@ -20,26 +20,8 @@ export const dynamic = "force-dynamic";
 /** Paths whose content changes when the feeds do. */
 const PATHS = ["/", "/news"];
 
-/** Constant-time compare, so the endpoint can't be probed byte by byte. */
-function matches(provided: string, expected: string | undefined): boolean {
-  if (!expected) return false;
-  const a = Buffer.from(provided);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-
 function authorised(request: NextRequest): boolean {
-  const header = request.headers.get("authorization") ?? "";
-  const bearer = header.startsWith("Bearer ") ? header.slice(7) : "";
-  const provided = bearer || request.nextUrl.searchParams.get("secret") || "";
-  if (!provided) return false;
-
-  // Two callers, two secrets: our own scheduler sends REVALIDATE_SECRET, while
-  // Vercel Cron sends CRON_SECRET. Accept either so both work unchanged.
-  return (
-    matches(provided, process.env.REVALIDATE_SECRET) ||
-    matches(provided, process.env.CRON_SECRET)
-  );
+  return fromScheduler(bearer(request) || request.nextUrl.searchParams.get("secret") || "");
 }
 
 async function refresh(request: NextRequest) {

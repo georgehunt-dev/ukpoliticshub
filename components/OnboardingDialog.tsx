@@ -536,6 +536,7 @@ function AccountStep({ draft, onDone }: { draft: Omit<Profile, "prefs">; onDone:
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [keepVote, setKeepVote] = useState(false);
+  const [weekly, setWeekly] = useState(false);
   const [state, setState] = useState<"idle" | "busy" | "made" | "confirm">("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -567,7 +568,7 @@ function AccountStep({ draft, onDone }: { draft: Omit<Profile, "prefs">; onDone:
         if (state === "busy" || state === "made") return;
         setError(null);
         setState("busy");
-        const result = await createAccount(email.trim(), password, draft, keepVote, name);
+        const result = await createAccount(email.trim(), password, draft, keepVote, name, weekly);
         if (!result.ok) {
           setError(result.error);
           setState("idle");
@@ -645,6 +646,16 @@ function AccountStep({ draft, onDone }: { draft: Omit<Profile, "prefs">; onDone:
           </p>
         </div>
       </div>
+
+      <label className="mt-4 flex cursor-pointer items-start gap-3 text-[0.9rem] leading-snug text-ink-soft">
+        <input
+          type="checkbox"
+          checked={weekly}
+          onChange={(event) => setWeekly(event.target.checked)}
+          className="mt-0.5 h-5 w-5 shrink-0 accent-[color:var(--ink)]"
+        />
+        <span>Email me the week in politics on Sunday mornings (optional, stop any time)</span>
+      </label>
 
       {draft.vote ? (
         <label className="mt-4 flex cursor-pointer items-start gap-3 text-[0.9rem] leading-snug text-ink-soft">

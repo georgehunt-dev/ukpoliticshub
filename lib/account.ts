@@ -30,6 +30,8 @@ export const ACCOUNTS_ON = Boolean(URL_BASE && KEY);
 const SESSION_KEY = "ukph-session";
 /** "1" when the reader ticked the box to keep their vote with the account. */
 const CONSENT_KEY = "ukph-vote-consent";
+/** "1" while a yes to the weekly email waits for the address to be confirmed. */
+const WEEKLY_KEY = "ukph-weekly-wanted";
 const CHANGE = "ukph:account";
 /** The reader's photo as a small JPEG data URL, so the header shows it without asking the server. */
 const PHOTO_KEY = "ukph-photo";
@@ -130,6 +132,34 @@ function welcome(session: Session) {
   }).catch(() => {});
 }
 
+/** The reader's own weekly email switch: asks the server, or changes it. Null when it can't be reached. */
+async function weeklySwitch(session: Session, on?: boolean): Promise<boolean | null> {
+  const response = await fetch("/api/account/weekly", {
+    method: on === undefined ? "GET" : "POST",
+    headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
+    ...(on === undefined ? {} : { body: JSON.stringify({ on }) }),
+  }).catch(() => null);
+  if (!response?.ok) return null;
+  const json = (await response.json().catch(() => ({}))) as { on?: boolean };
+  return typeof json.on === "boolean" ? json.on : null;
+}
+
+export async function weeklyOn(): Promise<boolean | null> {
+  const session = await token();
+  return session ? weeklySwitch(session) : null;
+}
+
+export async function setWeekly(on: boolean): Promise<boolean> {
+  const session = await token();
+  return session ? (await weeklySwitch(session, on)) === on : false;
+}
+
+/** The yes ticked at sign-up, sent once there is a sign-in to send it with. */
+async function sendWaitingWeekly(session: Session) {
+  if (window.localStorage.getItem(WEEKLY_KEY) !== "1") return;
+  if ((await weeklySwitch(session, true)) === true) window.localStorage.removeItem(WEEKLY_KEY);
+}
+
 async function saveRow(session: Session, profile: Omit<Profile, "prefs">, keepVote: boolean) {
   await fetch(`${URL_BASE}/rest/v1/profiles`, {
     method: "POST",
@@ -148,7 +178,8 @@ export async function createAccount(
   password: string,
   profile: Omit<Profile, "prefs">,
   keepVote: boolean,
-  name = ""
+  name = "",
+  weekly = false
 ): Promise<AccountResult> {
   if (!ACCOUNTS_ON) return { ok: false, error: "Accounts aren't switched on yet." };
   try {
@@ -159,12 +190,16 @@ export async function createAccount(
     });
     if (!ok) return { ok: false, error: plain(json) };
     window.localStorage.setItem(CONSENT_KEY, keepVote ? "1" : "0");
+    if (weekly) window.localStorage.setItem(WEEKLY_KEY, "1");
+    else window.localStorage.removeItem(WEEKLY_KEY);
     if (!json.access_token) {
       window.localStorage.setItem("ukph-pending-profile", "1");
       return { ok: true, confirm: true };
     }
     store(json as Session);
     await saveRow(json as Session, profile, keepVote);
+    // One after the other: both write to the same account record.
+    await sendWaitingWeekly(json as Session);
     welcome(json as Session);
     return { ok: true, confirm: false };
   } catch {
@@ -191,6 +226,7 @@ export async function signIn(email: string, password: string): Promise<AccountRe
     if (window.localStorage.getItem("ukph-pending-profile") && local) {
       await saveRow(session, local, window.localStorage.getItem(CONSENT_KEY) === "1");
       window.localStorage.removeItem("ukph-pending-profile");
+      await sendWaitingWeekly(session);
       welcome(session);
       return { ok: true, confirm: false };
     }
@@ -268,6 +304,7 @@ export async function closeAccount(): Promise<boolean> {
   forgetPhoto();
   store(null);
   window.localStorage.removeItem(CONSENT_KEY);
+  window.localStorage.removeItem(WEEKLY_KEY);
   return true;
 }
 
@@ -390,7 +427,6 @@ export async function removePhoto(): Promise<boolean> {
   return true;
 }
 
-/** Saves a file with everything the account holds, as the reader's right of access allows. */
 /** Asks the server to email the signed-in reader one sample of each opt-in email. */
 export async function sendSamples(): Promise<{ ok: true } | { ok: false; error: string }> {
   const session = await token();
@@ -408,6 +444,7 @@ export async function sendSamples(): Promise<{ ok: true } | { ok: false; error: 
   }
 }
 
+/** Saves a file with everything the account holds, as the reader's right of access allows. */
 export async function downloadEverything(): Promise<boolean> {
   const session = await token();
   if (!session) return false;
@@ -416,7 +453,7 @@ export async function downloadEverything(): Promise<boolean> {
     fetch(`${URL_BASE}/rest/v1/profiles?select=*&id=eq.${session.user.id}`, { headers: headers(session.access_token) }),
   ]).catch(() => [null, null]);
   if (!userResponse?.ok || !rowResponse?.ok) return false;
-  const user = (await userResponse.json()) as User & { last_sign_in_at?: string };
+  const user = (await userResponse.json()) as User & { last_sign_in_at?: string; app_metadata?: Record<string, unknown> };
   const [saved] = (await rowResponse.json()) as Record<string, unknown>[];
   const copy = {
     about: "Everything ukpoliticshub.com holds in your account, as of the time below. See ukpoliticshub.com/privacy.",
@@ -427,6 +464,13 @@ export async function downloadEverything(): Promise<boolean> {
       created_at: user.created_at,
       last_sign_in_at: user.last_sign_in_at,
       photo: window.localStorage.getItem(PHOTO_KEY) ? "Kept: a 256-pixel square, shown only to you." : "None",
+    },
+    // Our own notes: the weekly email choice and when, and which emails have gone.
+    emails: {
+      weekly: user.app_metadata?.weekly ?? null,
+      last_weekly_sent: user.app_metadata?.weekly_sent ?? null,
+      welcomed_at: user.app_metadata?.welcomed_at ?? null,
+      samples_sent_at: user.app_metadata?.samples_sent_at ?? null,
     },
     profile: saved ?? null,
   };

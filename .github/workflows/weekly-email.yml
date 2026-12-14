@@ -1,0 +1,51 @@
+name: Weekly email
+
+# Vercel's own cron sends the weekly email at 9am on Sunday (vercel.json).
+# This is the safety net: it asks again later in the morning, and the site
+# sends only to readers who have not had it. Nothing about them is printed
+# here, because this log is public.
+
+on:
+  schedule:
+    - cron: "25 9 * * 0"
+    - cron: "25 10 * * 0"
+    - cron: "25 12 * * 0"
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "A past week to send, by its Sunday, e.g. 2026-12-13. Leave empty for this Sunday's."
+        required: false
+        type: string
+
+concurrency:
+  group: weekly-email
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Ask the site to send it
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://ukpoliticshub.com' }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+          EDITION: ${{ inputs.edition }}
+        run: |
+          set -euo pipefail
+          if [ -n "${EDITION}" ] && ! [[ "${EDITION}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::The edition should be a date, like 2026-12-13"; exit 1
+          fi
+          # It sends for up to 45 seconds at a time, so a long list takes a few goes.
+          for attempt in $(seq 1 10); do
+            code=$(curl -sS -o answer.json -w "%{http_code}" --max-time 90 -X POST \
+              "${SITE_URL}/api/weekly${EDITION:+?edition=${EDITION}}" -H "Authorization: Bearer ${REVALIDATE_SECRET}")
+            echo "HTTP ${code} $(cat answer.json)"
+            [ "$code" = "200" ] && exit 0
+            [ "$code" = "503" ] || break
+            sleep 20
+          done
+          echo "::error::The weekly email did not finish sending"
+          exit 1

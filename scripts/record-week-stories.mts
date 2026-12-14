@@ -28,7 +28,8 @@ if (!stories.length) {
   process.exit(0);
 }
 
-const date = londonToday(new Date());
+// GitHub often starts the evening job after midnight, and that is still the evening before.
+const date = londonToday(new Date(Date.now() - 6 * 3_600_000));
 const saved = JSON.parse(await fs.readFile(FILE, "utf8").catch(() => '{"nights":[]}')) as { nights: StoryNight[] };
 const nights = [...saved.nights.filter((n) => n.date !== date), { date, stories }].sort((a, b) => a.date.localeCompare(b.date)).slice(-KEEP);
 await fs.writeFile(FILE, JSON.stringify({ updatedAt: new Date().toISOString(), nights }, null, 2) + "\n");

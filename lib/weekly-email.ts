@@ -242,7 +242,11 @@ function creditLine(credits: Credit[]): string {
   return [...byLicence.entries()].map(([licence, authors]) => `${[...authors].join(", ")} (${licence})`).join("; ");
 }
 
-export function weeklyBriefing(reader: Reader, stories: WeekStory[], now = new Date()): Email {
+/** A real send: the reader's own stop link, and whether they asked for the email or were here before it began. */
+export type Send = { stop: string; added: boolean };
+
+/** Without `send` it is a sample, and says so. */
+export function weeklyBriefing(reader: Reader, stories: WeekStory[], now = new Date(), send?: Send): Email {
   const week = emailWeek(now);
   const subject = `The week in British politics, ${week.label}`;
   const credits: Credit[] = stories.map((s) => s.picture);
@@ -268,7 +272,11 @@ ${body}
 <tr><td class="pad" style="padding:30px 36px 0">${button(url("/news"), "See today's stories from both sides")}</td></tr><tr><td style="height:36px;font-size:0;line-height:0">&nbsp;</td></tr>
 </table>
 <table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%"><tr><td class="foot" style="padding:24px 36px 40px;font:400 13px/1.55 ${SANS};color:${FAINT}">
-<b style="color:${INK}">This is a sample, sent because you asked for one.</b> The weekly email isn't switched on yet. When it starts it will be off until you switch it on, and every one will have a one-click way to stop it.<br><br>
+${
+    send
+      ? `${send.added ? "You're getting this because you had an account when the weekly email began, and we added you to the list." : "You're getting this because you asked for it."} It comes on Sunday mornings. <a href="${esc(send.stop)}" style="color:${INK};font-weight:700">Stop the weekly email</a>`
+      : `<b style="color:${INK}">This is a sample, sent because you asked for one.</b> To get it every Sunday morning, switch it on in <a href="${url("/you#settings")}" style="color:${FAINT}">your profile</a>.`
+  }<br><br>
 Your vote is never put in an email. <a href="${url("/you#settings")}" style="color:${FAINT}">Your profile</a> &nbsp;&middot;&nbsp; <a href="${url("/privacy#email")}" style="color:${FAINT}">Privacy</a><br><br>
 Headlines belong to the outlets and link to them. Left and right are our own placing of each outlet: <a href="${url("/news/outlets")}" style="color:${FAINT}">how we place them</a>. Pictures, cropped: ${esc(creditLine(credits))}. <a href="${url("/colophon")}" style="color:${FAINT}">Every credit</a></td></tr></table>
 </td></tr>`,
@@ -278,7 +286,7 @@ Headlines belong to the outlets and link to them. Left and right are our own pla
   const mine = reader.seatSlug ? seatCompare(reader.seatSlug) : null;
   const before = pollsBefore();
   const text = [
-    `THE WEEK IN BRITISH POLITICS, ${week.label.toUpperCase()} (sample)`,
+    `THE WEEK IN BRITISH POLITICS, ${week.label.toUpperCase()}${send ? "" : " (sample)"}`,
     "",
     ...stories.flatMap((s, i) => [
       `${i + 1}. ${s.title ? `${s.title.title} (${s.title.outletName})` : "Told twice"}`,
@@ -295,6 +303,7 @@ Headlines belong to the outlets and link to them. Left and right are our own pla
     ...votes.days.map((d) => `${day(d.date)}: ${d.title}${d.sub ? ` (${d.sub})` : ""}`),
     ...(votes.seats ? [`Last seven days: ${votes.won.map((w) => `${w.name} ${w.n}`).join(", ")}`] : []),
     "",
+    ...(send ? [`Stop the weekly email: ${send.stop}`] : []),
     `Your profile: ${url("/you#settings")}`,
   ].join("\n");
 

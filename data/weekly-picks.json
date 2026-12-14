@@ -1,0 +1,159 @@
+{
+  "2026-12-13": [
+    {
+      "outlets": 7,
+      "reports": 11,
+      "left": {
+        "title": "Andy Burnham met Manchester City officials at 54 events while Greater Manchester Mayor",
+        "url": "https://www.channel4.com/news/andy-burnham-met-manchester-city-bosses-at-54-events-while-greater-manchester-mayor",
+        "outlet": "channel4",
+        "publishedAt": "2026-12-11T20:12:45.000Z",
+        "summary": "10 Downing Street has released the details of 54 events where Andy Burnham met officials of Manchester City Football Club during his time as Greater Manchester Mayor.",
+        "outletName": "Channel 4 News",
+        "bias": -3,
+        "lean": "left"
+      },
+      "right": {
+        "outlet": "express",
+        "title": "Burnham told 'time to come clean' as dossier reveals he met with Man City 54 times",
+        "url": "https://www.express.co.uk/news/politics/2273563/andy-burnham-met-man-city",
+        "publishedAt": "2026-12-11T12:00:00.000Z",
+        "outletName": "Daily Express",
+        "bias": 7,
+        "lean": "right"
+      },
+      "title": {
+        "outlet": "bbc",
+        "title": "Burnham releases list of 54 events showing dealings with Manchester City",
+        "url": "https://www.bbc.co.uk/news/articles/ckreglqz01e2o",
+        "publishedAt": "2026-12-12T08:06:00.000Z",
+        "outletName": "BBC News",
+        "bias": -1,
+        "lean": "centre"
+      },
+      "picture": {
+        "file": "/img/people/andy-burnham.jpg",
+        "position": "50% 10%",
+        "alt": "Andy Burnham",
+        "author": "Prime Minister's Office",
+        "licence": "OGL 3"
+      },
+      "urls": [
+        "https://www.channel4.com/news/questions-remain-after-burnham-releases-details-of-meetings-with-man-city-officials",
+        "https://www.theguardian.com/politics/2026/dec/12/the-key-questions-about-andy-burnhams-meetings-with-manchester-city-officials",
+        "https://www.bbc.co.uk/news/articles/ckreglqz01e2o",
+        "https://www.channel4.com/news/andy-burnham-met-manchester-city-bosses-at-54-events-while-greater-manchester-mayor",
+        "https://www.mirror.co.uk/news/politics/manchester-city-burnham-goal-meetings-37967923",
+        "https://www.mirror.co.uk/news/politics/manchester-city-andy-burnham-meetings-37967832",
+        "https://www.gbnews.com/politics/andy-burnham-details-meetings-manchester-city-chiefs",
+        "https://www.theguardian.com/politics/2026/dec/11/andy-burnham-meetings-manchester-city-officials-records-show",
+        "https://www.theguardian.com/politics/live/2026/dec/11/no-10-publishes-man-city-dossier-outlining-burnhams-meetings-with-club-latest-updates",
+        "https://www.dailymail.co.uk/news/article-16361447/YouTube-clip-Burnham-Manchester-City.html",
+        "https://www.express.co.uk/news/politics/2273563/andy-burnham-met-man-city"
+      ]
+    },
+    {
+      "outlets": 5,
+      "reports": 10,
+      "left": {
+        "outlet": "mirror",
+        "title": "Brexit: Andy Burnham’s landmark EU reset deal passes vote after MPs debate",
+        "url": "https://www.mirror.co.uk/news/politics/brexit-andy-burnham-eu-deal-37953278",
+        "publishedAt": "2026-12-07T17:45:43.000Z",
+        "summary": "Prime Minister Andy Burnham's new deal with the European Union has passed its first test in the House of Commons, with MPs overwhelmingly voting to move the bill onto the next parliamentary stage",
+        "outletName": "Daily Mirror",
+        "bias": -6,
+        "lean": "left"
+      },
+      "right": {
+        "outlet": "express",
+        "title": "Andy Burnham torn apart over new Brexit deal as it passes crunch Commons vote",
+        "url": "https://www.express.co.uk/news/politics/2272355/brexit-live-andy-burnham",
+        "publishedAt": "2026-12-07T12:00:00.000Z",
+        "outletName": "Daily Express",
+        "bias": 7,
+        "lean": "right"
+      },
+      "title": {
+        "outlet": "bbc",
+        "title": "MPs back Burnham's EU reset bill as Brexit divisions return",
+        "url": "https://www.bbc.co.uk/news/articles/cm5y1l8zz77zo",
+        "publishedAt": "2026-12-07T23:15:00.000Z",
+        "outletName": "BBC News",
+        "bias": -1,
+        "lean": "centre"
+      },
+      "picture": {
+        "file": "/img/photos/europe-eu.jpg",
+        "position": "50% 45%",
+        "alt": "",
+        "author": "Euro Pictures",
+        "licence": "CC BY 2.0"
+      },
+      "urls": [
+        "https://www.mirror.co.uk/news/politics/andy-burnham-brexit-bill-votes-37954604",
+        "https://www.bbc.co.uk/news/articles/cm5y1l8zz77zo",
+        "https://www.gbnews.com/politics/reset-bill-andy-burnham-european-partnership-bill-parliament-vote",
+        "https://www.mirror.co.uk/news/politics/brexit-andy-burnham-eu-deal-37953278",
+        "https://www.gbnews.com/politics/uk-eu-reset-deal-mps-vote-andy-burnham-brexit-britain-sovereignty",
+        "https://www.dailymail.co.uk/wires/pa/article-16352519/MPs-Andy-Burnham-s-new-EU-deal-passes-Commons-hurdle.html",
+        "https://www.dailymail.co.uk/news/article-16351973/Minister-confirms-Labour-dropped-foie-gras-ban-Burnhams-Brexit-reset-MPs-prepare-vote-surrender-deal-Commons-showdown.html",
+        "https://www.express.co.uk/news/politics/2272326/how-your-mp-voted-andy-burnham-brexit",
+        "https://www.express.co.uk/news/politics/2272355/brexit-live-andy-burnham",
+        "https://www.gbnews.com/politics/andy-burnham-gb-news-brexit"
+      ]
+    },
+    {
+      "outlets": 5,
+      "reports": 10,
+      "left": {
+        "outlet": "mirror",
+        "title": "Lisa Nandy reveals online fears for 11-year-old son as she unveils social media ban plans",
+        "url": "https://www.mirror.co.uk/news/politics/lisa-nandy-social-media-ban-37954002",
+        "publishedAt": "2026-12-07T22:30:13.000Z",
+        "summary": "EXCLUSIVE: Lisa Nandy has said fears about her 11-year-old son’s experiences online keep her awake at night as she unveiled sweeping plans to ban under 16s from hundreds of social media platforms",
+        "outletName": "Daily Mirror",
+        "bias": -6,
+        "lean": "left"
+      },
+      "right": {
+        "outlet": "gbnews",
+        "title": "Millions of young Britons to be locked out of 200 online platforms in Labour's sweeping social media ban",
+        "url": "https://www.gbnews.com/politics/social-media-ban-young-under-16-online-platform-labour-2678658103",
+        "publishedAt": "2026-12-08T13:00:37.000Z",
+        "summary": "Hundreds more gaming, music, and shopping services could be restricted to prevent under-16s from being exposed to 'risky' features",
+        "outletName": "GB News",
+        "bias": 8,
+        "lean": "right"
+      },
+      "title": {
+        "outlet": "bbc",
+        "title": "How will the under-16 social media ban be policed? We answer your questions",
+        "url": "https://www.bbc.co.uk/news/live/cwx2e377vn32t",
+        "publishedAt": "2026-12-08T17:50:00.000Z",
+        "outletName": "BBC News",
+        "bias": -1,
+        "lean": "centre"
+      },
+      "picture": {
+        "file": "/img/photos/downing-street.jpg",
+        "position": "50% 42%",
+        "alt": "",
+        "author": "Peter McDermott",
+        "licence": "CC BY-SA 2.0"
+      },
+      "urls": [
+        "https://www.channel4.com/news/what-do-young-people-think-of-the-social-media-ban",
+        "https://www.channel4.com/news/will-tech-companies-find-a-way-around-kids-social-media-ban",
+        "https://www.bbc.co.uk/news/live/cwx2e377vn32t",
+        "https://www.mirror.co.uk/news/politics/social-media-ban-mirror-poll-37957390",
+        "https://www.mirror.co.uk/news/politics/social-media-ban-ellen-roome-37956473",
+        "https://www.gbnews.com/politics/social-media-ban-young-under-16-online-platform-labour-2678658103",
+        "https://www.mirror.co.uk/news/politics/social-media-ban-online-safety-37953929",
+        "https://www.mirror.co.uk/news/politics/social-media-ban-under-16s-37952633",
+        "https://www.mirror.co.uk/news/politics/lisa-nandy-social-media-ban-37954002",
+        "https://www.express.co.uk/news/politics/2272365/andy-burnham-ban-children-200"
+      ]
+    }
+  ]
+}

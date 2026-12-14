@@ -174,14 +174,19 @@ export default function PrivacyPage() {
             to build an advertising profile.
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            Three more emails are coming, each off until you switch it on in your profile, and each
-            with a one-click way to stop it: a weekly briefing (the polls, the week&rsquo;s stories
-            from both sides, your seat and what&rsquo;s coming up), a reminder before a vote where
-            you live, and a note when your MP changes. They use only your seat and the issues you
-            picked. Until they start, the Settings tab of your profile can send you a sample of each,
-            once, when you press it; we note the time so it can&rsquo;t be pressed over and over,
-            and nothing else. Beyond those, we write only if you ask, for example to reset your
-            password.
+            The weekly email goes out on Sunday mornings: the top three stories, the polls, your
+            seat and the elections coming up. It is off until you switch it on, when you make your
+            account or in the Settings tab of your profile. Every one has a link that stops it in
+            two taps, with no need to sign in. Your account keeps your choice, when you made it and
+            the date of the last one we sent you. It uses only your seat. The few accounts made
+            before it began, on 14 December 2026, were added to the list by us, and can stop it the
+            same way.
+          </p>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+            Two more are coming, each off until you switch it on: a reminder before a vote where you
+            live, and a note when your MP changes. The Settings tab can send you a sample of all
+            three when you press it, at most once an hour; we note the time, and nothing else.
+            Beyond those, we write only if you ask, for example to reset your password.
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             Every email is sent by Resend, our email provider, from its servers in Ireland. It is
