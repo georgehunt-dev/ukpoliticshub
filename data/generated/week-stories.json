@@ -1,79 +1,70 @@
 {
-  "updatedAt": "2026-12-14T13:51:08.243Z",
+  "updatedAt": "2026-12-14T14:20:13.348Z",
   "nights": [
     {
       "date": "2026-12-14",
       "stories": [
         {
-          "reports": 24,
+          "outlets": 7,
+          "reports": 12,
           "left": {
-            "title": "Burnham hopes to confront Putin over Ukraine at G20 summit",
-            "url": "https://www.theguardian.com/world/2026/dec/13/burnham-hopes-to-confront-putin-over-ukraine-at-g20-summit",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-13T20:00:12.000Z",
-            "summary": "UK prime minister says he wants to ‘stay in the room’ and call for a ceasefire when Russian leader joins by video link Andy Burnham has said he will face down Vladimir Putin at his proposed video link appearance at the G",
-            "imageUrl": "https://i.guim.co.uk/img/media/3b5680ed8129e5dac4c24bf1cb3dc32bc7ef4ffd/562_0_6618_5297/master/6618.jpg?width=140&quality=85&auto=format&fit=max&s=8d89b185865cb319d62de221de1f6480",
-            "outletName": "The Guardian",
+            "title": "Andy Burnham vows to confront Vladimir Putin over Ukraine - even if it's by video link",
+            "url": "https://www.mirror.co.uk/news/politics/andy-burnham-vladimir-putin-confront-37973550",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-13T20:00:03.000Z",
+            "summary": "Vladimir Putin will be attending virtually the G20 summit in Miami virtually - but Andy Burnham says the Russian President won't be welcome when the conference comes to Manchester next year",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37973556.ece/ALTERNATES/s615/0_BRITAIN-POLITICS-DEFENCE.jpg",
+            "outletName": "Daily Mirror",
             "bias": -6,
             "lean": "left"
           },
           "right": {
-            "title": "Burnham claims he'll confront Putin over war at G20 summit and demand a ceasefire as he touches down in Miami",
-            "url": "https://www.dailymail.com/news/article-16366813/Burnham-touches-Miami-important-week-premiership.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "outlet": "mail",
-            "publishedAt": "2026-12-14T07:20:28.000Z",
-            "summary": "The Prime Minister said that if Putin does dial in, he would confront him, adding: 'I've thought carefully about this.'",
-            "imageUrl": "https://i.dailymail.com/1s/2026/12/13/21/113066309-0-image-a-24_1797198604084.jpg",
-            "outletName": "Daily Mail",
+            "title": "Andy Burnham in brutal response to Vladimir Putin after Kremlin attack on UK",
+            "url": "https://www.express.co.uk/news/politics/2273880/andy-burnham-brutal-response-vladimir",
+            "outlet": "express",
+            "publishedAt": "2026-12-14T07:00:00.000Z",
+            "summary": "The Prime Minister said Britain won't be threatened by the dictator's actions",
+            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2273880_1.jpg",
+            "outletName": "Daily Express",
             "bias": 7,
             "lean": "right"
           },
           "title": {
-            "title": "Burnham and von der Leyen will not boycott Putin’s G20 summit video call",
-            "url": "https://www.ft.com/content/9ff735be-caa6-4acd-90b6-89a7de33217e?syn-25a6b1a6=1",
-            "outlet": "ft",
-            "publishedAt": "2026-12-13T20:30:12.000Z",
-            "summary": "UK prime minister and European Commission president intend to stay in the room and ‘call out’ Russia’s full-scale invasion of Ukraine",
-            "outletName": "Financial Times",
-            "bias": 1,
+            "title": "Burnham says he will call out Putin if he joins G20 via video",
+            "url": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-14T09:15:49.000Z",
+            "summary": "The prime minister says he will demand an immediate ceasefire in Ukraine in any meeting with the Russian president.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cbb5/live/9b315030-f7a9-11f1-8195-9b194497d3ab.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
             "lean": "centre"
           },
           "picture": {
             "file": "/img/photos/russia.jpg",
             "position": "50% 12%",
-            "alt": "The Moscow Kremlin (Russian: Моско́вский Кремль, tr. Moskovskiy Kreml), usually referred to as the Kremlin, is a fortifi",
+            "alt": "",
             "author": "Jorge Láscar from Melbourne, Australia",
             "licence": "CC BY 2.0"
           },
           "urls": [
             "https://www.mirror.co.uk/news/politics/g20-russia-trump-burnham-putin-37975368",
             "https://www.independent.co.uk/news/uk/politics/andy-burnham-g20-putin-russia-ukraine-b3101915.html",
-            "https://www.independent.co.uk/news/uk/politics/russia-cyberattack-uk-energy-andy-burnham-putin-b3102040.html",
-            "https://www.dailymail.com/news/article-16366835/Russian-spies-staged-cyber-attack.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.dailymail.com/news/article-16367557/Not-face-John-Ed-Miliband-takes-hit-American-football-chuck-Chancellor-PM-US-trip.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
             "https://www.bbc.co.uk/news/videos/cq772037jvz8o?at_medium=RSS&at_campaign=rss",
             "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss",
             "https://www.dailymail.com/news/article-16367555/Trump-expects-G20-leaders-respectful-Putin-Burnham-vowed-confront-Russian-leader.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.theguardian.com/technology/2026/dec/14/fsb-centre-16-russian-cyber-attacks-uk-hybrid-conflict",
             "https://www.dailymail.com/news/article-16366813/Burnham-touches-Miami-important-week-premiership.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.mirror.co.uk/news/politics/vladimir-putins-fsb-almost-certainly-37973980",
-            "https://www.gbnews.com/politics/andy-burnham-russia-fsb-first-ever-cyber-attack-uk-power-station",
             "https://www.express.co.uk/news/politics/2273880/andy-burnham-brutal-response-vladimir",
             "https://www.ft.com/content/d2528c29-74e6-449d-a241-98f4a6f61bb7?syn-25a6b1a6=1",
             "https://www.dailymail.com/news/article-16367061/Burnham-Miliband-Healey-NFL-American-football-Miami-Dolphins.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.express.co.uk/news/politics/2273923/ed-miliband-struck-face-american",
             "https://www.ft.com/content/9ff735be-caa6-4acd-90b6-89a7de33217e?syn-25a6b1a6=1",
-            "https://www.theguardian.com/world/2026/dec/13/burnham-hopes-to-confront-putin-over-ukraine-at-g20-summit",
             "https://www.mirror.co.uk/news/politics/andy-burnham-vladimir-putin-confront-37973550",
-            "https://www.gbnews.com/politics/britain-is-back-in-a-big-way-declares-andy-burnham-as-pm-says-he-is-prepared-to-face-down-vladimir-putin-at-g20",
-            "https://www.theguardian.com/business/2026/dec/13/burnham-must-be-bold-on-debt-relief-to-rebuild-labour-shattered-credibility-on-development",
-            "https://www.gbnews.com/news/world/vladimir-putin-g20-virtually-donald-trump-volodymyr-zelensky-peace-deal",
-            "https://www.theguardian.com/politics/2026/dec/12/andy-burnham-g20-donald-trump-ai",
-            "https://www.mirror.co.uk/news/politics/g20-donald-trump-burnham-miami-37971563"
+            "https://www.gbnews.com/news/world/vladimir-putin-g20-virtually-donald-trump-volodymyr-zelensky-peace-deal"
           ]
         },
         {
-          "reports": 10,
+          "outlets": 4,
+          "reports": 7,
           "left": {
             "title": "Andy Burnham met Manchester City officials at 54 events while Greater Manchester Mayor",
             "url": "https://www.channel4.com/news/andy-burnham-met-manchester-city-bosses-at-54-events-while-greater-manchester-mayor",
@@ -114,71 +105,57 @@
             "licence": "OGL 3"
           },
           "urls": [
-            "https://www.theguardian.com/politics/live/2026/dec/14/defense-report-nato-russia-cyber-attack-g20-burnham-labour-conservatives-latest-news-updates",
             "https://www.bbc.co.uk/news/articles/cry86zpj7vy5o?at_medium=RSS&at_campaign=rss",
             "https://www.gbnews.com/politics/andy-burnham-man-city-interactions-latest-update",
             "https://www.mirror.co.uk/news/politics/andy-burnham-manchester-city-meetings-37973656",
-            "https://www.ft.com/content/18ce94e7-ed1c-4550-b8d3-af830fd692e3?syn-25a6b1a6=1",
             "https://www.bbc.co.uk/news/articles/c60rkd0dej45o?at_medium=RSS&at_campaign=rss",
-            "https://www.gbnews.com/politics/andy-burnham-manchester-city-letter-premier-league-financial-breaches",
             "https://www.channel4.com/news/questions-remain-after-burnham-releases-details-of-meetings-with-man-city-officials",
             "https://www.bbc.co.uk/news/articles/ckreglqz01e2o?at_medium=RSS&at_campaign=rss",
             "https://www.channel4.com/news/andy-burnham-met-manchester-city-bosses-at-54-events-while-greater-manchester-mayor"
           ]
         },
         {
-          "reports": 7,
+          "outlets": 4,
+          "reports": 4,
           "left": {
-            "title": "Andy Burnham vows to reverse austerity with ten-year plan and put Britain more in control of its destiny",
-            "url": "https://www.mirror.co.uk/news/politics/burnham-10-year-plan-document-37969455",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-12T22:30:05.000Z",
-            "summary": "EXCLUSIVE: The Prime Minister, who will publish his long-awaited plan on Thursday, hit out at the 'social vandalism' overseen by consecutive Tory leaders and pledged to end a 'decade of drift and decline'",
-            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37969501.ece/ALTERNATES/s615/1_Andy-Burnham-armed-forces-visit-Oxfordshire.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
+            "title": "Russia ‘almost certainly’ behind cyber attack on UK energy sector in June, Burnham says",
+            "url": "https://www.independent.co.uk/news/uk/politics/russia-cyberattack-uk-energy-andy-burnham-putin-b3102040.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-14T12:33:04.000Z",
+            "summary": "Britain has sanctioned an arm of Russia’s domestic spy agency after claiming it was behind the first-known cyber attack on the UK’s energy sector linked to Moscow",
+            "imageUrl": "https://static.independent.co.uk/2026/12/14/02/download..?width=1200&auto=webp&trim=0%2C1%2C0%2C1",
+            "outletName": "The Independent",
+            "bias": -4,
             "lean": "left"
           },
           "right": {
-            "title": "Andy Burnham to give councils power to raise tax on empty shops under 10-year plan",
-            "url": "https://www.gbnews.com/politics/andy-burnham-councils-power-raise-tax-empty-shops",
+            "title": "Russia was behind unprecedented cyber attack on UK power stations just months ago, says Andy Burnham",
+            "url": "https://www.gbnews.com/politics/andy-burnham-russia-fsb-first-ever-cyber-attack-uk-power-station",
             "outlet": "gbnews",
-            "publishedAt": "2026-12-13T05:27:52.000Z",
-            "summary": "Andy Burnham is set to give councils the power to raise tax on empty shops in his 10-year plan. The Prime Minister has announced a wave of policies as part of a plan to regenerate towns \"hollowed out by austerity\". Ahead",
-            "imageUrl": "https://assets.rbl.ms/68919987/origin.jpg",
+            "publishedAt": "2026-12-14T07:00:02.000Z",
+            "summary": "Russian spies launched a cyber attack on the UK's power stations in the summer, Andy Burnham has declared. The Prime Minister said it was the first ever Russian state-inspired attack on UK energy infrastructure, and anno",
+            "imageUrl": "https://assets.rbl.ms/68923537/origin.jpg",
             "outletName": "GB News",
             "bias": 8,
             "lean": "right"
           },
-          "title": {
-            "title": "Ten-year plan will repair 'social vandalism' of austerity, says PM",
-            "url": "https://www.bbc.co.uk/news/articles/cm5y14z7rdp5o?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-13T19:18:57.000Z",
-            "summary": "No 10 says next week's blueprint will detail new powers for councils to tax empty shops, and plans for more libraries.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6527/live/04171bc0-f700-11f1-8356-f92457f632dc.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
+          "title": null,
           "picture": {
-            "file": "/img/photos/downing-street.jpg",
-            "position": "50% 42%",
-            "alt": "10 Downing Street",
-            "author": "Peter McDermott",
-            "licence": "CC BY-SA 2.0"
+            "file": "/img/photos/energy.jpg",
+            "position": "50% 50%",
+            "alt": "",
+            "author": "Original: Andy Dingley ; Edit: Muhammad",
+            "licence": "CC BY-SA 3.0"
           },
           "urls": [
-            "https://www.express.co.uk/news/politics/2273941/andy-burnham-poll-popularity",
-            "https://www.dailymail.com/news/article-16366611/Morning-Poll-blame-Andy-Burnham-popularity-plunge.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.ft.com/content/f45dfbb5-0dfa-45da-9e6b-827a11f80af2?syn-25a6b1a6=1",
-            "https://www.bbc.co.uk/news/articles/cm5y14z7rdp5o?at_medium=RSS&at_campaign=rss",
-            "https://www.gbnews.com/politics/andy-burnham-councils-power-raise-tax-empty-shops",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-austerity-year-plan-37972213",
-            "https://www.mirror.co.uk/news/politics/burnham-10-year-plan-document-37969455"
+            "https://www.dailymail.com/news/article-16366835/Russian-spies-staged-cyber-attack.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.independent.co.uk/news/uk/politics/russia-cyberattack-uk-energy-andy-burnham-putin-b3102040.html",
+            "https://www.mirror.co.uk/news/politics/vladimir-putins-fsb-almost-certainly-37973980",
+            "https://www.gbnews.com/politics/andy-burnham-russia-fsb-first-ever-cyber-attack-uk-power-station"
           ]
         },
         {
+          "outlets": 4,
           "reports": 4,
           "left": {
             "title": "Healey looks to ‘change definition of defence spending’ to meet Nato target",
@@ -215,7 +192,7 @@
           "picture": {
             "file": "/img/photos/royal-navy.jpg",
             "position": "50% 55%",
-            "alt": "Royal Navy Type 23 frigate HMS Kent. Built by BAe Systems (formerly Yarrow Shipbuilders) at Scotstoun on the River Clyde",
+            "alt": "",
             "author": "LA(Phot) Owen King",
             "licence": "OGL v1.0"
           },
@@ -227,6 +204,7 @@
           ]
         },
         {
+          "outlets": 3,
           "reports": 3,
           "left": {
             "title": "Britain will not be ready for war in 1,000 days amid Russian threat",
@@ -252,11 +230,11 @@
           },
           "title": null,
           "picture": {
-            "file": "/img/photos/westminster-dusk.jpg",
-            "position": "76% 50%",
-            "alt": "The Palace of Westminster at night as seen from the opposite side of the River Thames . Victoria Tower and the House of ",
-            "author": "Diliff",
-            "licence": "CC BY-SA 2.5"
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
           },
           "urls": [
             "https://www.gbnews.com/politics/britain-not-ready-war-1000-days-andy-burnham-warning",
@@ -265,7 +243,8 @@
           ]
         },
         {
-          "reports": 3,
+          "outlets": 2,
+          "reports": 2,
           "left": {
             "title": "Eisenkot vows ‘a better chapter for Israel’ on first day as new prime minister",
             "url": "https://www.channel4.com/news/eisenkot-vows-a-better-chapter-for-israel-on-first-day-as-new-prime-minister",
@@ -289,16 +268,15 @@
           },
           "title": null,
           "picture": {
-            "file": "/img/photos/westminster-above.jpg",
-            "position": "50% 40%",
-            "alt": "The Palace of Westminster (Houses of Parliament) from the dome on Methodist Central Hall , which is only open to the pub",
-            "author": "Colin",
-            "licence": "CC BY-SA 4.0"
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
           },
           "urls": [
             "https://www.dailymail.com/news/article-16366525/New-Prime-Minister-Gadi-Eisenkot-orders-Israeli-inquiry-October-7-long-opposed-Netanyahu.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.channel4.com/news/eisenkot-vows-a-better-chapter-for-israel-on-first-day-as-new-prime-minister",
-            "https://novaramedia.com/2026/12/11/ousted-netanyahu-tells-supporters-to-take-to-the-streets/"
+            "https://www.channel4.com/news/eisenkot-vows-a-better-chapter-for-israel-on-first-day-as-new-prime-minister"
           ]
         }
       ]

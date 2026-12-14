@@ -4,6 +4,7 @@ import { partyBySlug } from "@/data/parties";
 import { POLL_AVERAGE_AS_OF, POLL_AVERAGE_SOURCE, pollAverage } from "@/data/polls";
 import { allBallots, londonToday, pollsCloseAt, shortParty, upcomingBallots, type Ballot } from "@/lib/byelections";
 import { emailImage } from "@/lib/email-image";
+import { emailWeek } from "@/lib/email-week";
 import type { EventStory } from "@/lib/events";
 import { councilKey, photoForBallot, placeForWard } from "@/lib/local";
 import type { Email, Reader } from "@/lib/opt-in-emails";
@@ -17,8 +18,8 @@ import { FAINT, INK, PAPER, RAISED, RULE, SANS, SERIF, SUNK, button, esc, kicker
 /**
  * The weekly email, "the newsstand" (George, 14 Dec 2026): the top three
  * stories as a front page from each side, then the polls, the reader's seat
- * and elections. It goes out on a Sunday morning and is named for the week
- * ahead. Curved corners on every picture, card and bar, never square.
+ * and elections. It goes out on a Sunday morning and covers the week
+ * that ends that day (lib/email-week.ts). Curved corners on every picture, card and bar, never square.
  *
  * Everything in it is already on the site: no vote, no figure of our own. The
  * polls print last time's published average beside this one, and leave the
@@ -33,21 +34,6 @@ const DAY = 86_400_000;
 const noon = (date: string) => new Date(`${date}T12:00:00Z`);
 const day = (date: string | Date, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "long" }) =>
   (typeof date === "string" ? noon(date) : date).toLocaleDateString("en-GB", { ...opts, timeZone: "Europe/London" });
-
-/** Monday to Sunday: the coming week when sent on a Sunday, otherwise the week we are in. */
-export function emailWeek(now: Date): { from: string; to: string; label: string } {
-  const today = noon(londonToday(now));
-  const weekday = today.getUTCDay();
-  const monday = new Date(today.getTime() + (weekday === 0 ? 1 : 1 - weekday) * DAY);
-  const sunday = new Date(monday.getTime() + 6 * DAY);
-  const oneMonth = monday.getUTCMonth() === sunday.getUTCMonth();
-  const short: Intl.DateTimeFormatOptions = { day: "numeric", month: "short" };
-  return {
-    from: monday.toISOString().slice(0, 10),
-    to: sunday.toISOString().slice(0, 10),
-    label: oneMonth ? `${monday.getUTCDate()} to ${day(sunday)}` : `${day(monday, short)} to ${day(sunday, short)}`,
-  };
-}
 
 /** A feed's straight quotes, set as printed ones. The words are never touched. */
 const quoted = (text: string) => esc(text.replace(/(^|[\s(])'/g, "$1‘").replace(/'/g, "’").replace(/(^|[\s(])"/g, "$1“").replace(/"/g, "”"));
@@ -81,10 +67,15 @@ const titled = (story: WeekStory, cls: string, font: string, colour: string, cre
 function storiesHtml(stories: WeekStory[]): string {
   const [lead, ...rest] = stories;
   if (!lead) return "";
+  const overline = (text: string) => `<div style="font:700 11px ${SANS};letter-spacing:2px;text-transform:uppercase;color:${MIST}">${text}</div>`;
+  // Portraits are tall, and cropped wide they lose half a face, so a person
+  // stands beside the headline and only a place runs across the card.
+  const top = lead.picture.file.startsWith("/img/people/")
+    ? table(`<tr><td class="face" width="200" valign="middle" style="width:200px"><img class="face" src="${esc(emailImage(lead.picture.file, "side", lead.picture.position))}" width="200" alt="${esc(lead.picture.alt)}" style="display:block;width:200px;height:auto;border:0;border-radius:${PICTURE}px"></td>
+<td class="beside" valign="middle" style="padding-left:24px">${overline("The big story")}${titled(lead, "story", "32px/1.12", "#ffffff", MIST)}</td></tr>`)
+    : `${wide(emailImage(lead.picture.file, "lead", lead.picture.position), lead.picture.alt, 270)}<div style="height:24px;font-size:0;line-height:0">&nbsp;</div>${overline("The big story, told twice")}${titled(lead, "head", "34px/1.12", "#ffffff", MIST)}`;
   const first = `<tr><td class="edge" style="padding:0 18px">${table(
-    `<tr><td class="inner" style="padding:18px 18px 28px">${wide(emailImage(lead.picture.file, "lead", lead.picture.position), lead.picture.alt, 270)}
-<div style="font:700 11px ${SANS};letter-spacing:2px;text-transform:uppercase;color:${MIST};margin-top:24px">The big story, told twice</div>
-${titled(lead, "head", "34px/1.12", "#ffffff", MIST)}
+    `<tr><td class="inner" style="padding:18px 18px 28px">${top}
 <div style="height:20px;font-size:0;line-height:0">&nbsp;</div>${newsstand(lead, true)}</td></tr>`,
     ` bgcolor="${INK}" style="background:${INK};border-radius:${CARD}px"`
   )}</td></tr>`;
@@ -170,9 +161,9 @@ function ballotPicture(ballot: Ballot) {
 }
 
 function elections(now: Date) {
-  const week = emailWeek(now);
   const ahead = upcomingBallots(now);
-  const thisWeek = ahead.filter((b) => b.date <= week.to).length;
+  const nextWeek = londonToday(new Date(now.getTime() + 7 * DAY));
+  const soon = ahead.filter((b) => b.date <= nextWeek).length;
   const days = [...new Set(ahead.map((b) => b.date))].slice(0, 2).map((date) => {
     const ballots = ahead.filter((b) => b.date === date).map((b) => b.ballot);
     const [only] = ballots;
@@ -201,7 +192,7 @@ function elections(now: Date) {
   }
   const counted = results.filter((r) => r.result.majority != null).sort((a, b) => a.result.majority! - b.result.majority!);
   return {
-    title: `${COUNTS[thisWeek] ?? thisWeek} council by-election${thisWeek === 1 ? "" : "s"} this week`,
+    title: `${COUNTS[soon] ?? soon} council by-election${soon === 1 ? "" : "s"} in the next seven days`,
     first: ahead[0]?.ballot ?? null,
     days,
     seats: results.reduce((sum, r) => sum + r.ballot.seats, 0),
@@ -261,7 +252,7 @@ export function weeklyBriefing(reader: Reader, stories: WeekStory[], now = new D
 
   const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(subject)}</title>
 <style>body{margin:0;padding:0;-webkit-text-size-adjust:100%}a{color:inherit}img{border:0}
-@media (max-width:520px){.outer{padding:0!important}.sheet{border-radius:0!important}.pad{padding:34px 22px 0!important}.foot{padding:24px 22px 40px!important}.edge{padding:0 10px!important}.bar{padding:10px 10px 8px!important}.barin{padding:15px 12px!important}.inner{padding:12px 12px 24px!important}.page{padding:12px 12px 16px!important}.cover{font-size:20px!important}.cover-s{font-size:16px!important}.head{font-size:28px!important}.story{font-size:23px!important}.side{width:116px!important}.beside{padding-left:16px!important}.fig{font-size:28px!important}.date{font-size:15px!important}.name{font-size:21px!important}}
+@media (max-width:520px){.outer{padding:0!important}.sheet{border-radius:0!important}.pad{padding:34px 22px 0!important}.foot{padding:24px 22px 40px!important}.edge{padding:0 10px!important}.bar{padding:10px 10px 8px!important}.barin{padding:15px 12px!important}.inner{padding:12px 12px 24px!important}.page{padding:12px 12px 16px!important}.cover{font-size:20px!important}.cover-s{font-size:16px!important}.head{font-size:28px!important}.story{font-size:23px!important}.side{width:116px!important}.face{width:128px!important}.beside{padding-left:16px!important}.fig{font-size:28px!important}.date{font-size:15px!important}.name{font-size:21px!important}}
 @media (max-width:359px){.date{font-size:13px!important}.name{font-size:18px!important}}</style></head>
 <body style="margin:0;background:${SUNK}">
 <div style="display:none;max-height:0;overflow:hidden">${esc(preview)}</div>

@@ -1,3 +1,4 @@
+import { emailWeek } from "@/lib/email-week";
 import { words, type EventStory, type NewsDesk, type NewsEvent } from "@/lib/events";
 import { CONSTITUENCIES } from "@/lib/constituencies";
 import { parties } from "@/data/parties";
@@ -16,7 +17,8 @@ import { getPortrait, personSlug } from "@/lib/portraits";
 
 export type StoryPicture = { file: string; position: string; alt: string; author: string | null; licence: string | null };
 export type WeekStory = {
-  /** How many reports were matched to the event, across every outlet. */
+  /** How many outlets covered it, and in how many reports. */
+  outlets: number;
   reports: number;
   title: EventStory | null;
   left: EventStory;
@@ -29,7 +31,11 @@ export type WeekStory = {
 /** Politics and policy only: royal stories are left out, as royal pictures are. */
 const ROYAL = /\b(prince|princess|duke|duchess|king charles|queen|royal family|royals)\b/i;
 /** Running blogs and signed opinion make poor front pages: their headlines are not about one event. */
-const LOOSE = /\blive\b|latest:|^latest\b| \| /i;
+const LOOSE = /\blive\b|as it happened|latest:|^latest\b| \| /i;
+/** A headline wholly in quote marks is an opinion piece. */
+const OPINION = /^['‘"“].*['’"”]$/;
+/** Questions and explainers are about a story rather than the story itself, so they are printed only when nothing plainer matches. */
+const EXPLAINER = /\?$|\?['’"”]?\s|^(what|how|why|who|where|inside|key questions|the key questions|\d+ )/i;
 
 /** What a library photograph can honestly stand for. First match wins, so the particular comes before the general. */
 const SUBJECTS: [PhotoSlug, RegExp, position?: string][] = [
@@ -40,8 +46,8 @@ const SUBJECTS: [PhotoSlug, RegExp, position?: string][] = [
   ["royal-navy", /\b(defence|armed forces|navy|military|army)\b/i],
   ["nato", /\bnato\b/i],
   ["united-states", /\b(trump|white house|washington)\b/i],
-  ["europe-eu", /\b(eu|brussels|european union)\b/i],
-  ["health", /\b(nhs|hospitals?|doctors?|nurses?|waiting lists?)\b/i],
+  ["europe-eu", /\b(eu|brexit|brussels|european union)\b/i],
+  ["health", /\b(nhs|social care|corridor care|hospitals?|doctors?|nurses?|waiting lists?)\b/i],
   ["energy", /\b(energy|net zero|wind farms?|north sea|power stations?)\b/i],
   ["justice", /\b(courts?|prisons?|sentenc\w+|judges?)\b/i],
   ["election-count", /\b(by-elections?|local elections)\b/i],
@@ -52,17 +58,22 @@ const SUBJECTS: [PhotoSlug, RegExp, position?: string][] = [
 ];
 /** At least this share of an event's headlines must be about a subject, or name a person, before their picture stands for it. */
 const ABOUT = 0.4;
-/** Headlines sharing fewer words than this are not safely the same story, so the pair is never printed as one. */
+/** Headlines sharing fewer words than this, everyday words aside, are not safely the same story, so the pair is never printed as one. */
 const SAME_STORY = 3;
-const SAME_TITLE = 2;
+/** Two will do for the centre's headline, or for a pair whose reports also match closely. */
+const NEARLY = 2;
+/** How closely two reports must match to be one story: the news desk's own rule (lib/events.ts). */
+const MIN_SHARED = 3;
+const MIN_WEIGHT = 0.25;
 
 const PEOPLE = [
   ...new Set([...parties.flatMap((party) => (party.leader ? [party.leader.name] : [])), ...CONSTITUENCIES.flatMap((seat) => (seat.mp ? [seat.mp.name] : []))]),
 ].map((name) => ({ plain: name.replace(/^(Sir|Dame|Dr)\s+/, ""), slug: personSlug(name) }));
 
+/** No alt text: the picture sets the scene and the headline beside it says what happened. */
 function libraryPicture(slug: PhotoSlug, position?: string): StoryPicture | null {
   const photo = getPhoto(slug);
-  return photo ? { file: photo.file, position: position ?? photo.position, alt: photo.description?.slice(0, 120) ?? "", author: photo.author, licence: photo.licence } : null;
+  return photo ? { file: photo.file, position: position ?? photo.position, alt: "", author: photo.author, licence: photo.licence } : null;
 }
 
 /** Where politics happens, for a story no subject or person stands for. */
@@ -71,7 +82,7 @@ function plainPicture(taken: Set<string>): StoryPicture {
   return places.find((p) => p != null && !taken.has(p.file)) ?? libraryPicture("london")!;
 }
 
-function pictureFor(event: NewsEvent, taken: Set<string>): StoryPicture {
+function pictureFor(event: { stories: EventStory[] }, taken: Set<string>): StoryPicture {
   const free = (p: StoryPicture | null): p is StoryPicture => p != null && !taken.has(p.file);
   const share = (subject: RegExp) => event.stories.filter((s) => subject.test(s.title)).length / event.stories.length;
 
@@ -94,39 +105,88 @@ function pictureFor(event: NewsEvent, taken: Set<string>): StoryPicture {
 }
 
 type Pages = Pick<WeekStory, "left" | "right" | "title"> & { score: number };
+type Told = { stories: EventStory[]; options: Pages[]; outlets: number };
+
+/** Half the headlines on any day name a leader, a party or the Commons, so those words say nothing about which story it is. */
+const LEADERS = words(parties.map((party) => party.leader?.name ?? "").join(" "));
+const EVERYDAY = words(
+  `${[...LEADERS].join(" ")} labour tory tories conservative conservatives reform green greens party mp mps minister prime secretary government commons parliament westminster vote votes voted bill plan plans britain british uk reveal reveals revealed how here`
+);
+
+const outletsIn = (stories: EventStory[]) => new Set(stories.map((s) => s.outlet)).size;
+
+/** How alike two reports are, weighing each word by how rare it is across the day's news. */
+function comparer(all: EventStory[]) {
+  const bags = new Map(all.map((s) => [s, words(`${s.title} ${s.summary ?? ""}`)]));
+  const heads = new Map(all.map((s) => [s, words(s.title)]));
+  const spread = new Map<string, number>();
+  for (const bag of bags.values()) for (const w of bag) spread.set(w, (spread.get(w) ?? 0) + 1);
+  const worth = (w: string) => Math.log((1 + all.length) / (spread.get(w) ?? 1));
+  const sum = (ws: Iterable<string>) => [...ws].reduce((n, w) => n + worth(w), 0);
+  const both = (a: Set<string>, b: Set<string>) => [...a].filter((w) => b.has(w));
+  const mass = new Map([...bags].map(([s, bag]) => [s, sum(bag)]));
+  /** Words two headlines share, everyday words aside. */
+  const common = (a: EventStory, b: EventStory) => both(heads.get(a)!, heads.get(b)!).filter((w) => !EVERYDAY.has(w)).length;
+  return {
+    common,
+    alike: (a: EventStory, b: EventStory) => 2 * sum(both(heads.get(a)!, heads.get(b)!)) + sum(both(bags.get(a)!, bags.get(b)!)),
+    /** The desk's rule, and the two headlines themselves must share a telling word. */
+    same: (a: EventStory, b: EventStory) => {
+      const shared = both(bags.get(a)!, bags.get(b)!);
+      return common(a, b) > 0 && shared.filter((w) => !LEADERS.has(w)).length >= MIN_SHARED && sum(shared) / Math.max(Math.min(mass.get(a)!, mass.get(b)!), 1) >= MIN_WEIGHT;
+    },
+  };
+}
 
 /**
  * The left and right headlines most alike, so the two describe the same thing,
  * with the centre's nearest as the title. One pair per pairing of outlets, best
  * first, so the stories can be given different outlets where there is a choice.
  */
-function frontPages(event: NewsEvent): Pages[] {
-  const bags = new Map(event.stories.map((s) => [s, words(`${s.title} ${s.summary ?? ""}`)]));
-  const heads = new Map(event.stories.map((s) => [s, words(s.title)]));
-  // A word every report uses says nothing about which two are alike.
-  const spread = new Map<string, number>();
-  for (const bag of bags.values()) for (const w of bag) spread.set(w, (spread.get(w) ?? 0) + 1);
-  const worth = (w: string) => Math.log(1 + event.stories.length / (spread.get(w) ?? 1));
-  const shared = (a: Set<string>, b: Set<string>) => [...a].reduce((sum, w) => sum + (b.has(w) ? worth(w) : 0), 0);
-  const alike = (a: EventStory, b: EventStory) => 2 * shared(heads.get(a)!, heads.get(b)!) + shared(bags.get(a)!, bags.get(b)!);
-  const common = (a: EventStory, b: EventStory) => [...heads.get(a)!].filter((w) => heads.get(b)!.has(w)).length;
-  const fit = (s: EventStory) => (LOOSE.test(s.title) ? -6 : 0) - Math.max(0, s.title.length - 90) / 5;
-  const side = (lean: string) => event.stories.filter((s) => s.lean === lean);
+function frontPages(stories: EventStory[], { alike, common, same }: ReturnType<typeof comparer>): Pages[] {
+  const fit = (s: EventStory) => (LOOSE.test(s.title) ? -20 : 0) - (EXPLAINER.test(s.title) || OPINION.test(s.title) ? 12 : 0) - Math.max(0, s.title.length - 90) / 2;
+  const side = (lean: string) => stories.filter((s) => s.lean === lean);
 
   const best = new Map<string, Pages>();
   for (const left of side("left")) {
     for (const right of side("right")) {
-      if (common(left, right) < SAME_STORY) continue;
+      const n = common(left, right);
+      if (n < NEARLY || (n < SAME_STORY && !same(left, right))) continue;
       const score = alike(left, right) + fit(left) + fit(right);
       const key = `${left.outlet} ${right.outlet}`;
       if (score <= (best.get(key)?.score ?? -Infinity)) continue;
       const [title] = side("centre")
-        .filter((s) => !LOOSE.test(s.title) && Math.max(common(s, left), common(s, right)) >= SAME_TITLE)
-        .sort((a, b) => alike(b, left) + alike(b, right) - alike(a, left) - alike(a, right));
+        .filter((s) => !LOOSE.test(s.title) && Math.max(common(s, left), common(s, right)) >= NEARLY)
+        .sort((a, b) => +EXPLAINER.test(a.title) - +EXPLAINER.test(b.title) || alike(b, left) + alike(b, right) - alike(a, left) - alike(a, right));
       best.set(key, { left, right, title: title ?? null, score });
     }
   }
-  return [...best.values()].sort((a, b) => b.score - a.score).slice(0, 8);
+  return [...best.values()].sort((a, b) => b.score - a.score);
+}
+
+/**
+ * The separate stories inside one of the desk's events. The desk joins reports
+ * in a chain, so on 10 December 2026 three stories about the Prime Minister
+ * ran together as one of 54 reports. Here a report counts only if it matches
+ * one of the printed headlines directly; what is left is looked at again.
+ */
+function unchain(event: NewsEvent, compare: ReturnType<typeof comparer>): Told[] {
+  const out: Told[] = [];
+  let rest = event.stories;
+  for (;;) {
+    let best: Told | null = null;
+    const options = frontPages(rest, compare);
+    for (const { left, right, title } of options) {
+      const heads = [left, right, ...(title ? [title] : [])];
+      const stories = rest.filter((s) => heads.includes(s) || heads.some((h) => compare.same(h, s)));
+      const outlets = outletsIn(stories);
+      if (!best || outlets > best.outlets || (outlets === best.outlets && stories.length > best.stories.length)) best = { stories, outlets, options: [] };
+    }
+    if (!best) return out;
+    const { stories } = best;
+    out.push({ ...best, options: frontPages(stories, compare).slice(0, 8) });
+    rest = rest.filter((s) => !stories.includes(s));
+  }
 }
 
 /** One pair per story, with as few outlets printed twice as the day allows. */
@@ -149,23 +209,32 @@ function spreadOutlets(options: Pages[][]): Pages[] {
   return best.pick;
 }
 
-/** Bigger events first. An event needs a report from each side to be told twice. */
+type Size = Pick<WeekStory, "outlets" | "reports">;
+/** Most outlets first, then the most reports. */
+const bigger = (a: Size, b: Size) => b.outlets - a.outlets || b.reports - a.reports;
+/** A headline from the centre that is not a question or an explainer. */
+const plain = ({ title }: WeekStory) => title != null && !EXPLAINER.test(title.title);
+
+/** The stories most outlets covered, first. One needs a report from each side to be told twice. */
 export function weekStories(desk: NewsDesk | null, count = 3): WeekStory[] {
-  const events = (desk?.events ?? [])
+  if (!desk) return [];
+  const all = [...new Set([...desk.events.flatMap((e) => e.stories), ...Object.values(desk.only).flat()])];
+  const compare = comparer(all);
+  const told = desk.events
     .filter((event) => event.left > 0 && event.right > 0)
-    .filter((event) => event.stories.filter((s) => ROYAL.test(s.title)).length / event.stories.length < ABOUT)
-    .sort((a, b) => b.stories.length - a.stories.length)
-    .map((event) => ({ event, options: frontPages(event) }))
-    .filter(({ options }) => options.length > 0)
+    .flatMap((event) => unchain(event, compare))
+    .filter(({ stories }) => stories.filter((s) => ROYAL.test(s.title)).length / stories.length < ABOUT)
+    .map((story) => ({ ...story, reports: story.stories.length }))
+    .sort(bigger)
     .slice(0, count);
 
   const taken = new Set<string>();
-  const pages = spreadOutlets(events.map(({ options }) => options));
-  return events.map(({ event }, i) => {
-    const picture = pictureFor(event, taken);
+  const pages = spreadOutlets(told.map(({ options }) => options));
+  return told.map((story, i) => {
+    const picture = pictureFor(story, taken);
     taken.add(picture.file);
     const { left, right, title } = pages[i];
-    return { reports: event.stories.length, left, right, title, picture, urls: event.stories.map((s) => s.url) };
+    return { outlets: story.outlets, reports: story.reports, left, right, title, picture, urls: story.stories.map((s) => s.url) };
   });
 }
 
@@ -184,23 +253,25 @@ const RUNNING = 0.2;
  * stood on its biggest night.
  */
 export function topOfWeek(nights: StoryNight[], today: WeekStory[], now = new Date(), count = 3): WeekStory[] {
-  const since = new Date(now.getTime() - 7 * 86_400_000).toISOString().slice(0, 10);
-  const all = [...nights.filter((n) => n.date > since).flatMap((n) => n.stories), ...today].sort((a, b) => b.reports - a.reports);
+  const { from } = emailWeek(now);
+  const all = [...nights.filter((n) => n.date >= from).flatMap((n) => n.stories), ...today].sort(bigger);
   const out: WeekStory[] = [];
   const seen = new Set<string>();
   for (const story of all) {
-    if (out.length === count) break;
     const mine = gist(story);
-    const running = out.some((other) => {
+    const running = out.findIndex((other) => {
       const theirs = gist(other);
       return [...mine].filter((w) => theirs.has(w)).length / Math.max(Math.min(mine.size, theirs.size), 1) >= RUNNING;
     });
-    const again = running || story.urls.some((u) => seen.has(u));
+    const again = running >= 0 || story.urls.some((u) => seen.has(u));
     for (const u of story.urls) seen.add(u);
+    // As many outlets on another night, and a plainer headline: tell it as it stood then.
+    const told = out[running];
+    if (told && told.outlets === story.outlets && plain(story) && !plain(told)) out[running] = { ...story, picture: told.picture };
     if (again) continue;
     // Pictures are chosen a night at a time, so two nights can land on the same one.
     const taken = new Set(out.map((s) => s.picture.file));
     out.push(taken.has(story.picture.file) ? { ...story, picture: plainPicture(taken) } : story);
   }
-  return out;
+  return out.slice(0, count);
 }
