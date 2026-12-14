@@ -1,5 +1,5 @@
 {
-"fetchedAt": "2026-12-14T18:13:50.848Z",
+"fetchedAt": "2026-12-14T18:48:07.624Z",
 "source": "House of Commons Library, general election 2024 candidacies; UK Parliament Members API",
 "sourceUrl": "https://electionresults.parliament.uk/general-elections/6/candidacies.csv",
 "seats": {
@@ -155,7 +155,7 @@
 "corby-and-east-northamptonshire": {"memberId":5315,"was":[38.5,54.6,null,null,6.8],"gainFrom":"Conservative","standing":"new","since":2024},
 "coventry-east": {"memberId":1579,"was":[52.1,5.1,35,2.3,5.4],"standing":"new","since":2005},
 "coventry-north-west": {"memberId":4779,"was":[43.8,43.4,4.1,3,5.7],"standing":"same","since":2019},
-"coventry-south": {"memberId":4786,"was":[44.3,42.5,2.9,6.7,2.6],"standing":"same","since":2019,"switched":{"from":"Independent","to":"Your Party","date":"2025-11-18"}},
+"coventry-south": {"memberId":4786,"was":[44.3,42.5,2.9,6.7,2.6],"standing":"same","since":2019,"switched":{"from":"Your Party","to":"Independent","date":"2026-12-11"}},
 "cowdenbeath-and-kirkcaldy": {"memberId":5240,"was":[29.5,36.3,22.2,2,6.5],"gainFrom":"Scottish National Party","standing":"new","since":2024},
 "cramlington-and-killingworth": {"memberId":5029,"was":[44.4,8,39.9,2.5,5.2],"standing":"new","since":2024},
 "crawley": {"memberId":5345,"was":[37.4,54.2,null,2.9,null],"gainFrom":"Conservative","standing":"new","since":2024},

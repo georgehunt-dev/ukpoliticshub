@@ -10618,8 +10618,8 @@
       "nation": "England",
       "mp": {
         "name": "Zarah Sultana",
-        "party": "Your Party",
-        "partyColour": "#ff3131",
+        "party": "Independent",
+        "partyColour": "#909090",
         "memberId": 4786
       },
       "election": {
@@ -10689,7 +10689,8 @@
           }
         ]
       },
-      "byElection": null
+      "byElection": null,
+      "changed": "2026-12-14"
     },
     {
       "id": 4460,
