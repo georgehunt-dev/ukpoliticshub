@@ -55,7 +55,7 @@ export const QUESTIONS: { q: string; a: string; href: string; more: string }[] =
   },
   {
     q: "Do you track me or sell my data?",
-    a: "No. Visits are counted with a cookieless tool that stores nothing on your device, Google Analytics loads only if you agree, and there is no advertising. Your profile answers never leave your device.",
+    a: "No. Visits are counted with a tool that uses no cookies and stores nothing on your device, and there is no advertising. Your profile answers stay on your device unless you make an account to keep them, and they are never sold.",
     href: "/privacy",
     more: "Privacy, in plain English",
   },

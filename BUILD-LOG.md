@@ -22,6 +22,8 @@ Four jobs run on their own and are not logged one by one:
 
 ## 14 December 2026
 
+- The cookie box is gone, and Google Analytics with it: the box was there only to ask for Google's cookie, and it covered nearly a third of a phone's first screen on every first visit. Visits are still counted by Vercel Analytics, which uses no cookies. Cookies left by anyone who had accepted are deleted on their next visit. The privacy page and the FAQ say so, and two lines there that were out of date since accounts began ("No accounts", "answers never leave your device") are put right.
+  George: "do number 9 please" ("Remove the cookie box").
 - The weekly email now goes to everyone with an account unless they say no, in place of only those who ticked a box. The sign-up form says so and has a box to refuse it; the Settings switch and the link in every email still stop it for good. The privacy page, the email's own small print and the samples say the same. An edition can also be asked for from the repo (`data/weekly-send.txt`).
   George: "emails should go to everyone unless they specifically opt out. they shouldn't have to opt in."
 - The weekly email is switched on. It goes out on Sundays from 9am UK time to readers who asked for it: an unticked box when they make an account, and a switch in the Settings tab of their profile. Every email carries a link that stops it without signing in, and Gmail's and Apple Mail's own unsubscribe button works too. The accounts made before it began were put on the list by George; their email says so, and so does the privacy page, which changed first. The choice is kept on the account (`lib/weekly-list.ts`), so the database did not change.

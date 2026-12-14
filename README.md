@@ -112,7 +112,6 @@ These are the guarantees the site makes, and the code enforces them:
 
 ## Not yet wired
 
-- **Vercel Analytics needs switching on in the dashboard.** The code ships; the toggle does not.
 - **The AI ask box works, but has no model behind it.** Typing a question opens `/briefing?q=…`, which matches it against a prepared answer set written from this site's data and says plainly when nothing fits. Live free-text answers need a server route and an API key (env var, never commit it).
 - **The Times and The Spectator** publish no open RSS feed, and **The Daily Telegraph** has refused automated requests to its feed since November 2026, so all three are rated at `/how-we-work` but absent from the news table. The page builds that sentence from each outlet's `notCarried` field, so it is stated rather than hidden and cannot go stale.
 

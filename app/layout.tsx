@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import ConsentGate from "@/components/ConsentGate";
+import ForgetGoogleAnalytics from "@/components/ForgetGoogleAnalytics";
 import ProfilePrompt from "@/components/ProfilePrompt";
 import Onboarding from "@/components/Onboarding";
 import SiteFooter from "@/components/SiteFooter";
@@ -14,13 +14,6 @@ import "./globals.css";
  * a system face on every platform this site targets, so it is set in CSS
  * rather than loaded, and costs nothing.
  */
-/**
- * GA4 measurement IDs are public by design. They appear in the page source of
- * every site using them, so this is not a secret. It can still be overridden
- * per-environment without a code change.
- */
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-BY5YWVF0PR";
-
 const sourceSans = Source_Sans_3({
   variable: "--font-source-sans",
   subsets: ["latin"],
@@ -81,10 +74,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
 
-        {/* Cookieless, so it needs no consent and runs for everyone. */}
+        {/* Cookieless, so it needs no consent and no box asking for it. Anything
+            added here that sets a cookie brings the box back (George, 14 Dec
+            2026: it covered a third of a phone's first screen). */}
         <Analytics />
-        {/* GA4 is loaded only if the visitor accepts. */}
-        <ConsentGate gaId={GA_ID} />
+        <ForgetGoogleAnalytics />
         {/* Shown once, well after arrival, and never again once answered. */}
         <ProfilePrompt />
         {/* The profile questions, opened from the header, the front page and /you. */}

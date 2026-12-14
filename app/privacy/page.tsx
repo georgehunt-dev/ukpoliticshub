@@ -7,7 +7,7 @@ import { ASK_LOG_ON } from "@/lib/ask-log";
 export const metadata: Metadata = pageMeta({
   title: "Privacy and cookies",
   description:
-    "What ukpoliticshub stores, what it does not, and how analytics cookies are handled, written to be read rather than clicked past.",
+    "What ukpoliticshub stores, what it does not, and why there is no cookie box, written to be read rather than clicked past.",
   path: "/privacy",
 });
 
@@ -36,19 +36,17 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">What we collect only if you agree</h2>
+          <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Cookies</h2>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            Google Analytics, which gives us a more detailed picture of how people move through the
-            site. It <strong className="font-semibold text-ink">does</strong> set a cookie, which is
-            why we ask first. If you decline, the Google script is never loaded and no Google cookie
-            is ever written. It is not loaded and then switched off, it is simply not fetched.
+            We set <strong className="font-semibold text-ink">none</strong>, which is why no box
+            asks you to accept any. Until 14 December 2026 we used Google Analytics for readers who
+            agreed to it. It is gone, and if you had agreed, its cookies are deleted from your
+            device the next time you open the site.
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            Your choice is remembered in your browser&rsquo;s local storage under{" "}
-            <code className="bg-[color:var(--paper-sunk)] px-1 py-0.5 text-[0.85rem]">
-              ukph-consent
-            </code>
-            . Clearing your browser data resets it and we will ask again.
+            Your browser&rsquo;s own storage holds only what makes the site work for you, such as
+            your profile, whether you are signed in, and that you have already seen a prompt, so it
+            is not shown again.
           </p>
         </section>
 
@@ -57,8 +55,8 @@ export default function PrivacyPage() {
           <ul className="mt-4 space-y-2.5 text-[1.05rem] leading-relaxed text-ink-soft">
             {[
               "No advertising, and no advertising trackers.",
-              "No selling or sharing of data with third parties.",
-              "No accounts, so no passwords and no personal details to lose.",
+              "No selling of data, and no sharing it beyond the companies named on this page that run the site for us.",
+              "No account needed to read anything.",
               "No advertising profile built from what you read.",
             ].map((item) => (
               <li key={item} className="flex gap-2.5">
@@ -205,10 +203,12 @@ export default function PrivacyPage() {
           <h2 className="border-t border-rule-strong pt-6 font-display text-[1.85rem] leading-tight tracking-[-0.01em] sm:text-[2.1rem]">Your rights</h2>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
             Under UK GDPR you can ask what personal data an organisation holds about you and request
-            its deletion. In our case the honest answer is that we hold none that identifies you: the
-            always-on analytics are aggregate and cookieless, and the optional analytics are Google&rsquo;s
-            to explain. You can withdraw consent at any time by clearing this site&rsquo;s data in your
-            browser.
+            its deletion. If you have no account, we hold none that identifies you: the visit counts
+            are totals, with no cookie behind them. If you have one, we hold what{" "}
+            <a href="#your-profile" className="link-underline font-medium">
+              your profile
+            </a>{" "}
+            describes, and you can download or delete all of it yourself from your profile page.
           </p>
         </section>
 
