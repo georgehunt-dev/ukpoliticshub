@@ -1,5 +1,6 @@
 import recorded from "@/data/generated/week-stories.json";
 import picked from "@/data/weekly-picks.json";
+import { londonToday } from "@/lib/byelections";
 import { emailWeek } from "@/lib/email-week";
 import { buildDesk } from "@/lib/events";
 import { getNews } from "@/lib/news";
@@ -45,10 +46,11 @@ async function send(request: Request) {
   if (!fromScheduler(bearer(request))) return Response.json({ ok: false, error: "unauthorised" }, { status: 401 });
   const started = Date.now();
   const now = new Date();
-  const named = new URL(request.url).searchParams.get("edition");
-
+  const today = londonToday(now);
+  // Naming today's is the same as not naming one: it still waits for 9am.
+  const asked = new URL(request.url).searchParams.get("edition");
+  const named = asked && asked !== today ? asked : null;
   const edition = named ?? emailWeek(now).to;
-  const today = now.toLocaleDateString("en-CA", { timeZone: "Europe/London" });
   if (named ? !picks[named] || named >= today : edition !== today || londonHour(now) < 9) {
     return Response.json({ ok: !named, state: named ? "no such past edition" : "not Sunday 9am yet", cron: Boolean(process.env.CRON_SECRET) }, { status: named ? 404 : 200 });
   }

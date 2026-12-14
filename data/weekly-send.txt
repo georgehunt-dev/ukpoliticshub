@@ -1,0 +1,4 @@
+# Editions of the weekly email sent by request, by their Sunday, newest last.
+# Sundays send themselves (vercel.json); this is for a past week, or for a
+# Sunday the schedule missed. Adding a line and pushing it asks for that one
+# (.github/workflows/weekly-email.yml). Nobody is sent the same one twice.
