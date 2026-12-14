@@ -131,8 +131,13 @@ const usFactors: ThreatFactor[] = [
     score: 45,
     weight: 20,
     evidence:
-      "The Economic Prosperity Deal agreed in May 2025 capped most additional US tariffs on UK goods at 10% and gave relief on steel and cars. In June 2026 the President threatened a 100% tariff on countries with digital services taxes, which the UK has, saying it would “supersede Trade Deals”. In November the UK was left out of a new round of proposed US tariffs on 14 trading partners. A deal that exists but is publicly conditional is worth less than one that is settled.",
+      "The Economic Prosperity Deal agreed in May 2025 capped most additional US tariffs on UK goods at 10% and gave relief on steel and cars. The US Supreme Court struck down the basis for that tariff in February 2026, and since July UK goods have faced a 10% tariff under separate forced-labour rules. In June 2026 the President threatened a 100% tariff on countries with digital services taxes, which the UK has, saying it would “supersede Trade Deals”. In November the UK was left out of a new round of proposed US tariffs on 14 trading partners. A deal that exists but is publicly conditional is worth less than one that is settled.",
     sources: [
+      {
+        label: "ITV News, Trump to hit 60 countries with fresh tariffs including new 10% UK levy",
+        url: "https://www.itv.com/news/2026-07-23/trump-to-hit-60-countries-with-fresh-tariffs-including-new-10-uk-levy",
+        date: "2026-07-23",
+      },
       {
         label: "LBC, Trump threatens 100% tariff on countries taxing US tech firms",
         url: "https://www.lbc.co.uk/article/trump-uk-tariff-tax-tech-firms-5HjdcCf_2/",
@@ -211,7 +216,7 @@ const natoFactors: ThreatFactor[] = [
     score: 65,
     weight: 25,
     evidence:
-      "NATO members agreed in July 2025 to reach 5% of GDP by 2035: 3.5% on core defence and 1.5% on related security. NATO estimates UK core defence spending at 2.32% of GDP in 2025 and 2.56% in 2026, by calendar year. On the government's own financial-year plan, now fully funded, spending reaches 2.7% from 2027-28. The October 2026 Budget set 2030 as the target date for 3%, which is not yet funded (the OBR puts the extra cost at £17.3bn in 2029-30), and restated 3.5% by 2035, with the path to be set out at the 2027 Spending Review. On a stated and partly funded path to the target; not there yet.",
+      "NATO members agreed in June 2025 to reach 5% of GDP by 2035: 3.5% on core defence and 1.5% on related security. NATO estimates UK core defence spending at 2.32% of GDP in 2025 and 2.56% in 2026, by calendar year. On the government's own financial-year plan, now fully funded, spending reaches 2.7% from 2027-28. The October 2026 Budget set 2030 as the target date for 3%, which is not yet funded (the OBR puts the extra cost at £17.3bn in 2029-30), and restated 3.5% by 2035, with the path to be set out at the 2027 Spending Review. On a stated and partly funded path to the target; not there yet.",
     sources: [
       {
         label: "NATO, Defence investment of NATO countries (2014-2026)",
@@ -255,7 +260,7 @@ const natoFactors: ThreatFactor[] = [
       {
         label: "UK Defence Journal, Royal Navy shadowed 61 Russian warships around UK waters",
         url: "https://ukdefencejournal.org.uk/royal-navy-shadowed-61-russian-warships-around-uk-waters/",
-        date: "2026-06-01",
+        date: "2026-08-05",
       },
     ],
   },
@@ -428,7 +433,7 @@ const europeFactors: ThreatFactor[] = [
 
 /* ── The assessments ──────────────────────────────────────────────────── */
 
-const ASSESSED_ON = "2026-12-06";
+const ASSESSED_ON = "2026-12-14";
 
 export const assessments: Assessment[] = [
   {
@@ -453,11 +458,11 @@ export const assessments: Assessment[] = [
       },
     },
     dispute: {
-      text: "Russia's embassy in London has called the undersea-cable allegations \"completely groundless\".",
+      text: "Russia's embassy in London called the UK's undersea-cable allegations \"completely groundless\" in January 2025, and denied them again in April 2026.",
       source: {
-        label: "Breaking Defense, UK accuses Russia of covert submarine operation threatening undersea cables",
-        url: "https://breakingdefense.com/2026/04/uk-accuses-russia-of-covert-submarine-operation-threatening-undersea-cables/",
-        date: "2026-04-01",
+        label: "Reuters via Yahoo News, Russia says it does not threaten undersea cables after UK raises alarm",
+        url: "https://www.yahoo.com/news/russia-says-does-not-threaten-124105991.html",
+        date: "2025-01-24",
       },
     },
   },
@@ -469,7 +474,7 @@ export const assessments: Assessment[] = [
     kind: "threat",
     summary: "The most direct pressure of the three: plots against people living here.",
     standfirst:
-      "The Prime Minister has attributed a plot against RAF Fairford to Iran's Revolutionary Guard, and MI5 reports more than fifty Iran-linked arrests in the UK in a year, the work run substantially through criminal proxies. Iran sits alongside Russia on the enhanced tier of the Foreign Influence Registration Scheme, and the Revolutionary Guard was designated under new state-threats law in July 2026. The score is held down by the disruption record: these plots are known because they were stopped.",
+      "The Prime Minister has attributed a plot against RAF Fairford to Iran's Revolutionary Guard, and MI5 reports more than fifty Iran-linked arrests in the UK in a year, the work run substantially through criminal proxies. Iran sits alongside Russia on the enhanced tier of the Foreign Influence Registration Scheme, and the Revolutionary Guard was designated under new state-threats law in July 2026. The score is held down by the disruption record: most of the known plots were stopped, though an arson campaign was carried out.",
     factors: factorsFrom(READINGS_BY_SLUG.iran),
     assessedOn: ASSESSED_ON,
     official: {
@@ -499,7 +504,7 @@ export const assessments: Assessment[] = [
     kind: "threat",
     summary: "Broad espionage and cyber activity, but no top-tier UK designation.",
     standfirst:
-      "Espionage alerts to parliamentarians and universities, a Five Eyes bulletin on intelligence officers posing as recruiters, the first convictions for China-connected national security offences, and continual cyber activity. What holds the score below Russia and Iran is that the UK has not placed China on the enhanced tier of the Foreign Influence Registration Scheme, having considered specifying selected state-linked bodies instead.",
+      "Espionage alerts to parliamentarians and universities, a Five Eyes bulletin on intelligence officers posing as recruiters, the first convictions for China-connected national security offences, and continual cyber activity. Two things hold the score below Russia and Iran: no sabotage, arson or lethal plotting here has been laid at China's door, and the UK has not placed China on the enhanced tier of the Foreign Influence Registration Scheme, having considered specifying selected state-linked bodies instead.",
     factors: factorsFrom(READINGS_BY_SLUG.china),
     assessedOn: ASSESSED_ON,
     dispute: {

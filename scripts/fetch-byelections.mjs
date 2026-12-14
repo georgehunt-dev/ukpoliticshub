@@ -2,6 +2,7 @@
  * UK council by-elections and who is standing in them: upcoming ones fetched
  * fresh, past ones kept as they were last written.
  * Run: node scripts/fetch-byelections.mjs
+ * To fill a gap in the past: --from=2026-09-18 starts at that day instead.
  *
  * Source is Democracy Club's open election database, which is the only free
  * register of UK local by-elections and their candidates. Candidates are only
@@ -38,6 +39,12 @@ const OUT = path.join(process.cwd(), "data", "generated", "byelections.json");
 const HORIZON_DAYS = 60;
 /** How far back to look for results still to be recorded. */
 const RESULTS_LOOKBACK_DAYS = 120;
+/**
+ * How long a result with a winner but no vote counts is asked about again.
+ * Scottish wards count in rounds and often never get one figure each, so
+ * without a limit every run would re-read months of settled polling days.
+ */
+const COUNTS_LOOKBACK_DAYS = 30;
 
 /** Democracy Club's party names to our own party pages. */
 const PARTY_SLUGS = new Map([
@@ -164,9 +171,11 @@ function slugFor(ballotId) {
 }
 
 const today = new Date();
+/** Where to start: today, unless a gap in the past is being filled. */
+const start = new Date(process.argv.find((arg) => arg.startsWith("--from="))?.slice(7) ?? today);
 const horizon = new Date(today.getTime() + HORIZON_DAYS * 86_400_000);
 
-console.log(`Looking for polls between ${isoDay(today)} and ${isoDay(horizon)}…`);
+console.log(`Looking for polls between ${isoDay(start)} and ${isoDay(horizon)}…`);
 
 /**
  * One request per day in range, asking for that day's ballots exactly. Paging
@@ -177,7 +186,7 @@ console.log(`Looking for polls between ${isoDay(today)} and ${isoDay(horizon)}�
  */
 const to = isoDay(horizon);
 const ballots = [];
-for (let t = today.getTime(); isoDay(new Date(t)) <= to; t += 86_400_000) {
+for (let t = start.getTime(); isoDay(new Date(t)) <= to; t += 86_400_000) {
   const day = isoDay(new Date(t));
   let next = `${ELECTIONS}?poll_open_date=${day}&identifier_type=ballot&limit=100`;
   while (next) {
@@ -185,7 +194,11 @@ for (let t = today.getTime(); isoDay(new Date(t)) <= to; t += 86_400_000) {
     if (!page) break;
     ballots.push(
       ...(page.results ?? []).filter(
-        (e) => e.identifier_type === "ballot" && !e.cancelled && !e.deleted && e.poll_open_date === day
+        (e) =>
+          e.identifier_type === "ballot" && !e.cancelled && !e.deleted && e.poll_open_date === day &&
+          // Council wards only: a mayor or a police commissioner has no ward,
+          // and the pages would print a blank where its name should be.
+          e.organisation?.common_name && e.division?.name
       )
     );
     next = page.next ? page.next.replace(/^http:/, "https:") : null;
@@ -341,7 +354,8 @@ function resultFrom(ballot, rows) {
   };
 }
 
-const lookback = isoDay(new Date(today.getTime() - RESULTS_LOOKBACK_DAYS * 86_400_000));
+const lookback = isoDay(new Date(Math.min(start.getTime(), today.getTime() - RESULTS_LOOKBACK_DAYS * 86_400_000)));
+const countsLookback = isoDay(new Date(Math.min(start.getTime(), today.getTime() - COUNTS_LOOKBACK_DAYS * 86_400_000)));
 const pending = days.filter(
   (day) =>
     day.date >= lookback &&
@@ -349,7 +363,9 @@ const pending = days.filter(
     day.ballots.some(
       (ballot) =>
         !ballot.result ||
-        (ballot.result.origin === "democracy-club" && ballot.result.counts?.some((c) => c.votes == null))
+        (day.date >= countsLookback &&
+          ballot.result.origin === "democracy-club" &&
+          ballot.result.counts?.some((c) => c.votes == null))
     )
 );
 let recorded = 0;

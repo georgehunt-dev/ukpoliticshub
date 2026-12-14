@@ -54,7 +54,7 @@ export default function PollDetail() {
         <div className="min-w-0 border-t border-rule-strong pt-6">
           <p className="kicker">The polls we can link</p>
           <h2 className="mt-2 font-display text-[2rem] leading-[1.04] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3rem]">
-            Every poll, at source
+            Recent polls, at source
           </h2>
           <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
             As of {formatDate(POLL_AVERAGE_AS_OF)}. Each links to the pollster&rsquo;s own write-up,

@@ -385,7 +385,7 @@ function figureAnswer(key: FigureKey): Answer {
         .join(" ");
       return {
         covered: true,
-        answer: `${partyBySlug[pollAverage[0].party].shortName} lead the polling average by ${lead} points. ${top} This is the rolling average of British Polling Council polls as of ${formatDate(POLL_AVERAGE_AS_OF)}, from ${POLL_AVERAGE_SOURCE.label}.`,
+        answer: `${partyBySlug[pollAverage[0].party].shortName} lead the polling average by ${lead} points. ${top} This is the rolling average of published voting-intention polls as of ${formatDate(POLL_AVERAGE_AS_OF)}, from ${POLL_AVERAGE_SOURCE.label}.`,
         sources: [{ label: "The polls", href: "/polls" }],
       };
     }

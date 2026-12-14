@@ -81,7 +81,7 @@ async function json(url, tries = 4) {
   }
 }
 
-const strip = (v) => (v ? v.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() : null);
+const strip = (v) => (v ? v.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim() : null);
 
 /** Great-circle distance in kilometres. */
 function km(aLat, aLon, bLat, bLon) {

@@ -64,7 +64,7 @@ export const russiaReadings: Reading[] = [
       {
         label: "Yahoo News / Reuters, UK monitors Russian spy ship, steps up undersea cable protection",
         url: "https://www.yahoo.com/news/uk-monitors-russian-spy-ship-141154948.html",
-        date: "2025-11-19",
+        date: "2025-01-22",
       },
     ],
   },
@@ -72,8 +72,18 @@ export const russiaReadings: Reading[] = [
     factor: "cyber",
     score: 58,
     evidence:
-      "Persistent Russian state and state-tolerated criminal activity against UK energy, water, health and telecoms networks. Through 2026 the activity has been attributed on the record rather than inferred, and in July the UK sanctioned the FSB's 16th Centre and the Turla group for cyber espionage and sabotage against European networks. The NCSC's 2026 Annual Review calls Russia “the most audacious cyber threat to the UK”. Steady-state pressure rather than a new step change since the summer.",
+      "Persistent Russian state and state-tolerated criminal activity against UK energy, water, health and telecoms networks. Through 2026 the activity has been attributed on the record rather than inferred: in July the UK sanctioned 24 people and organisations over Russian cyber operations and blamed the FSB's Centre 16 for an attack on Poland's power grid. On 14 December it said the same unit was “almost certainly” behind a June cyber attack on UK energy infrastructure, the first of its kind here, and sanctioned it; the impact was limited and supplies were not at risk. Russia calls the claim baseless. The NCSC's 2026 Annual Review calls Russia “the most audacious cyber threat to the UK”.",
     sources: [
+      {
+        label: "Infosecurity Magazine, UK blames Russia's FSB for June cyber attack on energy sector",
+        url: "https://www.infosecurity-magazine.com/news/uk-fsb-centre-16-energy-cyber/",
+        date: "2026-12-14",
+      },
+      {
+        label: "GOV.UK, UK and EU strike Russian cyber networks with new sanctions",
+        url: "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+        date: "2026-07-13",
+      },
       {
         label: "NCSC, Annual Review 2026: the cyber threat to the UK",
         url: "https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/cyber-threat-uk",
@@ -96,7 +106,7 @@ export const russiaReadings: Reading[] = [
     factor: "military",
     score: 64,
     evidence:
-      "UK defence officials say Russian submarines have been deployed alongside the survey vessel Yantar (part of Russia's GUGI deep-sea unit) to map and potentially sabotage cables and pipelines near the UK, including the Britain–Ireland gas interconnector, and the government has stood up an Undersea Infrastructure Security Oversight Board in response. Separately the Royal Navy was activated 116 times during 2025–26 to shadow 61 Russian warships and 28 merchant vessels inside the UK Exclusive Economic Zone, and through October 2026 it tracked the intelligence ship Viktor Leonov off the Outer Hebrides and Russian warships escorting sanctioned cargo ships through the Channel. The naval activity is monitored transit; the undersea mapping is not. Russia's embassy calls the cable claims “completely groundless”. On 27 August 2026 the Russian Foreign Ministry threatened for the first time to strike UK military targets “inside and outside Ukraine”, after Britain declassified Storm Shadow component designs for Ukrainian production. This is declared posture rather than action, and nothing has been struck, which is why the score sits well short of the top of the band.",
+      "In April 2026 the then Defence Secretary said the UK had tracked an Akula-class submarine and two surveillance submarines from Russia's GUGI deep-sea unit for more than a month, as they spent time over undersea cables and pipelines. There was no evidence of damage. The government has stood up an Undersea Infrastructure Security Oversight Board in response. Separately the Royal Navy was activated 116 times during 2025–26 to shadow 61 Russian warships and 28 merchant vessels inside the UK Exclusive Economic Zone, and through October 2026 it tracked the intelligence ship Viktor Leonov off the Outer Hebrides and Russian warships escorting sanctioned cargo ships through the Channel. The naval activity is monitored transit; the undersea mapping is not. Russia's embassy denied it, having called earlier cable claims “completely groundless” in January 2025. On 27 August 2026 the Russian Foreign Ministry threatened to strike UK military targets “inside and outside Ukraine”, as it first had in May 2024, after Britain declassified Storm Shadow component designs for Ukrainian production. This is declared posture rather than action, and nothing has been struck, which is why the score sits well short of the top of the band.",
     sources: [
       {
         label: "Royal Navy, Royal Navy intercepts Russian intelligence vessel and warships across three intensive operations",
@@ -117,7 +127,7 @@ export const russiaReadings: Reading[] = [
         label:
           "Breaking Defense. UK accuses Russia of covert submarine operation threatening undersea cables",
         url: "https://breakingdefense.com/2026/04/uk-accuses-russia-of-covert-submarine-operation-threatening-undersea-cables/",
-        date: "2026-04-01",
+        date: "2026-04-09",
       },
       {
         label: "CNN, Russian spy ship enters British waters and directs lasers at military pilots",
@@ -127,7 +137,7 @@ export const russiaReadings: Reading[] = [
       {
         label: "UK Defence Journal, Royal Navy shadowed 61 Russian warships around UK waters",
         url: "https://ukdefencejournal.org.uk/royal-navy-shadowed-61-russian-warships-around-uk-waters/",
-        date: "2026-06-01",
+        date: "2026-08-05",
       },
     ],
   },
@@ -135,7 +145,7 @@ export const russiaReadings: Reading[] = [
     factor: "designation",
     score: 74,
     evidence:
-      "Russia is a specified foreign power under the enhanced tier of the Foreign Influence Registration Scheme, one of only two states so designated. On 13 July 2026 the UK designated 24 individuals and entities over Russian cyber operations, and the same day designated the GRU Volunteer Corps under the new National Security (State Threats) Act. Ministers attribute plainly: “We see you, we know what you're doing, and we will not shy away from robust action to protect this country”, and in October 2026 the MI5 Director General called Russia “aggressor number one”. No national threat level has been raised on account of Russia, which is the strongest available signal that the UK does not assess an attack as imminent.",
+      "Russia is a specified foreign power under the enhanced tier of the Foreign Influence Registration Scheme, one of only two states so designated. On 13 July 2026 the UK designated 24 individuals and entities over Russian cyber operations, and the same day announced it was designating the GRU Volunteer Corps under the new National Security (State Threats) Act. Ministers attribute plainly, as the then Defence Secretary did over the submarines in April 2026: “we see you”. In October 2026 the MI5 Director General called Russia “aggressor number one”. No national threat level has been raised on account of Russia, which is the strongest available signal that the UK does not assess an attack as imminent.",
     sources: [
       {
         label: "The Independent via AOL, UK proscribes Iran's IRGC as national security threat",
@@ -156,7 +166,7 @@ export const russiaReadings: Reading[] = [
       {
         label: "Yahoo News / Reuters, UK monitors Russian spy ship, steps up undersea cable protection",
         url: "https://www.yahoo.com/news/uk-monitors-russian-spy-ship-141154948.html",
-        date: "2025-11-19",
+        date: "2025-01-22",
       },
     ],
   },
@@ -164,8 +174,13 @@ export const russiaReadings: Reading[] = [
     factor: "direction",
     score: 70,
     evidence:
-      "Russian naval activity around the UK is up roughly 30% over two years, and the government has created new machinery to watch undersea infrastructure. Against that, the war in Ukraine continues to absorb the bulk of Russian conventional capacity, and two short truces in 2026 were humanitarian pauses rather than settlements. The trajectory sharpened in August 2026: an explicit threat against UK military targets, Britain told it was “one step away” from legal complicity and warned of “catastrophic consequences”. In October MI5 said Russian services were “once again escalating their attempts at hybrid warfare”,. No further step since August, but no easing either: there is no ceasefire in Ukraine.",
+      "Russian naval activity around the UK is up roughly 30% over two years, and the government has created new machinery to watch undersea infrastructure. Against that, the war in Ukraine continues to absorb the bulk of Russian conventional capacity, and two short truces in 2026 were humanitarian pauses rather than settlements. The trajectory sharpened in August 2026: an explicit threat against UK military targets, Britain told it was “one step away” from legal complicity and warned of “catastrophic consequences”. In October MI5 said Russian services were “once again escalating their attempts at hybrid warfare”, and in December the UK blamed the FSB for a June cyber attack on its energy infrastructure. Nor is there easing: there is no lasting ceasefire in Ukraine, only two short truces agreed for the new year and Orthodox Christmas.",
     sources: [
+      {
+        label: "Al Jazeera, Russia, Ukraine agree holiday ceasefire: will it hold?",
+        url: "https://www.aljazeera.com/news/2026/12/12/russia-ukraine-agree-holiday-ceasefire-will-it-hold",
+        date: "2026-12-12",
+      },
       {
         label: "RTÉ, Russia kills at least 12 in 'massive' attack on Ukraine",
         url: "https://www.rte.ie/news/world/2026/1205/1601776-ukraine-russia-talks/",
@@ -189,7 +204,7 @@ export const russiaReadings: Reading[] = [
       {
         label: "UK Defence Journal, Royal Navy shadowed 61 Russian warships around UK waters",
         url: "https://ukdefencejournal.org.uk/royal-navy-shadowed-61-russian-warships-around-uk-waters/",
-        date: "2026-06-01",
+        date: "2026-08-05",
       },
       {
         label: "Wikipedia, 2026 Russo-Ukrainian truce",
@@ -237,8 +252,8 @@ export const chinaReadings: Reading[] = [
       },
       {
         label: "CNN, Chinese spies using LinkedIn to target British lawmakers, MI5 warns",
-        url: "https://www.cnn.com/2025/11/12/uk/mi5-china-spy-warning-uk-parliament-intl",
-        date: "2025-11-12",
+        url: "https://www.cnn.com/2025/11/18/uk/britain-china-spy-linkedin-mi5-latam-intl",
+        date: "2025-11-18",
       },
     ],
   },
@@ -309,8 +324,8 @@ FIRS_ENHANCED
       },
       {
         label: "CNN, Chinese spies using LinkedIn to target British lawmakers, MI5 warns",
-        url: "https://www.cnn.com/2025/11/12/uk/mi5-china-spy-warning-uk-parliament-intl",
-        date: "2025-11-12",
+        url: "https://www.cnn.com/2025/11/18/uk/britain-china-spy-linkedin-mi5-latam-intl",
+        date: "2025-11-18",
       },
     ],
   },
@@ -321,7 +336,7 @@ export const iranReadings: Reading[] = [
     factor: "uk-soil",
     score: 74,
     evidence:
-      "In October 2026 the Prime Minister told the Commons that a plot against RAF Fairford, the Gloucestershire base used by US bombers, was “almost certainly” directed by Iran's Islamic Revolutionary Guard Corps (IRGC); two men have been charged and the case is untested. In July the then Foreign Secretary said IRGC Qods Force members “almost certainly directed” an arson campaign claimed against Jewish and Israeli-linked sites in Britain, including four Hatzola ambulances in Golders Green. MI5 says Iran-linked operations led to more than fifty arrests in the UK in the twelve months to October 2026, with targeting widening to military sites. Iran works extensively through criminal proxies, which widens its reach while blurring attribution. The highest score any state carries on this factor, held short of the top of the band because the plots were disrupted.",
+      "In October 2026 the Prime Minister told the Commons that a plot against RAF Fairford, the Gloucestershire base used by US bombers, was “almost certainly” directed by Iran's Islamic Revolutionary Guard Corps (IRGC); two men have been charged and the case is untested. In July the then Foreign Secretary said IRGC Qods Force members “almost certainly directed” an arson campaign claimed against Jewish and Israeli-linked sites in Britain, including four Hatzola ambulances in Golders Green. MI5 says Iran-linked operations led to more than fifty arrests in the UK in the twelve months to October 2026, with targeting widening to military sites. Iran works extensively through criminal proxies, which widens its reach while blurring attribution. The highest score any state carries on this factor, held short of the top of the band because most of the known plots were disrupted.",
     sources: [
       {
         label: "The National, Burnham challenged over IRGC after airbase plot",
@@ -346,7 +361,7 @@ export const iranReadings: Reading[] = [
       {
         label: "MI5, Director General's annual threat lecture",
         url: "https://www.mi5.gov.uk/news/director-general-annual-threat-update",
-        date: "2025-10-08",
+        date: "2025-10-16",
       },
     ],
   },
@@ -364,7 +379,7 @@ export const iranReadings: Reading[] = [
       {
         label: "MI5, Director General's annual threat lecture",
         url: "https://www.mi5.gov.uk/news/director-general-annual-threat-update",
-        date: "2025-10-08",
+        date: "2025-10-16",
       },
     ],
   },
@@ -387,7 +402,7 @@ export const iranReadings: Reading[] = [
       {
         label: "MI5, Director General's annual threat lecture",
         url: "https://www.mi5.gov.uk/news/director-general-annual-threat-update",
-        date: "2025-10-08",
+        date: "2025-10-16",
       },
     ],
   },
@@ -494,7 +509,7 @@ export const scoreChanges: Record<string, ScoreChange[]> = {
       from: 52,
       to: 64,
       reason:
-        "Russia threatened for the first time to strike UK military targets inside and outside Ukraine, after Britain declassified Storm Shadow component designs for Ukrainian production. Moved well short of the top of the band because this is declared posture, not action: nothing has been struck, and scoring a threat as though it were an attack is what discredits an index.",
+        "Russia threatened to strike UK military targets inside and outside Ukraine, after Britain declassified Storm Shadow component designs for Ukrainian production. Moved well short of the top of the band because this is declared posture, not action: nothing has been struck, and scoring a threat as though it were an attack is what discredits an index.",
       source: {
       label: "Al Jazeera, Russia warns it could target UK in response to Kyiv firing British missiles",
       url: "https://www.aljazeera.com/news/2026/8/27/russia-warns-it-could-target-uk-in-response-to-kyiv-firing-british-missiles",
@@ -533,7 +548,7 @@ export const scoreChanges: Record<string, ScoreChange[]> = {
       from: 50,
       to: 58,
       reason:
-        "Activity through 2026 has been attributed on the record rather than inferred, including the sanctioning of the FSB's 16th Centre and Turla for espionage and sabotage against European networks.",
+        "Activity through 2026 has been attributed on the record rather than inferred, including UK sanctions on 24 people and organisations, and the naming of the FSB's Centre 16 over an attack on Poland's power grid.",
       source: {
       label: "Help Net Security, EU and UK blacklist Russia's cyber operators",
       url: "https://www.helpnetsecurity.com/2026/07/13/eu-uk-russia-cyber-activity-sanctions/",

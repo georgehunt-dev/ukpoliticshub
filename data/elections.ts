@@ -55,7 +55,12 @@ export type ResultImage =
  * the two in step. A contest with no single winner (a day of local and
  * devolved elections) has none.
  */
-export type ResultWinner = { name: string; party: PartySlug; share: number };
+export type ResultWinner = {
+  name: string;
+  /** One of our six, or a party we have no page for, as Parliament names and colours it. */
+  party: PartySlug | { shortName: string; colour: string };
+  share: number;
+};
 
 /** Contests already held in this Parliament that tell you something. */
 export const recentResults: {
@@ -133,12 +138,52 @@ export const recentResults: {
     },
   },
   {
+    name: "Aberdeen South by-election",
+    date: "2026-06-18",
+    headline: "Conservatives take Aberdeen South from the SNP",
+    detail:
+      "Douglas Lumsden won the seat with 49.5% and a majority of 6,050 over the SNP, who had held it by 3,758 in 2024. Reform UK came third on 8.6% and Labour fourth on 5.4%, down from second. Turnout fell from 59.9% to 38.0%.",
+    winner: { name: "Douglas Lumsden", party: "conservative", share: 49.5 },
+    image: {
+      kind: "portrait",
+      slug: "douglas-lumsden",
+      name: "Douglas Lumsden",
+      caption: "Douglas Lumsden, returned for Aberdeen South",
+    },
+    source: {
+      label: "UK Parliament, By-election for Aberdeen South on 18 June 2026",
+      url: "https://electionresults.parliament.uk/elections/4553",
+      date: "2026-06-18",
+    },
+  },
+  {
+    name: "Arbroath and Broughty Ferry by-election",
+    date: "2026-06-18",
+    headline: "SNP hold Arbroath and Broughty Ferry",
+    // Parliament's page prints the majority as 5,178; its own vote counts
+    // (9,802 and 4,524), and its Members API, make it 5,278.
+    detail:
+      "Lara Bird held the seat for the SNP on 41.2%, with a majority of 5,278 over the Conservatives, up from 859 over Labour in 2024. Reform UK came third on 18.3% and Labour fourth on 15.4%. Turnout fell from 57.9% to 31.3%.",
+    winner: { name: "Lara Bird", party: { shortName: "SNP", colour: "#fff685" }, share: 41.2 },
+    image: {
+      kind: "portrait",
+      slug: "lara-bird",
+      name: "Lara Bird",
+      caption: "Lara Bird, returned for Arbroath and Broughty Ferry",
+    },
+    source: {
+      label: "UK Parliament, By-election for Arbroath and Broughty Ferry on 18 June 2026",
+      url: "https://electionresults.parliament.uk/elections/4554",
+      date: "2026-06-18",
+    },
+  },
+  {
     name: "Gorton and Denton by-election",
     date: "2026-02-26",
     headline: "Greens win their first ever Westminster by-election",
     detail:
-      "Hannah Spencer took the seat on 41% with a majority above 4,000: the party had never previously exceeded 10% in a by-election. Reform UK second, Labour third. Green membership passed 200,000 within days.",
-    winner: { name: "Hannah Spencer", party: "green", share: 41 },
+      "Hannah Spencer took the seat from Labour on 40.7%, with a majority of 4,402: the party's best by-election share before it was 10.2%, in Somerton and Frome in 2023. Reform UK second, Labour third. Green membership passed 200,000 within days.",
+    winner: { name: "Hannah Spencer", party: "green", share: 40.7 },
     image: {
       kind: "portrait",
       slug: "hannah-spencer",
@@ -146,8 +191,8 @@ export const recentResults: {
       caption: "Hannah Spencer, the Greens' by-election winner",
     },
     source: {
-      label: "Wikipedia, 2026 in United Kingdom politics and government",
-      url: "https://en.wikipedia.org/wiki/2026_in_United_Kingdom_politics_and_government",
+      label: "UK Parliament, By-election for Gorton and Denton on 26 February 2026",
+      url: "https://electionresults.parliament.uk/elections/4531",
       date: "2026-02-26",
     },
   },
@@ -164,6 +209,25 @@ export const recentResults: {
       label: "Wikipedia, 2026 United Kingdom local elections",
       url: "https://en.wikipedia.org/wiki/2026_United_Kingdom_local_elections",
       date: "2026-05-07",
+    },
+  },
+  {
+    name: "Runcorn and Helsby by-election",
+    date: "2025-05-01",
+    headline: "Reform UK take Runcorn and Helsby from Labour by six votes",
+    detail:
+      "Sarah Pochin won by six votes, 12,645 to Labour's 12,639, in a seat Labour had held by 14,696 in 2024. Each took 38.7%. The Conservatives came third on 7.2%. Turnout fell from 59.7% to 46.2%.",
+    winner: { name: "Sarah Pochin", party: "reform", share: 38.7 },
+    image: {
+      kind: "portrait",
+      slug: "sarah-pochin",
+      name: "Sarah Pochin",
+      caption: "Sarah Pochin, returned for Runcorn and Helsby",
+    },
+    source: {
+      label: "UK Parliament, By-election for Runcorn and Helsby on 1 May 2025",
+      url: "https://electionresults.parliament.uk/elections/3929",
+      date: "2025-05-01",
     },
   },
 ];

@@ -63,19 +63,36 @@ function seatLine(slug: string | null | undefined) {
   return { seat, line: parts.join(", ") };
 }
 
+/**
+ * What to take, which depends on where you vote. Photo ID is asked for at
+ * council elections in England and at every election in Northern Ireland, but
+ * not at council elections in Scotland or Wales.
+ */
+function photoId(nation?: string | null) {
+  const card = "If you have none, the free Voter Authority Certificate covers it.";
+  if (nation === "Scotland" || nation === "Wales")
+    return { row: "", title: "You don't need photo ID", note: `It isn't asked for at council elections in ${nation}. It is at general elections.` };
+  if (nation === "Northern Ireland")
+    return { row: " Take photo ID.", title: "You'll need photo ID", note: "A passport, a driving licence or another accepted kind. If you have none, the free Electoral Identity Card covers it." };
+  if (nation === "England")
+    return { row: " Take photo ID.", title: "You'll need photo ID", note: `A passport, a driving licence or another accepted kind. ${card}` };
+  return { row: "", title: "You may need photo ID", note: `It's needed in England and Northern Ireland, but not at council elections in Scotland or Wales. ${card}` };
+}
+
 export function electionReminder(reader: Reader, now = new Date()): Email {
   const mine = seatLine(reader.seatSlug);
   const today = now.toISOString().slice(0, 10);
   const next = upcomingElections.find((e) => e.certainty === "scheduled" && e.date >= today);
   const when = next ? day(next.date, { weekday: "long", day: "numeric", month: "long" }) : null;
   const place = mine?.seat.name ?? "your area";
+  const id = photoId(mine?.seat.nation);
   const subject = when ? `Polling day is ${when}` : "Before polling day";
   const body = `<tr><td class="pad" style="padding:26px 36px 0">${kicker("What to do, and by when")}<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:10px">
 ${ROW("Register to vote", "12 working days before", "Five minutes on GOV.UK. Skip it if you're already registered at your address.")}
 ${ROW("Apply for a postal vote", "11 working days before", "If you can't get to the polling station on the day. The deadline is 5pm.")}
-${ROW("Polling day", when ? esc(day(next!.date)) : "", "Polls are open 7am to 10pm. Take photo ID.")}</table></td></tr>
+${ROW("Polling day", when ? esc(day(next!.date)) : "", `Polls are open 7am to 10pm.${id.row}`)}</table></td></tr>
 <tr><td class="pad" style="padding:22px 36px 0"><table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${RAISED};border-radius:14px"><tr><td style="padding:18px 20px">
-<div style="font:700 18px ${SERIF};color:${INK}">You'll need photo ID</div><div style="font:15px/1.5 ${SANS};color:${FAINT};margin-top:4px">A passport, a driving licence or another accepted kind. If you have none, the free Voter Authority Certificate covers it.</div></td></tr></table></td></tr>
+<div style="font:700 18px ${SERIF};color:${INK}">${id.title}</div><div style="font:15px/1.5 ${SANS};color:${FAINT};margin-top:4px">${id.note}</div></td></tr></table></td></tr>
 <tr><td class="pad" style="padding:26px 36px 0">${kicker("Who's standing")}<div style="font:15px/1.5 ${SANS};color:${FAINT};margin:8px 0 0">The council publishes the candidates about four weeks before polling day. The real reminder lists them here, in alphabetical order of surname.</div></td></tr>
 <tr><td class="pad" style="padding:24px 36px 10px">${button(url("/elections"), "Every election coming up")}</td></tr>
 <tr><td class="pad" style="padding:0 36px 30px">${OUTLINE("https://www.gov.uk/register-to-vote", "Register to vote on GOV.UK")}</td></tr>`;
@@ -85,7 +102,7 @@ ${ROW("Polling day", when ? esc(day(next!.date)) : "", "Polls are open 7am to 10
     "",
     "Register to vote: 12 working days before. https://www.gov.uk/register-to-vote",
     "Apply for a postal vote: 11 working days before, by 5pm.",
-    "Polling day: polls are open 7am to 10pm. Take photo ID.",
+    `Polling day: polls are open 7am to 10pm. ${id.title}.`,
     "",
     url("/elections"),
   ].join("\n");

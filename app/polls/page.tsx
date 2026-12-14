@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Latest UK opinion polls behind the average",
   description:
-    "Every poll behind the rolling average, with fieldwork dates and a link to each pollster's own write-up, plus what has moved since the last update.",
+    "The rolling average and the recent polls we can link, with fieldwork dates and a link to each pollster's own write-up, plus what has moved since the last update.",
   path: "/polls",
 });
 

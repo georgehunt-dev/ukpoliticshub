@@ -187,7 +187,7 @@ export default function HeroRace() {
             </ol>
 
             <p className="rise mt-4 text-[0.9rem] leading-relaxed text-white/80 lg:mt-3 lg:border-t lg:border-white/15 lg:pt-3 lg:text-[0.82rem]" style={{ animationDelay: "0.95s" }}>
-              Rolling average of published British Polling Council polls, in per cent.
+              Rolling average of published voting-intention polls, in per cent.
               <a
                 href={POLL_AVERAGE_SOURCE.url}
                 target="_blank"

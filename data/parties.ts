@@ -27,7 +27,7 @@ const MPS: Record<string, number> = counts.parties;
  * crawlers about the party and comparison pages, so move it when you change
  * a policy row or a leadership entry, and leave it alone for a typo fix.
  */
-export const PARTIES_AS_OF = "2026-12-06";
+export const PARTIES_AS_OF = "2026-12-14";
 
 export const parties: Party[] = [
   /* ── Labour ──────────────────────────────────────────────────────────── */
@@ -208,7 +208,7 @@ export const parties: Party[] = [
     concerns: [
       "Seven Prime Ministers in ten years, two of them Labour, is itself the instability Burnham says he was chosen to end.",
       "The Mandelson affair ran through the first half of 2026: he resigned from the party on 1 February and the Lords on 3 February over the Epstein files, and was arrested on 23 February on suspicion of misconduct in public office. Downing Street's chief of staff and communications director both resigned in the fallout.",
-      "Ipsos finds the public divided on the government's direction and unconvinced it will deliver on immigration and the cost of living, despite Burnham's strong personal ratings.",
+      "Two-thirds (66%) told Ipsos in December 2026 they were dissatisfied with how the government is running the country, and dissatisfaction with Burnham had risen seven points since October to 52%.",
       "The Greens took Gorton and Denton from Labour in February 2026 (the first Green by-election gain in history) with Labour third.",
       "The Greens came second in Holborn and St Pancras in October 2026 on 32.8%, up 22.4 points, though Labour held Keir Starmer's former seat.",
     ],
@@ -246,8 +246,8 @@ export const parties: Party[] = [
       { slug: "john-healey", name: "John Healey", role: "Chancellor of the Exchequer", seat: "MP for Rawmarsh and Conisbrough" },
       { slug: "ed-miliband", name: "Ed Miliband", role: "Foreign Secretary", seat: "MP for Doncaster North", background: "Leader of the Labour Party 2010–2015 and Energy Secretary until July 2026." },
       { slug: "shabana-mahmood", name: "Shabana Mahmood", role: "Home Secretary", seat: "MP for Birmingham Ladywood" },
-      { slug: "wes-streeting", name: "Wes Streeting", role: "Defence Secretary", seat: "MP for Ilford North", background: "Health Secretary from 2024 until the July 2026 reshuffle." },
-      { slug: "yvette-cooper", name: "Yvette Cooper", role: "Health Secretary", seat: "MP for Pontefract, Castleford and Knottingley", background: "Home Secretary from 2024 to 2026." },
+      { slug: "wes-streeting", name: "Wes Streeting", role: "Defence Secretary", seat: "MP for Ilford North", background: "Health Secretary from 2024 until resigning on 14 May 2026; back in the Cabinet since July 2026." },
+      { slug: "yvette-cooper", name: "Yvette Cooper", role: "Health Secretary", seat: "MP for Pontefract, Castleford and Knottingley", background: "Home Secretary from 2024 to 2025, then Foreign Secretary until July 2026." },
       { slug: "alex-norris", name: "Alex Norris", role: "Lord Chancellor and Justice Secretary", seat: "MP for Nottingham North and Kimberley" },
       { slug: "pat-mcfadden", name: "Pat McFadden", role: "Work and Pensions Secretary", seat: "MP for Wolverhampton South East" },
       { slug: "jonathan-reynolds", name: "Jonathan Reynolds", role: "Business, Innovation, Science and Trade Secretary", seat: "MP for Stalybridge and Hyde" },
@@ -317,6 +317,11 @@ export const parties: Party[] = [
       },
     ],
     sources: [
+      {
+        label: "ONS, Long-term international migration, provisional: year ending June 2026",
+        url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/bulletins/longterminternationalmigrationprovisional/yearendingjune2026",
+        date: "2026-11-26",
+      },
       {
         label: "Wikipedia, Burnham ministry",
         url: "https://en.wikipedia.org/wiki/Burnham_ministry",
@@ -482,6 +487,7 @@ export const parties: Party[] = [
     ],
     concerns: [
       "Farage resigned his seat on 8 July 2026 amid parliamentary scrutiny of his personal finances and allegations of undeclared gifts and support, including a reported £5m donation from Christopher Harborne revealed in April 2026 for personal protection.",
+      "The Metropolitan Police opened a criminal investigation in September 2026 into allegations that the party broke donation rules, after an undercover Channel 4 News report. Reform UK denies any wrongdoing.",
       "The Clacton by-election he called on himself was uncontested by every major party, so the 63.3% result is not a competitive test.",
       "Turnout in that by-election fell 14.7 points, and the novelty candidate Count Binface took 26.9%: read by commentators as a protest at the exercise.",
       "The party has lost figures in both directions: Rupert Lowe was suspended in March 2025 over allegations of threatening behaviour and bullying, which he denied, and went on to found a rival party to its right.",
@@ -511,7 +517,7 @@ export const parties: Party[] = [
       role: "Deputy Leader",
       seat: "MP for Boston and Skegness",
       background:
-        "Led the Brexit Party and then Reform UK before handing the leadership back to Farage in 2024. Also leads on business, trade and energy, and would be Deputy Prime Minister were Reform to form a government.",
+        "Chaired the Brexit Party, then led Reform UK from March 2021 before handing the leadership back to Farage in June 2024. Also leads on business, trade and energy, and would be Deputy Prime Minister were Reform to form a government.",
     },
     frontbench: [
       { slug: "robert-jenrick", name: "Robert Jenrick", role: "Treasury spokesman (the party styles him Shadow Chancellor)", seat: "MP for Newark", background: "Conservative Immigration Minister and 2024 leadership runner-up; lost the Conservative whip on 15 January 2026 and joined Reform the same day." },
@@ -537,6 +543,15 @@ export const parties: Party[] = [
           label: "Reform UK, Angus MacIntyre: Reform will end veteran prosecutions",
           url: "https://www.reformparty.uk/news/reform-angus-macintyre-end-veteran-prosecutions",
           date: "2026-11-05",
+        },
+      },
+      {
+        headline: "The Met opens a criminal investigation into allegations that Reform UK broke donation rules; the party denies any wrongdoing",
+        date: "2026-09-09",
+        source: {
+          label: "Channel 4 News, Met Police launch criminal investigation into Reform UK donations",
+          url: "https://www.channel4.com/news/met-police-launch-criminal-investigation-into-reform-uk-donations-after-channel-4-news-report",
+          date: "2026-09-09",
         },
       },
       {
@@ -603,7 +618,7 @@ export const parties: Party[] = [
     mps: MPS.Conservative,
     mpsNote: "The party won 121 at the 2024 general election, reduced since by defections.",
     summary:
-      "The Official Opposition, led by Kemi Badenoch since November 2024. The party suffered its worst general election defeat in 2024 and has since lost senior figures to Reform UK, running third in most 2026 averages until the autumn; by December it was second, narrowly ahead of Reform UK and some six points behind Labour.",
+      "The Official Opposition, led by Kemi Badenoch since November 2024. The party suffered its worst general election defeat in 2024 and has since lost senior figures to Reform UK, running third in most 2026 averages until the autumn; by December it was second, level with Reform UK to within half a point and nearly eight points behind Labour.",
     ideology: ["Conservatism", "Economic liberalism", "Unionism"],
     policies: [
       {
@@ -631,7 +646,7 @@ export const parties: Party[] = [
         summary: "Repeal the Climate Change Act; net zero by 2050 unreachable",
         source: {
           label: "Net zero by 2050 'impossible', says Badenoch, BBC News",
-          url: "https://feeds.bbci.co.uk/news/articles/cly3pnjyzp4o",
+          url: "https://www.bbc.co.uk/news/articles/cly3pnjyzp4o",
         },
         position:
           "Repealing the Climate Change Act. Badenoch argues net zero by 2050 cannot be reached \"without a serious drop in our living standards or by bankrupting us\".",
@@ -740,7 +755,7 @@ export const parties: Party[] = [
       },
       {
         label: "BBC News, Net zero by 2050 'impossible' for UK, says Badenoch",
-        url: "https://feeds.bbci.co.uk/news/articles/cly3pnjyzp4o",
+        url: "https://www.bbc.co.uk/news/articles/cly3pnjyzp4o",
       },
       {
         label: "Local Government Association, Conservative Party manifesto summary",
@@ -759,7 +774,7 @@ export const parties: Party[] = [
     concerns: [
       "A sustained haemorrhage of senior figures to Reform UK: Nadhim Zahawi on 12 January 2026, Robert Jenrick on 15 January after losing the whip for what the party called plotting to defect, and Suella Braverman on 26 January.",
       "Ruth Davidson and Andy Street launched a rival centrist grouping, Prosper UK, on 26 January 2026: pressure from the other flank.",
-      "Seven points behind Labour in the PollCheck seven-poll average at 12 December 2026, and less than a point ahead of Reform UK.",
+      "Nearly eight points behind Labour in the PollCheck seven-poll average at 12 December 2026, and 0.2 points ahead of Reform UK.",
       "Finished behind Restore Britain (a party months old) in the Makerfield by-election in June 2026.",
     ],
     leader: {
@@ -770,7 +785,7 @@ export const parties: Party[] = [
       background:
         "Elected leader on 2 November 2024, the first Black leader of a major UK party. Previously Business and Trade Secretary and Women and Equalities Minister.",
       credibility:
-        "Won a contested leadership election outright and has held her party's polling floor above 19% through a year of defections.",
+        "Won a contested leadership election outright, and the party was back in second place in the polling average by December 2026 after a year of defections.",
       concerns:
         "Has lost three cabinet-rank colleagues to Reform UK in a single month and faces open commentary about whether the party can recover under any leader.",
       sources: [
@@ -888,7 +903,7 @@ export const parties: Party[] = [
       date: "2026-10-09",
     },
     summary:
-      "Zack Polanski won the leadership in September 2025 on an eco-populist platform, and by his own figure membership has grown from about 60,000 then to 220,000 in October 2026. In February 2026 the Greens took Gorton and Denton, their first Westminster by-election win ever, in a seat where the party had never previously passed 10%. In October Polanski stood himself in Holborn and St Pancras and came second to Labour on 32.8%.",
+      "Zack Polanski won the leadership in September 2025 on an eco-populist platform, and by his own figure membership has grown from about 60,000 then to 220,000 in October 2026; internal figures leaked to Sky News that month put it at 213,000, down from 231,000 in the spring. In February 2026 the Greens took Gorton and Denton, their first Westminster by-election win ever, in a seat where the party took 13.2% in 2024. In October Polanski stood himself in Holborn and St Pancras and came second to Labour on 32.8%.",
     ideology: ["Green politics", "Left", "Public ownership"],
     policies: [
       {
@@ -1029,7 +1044,7 @@ export const parties: Party[] = [
       name: "Zack Polanski",
       role: "Leader",
       background:
-        "Elected leader on 2 September 2025. A former member of the London Assembly and previously deputy leader of the party, he campaigns as an \"eco-populist\" and has become one of the most prominent left-wing communicators in British politics.",
+        "Elected leader on 2 September 2025. A member of the London Assembly and previously deputy leader of the party, he campaigns as an \"eco-populist\" and has become one of the most prominent left-wing communicators in British politics.",
       credibility:
         "Membership and poll share have both risen sharply since he took over, and the party won its first ever Westminster by-election under his leadership. Standing himself in Holborn and St Pancras in October 2026, he finished second to Labour on 32.8%, up 22.4 points on the Greens' 2024 share.",
       sources: [
@@ -1112,6 +1127,10 @@ export const parties: Party[] = [
     ],
     sources: [
       {
+        label: "JNS, UK Greens lose 18,000 members (citing Sky News)",
+        url: "https://www.jns.org/news/world/uk-greens-lose-18-000-members-amid-zionism-is-racism-row",
+      },
+      {
         label: "Wikipedia, Green Party of England and Wales",
         url: "https://en.wikipedia.org/wiki/Green_Party_of_England_and_Wales",
       },
@@ -1143,7 +1162,7 @@ export const parties: Party[] = [
           url: "https://www.libdems.org.uk/press/release/ed-davey-launches-plan-for-free-personal-care-to-end-hospital-crisis-and-help-people-stay-in-their-own-homes",
         },
         position:
-          "Free personal care for everyone who needs it, costed at £2.7bn a year by 2028–29 and funded by reversing tax cuts given to the large banks since 2016, so that nobody has to sell their home to pay for personal care. Alongside it a Carer's Minimum Wage set £2 above the minimum wage, a Royal College of Care Workers, and Carer's Allowance raised by £20 a week with eligibility extended to anyone earning under £183 a week.",
+          "Free personal care for everyone who needs it, costed at £2.7bn a year by 2028–29 and funded by reversing tax cuts given to the large banks since 2016, so that nobody has to sell their home to pay for personal care. Alongside it a Carer's Minimum Wage set £2 above the minimum wage, a Royal College of Care Workers, and Carer's Allowance raised by £20 a week.",
         caveat:
           "Analysts have welcomed the seriousness of the reform while questioning whether the funding stream covers the long-run cost.",
       },
@@ -1239,10 +1258,14 @@ export const parties: Party[] = [
         position:
           "Protect the BBC, S4C, BBC Alba and Channel 4 as independent, publicly owned public service broadcasters. The party also backs Leveson-compliant press regulation and an \"Anti-SLAPP Law\" to protect free speech and media scrutiny.",
         caveat:
-          "From the 2024 manifesto; we have not found a Liberal Democrat position on the licence fee or the renewal of the BBC Charter, which expires at the end of 2027.",
+          "Mostly from the 2024 manifesto. In March 2026 the party also called for a permanent BBC Charter that only a two-thirds majority in Parliament could overturn. We have not found a position on the licence fee.",
       },
     ],
     policySources: [
+      {
+        label: "Liberal Democrats, Lib Dems call for permanent BBC charter",
+        url: "https://www.libdems.org.uk/press/release/lib-dems-call-for-permanent-bbc-charter-to-protect-it-from-a-future-reform-government",
+      },
       {
         label: "Liberal Democrats, Ed Davey launches plan for free personal care",
         url: "https://www.libdems.org.uk/press/release/ed-davey-launches-plan-for-free-personal-care-to-end-hospital-crisis-and-help-people-stay-in-their-own-homes",
@@ -1262,7 +1285,7 @@ export const parties: Party[] = [
       "A large and effective ground operation in southern English seats taken from the Conservatives.",
     ],
     concerns: [
-      "Polling 9.6% in the PollCheck seven-poll average at 12 December 2026, below its 2024 vote share and just behind the Greens, in fifth place.",
+      "Polling 8.9% in the PollCheck seven-poll average at 12 December 2026, below its 2024 vote share and about a point behind the Greens, in fifth place.",
       "The heavy focus on Farage, by one count, more than 30 references at the party's conference, far more than to the Prime Minister: has drawn criticism that it crowds out a distinct offer of its own.",
       "The party's seat total rests on tactical anti-Conservative voting in southern seats, a coalition that a three-way national race makes harder to hold.",
       "In October 2026 the Treasury frontbencher Charlie Maynard resigned, reportedly to force a confidence vote in Davey; after a meeting of Lib Dem MPs on 13 October no vote was held and Davey remained leader.",
@@ -1364,7 +1387,7 @@ export const parties: Party[] = [
     spectrumNote:
       "The furthest right of the six on our placement. Political scientists classify it as far-right; the party rejects that description. Both are set out under Credibility and concerns below.",
     spectrumGloss: "Newest of the six; its own classification is contested.",
-    founded: "Pressure group 30 June 2025; registered as a party 13 February 2026",
+    founded: "Pressure group 30 June 2025; registered as a party 20 March 2026",
     mps: MPS["Restore Britain"],
     mpsNote: "Rupert Lowe, in Great Yarmouth.",
     membership: "130,000 (June 2026)",
@@ -1377,7 +1400,7 @@ export const parties: Party[] = [
     // and 9 for Great Yarmouth First, its local affiliate.
     councillors: "30, plus 9 for the affiliated Great Yarmouth First",
     summary:
-      "Founded by Rupert Lowe after his departure from Reform UK, Restore Britain registered as a party in February 2026 and polls at around 5%. It is the newest of the six parties tracked here and the only one whose classification is itself contested: academics describe it as far-right and ethno-nationalist, and the party calls that a smear.",
+      "Founded by Rupert Lowe after his departure from Reform UK, Restore Britain became a party in February 2026 and polls at around 5%. It is the newest of the six parties tracked here and the only one whose classification is itself contested: academics describe it as far-right and ethno-nationalist, and the party calls that a smear.",
     ideology: ["Further right", "Immigration restriction", "British nationalism"],
     policies: [
       {
@@ -1391,7 +1414,7 @@ export const parties: Party[] = [
         position:
           "The furthest-reaching platform of the six: abolition of the asylum system and what the party calls the largest deportation programme in Britain's history, set out in a paper, Mass Deportations: Legitimacy, Legality and Logistics, which proposes removing everyone in the UK illegally within three years. A further paper, in October 2026, proposes a 30,000-place secure detention estate for illegal arrivals within 12 months of the party taking office. The overall target is net-negative immigration.",
         caveat:
-          "Legal scholars and migration researchers question whether removals on this scale are achievable within any Western legal framework, and the paper's own title concedes legitimacy and legality are open questions.",
+          "Legal scholars and migration researchers question whether removals on this scale are achievable within any Western legal framework.",
       },
       {
         area: "crime",
@@ -1524,7 +1547,7 @@ export const parties: Party[] = [
       },
     ],
     credibility: [
-      "Went from registration in February 2026 to roughly 4% in national polling and 130,000 members by June.",
+      "Went from its launch as a party in February 2026 to roughly 4% in national polling and 130,000 members by June.",
       "Took 6.8% at the Makerfield by-election in June 2026, finishing third: ahead of the Conservatives.",
       "30 councillors in December 2026, plus 9 for its affiliate Great Yarmouth First, which won all ten seats it contested in the May 2026 local elections.",
     ],
@@ -1533,7 +1556,7 @@ export const parties: Party[] = [
       "The party has echoed the \"Great Replacement\" conspiracy theory in claims about demographic change by 2070.",
       "Hope Not Hate documented endorsements by British neo-Nazis in April 2026, including figures from Patriotic Alternative and former BNP, British Democratic Party and For Britain officials. Restore Britain describes such characterisations as smear campaigns.",
       "Its leader was suspended from Reform UK in March 2025 over allegations of threatening behaviour and bullying, which he denies; in May 2025 the Crown Prosecution Service said he would not face charges over the threats allegation, citing insufficient evidence.",
-      "Public recognition of Lowe is low: fewer than one in ten voters could identify him, with visibility falling from 14% to 8% in the ten months after his expulsion.",
+      "More than twice as many people see Lowe unfavourably (35%) as favourably (15%), and half have no view, in YouGov's October 2026 ratings.",
     ],
     leader: {
       slug: "rupert-lowe",
@@ -1543,9 +1566,9 @@ export const parties: Party[] = [
       background:
         "Businessman and former chairman of Southampton Football Club. Elected for Reform UK in 2024, suspended in March 2025, and subsequently the founder of Restore Britain, which he describes as \"a movement for those who believe that we need to fundamentally change the way Britain is governed\".",
       credibility:
-        "Built a party from registration to 130,000 members and roughly 4% national polling within five months.",
+        "Built a party from launch to 130,000 members and roughly 4% national polling within five months.",
       concerns:
-        "Suspended by Reform UK over allegations of threatening behaviour and bullying, which he denies; the Crown Prosecution Service decided in May 2025 not to charge him. Recognised by fewer than one in ten voters.",
+        "Suspended by Reform UK over allegations of threatening behaviour and bullying, which he denies; the Crown Prosecution Service decided in May 2025 not to charge him. Seen favourably by 15% and unfavourably by 35% in YouGov's October 2026 ratings.",
       sources: [
         {
           label: "Wikipedia, Rupert Lowe",
@@ -1599,15 +1622,6 @@ export const parties: Party[] = [
         },
       },
       {
-        headline: "Restore Britain settles at 3–4% in the averages, down from near 10% before registration",
-        date: "2026-08-01",
-        source: {
-          label: "GB News",
-          url: "https://www.gbnews.com/politics/rupert-lowe-restore-britain-jl-partners-poll-reform-uk-nigel-farage",
-          date: "2026-08-01",
-        },
-      },
-      {
         headline: "Restore Britain takes 6.8% at Makerfield, finishing ahead of the Conservatives",
         date: "2026-06-18",
         source: {
@@ -1621,6 +1635,11 @@ export const parties: Party[] = [
       {
         label: "Wikipedia, Restore Britain",
         url: "https://en.wikipedia.org/wiki/Restore_Britain",
+      },
+      {
+        label: "YouGov, Political favourability ratings, October 2026",
+        url: "https://yougov.com/en-gb/articles/55782-political-favourability-ratings-october-2026",
+        date: "2026-10-21",
       },
       {
         label: "YouGov, What do Restore Britain supporters see in the party?",

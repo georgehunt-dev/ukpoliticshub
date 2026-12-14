@@ -264,8 +264,9 @@ export default function MethodologyPage() {
           </p>
           <p>
             <strong className="font-semibold text-ink">Words that are themselves contested</strong>{" "}
-            are handled in the open. On small-boat crossings, for example, we use the Home
-            Office&rsquo;s own statistical term, explain that claiming asylum is not in itself
+            are handled in the open. On small-boat crossings, for example, we say
+            &ldquo;irregular&rdquo;, which was the Home Office&rsquo;s own term until February 2026,
+            explain that claiming asylum is not in itself
             illegal, and note that much of the press and several parties use different words.
           </p>
         </div>

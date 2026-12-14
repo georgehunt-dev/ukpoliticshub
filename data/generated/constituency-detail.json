@@ -20077,91 +20077,91 @@
         "totalVotes": 27211,
         "candidates": [
           {
-            "name": "Abdi-Wali, Sagal",
+            "name": "Sagal Abdi-Wali",
             "party": "Labour",
             "colour": "#d50000",
             "votes": 12292
           },
           {
-            "name": "Polanski, Zack",
+            "name": "Zack Polanski",
             "party": "Green Party",
             "colour": "#78b82a",
             "votes": 8928
           },
           {
-            "name": "Cameron, Ewan",
+            "name": "Ewan Cameron",
             "party": "Conservative",
             "colour": "#0063ba",
             "votes": 1922
           },
           {
-            "name": "Newman, Peter",
+            "name": "Peter Newman",
             "party": "Reform UK",
             "colour": "#12b6cf",
             "votes": 1612
           },
           {
-            "name": "Stillman, Patrick Thomas",
+            "name": "Patrick Thomas Stillman",
             "party": "Liberal Democrat",
             "colour": "#fc7d0b",
             "votes": 924
           },
           {
-            "name": "Johnson, Tyler Kurtis",
+            "name": "Tyler Kurtis Johnson",
             "party": "Restore Britain",
             "colour": null,
             "votes": 692
           },
           {
-            "name": "Galloway, George",
+            "name": "George Galloway",
             "party": "Workers Party of Britain",
             "colour": "#539acb",
             "votes": 314
           },
           {
-            "name": "Kapoor, Briony Anne Lonbay",
+            "name": "Briony Anne Lonbay Kapoor",
             "party": "Rejoin EU",
             "colour": "#052e88",
             "votes": 236
           },
           {
-            "name": "Brunch, Barmy",
+            "name": "Barmy Brunch",
             "party": "Official Monster Raving Loony Party",
             "colour": "#ffff00",
             "votes": 87
           },
           {
-            "name": "Spiby-Vann, Helen",
+            "name": "Helen Spiby-Vann",
             "party": "Christian Peoples Alliance",
             "colour": "#813887",
             "votes": 63
           },
           {
-            "name": "Fischer, Clare",
+            "name": "Clare Fischer",
             "party": "Climate Party",
             "colour": null,
             "votes": 51
           },
           {
-            "name": "Walker, Ben",
+            "name": "Ben Walker",
             "party": "UK Independence Party",
             "colour": "#722889",
             "votes": 51
           },
           {
-            "name": "Pipaliya, Ketankumar",
+            "name": "Ketankumar Pipaliya",
             "party": "UK Voice",
             "colour": null,
             "votes": 23
           },
           {
-            "name": "Silberman, Jonathan",
+            "name": "Jonathan Silberman",
             "party": "Communist League Election Campaign",
             "colour": null,
             "votes": 9
           },
           {
-            "name": "Darwood, Tom",
+            "name": "Tom Darwood",
             "party": "Independent",
             "colour": "#909090",
             "votes": 7
@@ -32819,11 +32819,11 @@
         "date": "2024-07-04",
         "isGeneralElection": true,
         "electorate": 74988,
-        "turnout": 51517,
-        "turnoutPct": 68.7,
+        "turnout": 52205,
+        "turnoutPct": 69.6,
         "majority": 17155,
-        "majorityPct": 33.3,
-        "totalVotes": 51517,
+        "majorityPct": 32.9,
+        "totalVotes": 52205,
         "candidates": [
           {
             "name": "Sarah Olney",
@@ -32844,16 +32844,16 @@
             "votes": 5048
           },
           {
+            "name": "Chas Warlow",
+            "party": "Green Party",
+            "colour": "#78b82a",
+            "votes": 3416
+          },
+          {
             "name": "Michael Hearn",
             "party": "Reform UK",
             "colour": "#12b6cf",
             "votes": 3258
-          },
-          {
-            "name": "Chas Warlow",
-            "party": "Green Party",
-            "colour": "#78b82a",
-            "votes": 2728
           },
           {
             "name": "Chris French",

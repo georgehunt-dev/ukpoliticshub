@@ -125,8 +125,8 @@ export default async function SubjectPage({ params }: PageProps<"/news/[subject]
             <>Nothing in the feeds mentions {subject.name} at the moment. This page fills as the papers cover them.</>
           ) : (
             <>
-              {coverage.stories.length} stories in the current feeds.{" "}
-              {coverage.own} name {subject.kind === "issue" ? "it" : "them"} directly
+              {coverage.stories.length} {coverage.stories.length === 1 ? "story" : "stories"} in the current feeds.{" "}
+              {coverage.own} {coverage.own === 1 ? "names" : "name"} {subject.kind === "issue" ? "it" : "them"} directly
               {coverage.linked > 0 && subject.linkedName ? (
                 <>
                   ; {coverage.linked} arrived through {subject.linkedName} and are marked as such

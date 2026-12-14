@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "UK election dates and by-election results",
   description:
-    "The UK election calendar by date: council by-elections, the next local and devolved votes and the general election deadline, with every result this Parliament.",
+    "The UK election calendar by date: council by-elections, the next local and devolved votes and the general election deadline, with every Westminster by-election this Parliament.",
   path: "/elections",
 });
 

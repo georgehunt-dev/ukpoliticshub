@@ -18,11 +18,11 @@ export const POLL_AVERAGE_SOURCE: Source = {
 };
 
 export const pollAverage: PollEntry[] = [
-  { party: "labour", pct: 28.4, change: 0 },
-  { party: "conservative", pct: 21.4, change: 0 },
-  { party: "reform", pct: 20.7, change: 0 },
+  { party: "labour", pct: 29.1, change: 0 },
+  { party: "conservative", pct: 21.3, change: 0 },
+  { party: "reform", pct: 21.1, change: 0 },
   { party: "green", pct: 10.0, change: 0 },
-  { party: "liberal-democrats", pct: 9.6, change: 0 },
+  { party: "liberal-democrats", pct: 8.9, change: 0 },
   /* Not on the same basis as the five above, and the source says so. It is a
      7-poll average of only the polls that report the party at all, and the
      figure depends heavily on how the question is put: in the 30 days to
@@ -31,7 +31,7 @@ export const pollAverage: PollEntry[] = [
      after "another party". It is listed because leaving the party off the
      front page would be the larger distortion, but any note about the gap
      between it and the others has to say this. */
-  { party: "restore-britain", pct: 4.9, change: 0 },
+  { party: "restore-britain", pct: 5.0, change: 0 },
 ];
 
 /** Everything not accounted for by the six parties above. */
@@ -46,11 +46,11 @@ export const pollOther = Number(
 export const trendNotes: { text: string; source: Source }[] = [
   {
     text:
-      "YouGov's 29-30 November poll compared its tracker average over the last month with the month before the Makerfield by-election in June: Labour up seven points and the Conservatives up four, with the Greens down four, Reform UK down three and the Lib Dems down two.",
+      "YouGov's 6-7 December poll compared its tracker average over the last month with the month before the Makerfield by-election in June: Labour up eight points and the Conservatives up four, with the Greens down five and Reform UK down four.",
     source: {
-      label: "YouGov, Voting intention, 29-30 November 2026",
-      url: "https://yougov.com/en-gb/articles/56097-voting-intention-29-30-november-2026-lab-25-con-22-ref-22-ld-12-grn-10",
-      date: "2026-12-01",
+      label: "YouGov, Voting intention, 6-7 December 2026",
+      url: "https://yougov.com/en-gb/articles/56128-voting-intention-6-7-december-2026-lab-26-con-22-ref-20-ld-13-grn-10",
+      date: "2026-12-08",
     },
   },
   {
@@ -76,8 +76,8 @@ export const trendNotes: { text: string; source: Source }[] = [
  * says as much rather than implying the list is the whole average.
  *
  * Where a pollster published a headline but no figure for a party, the cell is
- * left empty and renders as an em dash. Opinium's write-up does not name a
- * Restore Britain figure, so that cell is empty rather than borrowed from an
+ * left empty and renders as an em dash. Opinium's and Ipsos's write-ups do not
+ * name a Restore Britain figure, so that cell is empty rather than borrowed from an
  * aggregator.
  *
  * YouGov's 29-30 November headline reads "Con 22%, LD 12%" but the figures in
@@ -96,6 +96,33 @@ export const recentPolls: Poll[] = [
       conservative: 20,
       green: 10,
       "liberal-democrats": 9,
+    },
+  },
+  {
+    pollster: "Ipsos",
+    fieldwork: "3-10 December 2026",
+    sampleSize: 1460,
+    url: "https://www.ipsos.com/en-uk/labour-maintains-steady-lead-vote-intention-dissatisfaction-burnham-rises",
+    results: {
+      labour: 31,
+      reform: 23,
+      conservative: 21,
+      green: 10,
+      "liberal-democrats": 8,
+    },
+  },
+  {
+    pollster: "YouGov",
+    fieldwork: "6-7 December 2026",
+    sampleSize: 2221,
+    url: "https://yougov.com/en-gb/articles/56128-voting-intention-6-7-december-2026-lab-26-con-22-ref-20-ld-13-grn-10",
+    results: {
+      labour: 26,
+      conservative: 22,
+      reform: 20,
+      "liberal-democrats": 13,
+      green: 10,
+      "restore-britain": 3,
     },
   },
   {

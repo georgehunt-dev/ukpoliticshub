@@ -11,7 +11,7 @@ export const primeMinister = {
   since: "2026-07-20",
   sinceLabel: "20 July 2026",
   precis:
-    "Mayor of Greater Manchester for nine years and a cabinet minister under Blair and Brown, Burnham became the UK's seventh Prime Minister in a decade after Keir Starmer resigned in June 2026. He returned to the Commons through the Makerfield by-election in order to be eligible, then took the Labour leadership unopposed on 379 nominations, more than 94% of the parliamentary party.",
+    "Mayor of Greater Manchester for nine years, and before that a cabinet minister under Gordon Brown, Burnham became the UK's seventh Prime Minister in a decade after Keir Starmer resigned in June 2026. He returned to the Commons through the Makerfield by-election in order to be eligible, then took the Labour leadership unopposed on 379 nominations, more than 94% of the parliamentary party.",
   sources: [
     {
       label: "GOV.UK, The Rt Hon Andy Burnham MP",
@@ -48,32 +48,32 @@ export type Rating = {
 export const primeMinisterRatings: Rating[] = [
   {
     label: "Approval of Burnham as Prime Minister",
-    approve: 40,
-    disapprove: 35,
-    net: 4,
+    approve: 35,
+    disapprove: 39,
+    net: -4,
     pollster: "Opinium",
-    fieldwork: "18-20 November 2026",
-    note: "Burnham and Kemi Badenoch (+1) were the only party leaders with a positive net approval rating. Burnham was on +16 in August.",
+    fieldwork: "9-11 December 2026",
+    note: "Down eight points, and below zero for the first time since Burnham took office. No major party leader has a positive rating: Kemi Badenoch is on -5.",
     source: {
-      label: "Opinium, Voting intention 18th November 2026",
-      url: "https://www.opinium.com/resource-center/voting-intention-18th-november-2026/",
-      date: "2026-11-21",
+      label: "Opinium, Voting intention 9th December 2026",
+      url: "https://www.opinium.com/resource-center/voting-intention-9th-december-2026/",
+      date: "2026-12-12",
     },
   },
   {
     label: "Satisfaction with Burnham as Prime Minister",
     positiveTerm: "satisfied",
     negativeTerm: "dissatisfied",
-    approve: 35,
-    disapprove: 45,
-    net: -10,
+    approve: 36,
+    disapprove: 52,
+    net: -16,
     pollster: "Ipsos Political Monitor",
-    fieldwork: "15-22 October 2026",
-    note: "Satisfied up four points on September. Ipsos measures satisfaction with the job, which is a different question from Opinium's approval.",
+    fieldwork: "3-10 December 2026",
+    note: "Dissatisfied up seven points since October, satisfied up one. Ipsos measures satisfaction with the job, which is a different question from Opinium's approval.",
     source: {
-      label: "Ipsos, Labour now lead by 8 points with Conservatives in second place",
-      url: "https://www.ipsos.com/en-uk/labour-now-lead-8-points-conservatives-second-place-latest-voting-intention-polling",
-      date: "2026-10-25",
+      label: "Ipsos, Labour maintains steady lead but dissatisfaction with Burnham rises",
+      url: "https://www.ipsos.com/en-uk/labour-maintains-steady-lead-vote-intention-dissatisfaction-burnham-rises",
+      date: "2026-12-13",
     },
   },
 ];
@@ -90,7 +90,8 @@ export const bestPrimeMinister = {
     { name: "Nigel Farage", party: "reform" as const, pct: 14 },
   ],
   /* The most recent three-way version of this question: Ipsos did not repeat
-     it in October and published no November Monitor. Newer polls ask it in
+     it in October, published no November Monitor and did not
+     report it in December. Newer polls ask it in
      pairs instead (YouGov, 1-2 November: Burnham 40 to Badenoch's 28, and 50
      to Farage's 22), which cannot be shown on the same bars. */
   source: {
@@ -111,11 +112,11 @@ export const governmentStanding = {
   label: "The Labour government",
   inOfficeSince: "5 July 2024",
   assessment:
-    "In October, 23% told Ipsos they were satisfied with how the government is running the country and 66% dissatisfied, a net score Ipsos described as the highest it had recorded since Boris Johnson was Prime Minister. Labour led on reducing the cost of living (21% to the Conservatives' 13%) and Reform UK on asylum and immigration (28% to Labour's 14%).",
+    "In December, 25% told Ipsos they were satisfied with how the government is running the country, up two points since October, and 66% dissatisfied, unchanged.",
   source: {
-    label: "Ipsos Political Monitor, October 2026",
-    url: "https://www.ipsos.com/en-uk/labour-now-lead-8-points-conservatives-second-place-latest-voting-intention-polling",
-    date: "2026-10-25",
+    label: "Ipsos Political Monitor, December 2026",
+    url: "https://www.ipsos.com/en-uk/labour-maintains-steady-lead-vote-intention-dissatisfaction-burnham-rises",
+    date: "2026-12-13",
   } satisfies Source,
 };
 

@@ -29,9 +29,9 @@ export const QUESTIONS: { q: string; a: string; href: string; more: string }[] =
   },
   {
     q: "Where do the poll figures come from?",
-    a: `The Race for No.10 reports a published rolling average of British Polling Council members' polls (${POLL_AVERAGE_SOURCE.label}) rather than an average of our own, so you can check the headline against its source in one click.`,
+    a: `The Race for No.10 reports a published rolling average of voting-intention polls (${POLL_AVERAGE_SOURCE.label}) rather than an average of our own, so you can check the headline against its source in one click.`,
     href: "/polls",
-    more: "Every poll behind the average",
+    more: "The polls behind the average",
   },
   {
     q: "How do I find my MP?",

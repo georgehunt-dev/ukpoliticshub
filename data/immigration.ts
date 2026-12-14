@@ -17,12 +17,12 @@ import type { Source } from "@/lib/types";
  * We do not model, project or estimate anything on this page.
  */
 
-export const IMMIGRATION_AS_OF = "2026-12-03";
+export const IMMIGRATION_AS_OF = "2026-12-10";
 
 /**
- * People arriving by small boat, 1 January to 3 December 2026: the sum of the
+ * People arriving by small boat, 1 January to 10 December 2026: the sum of the
  * Home Office's own published daily figures (sheet SB_01 of the time series
- * published 4 December). The Home Office prints no calendar year-to-date
+ * published 11 December). The Home Office prints no calendar year-to-date
  * total, so this is plain addition of its figures, as the August total was.
  *
  * The same-point figures below are summed from the same sheet to the same
@@ -30,7 +30,7 @@ export const IMMIGRATION_AS_OF = "2026-12-03";
  * 2025 and 2024 were January-to-July totals, which made the fall look larger
  * than it was.
  */
-const YEAR_TO_DATE_TOTAL = 23983;
+const YEAR_TO_DATE_TOTAL = 25636;
 
 /**
  * Percentage change from a published same-point figure to this year's, in
@@ -50,7 +50,7 @@ export const crossingsYearToDate = {
   provisional: true,
   comparisons: [
     { label: "Same point in 2025", value: 39292, change: changeOnSamePoint(39292) },
-    { label: "Same point in 2024", value: 33684, change: changeOnSamePoint(33684) },
+    { label: "Same point in 2024", value: 33973, change: changeOnSamePoint(33973) },
   ],
   note: "In the year to September 2026, 395 small boats arrived, 49% fewer than the 775 in the previous year, while the number of people arriving fell by 42%. The average number of people per boat rose from 59 to 67.",
   /** The note is from the quarterly release, not the daily data above it. */
@@ -60,9 +60,9 @@ export const crossingsYearToDate = {
     date: "2026-11-26",
   } satisfies Source,
   source: {
-    label: "Home Office, small boat activity in the English Channel (daily figures to 3 December)",
+    label: "Home Office, small boat activity in the English Channel (daily figures to 10 December)",
     url: "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
-    date: "2026-12-04",
+    date: "2026-12-11",
   } satisfies Source,
 };
 
@@ -74,7 +74,7 @@ export const crossingsByYear: { year: number; total: number | null; note?: strin
   { year: 2023, total: 29437, note: "Down 36% on 2022" },
   { year: 2024, total: 36816, note: "Up 25% on 2023" },
   { year: 2025, total: 41472, note: "Up 13% on 2024: second highest on record" },
-  { year: 2026, total: YEAR_TO_DATE_TOTAL, note: "1 January to 3 December, provisional" },
+  { year: 2026, total: YEAR_TO_DATE_TOTAL, note: "1 January to 10 December, provisional" },
 ];
 
 export const crossingsByYearSource: Source = {
@@ -184,4 +184,4 @@ export const partyPositions: { party: string; position: string }[] = [
 ];
 
 export const trackerCaveat =
-  "Figures are official Home Office and Commons Library statistics, reproduced as published. Daily small-boat data is provisional and revised. We publish no estimate, projection or figure of our own on this page.";
+  "Figures are official Home Office and Commons Library statistics, reproduced as published. Daily small-boat data is provisional and revised. The running total for this year is our addition of its daily counts. We publish no estimate or projection of our own on this page.";

@@ -98,7 +98,7 @@ const TILES: { href: string; title: string; blurb: string; photo: PhotoSlug; alt
   {
     href: "/polls",
     title: "The polls",
-    blurb: "Every poll inside the average, with fieldwork dates and the pollster's own write-up.",
+    blurb: "The polls behind the average, with fieldwork dates and the pollster's own write-up.",
     photo: "election-count",
     alt: "Sealed ballot boxes waiting to be opened at a general election count",
   },

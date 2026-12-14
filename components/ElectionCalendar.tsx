@@ -510,7 +510,7 @@ function WhereNext() {
   const links = [
     { href: POLLING_STATION_FINDER.url, label: "Find your polling station", note: `${POLLING_STATION_FINDER.label}, from Democracy Club`, external: true },
     { href: "/elections/by-elections", label: "Every council by-election", note: "Ward by ward, with every candidate" },
-    { href: "#results", label: "Results so far", note: "Every contest this Parliament" },
+    { href: "#results", label: "Results so far", note: "Westminster by-elections this Parliament, and council wards since the May 2026 elections" },
   ];
   return (
     <aside aria-label="Where next" className="border-t border-rule pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-1">
@@ -657,13 +657,14 @@ function ContestRow({ contest }: { contest: Contest }) {
   const byElection = contest.name.endsWith(" by-election");
   const seat = byElection ? contest.name.replace(/ by-election$/, "") : contest.name;
   const winner = contest.winner;
-  const party = winner ? partyBySlug[winner.party] : undefined;
+  const ours = typeof winner?.party === "string" ? partyBySlug[winner.party] : undefined;
+  const party = ours ?? (typeof winner?.party === "object" ? winner.party : undefined);
   const image = contest.image;
 
   return (
     <div className="flex max-w-3xl gap-3.5 sm:gap-5">
       {image?.kind === "portrait" ? (
-        <Portrait slug={image.slug} name={image.name} size="sm" party={party?.slug} accent={party?.colour} />
+        <Portrait slug={image.slug} name={image.name} size="sm" party={ours?.slug} accent={party?.colour} />
       ) : image?.kind === "photo" ? (
         <ResultPhoto slug={image.slug} alt={image.alt} />
       ) : (
