@@ -1,16 +1,16 @@
 import { upcomingElections } from "@/data/elections";
 import { seatCompare } from "@/lib/seat-compare";
-import { FAINT, INK, PAPER, RAISED, RULE, SANS, SERIF, SUNK, button, esc, figure, kicker, url } from "@/lib/welcome-email";
+import { FAINT, INK, PAPER, RAISED, RULE, SANS, SERIF, SUNK, button, esc, kicker, url } from "@/lib/welcome-email";
 
 /**
- * Two of the three opt-in emails (mockups 67 and 68, George, 13 Dec 2026): a
- * reminder before a vote, and a note when the reader's MP changes. The third,
- * the weekly email, is in lib/weekly-email.ts.
+ * The election reminder (mockup 67, George, 13 Dec 2026), and what every
+ * opt-in email shares. The weekly email is in lib/weekly-email.ts and the note
+ * when the reader's MP changes in lib/mp-email.ts.
  *
- * Until they are switched on, each is sent only as a sample, at the reader's
- * own request (`/api/account/samples`), with a line at the top saying so. They
- * are built from the reader's seat and the site's own published data, never
- * from who the reader would vote for, and a figure appears only where the site
+ * Until it is switched on it is sent only as a sample, at the reader's own
+ * request (`/api/account/samples`), with a line at the top saying so. It is
+ * built from the reader's seat and the site's own published data, never from
+ * who the reader would vote for, and a figure appears only where the site
  * already prints it with its source.
  */
 
@@ -101,50 +101,6 @@ ${ROW("Polling day", when ? esc(day(next!.date)) : "", "Polls are open 7am to 10
       standfirst: next ? `${next.detail} Here's what you need to do, and by when.` : "Here's what you need to do, and by when.",
       body,
       why: "the election reminder",
-    }),
-  };
-}
-
-export function mpAlert(reader: Reader): Email | null {
-  const mine = seatLine(reader.seatSlug);
-  if (!mine?.seat.mp) return null;
-  const { seat } = mine;
-  const mp = seat.mp!;
-  const subject = `${seat.name}'s MP`;
-  const initials = mp.name.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join("") || "MP";
-  const face = mp.portrait
-    ? `<div style="width:64px;height:64px;border-radius:50%;overflow:hidden;background:${SUNK}"><img src="${url(mp.portrait.file)}" width="64" alt="" style="display:block;width:64px;border:0"></div>`
-    : `<div style="width:64px;height:64px;border-radius:50%;background:${INK};text-align:center;font:700 24px/64px ${SERIF};color:#ffffff">${esc(initials)}</div>`;
-  const latest = seat.latest;
-  const cells = latest
-    ? [
-        latest.majority != null ? figure(latest.majority.toLocaleString("en-GB"), "majority") : "",
-        latest.turnoutPct != null ? figure(`${latest.turnoutPct.toFixed(1)}%`, "turnout") : "",
-        latest.second ? figure(latest.second, "came second") : "",
-      ].join("")
-    : "";
-  const body = `<tr><td class="pad" style="padding:26px 36px 0">${kicker("Your MP")}<table cellpadding="0" cellspacing="0" role="presentation" style="margin-top:14px"><tr><td style="padding-right:16px;vertical-align:middle">${face}</td>
-<td style="vertical-align:middle"><div style="font:700 24px ${SERIF};color:${INK}">${esc(mp.name)}</div><div style="font:15px ${SANS};color:${FAINT};margin-top:4px">${esc(mp.party ? `${mp.party} MP for ${seat.name}` : `MP for ${seat.name}`)}</div></td></tr></table></td></tr>
-${cells ? `<tr><td class="pad" style="padding:18px 36px 0"><table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:${RAISED};border-radius:14px"><tr>${cells}</tr></table><div style="font:12px ${SANS};color:${FAINT};margin-top:8px">Figures ${esc(latest!.label)}.</div></td></tr>` : ""}
-<tr><td class="pad" style="padding:24px 36px 30px">${button(url(`/constituencies/${seat.slug}`), "The full result")}</td></tr>`;
-  const text = [
-    `${subject.toUpperCase()} (sample)`,
-    `${mp.name}${mp.party ? `, ${mp.party}` : ""}.`,
-    latest ? `${latest.majority != null ? `Majority ${latest.majority.toLocaleString("en-GB")}. ` : ""}${latest.turnoutPct != null ? `Turnout ${latest.turnoutPct.toFixed(1)}%. ` : ""}Figures ${latest.label}.` : "",
-    url(`/constituencies/${seat.slug}`),
-  ].join("\n");
-  return {
-    subject,
-    text,
-    html: shell({
-      subject,
-      preview: `When ${seat.name}'s MP changes, we'll tell you the same day.`,
-      sample: "A sample of the MP alert, sent because you asked. Your MP hasn't changed: this is how it would look, with your seat as it stands.",
-      kicker: `Your MP · ${seat.name}`,
-      title: subject,
-      standfirst: "When your MP changes, at a by-election, by switching party or by standing down, this comes the same day, with what it means for your seat.",
-      body,
-      why: "the MP alert",
     }),
   };
 }

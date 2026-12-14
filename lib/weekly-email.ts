@@ -4,16 +4,17 @@ import { partyBySlug } from "@/data/parties";
 import { POLL_AVERAGE_AS_OF, POLL_AVERAGE_SOURCE, pollAverage } from "@/data/polls";
 import { allBallots, londonToday, pollsCloseAt, shortParty, upcomingBallots, type Ballot } from "@/lib/byelections";
 import { emailImage } from "@/lib/email-image";
+import { MIST, CARD, PICTURE, creditLine, emailPage, monogram, small, table, wide, type Credit } from "@/lib/email-page";
 import { emailWeek } from "@/lib/email-week";
 import type { EventStory } from "@/lib/events";
 import { councilKey, photoForBallot, placeForWard } from "@/lib/local";
 import type { Email, Reader } from "@/lib/opt-in-emails";
-import { getPortrait, initials, personSlug } from "@/lib/portraits";
+import { getPortrait, personSlug } from "@/lib/portraits";
 import { seatCompare } from "@/lib/seat-compare";
 import { seatPhoto } from "@/lib/seat-photos";
 import type { PartySlug } from "@/lib/types";
 import type { WeekStory } from "@/lib/week-stories";
-import { FAINT, INK, PAPER, RAISED, RULE, SANS, SERIF, SUNK, button, esc, kicker, url } from "@/lib/welcome-email";
+import { FAINT, INK, PAPER, RAISED, RULE, SANS, SERIF, button, esc, kicker, url } from "@/lib/welcome-email";
 
 /**
  * The weekly email, "the newsstand" (George, 14 Dec 2026): the top three
@@ -26,9 +27,6 @@ import { FAINT, INK, PAPER, RAISED, RULE, SANS, SERIF, SUNK, button, esc, kicker
  * subtraction to the reader (data/polls.ts).
  */
 
-const MIST = "#b9c0cc";
-const CARD = 24;
-const PICTURE = 14;
 const DAY = 86_400_000;
 
 const noon = (date: string) => new Date(`${date}T12:00:00Z`);
@@ -38,15 +36,8 @@ const day = (date: string | Date, opts: Intl.DateTimeFormatOptions = { day: "num
 /** A feed's straight quotes, set as printed ones. The words are never touched. */
 const quoted = (text: string) => esc(text.replace(/(^|[\s(])'/g, "$1‘").replace(/'/g, "’").replace(/(^|[\s(])"/g, "$1“").replace(/"/g, "”"));
 
-const table = (inner: string, attrs = "") => `<table width="100%" cellpadding="0" cellspacing="0" role="presentation"${attrs}>${inner}</table>`;
 const section = (inner: string) => `<tr><td class="pad" style="padding:40px 36px 0">${inner}</td></tr>`;
 const heading = (text: string) => `<div style="font:700 24px/1.2 ${SERIF};color:${INK};margin-top:6px">${text}</div>`;
-const small = (text: string, style = "") => `<div style="font:400 14px/1.45 ${SANS};color:${FAINT};${style}">${text}</div>`;
-const wide = (src: string, alt: string, height: number) =>
-  `<img src="${esc(src)}" width="528" height="${height}" alt="${esc(alt)}" style="display:block;width:100%;height:auto;border:0;border-radius:${PICTURE}px">`;
-
-type Credit = { author: string | null; licence: string | null };
-
 /** One outlet's headline as its own front page, then which side it came from. */
 function newsstand(story: WeekStory, big: boolean): string {
   const page = (s: EventStory) => `<td width="48%" class="page" valign="top" style="width:48%;background:${big ? PAPER : RAISED};border-radius:10px;padding:${big ? "18px 18px 24px" : "13px 14px 18px"}">
@@ -103,9 +94,6 @@ function pollsBefore(): Point | null {
 
 const faceImg = (src: string, size: number, alt: string) =>
   `<img src="${esc(src)}" width="${size}" height="${size}" alt="${esc(alt)}" style="display:block;width:${size}px;height:${size}px;border:0;border-radius:50%">`;
-const monogram = (name: string, size: number) =>
-  `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${INK};text-align:center;font:700 ${Math.round(size * 0.36)}px/${size}px ${SERIF};color:#ffffff">${esc(initials(name))}</div>`;
-
 function face(name: string, size: number, credits: Credit[]): string {
   const portrait = getPortrait(personSlug(name));
   if (!portrait) return monogram(name, size);
@@ -232,16 +220,6 @@ ${table(rowsOf(4).map((four) => `<tr>${four.map(tally).join("")}</tr>`).join("")
   return section(`${kicker("Elections")}${heading(esc(e.title))}${picture}${table(rows, ` style="margin-top:8px"`)}${last}`);
 }
 
-function creditLine(credits: Credit[]): string {
-  const byLicence = new Map<string, Set<string>>();
-  for (const { author, licence } of credits) {
-    if (!author) continue;
-    const key = licence ?? "licence on our credits page";
-    byLicence.set(key, (byLicence.get(key) ?? new Set()).add(author.replace(/\s+/g, " ").trim()));
-  }
-  return [...byLicence.entries()].map(([licence, authors]) => `${[...authors].join(", ")} (${licence})`).join("; ");
-}
-
 /** A real send, with the reader's own stop link. */
 export type Send = { stop: string };
 
@@ -254,34 +232,20 @@ export function weeklyBriefing(reader: Reader, stories: WeekStory[], now = new D
   const body = [storiesHtml(stories), pollsHtml(credits), seatHtml(reader.seatSlug, credits), electionsHtml(votes, credits)].join("\n");
   const preview = stories[0]?.title ? `${stories[0].title.title}, told from the left and the right. Then the polls, your seat and who's voting.` : "The top stories from both sides, the polls, your seat and who's voting.";
 
-  const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(subject)}</title>
-<style>body{margin:0;padding:0;-webkit-text-size-adjust:100%}a{color:inherit}img{border:0}
-@media (max-width:520px){.outer{padding:0!important}.sheet{border-radius:0!important}.pad{padding:34px 22px 0!important}.foot{padding:24px 22px 40px!important}.edge{padding:0 10px!important}.bar{padding:10px 10px 8px!important}.barin{padding:15px 12px!important}.inner{padding:12px 12px 24px!important}.page{padding:12px 12px 16px!important}.cover{font-size:20px!important}.cover-s{font-size:16px!important}.head{font-size:28px!important}.story{font-size:23px!important}.side{width:116px!important}.face{width:128px!important}.beside{padding-left:16px!important}.fig{font-size:28px!important}.date{font-size:15px!important}.name{font-size:21px!important}}
-@media (max-width:359px){.date{font-size:13px!important}.name{font-size:18px!important}}</style></head>
-<body style="margin:0;background:${SUNK}">
-<div style="display:none;max-height:0;overflow:hidden">${esc(preview)}</div>
-${table(
-  `<tr><td align="center" class="outer" style="padding:24px 10px">
-<table class="sheet" width="600" cellpadding="0" cellspacing="0" role="presentation" bgcolor="${PAPER}" style="max-width:600px;width:100%;background:${PAPER};border-radius:${CARD}px">
-<tr><td class="bar" style="padding:18px 18px 12px">${table(
-    `<tr><td class="barin" style="padding:17px 20px 17px 18px">${table(`<tr><td valign="middle"><a href="${url("/")}" style="text-decoration:none;color:#ffffff"><table cellpadding="0" cellspacing="0" role="presentation"><tr><td valign="middle" style="padding-right:10px"><img src="${url("/brand/ukph-mark-512.png")}" width="28" height="28" alt="" style="display:block;width:28px;height:28px;border-radius:50%"></td><td valign="middle" class="name" style="font:700 23px/1.2 ${SERIF};color:#ffffff">ukpoliticshub</td></tr></table></a></td>
-<td align="right" valign="middle" class="date" style="font:600 17px/1.3 ${SANS};color:#ffffff;white-space:nowrap">${esc(week.label)}</td></tr>`)}</td></tr>`,
-    ` bgcolor="${INK}" style="background:${INK};border-radius:${CARD}px"`
-  )}</td></tr>
-${body}
-<tr><td class="pad" style="padding:30px 36px 0">${button(url("/news"), "See today's stories from both sides")}</td></tr><tr><td style="height:36px;font-size:0;line-height:0">&nbsp;</td></tr>
-</table>
-<table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%"><tr><td class="foot" style="padding:24px 36px 40px;font:400 13px/1.55 ${SANS};color:${FAINT}">
-${
+  const html = emailPage({
+    subject,
+    preview,
+    date: esc(week.label),
+    body: `${body}
+<tr><td class="pad" style="padding:30px 36px 0">${button(url("/news"), "See today's stories from both sides")}</td></tr><tr><td style="height:36px;font-size:0;line-height:0">&nbsp;</td></tr>`,
+    foot: `${
     send
       ? `You're getting this because you have a ukpoliticshub account. It comes on Sunday mornings. <a href="${esc(send.stop)}" style="color:${INK};font-weight:700">Stop the weekly email</a>`
       : `<b style="color:${INK}">This is a sample, sent because you asked for one.</b> The real one comes on Sunday mornings, and you can stop it in <a href="${url("/you#settings")}" style="color:${FAINT}">your profile</a>.`
   }<br><br>
 Your vote is never put in an email. <a href="${url("/you#settings")}" style="color:${FAINT}">Your profile</a> &nbsp;&middot;&nbsp; <a href="${url("/privacy#email")}" style="color:${FAINT}">Privacy</a><br><br>
-Headlines belong to the outlets and link to them. Left and right are our own placing of each outlet: <a href="${url("/news/outlets")}" style="color:${FAINT}">how we place them</a>. Pictures, cropped: ${esc(creditLine(credits))}. <a href="${url("/colophon")}" style="color:${FAINT}">Every credit</a></td></tr></table>
-</td></tr>`,
-  ` style="background:${SUNK}"`
-)}</body></html>`;
+Headlines belong to the outlets and link to them. Left and right are our own placing of each outlet: <a href="${url("/news/outlets")}" style="color:${FAINT}">how we place them</a>. Pictures, cropped: ${esc(creditLine(credits))}. <a href="${url("/colophon")}" style="color:${FAINT}">Every credit</a>`,
+  });
 
   const mine = reader.seatSlug ? seatCompare(reader.seatSlug) : null;
   const before = pollsBefore();

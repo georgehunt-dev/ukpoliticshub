@@ -1,12 +1,13 @@
 import recorded from "@/data/generated/week-stories.json";
 import { buildDesk } from "@/lib/events";
 import { getNews } from "@/lib/news";
-import { electionReminder, mpAlert, type Email } from "@/lib/opt-in-emails";
+import { mpAlert } from "@/lib/mp-email";
+import { electionReminder, type Email } from "@/lib/opt-in-emails";
 import { topOfWeek, weekStories, type StoryNight } from "@/lib/week-stories";
 import { weeklyBriefing } from "@/lib/weekly-email";
 
 /**
- * Sends a signed-in reader one sample of each opt-in email (lib/weekly-email.ts and lib/opt-in-emails.ts),
+ * Sends a signed-in reader one sample of each opt-in email (lib/weekly-email.ts, lib/opt-in-emails.ts and lib/mp-email.ts),
  * at their own request, from Settings on /you.
  *
  * As with the welcome email, the reader's sign-in proves who is asking and the

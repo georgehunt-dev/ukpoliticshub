@@ -5,7 +5,7 @@ import { url } from "@/lib/welcome-email";
  *
  * Email clients cannot be trusted to crop: classic Outlook ignores object-fit
  * and stretches the picture instead. So /email-image crops one of the site's
- * own licensed pictures to one of these four shapes, at twice the size it is
+ * own licensed pictures to one of these shapes, at twice the size it is
  * shown, and the email asks for exactly that file.
  */
 export const EMAIL_SHAPES = {
@@ -17,6 +17,10 @@ export const EMAIL_SHAPES = {
   place: { width: 1056, height: 490 },
   /** A round portrait. */
   face: { width: 136, height: 136 },
+  /** An MP on the front page, beside the words on a laptop. */
+  portrait: { width: 400, height: 524 },
+  /** The same MP across the page on a phone. */
+  portraitWide: { width: 636, height: 648 },
 } as const;
 
 export type EmailShape = keyof typeof EMAIL_SHAPES;
