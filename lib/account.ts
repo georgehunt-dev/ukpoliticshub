@@ -30,13 +30,11 @@ export const ACCOUNTS_ON = Boolean(URL_BASE && KEY);
 const SESSION_KEY = "ukph-session";
 /** "1" when the reader ticked the box to keep their vote with the account. */
 const CONSENT_KEY = "ukph-vote-consent";
-/** "1" while a yes to the weekly email waits for the address to be confirmed. */
-const WEEKLY_KEY = "ukph-weekly-wanted";
 const CHANGE = "ukph:account";
 /** The reader's photo as a small JPEG data URL, so the header shows it without asking the server. */
 const PHOTO_KEY = "ukph-photo";
 
-type User = { id: string; email?: string; created_at?: string; user_metadata?: { name?: string } };
+type User = { id: string; email?: string; created_at?: string; user_metadata?: { name?: string; no_weekly?: boolean } };
 type Session = { access_token: string; refresh_token: string; expires_at: number; user: User };
 
 export type AccountResult = { ok: true; confirm: boolean } | { ok: false; error: string };
@@ -154,12 +152,6 @@ export async function setWeekly(on: boolean): Promise<boolean> {
   return session ? (await weeklySwitch(session, on)) === on : false;
 }
 
-/** The yes ticked at sign-up, sent once there is a sign-in to send it with. */
-async function sendWaitingWeekly(session: Session) {
-  if (window.localStorage.getItem(WEEKLY_KEY) !== "1") return;
-  if ((await weeklySwitch(session, true)) === true) window.localStorage.removeItem(WEEKLY_KEY);
-}
-
 async function saveRow(session: Session, profile: Omit<Profile, "prefs">, keepVote: boolean) {
   await fetch(`${URL_BASE}/rest/v1/profiles`, {
     method: "POST",
@@ -179,27 +171,24 @@ export async function createAccount(
   profile: Omit<Profile, "prefs">,
   keepVote: boolean,
   name = "",
-  weekly = false
+  noWeekly = false
 ): Promise<AccountResult> {
   if (!ACCOUNTS_ON) return { ok: false, error: "Accounts aren't switched on yet." };
   try {
     const { ok, json } = await call("/auth/v1/signup", {
       email,
       password,
-      ...(name.trim() ? { data: { name: name.trim().slice(0, 80) } } : {}),
+      // The no goes with the sign-up itself, so there is no moment without it.
+      data: { ...(name.trim() ? { name: name.trim().slice(0, 80) } : {}), ...(noWeekly ? { no_weekly: true } : {}) },
     });
     if (!ok) return { ok: false, error: plain(json) };
     window.localStorage.setItem(CONSENT_KEY, keepVote ? "1" : "0");
-    if (weekly) window.localStorage.setItem(WEEKLY_KEY, "1");
-    else window.localStorage.removeItem(WEEKLY_KEY);
     if (!json.access_token) {
       window.localStorage.setItem("ukph-pending-profile", "1");
       return { ok: true, confirm: true };
     }
     store(json as Session);
     await saveRow(json as Session, profile, keepVote);
-    // One after the other: both write to the same account record.
-    await sendWaitingWeekly(json as Session);
     welcome(json as Session);
     return { ok: true, confirm: false };
   } catch {
@@ -226,7 +215,6 @@ export async function signIn(email: string, password: string): Promise<AccountRe
     if (window.localStorage.getItem("ukph-pending-profile") && local) {
       await saveRow(session, local, window.localStorage.getItem(CONSENT_KEY) === "1");
       window.localStorage.removeItem("ukph-pending-profile");
-      await sendWaitingWeekly(session);
       welcome(session);
       return { ok: true, confirm: false };
     }
@@ -304,7 +292,6 @@ export async function closeAccount(): Promise<boolean> {
   forgetPhoto();
   store(null);
   window.localStorage.removeItem(CONSENT_KEY);
-  window.localStorage.removeItem(WEEKLY_KEY);
   return true;
 }
 
@@ -467,7 +454,7 @@ export async function downloadEverything(): Promise<boolean> {
     },
     // Our own notes: the weekly email choice and when, and which emails have gone.
     emails: {
-      weekly: user.app_metadata?.weekly ?? null,
+      weekly: user.app_metadata?.weekly ?? { on: user.user_metadata?.no_weekly !== true },
       last_weekly_sent: user.app_metadata?.weekly_sent ?? null,
       welcomed_at: user.app_metadata?.welcomed_at ?? null,
       samples_sent_at: user.app_metadata?.samples_sent_at ?? null,

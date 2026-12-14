@@ -568,7 +568,7 @@ function EmailsSection() {
   return (
     <section aria-labelledby="emails-title" className="lg:col-span-2">
       <p className="kicker">Emails</p>
-      <h2 id="emails-title" className="mt-2 font-display text-[1.9rem] leading-tight">From us, if you want them</h2>
+      <h2 id="emails-title" className="mt-2 font-display text-[1.9rem] leading-tight">What we send you</h2>
       <ul className="mt-4 divide-y divide-[color:var(--rule)] border-y border-rule">
         <WeeklyRow key={account?.email ?? ""} account={account} />
         {COMING_EMAILS.map((email) => (
@@ -582,7 +582,7 @@ function EmailsSection() {
         ))}
       </ul>
       <p className="mt-4 text-[0.92rem] text-ink-soft">
-        Each is off until you switch it on, with a link in every one to stop it.{" "}
+        Stop one here, or from the link in every email.{" "}
         {ACCOUNTS_ON && account ? (
           state === "sent" ? (
             <span className="font-semibold text-ink">Sent to {account.email}. Check Promotions too.</span>

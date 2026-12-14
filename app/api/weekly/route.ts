@@ -79,7 +79,7 @@ async function send(request: Request) {
   for (const user of due) {
     if (Date.now() - started > STOP_AFTER_MS) break;
     const stop = stopLink(user.id);
-    const email = weeklyBriefing({ seatSlug: seats.get(user.id) }, stories, asOf, { stop, added: onList(user) === "added" });
+    const email = weeklyBriefing({ seatSlug: seats.get(user.id) }, stories, asOf, { stop });
     const sent = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${resend}`, "Content-Type": "application/json", "Idempotency-Key": `weekly-${edition}-${user.id}` },

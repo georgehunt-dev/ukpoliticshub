@@ -46,7 +46,7 @@ function shell(o: { subject: string; preview: string; sample: string; kicker: st
 ${o.body}
 </table>
 <table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%"><tr><td class="pad" style="padding:24px 36px 40px;font:13px/1.55 ${SANS};color:${FAINT}">
-You're getting this sample because you asked for one on your profile. When ${esc(o.why)} starts, it will be off until you switch it on, and every one will have a one-click way to stop it.<br><br>
+You're getting this sample because you asked for one on your profile. When ${esc(o.why)} starts, every one will have a link that stops it.<br><br>
 Your vote is never put in an email. <a href="${url("/you#settings")}" style="color:${FAINT}">Your profile</a> &nbsp;&middot;&nbsp; <a href="${url("/privacy#email")}" style="color:${FAINT}">Privacy</a></td></tr></table>
 </td></tr></table></body></html>`;
 }

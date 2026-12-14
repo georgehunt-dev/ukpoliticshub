@@ -5,30 +5,24 @@ import { url } from "@/lib/welcome-email";
 /**
  * Who gets the weekly email. Server only: it uses Supabase's admin key.
  *
- * The reader's choice is kept on their account (app_metadata, which only our
- * server can write): on or off, and when they chose. Off until they switch it
- * on, at sign-up or in Settings. The one exception is the accounts made before
- * the email began, which George put on the list on 14 December 2026;
- * their email says so, and they stop it the same way as anyone else. The time
- * below is when that list was last counted: an account made after it was never
- * part of what was approved, so it gets nothing until its owner asks.
+ * Everyone with an account, unless they have said no (George, 14 Dec 2026).
+ * There are three places to say it: a box on the sign-up form, the switch in
+ * Settings, and the link in every email. The box travels with the sign-up
+ * itself (user_metadata), so a no can never arrive later than the account
+ * does; the switch and the link are kept in app_metadata, with the time, and
+ * are the last word.
  */
-const BEGAN = Date.parse("2026-12-14T12:53:00Z");
-
 export type ListUser = {
   id: string;
   email?: string;
-  created_at?: string;
   email_confirmed_at?: string | null;
   banned_until?: string | null;
+  user_metadata?: { no_weekly?: boolean };
   app_metadata?: { weekly?: { on: boolean; at: string }; weekly_sent?: string };
 };
 
-/** "asked": they switched it on. "added": here before it began. null: not on the list. */
-export function onList(user: ListUser): "asked" | "added" | null {
-  const choice = user.app_metadata?.weekly;
-  if (choice) return choice.on ? "asked" : null;
-  return user.created_at && Date.parse(user.created_at) < BEGAN ? "added" : null;
+export function onList(user: ListUser): boolean {
+  return user.app_metadata?.weekly?.on ?? user.user_metadata?.no_weekly !== true;
 }
 
 export function accounts() {

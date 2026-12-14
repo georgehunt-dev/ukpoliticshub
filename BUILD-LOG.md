@@ -22,6 +22,8 @@ Four jobs run on their own and are not logged one by one:
 
 ## 14 December 2026
 
+- The weekly email now goes to everyone with an account unless they say no, in place of only those who ticked a box. The sign-up form says so and has a box to refuse it; the Settings switch and the link in every email still stop it for good. The privacy page, the email's own small print and the samples say the same. An edition can also be asked for from the repo (`data/weekly-send.txt`).
+  George: "emails should go to everyone unless they specifically opt out. they shouldn't have to opt in."
 - The weekly email is switched on. It goes out on Sundays from 9am UK time to readers who asked for it: an unticked box when they make an account, and a switch in the Settings tab of their profile. Every email carries a link that stops it without signing in, and Gmail's and Apple Mail's own unsubscribe button works too. The accounts made before it began were put on the list by George; their email says so, and so does the privacy page, which changed first. The choice is kept on the account (`lib/weekly-list.ts`), so the database did not change.
   The stories are the three George picks on Saturday night (`scripts/pick-week.mts`, `data/weekly-picks.json`). With no pick by then, the site's own top three go. Vercel's cron sends it and `weekly-email.yml` asks again later that morning; each reader is sent an edition once however often it is asked. The edition for 7 to 13 December is the first.
   George: "we'll need to make a decision on which ones go into the weekly email. If you don't get a response from me about this on a Saturday night, then push it automatically"; "set up the schedule for 9 am Sunday morning"; "Put everything else live."

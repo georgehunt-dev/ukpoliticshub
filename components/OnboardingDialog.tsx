@@ -536,7 +536,7 @@ function AccountStep({ draft, onDone }: { draft: Omit<Profile, "prefs">; onDone:
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [keepVote, setKeepVote] = useState(false);
-  const [weekly, setWeekly] = useState(false);
+  const [noWeekly, setNoWeekly] = useState(false);
   const [state, setState] = useState<"idle" | "busy" | "made" | "confirm">("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -568,7 +568,7 @@ function AccountStep({ draft, onDone }: { draft: Omit<Profile, "prefs">; onDone:
         if (state === "busy" || state === "made") return;
         setError(null);
         setState("busy");
-        const result = await createAccount(email.trim(), password, draft, keepVote, name, weekly);
+        const result = await createAccount(email.trim(), password, draft, keepVote, name, noWeekly);
         if (!result.ok) {
           setError(result.error);
           setState("idle");
@@ -647,14 +647,17 @@ function AccountStep({ draft, onDone }: { draft: Omit<Profile, "prefs">; onDone:
         </div>
       </div>
 
-      <label className="mt-4 flex cursor-pointer items-start gap-3 text-[0.9rem] leading-snug text-ink-soft">
+      <p className="mt-5 text-[0.9rem] leading-snug text-ink-soft">
+        With your account you get the week in politics by email on Sunday mornings. You can stop it any time.
+      </p>
+      <label className="mt-2.5 flex cursor-pointer items-start gap-3 text-[0.9rem] leading-snug text-ink-soft">
         <input
           type="checkbox"
-          checked={weekly}
-          onChange={(event) => setWeekly(event.target.checked)}
+          checked={noWeekly}
+          onChange={(event) => setNoWeekly(event.target.checked)}
           className="mt-0.5 h-5 w-5 shrink-0 accent-[color:var(--ink)]"
         />
-        <span>Email me the week in politics on Sunday mornings (optional, stop any time)</span>
+        <span>Don&rsquo;t send me the Sunday email</span>
       </label>
 
       {draft.vote ? (

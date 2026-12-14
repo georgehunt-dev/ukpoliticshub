@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   if (!store) return Response.json({ ok: false }, { status: 503 });
   const user = await store.signedIn(request);
   if (!user) return Response.json({ ok: false }, { status: 401 });
-  return Response.json({ ok: true, on: onList(user) !== null }, { headers: { "Cache-Control": "private, no-store" } });
+  return Response.json({ ok: true, on: onList(user) }, { headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function POST(request: Request) {

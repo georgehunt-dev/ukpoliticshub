@@ -174,16 +174,14 @@ export default function PrivacyPage() {
             to build an advertising profile.
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            The weekly email goes out on Sunday mornings: the top three stories, the polls, your
-            seat and the elections coming up. It is off until you switch it on, when you make your
-            account or in the Settings tab of your profile. Every one has a link that stops it in
-            two taps, with no need to sign in. Your account keeps your choice, when you made it and
-            the date of the last one we sent you. It uses only your seat. The few accounts made
-            before it began, on 14 December 2026, were added to the list by us, and can stop it the
-            same way.
+            Everyone with an account gets the weekly email on Sunday mornings, unless they say no:
+            the top three stories, the polls, your seat and the elections coming up. You can say no
+            when you make your account, in the Settings tab of your profile, or from the link in
+            every email, which needs no sign-in. Your account keeps your choice, when you made it
+            and the date of the last one we sent you. The email uses only your seat.
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            Two more are coming, each off until you switch it on: a reminder before a vote where you
+            Two more are coming, each with a link that stops it: a reminder before a vote where you
             live, and a note when your MP changes. The Settings tab can send you a sample of all
             three when you press it, at most once an hour; we note the time, and nothing else.
             Beyond those, we write only if you ask, for example to reset your password.
