@@ -9,14 +9,21 @@ become and why.
 the heading if it is not there), say what changed in plain words, and quote
 George where the change was his call. No em dashes, as everywhere else.
 
-Three jobs run on their own and are not logged one by one:
+Four jobs run on their own and are not logged one by one:
 
 - the poll average is recorded every morning (`record-polls.yml`), copied
   from the hand-kept `data/polls.ts`, so the average itself is logged here
   when someone refreshes it;
 - outlet coverage is recorded daily (`record-outlet-coverage.yml`);
+- the day's biggest both-sides stories are recorded every evening for the
+  Sunday email (`record-week-stories.yml`);
 - council by-elections and their results are fetched three times a day from
   Democracy Club (`fetch-byelections.yml`).
+
+## 14 December 2026
+
+- Weekly email, redesigned as the newsstand: the top three stories, each with a front page from the left and one from the right under a centre outlet's headline, then the polls, your seat and elections. Pictures throughout, all from our own licensed library and cropped by `/email-image`; curved corners everywhere. The date is the week it covers, Monday to Sunday, and the coming week when it goes out on a Sunday. It is still only a sample, sent from Settings on /you to the reader who asks. The polls show the last published average beside this one and no change figure of our own. The evening's biggest stories are now recorded, so a Sunday email can look back over the week.
+  George: "Newstand is cool, but we need visuals in there. maybe top x3 stories of the week? then the polls, your seat, and elections"; "dont use square images. use curved edges"; "We'll send the email on a Sunday morning".
 
 ## 13 December 2026
 

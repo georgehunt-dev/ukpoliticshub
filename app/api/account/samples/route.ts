@@ -1,9 +1,12 @@
+import recorded from "@/data/generated/week-stories.json";
 import { buildDesk } from "@/lib/events";
 import { getNews } from "@/lib/news";
-import { electionReminder, mpAlert, weeklyBriefing, type Email } from "@/lib/opt-in-emails";
+import { electionReminder, mpAlert, type Email } from "@/lib/opt-in-emails";
+import { topOfWeek, weekStories, type StoryNight } from "@/lib/week-stories";
+import { weeklyBriefing } from "@/lib/weekly-email";
 
 /**
- * Sends a signed-in reader one sample of each opt-in email (lib/opt-in-emails.ts),
+ * Sends a signed-in reader one sample of each opt-in email (lib/weekly-email.ts and lib/opt-in-emails.ts),
  * at their own request, from Settings on /you.
  *
  * As with the welcome email, the reader's sign-in proves who is asking and the
@@ -70,7 +73,7 @@ export async function POST(request: Request) {
   const desk = await getNews()
     .then(({ items }) => buildDesk(items))
     .catch(() => null);
-  const emails = [weeklyBriefing(reader, desk), electionReminder(reader), mpAlert(reader)].filter((e): e is Email => e != null);
+  const emails = [weeklyBriefing(reader, topOfWeek(recorded.nights as StoryNight[], weekStories(desk))), electionReminder(reader), mpAlert(reader)].filter((e): e is Email => e != null);
 
   const sent = await fetch("https://api.resend.com/emails/batch", {
     method: "POST",

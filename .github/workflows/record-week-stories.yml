@@ -1,0 +1,52 @@
+name: Record the week's stories
+
+# Keeps each evening's biggest both-sides stories in
+# data/generated/week-stories.json, for the Sunday email. The feeds hold only
+# a day or two, so a day nobody records is gone for good.
+
+on:
+  schedule:
+    # 21:15 UTC daily, clear of the outlet coverage job at 21:45.
+    - cron: "15 21 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: record-week-stories
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Record today's stories
+        run: npx tsx scripts/record-week-stories.mts
+
+      - name: Commit if the file changed
+        run: |
+          set -euo pipefail
+
+          if git diff --quiet -- data/generated/week-stories.json; then
+            echo "Nothing new to record."
+            exit 0
+          fi
+
+          git config user.name "ukpoliticshub bot"
+          git config user.email "actions@github.com"
+          git add data/generated/week-stories.json
+          git commit -m "week's stories for $(date -u +%Y-%m-%d)"
+          git pull --rebase --quiet
+          git push

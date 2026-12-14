@@ -1,14 +1,11 @@
 import { upcomingElections } from "@/data/elections";
-import { partyBySlug } from "@/data/parties";
-import { POLL_AVERAGE_SOURCE, pollAverage } from "@/data/polls";
-import { upcomingBallots } from "@/lib/byelections";
-import type { NewsDesk } from "@/lib/events";
 import { seatCompare } from "@/lib/seat-compare";
 import { FAINT, INK, PAPER, RAISED, RULE, SANS, SERIF, SUNK, button, esc, figure, kicker, url } from "@/lib/welcome-email";
 
 /**
- * The three opt-in emails (mockups 66 to 68, George, 13 Dec 2026): the weekly
- * briefing, a reminder before a vote, and a note when the reader's MP changes.
+ * Two of the three opt-in emails (mockups 67 and 68, George, 13 Dec 2026): a
+ * reminder before a vote, and a note when the reader's MP changes. The third,
+ * the weekly email, is in lib/weekly-email.ts.
  *
  * Until they are switched on, each is sent only as a sample, at the reader's
  * own request (`/api/account/samples`), with a line at the top saying so. They
@@ -64,105 +61,6 @@ function seatLine(slug: string | null | undefined) {
     latest?.majority != null ? `majority ${latest.majority.toLocaleString("en-GB")} ${latest.label}` : null,
   ].filter(Boolean);
   return { seat, line: parts.join(", ") };
-}
-
-/** The next polling days: council by-elections on our calendar, then the scheduled elections. */
-function comingUp(now: Date) {
-  const byDay = new Map<string, string[]>();
-  for (const { ballot, date } of upcomingBallots(now)) {
-    byDay.set(date, [...(byDay.get(date) ?? []), ballot.council]);
-  }
-  const rows: { date: string; label: string; sub: string }[] = [...byDay.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .slice(0, 2)
-    .map(([date, councils]) => ({
-      date,
-      label: councils.length === 1 ? "Council by-election" : `${councils.length} council by-elections`,
-      sub: [...new Set(councils)].join(", "),
-    }));
-  const today = now.toISOString().slice(0, 10);
-  const next = upcomingElections.filter((e) => e.certainty === "scheduled" && e.date >= today);
-  if (next.length) {
-    const date = next[0].date;
-    rows.push({ date, label: next.filter((e) => e.date === date).map((e) => e.name).join(", and the "), sub: "" });
-  }
-  return rows;
-}
-
-export function weeklyBriefing(reader: Reader, desk: NewsDesk | null, now = new Date()): Email {
-  const subject = "The week in British politics";
-  const bars = pollAverage
-    .map((entry) => {
-      const party = partyBySlug[entry.party];
-      return `<tr><td style="padding:6px 0;font:600 15px ${SANS};color:${INK};width:120px">${esc(party?.shortName ?? entry.party)}</td>
-<td style="padding:6px 0"><div style="height:12px;border-radius:9px;background:${party?.colour ?? FAINT};width:${Math.round(entry.pct * 3)}%;font-size:0;line-height:0">&nbsp;</div></td>
-<td align="right" style="padding:6px 0 6px 10px;font:700 17px ${SERIF};color:${INK};width:52px">${entry.pct.toFixed(1)}</td></tr>`;
-    })
-    .join("");
-  const pollDate = POLL_AVERAGE_SOURCE.date ? day(POLL_AVERAGE_SOURCE.date, { day: "numeric", month: "long", year: "numeric" }) : "";
-
-  // Each event as one headline from each side: the newest on the left (or the
-  // centre, where the left did not carry it) and the newest on the right.
-  const pairs = (desk?.events ?? [])
-    .filter((event) => event.bothSides)
-    .slice(0, 3)
-    .map((event) => {
-      const newest = (lean: string) => event.stories.filter((s) => s.lean === lean).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
-      return { left: newest("left") ?? newest("centre"), right: newest("right") };
-    });
-  const stories = pairs
-    .map(({ left, right }) => {
-      const line = (label: string, s: typeof left) =>
-        s
-          ? `<div style="font:14px/1.5 ${SANS};color:${FAINT};margin-top:6px"><b style="color:${INK}">${label}</b> &middot; ${esc(s.outletName)}: <a href="${esc(s.url)}" style="color:${INK}">${esc(s.title)}</a></div>`
-          : "";
-      return `<tr><td style="border-top:1px solid ${RULE};padding:14px 0">${line(left?.lean === "centre" ? "Centre" : "Left", left)}${line("Right", right)}</td></tr>`;
-    })
-    .join("");
-
-  const mine = seatLine(reader.seatSlug);
-  const seatHtml = mine
-    ? `<tr><td class="pad" style="padding:30px 36px 0">${kicker("In your seat")}<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:10px">
-<tr><td style="border-top:1px solid ${RULE};padding:14px 0"><a href="${url(`/constituencies/${mine.seat.slug}`)}" style="text-decoration:none"><div style="font:700 18px/1.3 ${SERIF};color:${INK}">${esc(mine.seat.name)} &rarr;</div>
-<div style="font:14px/1.5 ${SANS};color:${FAINT};margin-top:3px">${esc(mine.line)}.</div></a></td></tr></table></td></tr>`
-    : "";
-  const coming = comingUp(now);
-
-  const body = `<tr><td class="pad" style="padding:26px 36px 0">${kicker("The polls")}<div style="font:14px ${SANS};color:${FAINT};margin:6px 0 12px"><a href="${POLL_AVERAGE_SOURCE.url}" style="color:${FAINT}">${esc(POLL_AVERAGE_SOURCE.label)}${pollDate ? `, ${pollDate}` : ""}</a></div>
-<table width="100%" cellpadding="0" cellspacing="0" role="presentation">${bars}</table></td></tr>
-${stories ? `<tr><td class="pad" style="padding:30px 36px 0">${kicker("Both sides this week")}<div style="font:14px ${SANS};color:${FAINT};margin:6px 0 4px">The same story, as each side's papers told it.</div><table width="100%" cellpadding="0" cellspacing="0" role="presentation">${stories}</table></td></tr>` : ""}
-${seatHtml}
-${coming.length ? `<tr><td class="pad" style="padding:30px 36px 0">${kicker("Coming up")}<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:10px">${coming.map((r) => ROW(esc(r.label), esc(day(r.date)), esc(r.sub))).join("")}</table></td></tr>` : ""}
-<tr><td class="pad" style="padding:26px 36px 30px">${button(url("/"), "Open ukpoliticshub")}</td></tr>`;
-
-  const text = [
-    "THE WEEK IN BRITISH POLITICS (sample)",
-    "",
-    `THE POLLS (${POLL_AVERAGE_SOURCE.label}${pollDate ? `, ${pollDate}` : ""})`,
-    ...pollAverage.map((e) => `${partyBySlug[e.party]?.shortName ?? e.party} ${e.pct.toFixed(1)}`),
-    "",
-    ...(pairs.length
-      ? ["BOTH SIDES THIS WEEK", ...pairs.flatMap((p) => [p.left, p.right].filter((s) => s != null).map((s) => `${s.outletName}: ${s.title} ${s.url}`)), ""]
-      : []),
-    ...(mine ? ["IN YOUR SEAT", `${mine.seat.name}: ${mine.line}. ${url(`/constituencies/${mine.seat.slug}`)}`, ""] : []),
-    ...(coming.length ? ["COMING UP", ...coming.map((r) => `${day(r.date)}: ${r.label}${r.sub ? ` (${r.sub})` : ""}`), ""] : []),
-    url("/"),
-  ].join("\n");
-
-  return {
-    subject,
-    text,
-    html: shell({
-      subject,
-      preview: "The polls, the week's stories from both sides, your seat and what's coming up.",
-      sample: "A sample of the weekly briefing, sent because you asked. It isn't switched on yet.",
-      kicker: `The weekly briefing · ${day(now.toISOString().slice(0, 10), { weekday: "long", day: "numeric", month: "long" })}`,
-      title: subject,
-      standfirst: "The polls, the stories both sides are covering, and what's coming up. Every figure links to where it came from.",
-      body,
-      why: "the weekly briefing",
-    }),
-  };
 }
 
 export function electionReminder(reader: Reader, now = new Date()): Email {

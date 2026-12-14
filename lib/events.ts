@@ -59,7 +59,7 @@ const THREE_DAYS = 3 * 86_400_000;
 const MIN_SHARED = 3;
 const MIN_WEIGHT = 0.25;
 
-function words(text: string): Set<string> {
+export function words(text: string): Set<string> {
   return new Set(
     text
       .toLowerCase()
