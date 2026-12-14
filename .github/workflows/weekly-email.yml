@@ -6,7 +6,9 @@ name: Weekly email
 # here, because this log is public.
 #
 # It also runs when data/weekly-send.txt changes: its last line is the edition
-# to send, by its Sunday. Asking twice for the same one is harmless.
+# to send, by its Sunday. Asking twice for the same one is harmless. A last
+# line of "check" names no edition, so on any day but Sunday it sends nothing
+# and only reports whether Vercel's own cron is able to call.
 
 on:
   schedule:
@@ -45,6 +47,7 @@ jobs:
           set -euo pipefail
           if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
             EDITION=$(grep -vE '^(#|[[:space:]]*$)' data/weekly-send.txt | tail -n 1 || true)
+            if [ "${EDITION}" = "check" ]; then EDITION=""; fi
           fi
           if [ -n "${EDITION}" ] && ! [[ "${EDITION}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
             echo "::error::The edition should be a date, like 2026-12-13"; exit 1
