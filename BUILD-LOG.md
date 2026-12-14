@@ -9,7 +9,7 @@ become and why.
 the heading if it is not there), say what changed in plain words, and quote
 George where the change was his call. No em dashes, as everywhere else.
 
-Four jobs run on their own and are not logged one by one:
+Five jobs run on their own and are not logged one by one:
 
 - the poll average is recorded every morning (`record-polls.yml`), copied
   from the hand-kept `data/polls.ts`, so the average itself is logged here
@@ -18,10 +18,14 @@ Four jobs run on their own and are not logged one by one:
 - the day's biggest both-sides stories are recorded every evening for the
   Sunday email (`record-week-stories.yml`);
 - council by-elections and their results are fetched three times a day from
-  Democracy Club (`fetch-byelections.yml`).
+  Democracy Club (`fetch-byelections.yml`);
+- every seat's MP is checked against Parliament's list each morning
+  (`check-mps.yml`).
 
 ## 14 December 2026
 
+- MPs are now checked against Parliament's own list every morning (`scripts/check-mps.mjs`), where before the list was refreshed by hand. Camborne and Redruth is put right: Perran Moon went back to Labour on 10 December and was still shown as an independent. The party pages count their MPs from the same list, so Labour's reads 405; the line at the top of each was also being cut off in the middle ("411 won"). A seat with no MP now says so. The check changes nothing if Parliament's list is not whole, or if more than 25 seats change at once.
+  George: "Yes" to "correct Camborne and Redruth, add a daily check of Parliament's MP list, and publish both".
 - "When your MP changes", redesigned as the reader's seat on a front page: the MP's photograph and three figures, then how the vote moved, set like the weekly email's polls, and who to ask for help. It has four versions: a by-election, a general election with a new MP, the same MP again, and an MP who changes party, which keeps George's first design with a picture of the seat. It is still switched off, and Settings still says "Coming soon": the only way to see it is the sample a signed-in reader asks for, which now shows the last thing that really happened in their own seat and says at the top that nothing has just changed. The earlier shares, and where each MP sat before, come from the House of Commons Library and Parliament's Members API (`scripts/fetch-mp-history.mjs`). An MP recorded as independent is said to "sit as an independent", not to have left, because Parliament's record does not say who ended it. The page frame is now shared with the weekly email (`lib/email-page.ts`), which comes out the same as before.
   George: "I like the main photo in A of the new MP and also when they leave. However, I really like in B [...] that shows the results the similar way that we show the polls"; "for someone leaving, I really like the A [...] that doesn't need any changes"; "yes, build and publish them, keep the alert off."
 - The cookie box is gone, and Google Analytics with it: the box was there only to ask for Google's cookie, and it covered nearly a third of a phone's first screen on every first visit. Visits are still counted by Vercel Analytics, which uses no cookies. Cookies left by anyone who had accepted are deleted on their next visit. The privacy page and the FAQ say so, and two lines there that were out of date since accounts began ("No accounts", "answers never leave your device") are put right.

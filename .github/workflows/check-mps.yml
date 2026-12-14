@@ -1,0 +1,65 @@
+name: Check MPs against Parliament
+
+# Keeps every seat's MP, and the number of MPs each party has, the same as
+# Parliament's own list (George, 14 Dec 2026). Before this the list was
+# refreshed by hand, and Camborne and Redruth's MP was shown as an independent
+# for four days after going back to Labour.
+#
+# It commits only when an MP has changed, and the commit triggers a Vercel
+# deploy. That is intended: the pages read the committed files. The job fails,
+# and changes nothing, if Parliament's list is not whole or more than 25 seats
+# change at once (scripts/check-mps.mjs says why).
+
+on:
+  schedule:
+    # 06:40 UTC daily, clear of the other jobs that commit.
+    - cron: "40 6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: check-mps
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Compare with Parliament's list
+        id: check
+        run: |
+          set -euo pipefail
+          node scripts/check-mps.mjs | tee "$RUNNER_TEMP/changes.txt"
+          if git diff --quiet -- data/generated; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The email about an MP changing reads these, and a new MP needs a face.
+      # A seat is right without either, so neither can hold up the correction.
+      - name: Fetch what follows from a change
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          node scripts/fetch-mp-history.mjs || echo "::warning::MP history not refreshed"
+          node scripts/fetch-mp-portraits.mjs || echo "::warning::Portraits not refreshed"
+
+      - name: Commit the change
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "ukpoliticshub bot"
+          git config user.email "actions@github.com"
+          git add data/generated public/img/people
+          git commit -m "Update MPs from Parliament, $(date -u +%Y-%m-%d)" -m "$(grep '^- ' "$RUNNER_TEMP/changes.txt" || true)"
+          git pull --rebase
+          git push

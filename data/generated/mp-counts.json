@@ -1,0 +1,24 @@
+{
+  "source": "UK Parliament Members API",
+  "sourceUrl": "https://members-api.parliament.uk/",
+  "sitting": 650,
+  "parties": {
+    "Alliance": 1,
+    "Conservative": 118,
+    "Democratic Unionist Party": 4,
+    "Green Party": 5,
+    "Independent": 11,
+    "Labour": 405,
+    "Liberal Democrat": 71,
+    "Plaid Cymru": 4,
+    "Reform UK": 8,
+    "Restore Britain": 1,
+    "Scottish National Party": 8,
+    "Sinn Féin": 7,
+    "Social Democratic & Labour Party": 2,
+    "Speaker": 1,
+    "Traditional Unionist Voice": 1,
+    "Ulster Unionist Party": 1,
+    "Your Party": 2
+  }
+}

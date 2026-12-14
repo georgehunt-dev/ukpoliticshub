@@ -22,8 +22,8 @@
  */
 import fs from "node:fs/promises";
 import path from "node:path";
+import { API, get, is2024GE, shapeMp, shapeResult, sleep } from "./parliament.mjs";
 
-const API = "https://members-api.parliament.uk/api";
 const OUT = path.join(process.cwd(), "data", "generated", "constituency-detail.json");
 const CONCURRENCY = 5;
 
@@ -39,20 +39,6 @@ const NI = new Set([
   "Alliance Party of Northern Ireland",
   "Traditional Unionist Voice",
 ]);
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function get(url, attempt = 0) {
-  const res = await fetch(url, {
-    headers: { Accept: "application/json", "User-Agent": "ukpoliticshub.com/1.0" },
-  });
-  if (res.ok) return res.json();
-  if ((res.status === 429 || res.status >= 500) && attempt < 4) {
-    await sleep(1500 * 2 ** attempt);
-    return get(url, attempt + 1);
-  }
-  throw new Error(`HTTP ${res.status} for ${url}`);
-}
 
 /** URL-safe, human-readable, and stable: this is the public route. */
 export function toSlug(name) {
@@ -94,46 +80,6 @@ console.log();
 const results = [];
 let done = 0;
 
-/** Shapes one raw API election result into what the site renders. */
-function shape(result) {
-  if (!result) return null;
-
-  const candidates = (result.candidates ?? [])
-    .map((c) => ({
-      name: c.name,
-      party: c.party?.name ?? "Unknown",
-      // Parliament's own party colour, so our tables match the Commons.
-      colour: c.party?.backgroundColour ? `#${c.party.backgroundColour}` : null,
-      votes: c.votes ?? 0,
-    }))
-    .sort((a, b) => b.votes - a.votes);
-
-  const totalVotes = candidates.reduce((sum, c) => sum + c.votes, 0);
-
-  return {
-    title: result.electionTitle ?? null,
-    date: result.electionDate ? result.electionDate.slice(0, 10) : null,
-    isGeneralElection: Boolean(result.isGeneralElection),
-    electorate: result.electorate ?? null,
-    turnout: result.turnout ?? null,
-    // Parliament reports turnout as a count of votes cast, so the
-    // percentage is derived rather than taken.
-    turnoutPct:
-      result.electorate && result.turnout
-        ? Number(((result.turnout / result.electorate) * 100).toFixed(1))
-        : null,
-    majority: result.majority ?? null,
-    majorityPct:
-      totalVotes && result.majority
-        ? Number(((result.majority / totalVotes) * 100).toFixed(1))
-        : null,
-    totalVotes,
-    candidates,
-  };
-}
-
-const is2024GE = (r) => r?.isGeneralElection && r?.date?.startsWith("2024");
-
 async function loadOne(seat) {
   const [detail, latestRaw] = await Promise.all([
     get(`${API}/Location/Constituency/${seat.id}`).catch(() => null),
@@ -141,7 +87,7 @@ async function loadOne(seat) {
   ]);
 
   const member = detail?.value?.currentRepresentation?.member?.value ?? null;
-  const latest = shape(latestRaw?.value ?? null);
+  const latest = shapeResult(latestRaw?.value ?? null);
 
   // For most seats the latest result IS the 2024 general election and one
   // request has done the job. Only where a by-election has intervened do we
@@ -163,7 +109,7 @@ async function loadOne(seat) {
       const full = await get(
         `${API}/Location/Constituency/${seat.id}/ElectionResult/${entry.electionId}`
       ).catch(() => null);
-      general = shape(full?.value ?? null);
+      general = shapeResult(full?.value ?? null);
     }
   }
 
@@ -172,16 +118,7 @@ async function loadOne(seat) {
     name: seat.name,
     slug: toSlug(seat.name),
     nation: nationFrom(general?.candidates ?? byElection?.candidates ?? []),
-    mp: member
-      ? {
-          name: member.nameDisplayAs,
-          party: member.latestParty?.name ?? null,
-          partyColour: member.latestParty?.backgroundColour
-            ? `#${member.latestParty.backgroundColour}`
-            : null,
-          memberId: member.id ?? null,
-        }
-      : null,
+    mp: member ? shapeMp(member) : null,
     election: general,
     byElection,
   });

@@ -1,3 +1,4 @@
+import counts from "@/data/generated/mp-counts.json";
 import type { Party, PartySlug } from "@/lib/types";
 
 /**
@@ -11,8 +12,12 @@ import type { Party, PartySlug } from "@/lib/types";
  *   • Where a party disputes a characterisation, the dispute is printed next
  *     to it.
  *   • Spectrum positions are editorial and explained at /how-we-work.
- *   • Seat counts state the basis on which they are given.
+ *   • The number of MPs is Parliament's, kept by scripts/check-mps.mjs. Only
+ *     how a party got there (mpsNote) is written by hand.
  */
+
+/** Sitting MPs, by the name Parliament gives the party. */
+const MPS: Record<string, number> = counts.parties;
 
 /**
  * When the party dossiers were last reviewed.
@@ -36,7 +41,8 @@ export const parties: Party[] = [
       "Centre-left. In office since 2024 on a broadly fiscally orthodox platform; the Burnham leadership is positioned to its predecessor's left on public ownership and devolution.",
     spectrumGloss: "In office, fiscally orthodox, led from the party's left.",
     founded: "1900",
-    mps: "404 sitting MPs (UK Parliament, 6 December 2026); 411 won at the 2024 general election",
+    mps: MPS.Labour,
+    mpsNote: "The party won 411 at the 2024 general election.",
     summary:
       "The party of government since July 2024, and since 20 July 2026 led by Andy Burnham following Keir Starmer's resignation. Burnham inherited a party that had fallen to 16% in some polls in May 2026; by December it led the published averages again, in the high twenties.",
     ideology: ["Centre-left", "Social democracy", "Trade union links"],
@@ -339,7 +345,8 @@ export const parties: Party[] = [
       url: "https://www.reformparty.uk/policies",
       date: "2026-12-06",
     },
-    mps: "8 sitting MPs (UK Parliament, 6 December 2026); 5 won at the 2024 general election, since increased by a by-election gain and defections from the Conservatives",
+    mps: MPS["Reform UK"],
+    mpsNote: "The party won 5 at the 2024 general election, and has since gained from a by-election and from Conservative defections.",
     summary:
       "Led by Nigel Farage, Reform UK topped national polls from early 2025 through much of 2026 and absorbed a run of senior Conservative defectors. Nadhim Zahawi, Robert Jenrick and Suella Braverman all crossed in January 2026. By December 2026 it had slipped to third in the averages, behind Labour and, narrowly, the Conservatives.",
     ideology: ["Right", "Immigration restriction", "Economic liberalism", "Opposed to net zero"],
@@ -593,7 +600,8 @@ export const parties: Party[] = [
       "Centre-right. Squeezed between a Labour government and a Reform UK party occupying much of its former ground, which is why we place it nearer the centre than Reform rather than alongside it.",
     spectrumGloss: "Squeezed between a Labour government and Reform.",
     founded: "1834",
-    mps: "118 sitting MPs (UK Parliament, 6 December 2026); 121 won at the 2024 general election, reduced since by defections",
+    mps: MPS.Conservative,
+    mpsNote: "The party won 121 at the 2024 general election, reduced since by defections.",
     summary:
       "The Official Opposition, led by Kemi Badenoch since November 2024. The party suffered its worst general election defeat in 2024 and has since lost senior figures to Reform UK, running third in most 2026 averages until the autumn; by December it was second, narrowly ahead of Reform UK and some six points behind Labour.",
     ideology: ["Conservatism", "Economic liberalism", "Unionism"],
@@ -871,7 +879,8 @@ export const parties: Party[] = [
       "Left. Moved further left under Zack Polanski, on public ownership, wealth taxes and climate spending.",
     spectrumGloss: "Public ownership, wealth taxes and heavy climate spending.",
     founded: "1990 (in its present form; predecessors from 1973)",
-    mps: "5: four elected in 2024 plus the Gorton and Denton by-election gain",
+    mps: MPS["Green Party"],
+    mpsNote: "Four were elected in 2024, and Gorton and Denton was gained at a by-election in February 2026.",
     membership: "220,000 (October 2026, the leader's own figure)",
     membershipSource: {
       label: "PA via Irish News, Polanski vows to carry on as Greens leader after by-election defeat to Labour",
@@ -1120,7 +1129,8 @@ export const parties: Party[] = [
       "Centre to centre-left. Socially liberal and pro-European, with a campaigning focus on health and social care and, since 2025, on opposing Reform UK directly.",
     spectrumGloss: "Socially liberal, pro-European, campaigning on care.",
     founded: "1988",
-    mps: "71 sitting MPs. The party won 72 in 2024, its best ever result; Cameron Thomas (Tewkesbury) has sat as an independent since the party suspended him in June 2026 pending a police investigation",
+    mps: MPS["Liberal Democrat"],
+    mpsNote: "The party won 72 in 2024, its best ever result. Cameron Thomas (Tewkesbury) has sat as an independent since the party suspended him in June 2026 pending a police investigation.",
     summary:
       "Led by Sir Ed Davey, the Liberal Democrats won 72 seats in 2024, their strongest showing since the party was formed. Through 2026 they have made opposition to Nigel Farage the centre of their messaging, with Davey pledging to \"stop Trump's America becoming Farage's Britain\".",
     ideology: ["Liberalism", "Social liberalism", "Pro-Europeanism", "Federalism"],
@@ -1355,7 +1365,8 @@ export const parties: Party[] = [
       "The furthest right of the six on our placement. Political scientists classify it as far-right; the party rejects that description. Both are set out under Credibility and concerns below.",
     spectrumGloss: "Newest of the six; its own classification is contested.",
     founded: "Pressure group 30 June 2025; registered as a party 13 February 2026",
-    mps: "1. Rupert Lowe",
+    mps: MPS["Restore Britain"],
+    mpsNote: "Rupert Lowe, in Great Yarmouth.",
     membership: "130,000 (June 2026)",
     membershipSource: {
       label: "Wikipedia, Restore Britain",

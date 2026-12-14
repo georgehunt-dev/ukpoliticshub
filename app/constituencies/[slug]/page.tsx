@@ -44,7 +44,7 @@ export async function generateMetadata({
   const seat = getConstituency(slug);
   if (!seat) return { title: "Constituency not found" };
 
-  const mp = seat.mp ? `${seat.mp.name} (${seat.mp.party ?? "no party listed"})` : "The sitting MP";
+  const mp = seat.mp ? `${seat.mp.name} (${seat.mp.party ?? "no party listed"})` : "The seat is vacant";
   const latest = seat.byElection ?? seat.election;
   const majority =
     latest?.majority != null ? `, majority ${fmt.format(latest.majority)} in ${latest.date?.slice(0, 4) ?? "2024"}` : "";
@@ -396,7 +396,15 @@ export default async function ConstituencyPage({ params }: PageProps<"/constitue
               ) : null}
             </p>
           </section>
-        ) : null}
+        ) : (
+          <section className="mt-12 border-t border-rule pt-6">
+            <h2 className="kicker">Your MP</h2>
+            <p className="mt-2 max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft">
+              {seat.name} has no MP at the moment. Parliament lists the seat as vacant, and it stays
+              that way until a by-election is held.
+            </p>
+          </section>
+        )}
 
         {/* ── The results ────────────────────────────────────────────────── */}
         {/* Where a by-election has been held it comes first: it is both the

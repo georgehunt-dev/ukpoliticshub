@@ -76,7 +76,9 @@ export default function PartiesPage() {
                     {party.summary}
                   </p>
                   <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[0.85rem] text-ink-faint">
-                    <span>{party.mps}</span>
+                    <span>
+                      {party.mps} MP{party.mps === 1 ? "" : "s"}
+                    </span>
                     {party.membership ? <span>{party.membership} members</span> : null}
                     <span>Founded {party.founded}</span>
                   </p>

@@ -28,7 +28,7 @@ export default function PartyHeader({
 
   const facts = [
     { label: "Leader", value: party.leader.name },
-    { label: "MPs", value: String(party.mps).replace(/ at the.*$/, "") },
+    { label: "MPs", value: String(party.mps) },
     { label: "Founded", value: party.founded.replace(/\s*\(.*\)/, "") },
     { label: "Members", value: party.membership ?? "Not published" },
   ];

@@ -284,7 +284,8 @@ export default function MethodologyPage() {
           </p>
           <p>
             MPs and the 2024 general election results for every seat come from the UK
-            Parliament&rsquo;s own Members API. When you look up a postcode, it goes from your
+            Parliament&rsquo;s own Members API. We check its list of MPs every day, so a change of
+            party or a new MP shows here once Parliament has recorded it. When you look up a postcode, it goes from your
             browser straight to postcodes.io, which publishes the Office for National
             Statistics&rsquo; lookup; it never reaches our server, and only the constituency that
             comes back is used.

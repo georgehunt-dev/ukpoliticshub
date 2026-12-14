@@ -49,6 +49,8 @@ export type Constituency = {
   election: ElectionResult | null;
   /** A by-election held since 2024, where one has been. Counted by the fetch script. */
   byElection: ElectionResult | null;
+  /** The day scripts/check-mps.mjs last changed this seat's MP, where it has since the full fetch. */
+  changed?: string;
 };
 
 export const CONSTITUENCIES = detail.constituencies as Constituency[];

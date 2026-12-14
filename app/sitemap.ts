@@ -126,14 +126,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   /**
    * All 650 seats. Most carry the dataset's fetch date, but a seat that has
-   * since voted changed on polling day, and saying so is the difference
+   * since voted changed on polling day, or when its MP did, and saying so is the difference
    * between a crawler finding something new and finding what it already had.
    */
   const constituencyRoutes: MetadataRoute.Sitemap = CONSTITUENCIES.map((seat) => {
-    const voted = seat.byElection?.date ? new Date(seat.byElection.date) : null;
+    const dates = [seat.byElection?.date, seat.changed].flatMap((date) => (date ? [new Date(date)] : []));
     return {
       url: `${BASE}/constituencies/${seat.slug}`,
-      lastModified: voted && voted > seatData ? voted : seatData,
+      lastModified: [seatData, ...dates].reduce((a, b) => (b > a ? b : a)),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     };

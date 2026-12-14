@@ -34,13 +34,6 @@ function sentence(text: string): string {
   return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
 }
 
-/** "1. Rupert Lowe" reads as a list item; as an answer it is "1 (Rupert Lowe)". */
-function mpsAnswer(mps: number | string): string {
-  const text = String(mps);
-  const numbered = text.match(/^(\d+)\.\s+(.+)$/);
-  return sentence(numbered ? `${numbered[1]} (${numbered[2]})` : text);
-}
-
 /** Only the Lib Dems take a plural verb: "the Conservative Party has", "the Liberal Democrats have". */
 const PLURAL: PartySlug[] = ["liberal-democrats"];
 
@@ -69,7 +62,11 @@ export default function PartyQuickFacts({ party }: { party: Party }) {
       q: `Who is the leader of ${name}?`,
       a: `${leader.name}: ${leader.role}${leader.seat ? `, ${leader.seat}` : ""}.`,
     },
-    { q: `How many MPs ${does} ${name} have?`, a: mpsAnswer(party.mps) },
+    {
+      q: `How many MPs ${does} ${name} have?`,
+      a: `${party.mps}, on Parliament\u2019s own list, which we check every day. ${party.mpsNote}`,
+      source: { label: "UK Parliament, state of the parties", url: "https://members.parliament.uk/parties/Commons" },
+    },
     ...(party.membership
       ? [{ q: `How many members ${does} ${name} have?`, a: sentence(party.membership), source: party.membershipSource }]
       : []),

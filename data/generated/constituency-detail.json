@@ -7519,8 +7519,8 @@
       "nation": "England",
       "mp": {
         "name": "Perran Moon",
-        "party": "Independent",
-        "partyColour": "#909090",
+        "party": "Labour",
+        "partyColour": "#d50000",
         "memberId": 5208
       },
       "election": {
@@ -7578,7 +7578,8 @@
           }
         ]
       },
-      "byElection": null
+      "byElection": null,
+      "changed": "2026-12-14"
     },
     {
       "id": 3964,

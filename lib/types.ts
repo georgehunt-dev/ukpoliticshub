@@ -86,7 +86,10 @@ export type Party = {
   founded: string;
   leader: Person;
   deputy?: Person;
-  mps: number | string;
+  /** Sitting MPs, counted from Parliament's own list. */
+  mps: number;
+  /** How the party came to have that many. */
+  mpsNote: string;
   membership?: string;
   membershipSource?: Source;
   councillors?: number | string;
