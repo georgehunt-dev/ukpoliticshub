@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T18:14:42.771Z",
+  "fetchedAt": "2026-12-15T10:56:13.326Z",
   "days": [
     {
       "date": "2026-05-21",
@@ -19843,6 +19843,114 @@
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.north-east-lincolnshire.sidney-sussex.by.2027-01-12/"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "ballots": [
+        {
+          "id": "local.bradford.clayton-fairweather-green.by.2027-01-14",
+          "slug": "bradford-clayton-fairweather-green-2027-01-14",
+          "council": "Bradford",
+          "ward": "Clayton & Fairweather Green",
+          "seats": 1,
+          "candidates": [
+            {
+              "name": "Aleem Bashir",
+              "party": "Your Bradford Independent group",
+              "partySlug": null
+            },
+            {
+              "name": "Ben Blackburn",
+              "party": "Restore Britain",
+              "partySlug": "restore-britain"
+            },
+            {
+              "name": "Derrick John Hodgson",
+              "party": "Reform UK",
+              "partySlug": "reform"
+            },
+            {
+              "name": "Kate Lawton",
+              "party": "Conservative and Unionist Party",
+              "partySlug": "conservative"
+            },
+            {
+              "name": "Muhammas Asjad Baig",
+              "party": "Liberal Democrats",
+              "partySlug": "liberal-democrats"
+            },
+            {
+              "name": "Sinead Engel",
+              "party": "Labour Party",
+              "partySlug": "labour"
+            },
+            {
+              "name": "Zaf Shah",
+              "party": "Green Party",
+              "partySlug": "green"
+            }
+          ],
+          "result": null,
+          "source": {
+            "label": "Democracy Club, candidates and elections database",
+            "url": "https://whocanivotefor.co.uk/elections/local.bradford.clayton-fairweather-green.by.2027-01-14/"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "ballots": [
+        {
+          "id": "local.scottish-borders.leaderdale-and-melrose.by.2027-01-21",
+          "slug": "scottish-borders-leaderdale-and-melrose-2027-01-21",
+          "council": "Scottish Borders",
+          "ward": "Leaderdale and Melrose",
+          "seats": 1,
+          "candidates": [
+            {
+              "name": "Alison Paton Day",
+              "party": "Scottish National Party (SNP)",
+              "partySlug": null
+            },
+            {
+              "name": "Carolyn Grant",
+              "party": "Reform UK",
+              "partySlug": "reform"
+            },
+            {
+              "name": "David Sharp",
+              "party": "Labour Party",
+              "partySlug": "labour"
+            },
+            {
+              "name": "Jamie Fletcher",
+              "party": "Liberal Democrats",
+              "partySlug": "liberal-democrats"
+            },
+            {
+              "name": "Jonavan Barnes",
+              "party": "Independent",
+              "partySlug": null
+            },
+            {
+              "name": "Mark Ross",
+              "party": "Restore Britain",
+              "partySlug": "restore-britain"
+            },
+            {
+              "name": "Martin Baird",
+              "party": "Conservative and Unionist Party",
+              "partySlug": "conservative"
+            }
+          ],
+          "result": null,
+          "source": {
+            "label": "Democracy Club, candidates and elections database",
+            "url": "https://whocanivotefor.co.uk/elections/local.scottish-borders.leaderdale-and-melrose.by.2027-01-21/"
           }
         }
       ]
