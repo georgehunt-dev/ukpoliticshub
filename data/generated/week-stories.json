@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T15:26:40.328Z",
+  "updatedAt": "2026-12-16T09:31:17.392Z",
   "nights": [
     {
       "date": "2026-12-14",
@@ -582,6 +582,334 @@
             "https://www.independent.co.uk/news/uk/politics/any-burnham-ai-sam-altman-tim-cook-miami-b3102656.html",
             "https://www.dailymail.com/news/article-16369733/World-weeks-away-dangerous-AI-event-Burnham.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
             "https://www.mirror.co.uk/news/politics/andy-burnham-ai-technology-g20-37977880"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "stories": [
+        {
+          "outlets": 9,
+          "reports": 19,
+          "left": {
+            "title": "Andy Burnham prepares to cut licence fee in plan to secure BBC’s future",
+            "url": "https://www.theguardian.com/media/2026/dec/15/bbc-further-cuts-under-andy-burnham-funding-plans-chair-warns",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-15T23:09:12.000Z",
+            "summary": "PM expected to back reducing £180-a-year fee by £30 after weeks of speculation over broadcaster’s funding Andy Burnham is expected to cut the cost of the licence fee for millions of households as part of a BBC funding se",
+            "imageUrl": "https://i.guim.co.uk/img/media/4282e575b452cbcaa37240a5902e8ee29ed44dfd/386_0_4806_3847/master/4806.jpg?width=140&quality=85&auto=format&fit=max&s=e42187fcdfddefdef68e3264a1d71012",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham to offer households support in paying £150 BBC licence fee",
+            "url": "https://www.express.co.uk/news/politics/2274560/bbc-andy-burnham-funding-future",
+            "outlet": "express",
+            "publishedAt": "2026-12-16T06:00:00.000Z",
+            "summary": "The future of the BBC's funding will be unveiled in the Commons on Wednesday.",
+            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2274560_1.jpg",
+            "outletName": "Daily Express",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Government to propose £150 fee on all households to fund BBC",
+            "url": "https://www.bbc.co.uk/news/articles/cqgklvze1lp2o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-16T09:09:25.000Z",
+            "summary": "The prime minister says \"everybody will be asked to contribute\" under the new model, which will see the licence fee cut from £180.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/417a/live/64f87ec0-f921-11f1-82c0-4df17a7fd7e0.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/people/andy-burnham.jpg",
+            "position": "50% 10%",
+            "alt": "Andy Burnham",
+            "author": "Prime Minister's Office",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.independent.co.uk/news/uk/politics/tv-licence-fee-bbc-andy-burnham-live-updates-b3103548.html",
+            "https://www.bbc.co.uk/news/articles/cqgklvze1lp2o?at_medium=RSS&at_campaign=rss",
+            "https://www.express.co.uk/news/politics/2274607/andy-burnham-tv-tax-freeview-pensioners",
+            "https://www.dailymail.com/news/article-16372829/BBC-tax-household-Burnham-confirms-150-charge.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.independent.co.uk/news/uk/politics/burnham-bbc-licence-fee-levy-b3103393.html",
+            "https://www.express.co.uk/news/politics/2274593/andy-burnhams-150-tv-poll",
+            "https://www.ft.com/content/93285e9e-72e3-44ca-87a7-adbd441e958f?syn-25a6b1a6=1",
+            "https://www.express.co.uk/news/politics/2274588/should-every-household-be-forced-bbc",
+            "https://www.bbc.co.uk/news/articles/c699ezl09n8xo?at_medium=RSS&at_campaign=rss",
+            "https://www.express.co.uk/news/politics/2274565/andy-burnham-announce-mandatory-150",
+            "https://www.mirror.co.uk/news/politics/andy-burnham-confirms-bbc-licence-37982115",
+            "https://www.gbnews.com/politics/bbc-andy-burnham-licence-fee",
+            "https://www.theguardian.com/media/2026/dec/16/bbc-licence-fee-all-households-universal-levy-cut-150-burnham",
+            "https://www.express.co.uk/news/politics/2274560/bbc-andy-burnham-funding-future",
+            "https://www.thesun.co.uk/news/41406410/burnham-tv-licence-fudge-defuses-row/",
+            "https://www.theguardian.com/media/2026/dec/15/bbc-further-cuts-under-andy-burnham-funding-plans-chair-warns",
+            "https://www.thesun.co.uk/news/41406217/andy-burnham-faces-bbc-funding-backlash/",
+            "https://www.thesun.co.uk/news/41403222/andy-burnham-bbc-levy-plan/",
+            "https://www.gbnews.com/politics/bbc-licence-fee-fury-all-households-forced-pay-levy-even-dont-watch"
+          ]
+        },
+        {
+          "outlets": 8,
+          "reports": 9,
+          "left": {
+            "title": "Andy Burnham warns Brits may be unable to withdraw cash from banks as AI fears grow",
+            "url": "https://www.mirror.co.uk/news/politics/andy-burnham-warns-brits-unable-37982112",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-16T06:06:27.000Z",
+            "summary": "The Prime Minister has talked with tech bosses and international counterparts at the G20 summit in Miami and believes cyber attacks caused by artificial intelligence is a 'today issue'.",
+            "imageUrl": "https://i2-prod.dailystar.co.uk/incoming/article37981955.ece/ALTERNATES/s615/2_The-US-Hosts-The-G20-Leaders-Summit-In-Doral-Florida.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Brits could be left unable to withdraw their own cash from banks by AI-powered cyber attacks, Andy Burnham has warned",
+            "url": "https://www.thesun.co.uk/news/41406578/burnham-warns-ai-hack-attacks-bank-cash/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-16T06:00:00.000Z",
+            "summary": "BRITS could be left unable to withdraw their own money from banks within weeks if AI hackers strike, Andy Burnham has warned. The PM raised the nightmare scenario after tech bosses warned him that a serious incident invo",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fnewspress-collage-qmrpx87av-1797379764706.jpg?quality%3D90%26strip%3Dall%261797379776%261797379776",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": {
+            "title": "AI-assisted cyber attack could block cash withdrawals, Burnham warns",
+            "url": "https://www.ft.com/content/269c762d-e1bb-415d-a677-e065a96e9872?syn-25a6b1a6=1",
+            "outlet": "ft",
+            "publishedAt": "2026-12-16T09:16:24.000Z",
+            "summary": "UK prime minister says government is doing ‘everything we can do to prevent that happening’",
+            "outletName": "Financial Times",
+            "bias": 1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16372759/AI-cyber-attack-paralyse-banks-Burnham.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.bbc.co.uk/news/articles/cwjd7mpxl0dvo?at_medium=RSS&at_campaign=rss",
+            "https://www.ft.com/content/269c762d-e1bb-415d-a677-e065a96e9872?syn-25a6b1a6=1",
+            "https://www.mirror.co.uk/news/politics/andy-burnham-warns-brits-unable-37982112",
+            "https://www.theguardian.com/technology/2026/dec/16/cyber-attacks-uk-bank-accounts-andy-burnham-warning",
+            "https://www.thesun.co.uk/news/41406578/burnham-warns-ai-hack-attacks-bank-cash/",
+            "https://www.express.co.uk/news/politics/2274550/burnham-britain-ai-banks-cash",
+            "https://www.independent.co.uk/news/uk/politics/any-burnham-ai-sam-altman-tim-cook-miami-b3102656.html",
+            "https://www.mirror.co.uk/news/politics/andy-burnham-ai-technology-g20-37977880"
+          ]
+        },
+        {
+          "outlets": 7,
+          "reports": 13,
+          "left": {
+            "title": "Downing Street announces inquiry into ‘serious’ leak of UK ambassador’s Trump memo",
+            "url": "https://www.independent.co.uk/news/world/europe/trump-putin-uk-ambassador-russia-ukraine-b3103126.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-16T00:37:53.000Z",
+            "summary": "Sir Christian Turner described Donald Trump as more ‘angry bird’ than ‘lame duck’ president and said his ‘friendship’ with Putin was harming peace efforts in Ukraine",
+            "imageUrl": "https://static.independent.co.uk/2026/12/15/17/2026-12-15T170236Z_1873172620_RC2G8PAU35UM_RTRMADP_3_G20-SUMMIT-BRITAIN-TRUMP.JPG?width=1200&auto=webp&trim=0%2C4%2C0%2C4",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Downing Street launches inquiry after leaked memo shows British ambassador criticising Donald Trump",
+            "url": "https://www.gbnews.com/politics/british-ambassador-blames-donald-trump-friendship-vladimir-putin-not-stopping-ukraine-war",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-15T14:33:50.000Z",
+            "summary": "Downing Street has confirmed an inquiry is underway after a memo from the British Ambassador to the United States to Andy Burnham was leaked. In the memo, Sir Christian Turner laid blame on Donald Trump's \"friendship\" wi",
+            "imageUrl": "https://assets.rbl.ms/68935138/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "No 10 launches inquiry after leak of UK ambassador's Trump memo",
+            "url": "https://www.bbc.co.uk/news/articles/cmwy943w1dryo?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-15T22:17:57.000Z",
+            "summary": "The Times has reported details of a memo sent to Prime Minister Andy Burnham by the Washington ambassador.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/dc7d/live/98d9c9f0-f8cd-11f1-9c22-6372077a69e0.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/united-states.jpg",
+            "position": "50% 55%",
+            "alt": "",
+            "author": "Noclip",
+            "licence": "Public domain"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16373343/Burnham-apologised-Trump-leaked-angry-bird-Ukraine-memo.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.thesun.co.uk/news/41406803/burnham-apologises-trump-memo/",
+            "https://www.dailymail.com/news/article-16371319/Trumps-friendship-Putin-scuppering-efforts-end-Ukraine-war-Britains-US-ambassador-warns-Burnham-leaked-memo.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.dailymail.com/news/article-16372639/Burnham-weaker-Starmer-Badenoch.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.independent.co.uk/news/world/europe/trump-putin-uk-ambassador-russia-ukraine-b3103126.html",
+            "https://www.mirror.co.uk/news/politics/donald-trumps-putin-ties-presidential-37981362",
+            "https://www.bbc.co.uk/news/articles/cmwy943w1dryo?at_medium=RSS&at_campaign=rss",
+            "https://www.channel4.com/news/trump-will-not-accept-zelenskyy-is-the-victim-lord-ricketts",
+            "https://www.mirror.co.uk/news/politics/andy-burnham-donald-trump-turner-37981620",
+            "https://www.gbnews.com/politics/andy-burnham-donald-trump-british-ambassador",
+            "https://www.thesun.co.uk/news/41400265/andy-burnham-top-us-diplomat-donald-trump-g20/",
+            "https://www.mirror.co.uk/news/politics/donald-trump-andy-burnham-ambassador-37980478",
+            "https://www.gbnews.com/politics/british-ambassador-blames-donald-trump-friendship-vladimir-putin-not-stopping-ukraine-war"
+          ]
+        },
+        {
+          "outlets": 6,
+          "reports": 8,
+          "left": {
+            "title": "Casey Review: ‘Social care system is broken and needs complete overhaul’",
+            "url": "https://www.channel4.com/news/casey-review-social-care-system-is-broken-and-needs-complete-overhaul",
+            "outlet": "channel4",
+            "publishedAt": "2026-12-15T20:14:31.000Z",
+            "summary": "The English social care system is broken and needs a complete overhaul. That's the view of Baroness Louise Casey, who published the interim report from her commission on adult social care on Tuesday.",
+            "outletName": "Channel 4 News",
+            "bias": -3,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Fresh pressure on Andy Burnham to overhaul welfare after Baroness Casey warns benefits system is 'broken' to the detriment of social care",
+            "url": "https://www.dailymail.com/news/article-16371873/Fresh-pressure-Andy-Burnham-overhaul-welfare-Baroness-Casey-warns-benefits-broken-detriment-social-care.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-15T21:42:40.000Z",
+            "summary": "Baroness Casey said that while she did not want to 'pit young against old', she would 'look at' welfare spending as part of her commission on adult social care.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/15/17/113105621-0-image-a-8_1797357590974.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": {
+            "title": "'Pretty brutal' social care system needs radical reform, says Baroness Casey",
+            "url": "https://www.bbc.co.uk/news/articles/cqe87xknz10wo?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-15T10:02:22.000Z",
+            "summary": "The government has been urged to implement 'radical reform' within England's social care system in the peer's interim independent report.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4a62/live/f1d16070-f857-11f1-a177-cdd300155b36.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/health.jpg",
+            "position": "50% 40%",
+            "alt": "",
+            "author": "Tony Webster",
+            "licence": "CC BY 2.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16371873/Fresh-pressure-Andy-Burnham-overhaul-welfare-Baroness-Casey-warns-benefits-broken-detriment-social-care.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.channel4.com/news/baroness-casey-on-examples-of-social-care-that-make-my-blood-boil",
+            "https://www.channel4.com/news/casey-review-social-care-system-is-broken-and-needs-complete-overhaul",
+            "https://novaramedia.com/2026/12/15/brutal-social-care-system-revealed/",
+            "https://www.theguardian.com/commentisfree/2026/dec/15/social-care-louise-casey-report-england",
+            "https://www.bbc.co.uk/news/articles/cqe87xknz10wo?at_medium=RSS&at_campaign=rss",
+            "https://www.mirror.co.uk/news/politics/social-care-louise-casey-burnham-37975710",
+            "https://www.mirror.co.uk/news/politics/louise-casey-social-care-mencap-37977609"
+          ]
+        },
+        {
+          "outlets": 6,
+          "reports": 6,
+          "left": {
+            "title": "Andy Burnham condemns Russia’s 'insulting propaganda' at G20 summit",
+            "url": "https://www.mirror.co.uk/news/politics/andy-burnham-russia-propaganda-g20-37981735",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-15T20:47:50.000Z",
+            "summary": "Andy Burnham's remarks came after Foreign Minister Sergei Lavrov, leading Russia's delegation in Miami, accused Ukraine's Volodymyr Zelensky of running a \"Nazi regime\"",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37981744.ece/ALTERNATES/s615/2_The-US-Hosts-The-G20-Leaders-Summit-In-Doral-Florida.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Russia believes Andy Burnham has 'softened' Britain's stance on Ukraine war after G20 'U-turn'",
+            "url": "https://www.gbnews.com/politics/politics-news-latest-g20-andy-burnham-ai-warning-conservatives-reform",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-15T07:24:46.000Z",
+            "summary": "Andy Burnham has \"softened\" Britain's rhetoric on the Russia-Ukraine war in Ukraine after his G20 remarks, the Russians have claimed. Making his debut at the G20 summit in Miami, the Prime Minister claimed the UK did not",
+            "imageUrl": "https://assets.rbl.ms/68930590/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Burnham insists UK stance on Russia over Ukraine unchanged after 'strategic defeat' row",
+            "url": "https://www.bbc.co.uk/news/articles/c6wy4rxn0141o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-15T17:00:53.000Z",
+            "summary": "Former PM Boris Johnson has criticised Burnham for saying Britain does not seek \"the strategic defeat of Russia\".",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/75ec/live/f8d85d20-f874-11f1-b1cd-f33974b307a7.png",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/russia.jpg",
+            "position": "50% 12%",
+            "alt": "",
+            "author": "Jorge Láscar from Melbourne, Australia",
+            "licence": "CC BY 2.0"
+          },
+          "urls": [
+            "https://www.independent.co.uk/news/uk/politics/andy-burnham-sergei-lavrov-g20-russia-ukraine-b3103437.html",
+            "https://www.mirror.co.uk/news/politics/andy-burnham-russia-propaganda-g20-37981735",
+            "https://www.bbc.co.uk/news/articles/c6wy4rxn0141o?at_medium=RSS&at_campaign=rss",
+            "https://www.theguardian.com/politics/2026/dec/15/burnham-strategic-defeat-russia-row-boris-johnson-mi6-nato",
+            "https://www.thesun.co.uk/news/41392719/burnham-g20-remarks-overshadow-putin-showdown-harry-security-row/",
+            "https://www.gbnews.com/politics/politics-news-latest-g20-andy-burnham-ai-warning-conservatives-reform"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 4,
+          "left": {
+            "title": "Downing Street responds to Boris Johnson’s criticism of Andy Burnham over Ukraine",
+            "url": "https://www.independent.co.uk/news/uk/politics/andy-burnham-boris-johnson-uk-ukraine-policy-b3102646.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-15T09:49:16.000Z",
+            "summary": "Johnson claimed Burnham’s comments at the G20 summit had revealed a ‘catastrophic and unnecessary U-turn on a long-standing cross-party UK position’",
+            "imageUrl": "https://static.independent.co.uk/2026/12/14/00/42ce652be538de5ab4c627ed0f60f0e1Y29udGVudHNlYXJjaGFwaSwxNzk3Mjg1NTI1-2.86772797.jpg?width=1200&auto=webp&crop=3%3A2",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Boris Johnson accuses Andy Burnham of 'encouraging Vladimir Putin' with 'catastrophic U-turn'",
+            "url": "https://www.gbnews.com/politics/boris-johnson-andy-burnham-g20-russia-comments-row",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-14T23:11:42.000Z",
+            "summary": "Andy Burnham has been accused of \"encouraging Vladimir Putin\" as a furious row broke out over the Prime Minister's \"astonishing\" G20 comments. His predecessor, Boris Johnson, raised the alarm over after Mr Burnham told w",
+            "imageUrl": "https://assets.rbl.ms/68927564/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.express.co.uk/news/politics/2274564/andy-burnham-kemi-badenoch-russia-vladimir-putin-donald-trump",
+            "https://www.ft.com/content/b421feec-566b-4545-9dbc-60070c3d5aaf?syn-25a6b1a6=1",
+            "https://www.independent.co.uk/news/uk/politics/andy-burnham-boris-johnson-uk-ukraine-policy-b3102646.html",
+            "https://www.gbnews.com/politics/boris-johnson-andy-burnham-g20-russia-comments-row"
           ]
         }
       ]
