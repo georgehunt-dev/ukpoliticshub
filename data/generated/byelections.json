@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T10:56:13.326Z",
+  "fetchedAt": "2026-12-16T17:28:02.010Z",
   "days": [
     {
       "date": "2026-05-21",
@@ -19658,7 +19658,48 @@
               "partySlug": null
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "James Watts-Rees",
+            "party": "Labour Party",
+            "partySlug": "labour",
+            "majority": 60,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "James Watts-Rees",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": 401,
+                "elected": true
+              },
+              {
+                "name": "Larraine Gimson Jones",
+                "party": "Plaid Cymru - The Party of Wales",
+                "partySlug": null,
+                "votes": 341,
+                "elected": false
+              },
+              {
+                "name": "Ioan Mathias",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 235,
+                "elected": false
+              },
+              {
+                "name": "Cerys Walker",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 21,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.rhondda-cynon-taf.pentre.by.2026-12-15/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.rhondda-cynon-taf.pentre.by.2026-12-15/"
