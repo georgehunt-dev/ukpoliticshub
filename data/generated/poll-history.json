@@ -1919,7 +1919,23 @@
         "label": "PollCheck, 7-poll moving average",
         "url": "https://www.pollcheck.co.uk/gb-polls"
       }
+    },
+    {
+      "recordedOn": "2026-12-16",
+      "averageAsOf": "2026-12-12",
+      "shares": {
+        "labour": 29.1,
+        "conservative": 21.3,
+        "reform": 21.1,
+        "green": 10,
+        "liberal-democrats": 8.9,
+        "restore-britain": 5
+      },
+      "source": {
+        "label": "PollCheck, 7-poll moving average",
+        "url": "https://www.pollcheck.co.uk/gb-polls"
+      }
     }
   ],
-  "updatedAt": "2026-12-15T03:40:40.108Z"
+  "updatedAt": "2026-12-16T02:57:28.416Z"
 }
