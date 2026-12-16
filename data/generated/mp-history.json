@@ -1,5 +1,5 @@
 {
-"fetchedAt": "2026-12-14T18:48:07.624Z",
+"fetchedAt": "2026-12-16T02:39:24.396Z",
 "source": "House of Commons Library, general election 2024 candidacies; UK Parliament Members API",
 "sourceUrl": "https://electionresults.parliament.uk/general-elections/6/candidacies.csv",
 "seats": {
@@ -581,7 +581,7 @@
 "tatton": {"memberId":4084,"was":[57.3,22.5,0.4,16.2,3.7],"standing":"same","since":2010},
 "taunton-and-wellington": {"memberId":5250,"was":[36.3,52,null,7.9,null],"gainFrom":"Conservative","standing":"new","since":2024},
 "telford": {"memberId":5041,"was":[34.3,null,59.4,0.1,6.2],"gainFrom":"Conservative","standing":"new","since":2024},
-"tewkesbury": {"memberId":5354,"was":[22,58.1,null,15.7,4.2],"gainFrom":"Conservative","standing":"new","since":2024,"switched":{"from":"Liberal Democrat","to":"Independent","date":"2026-06-18"}},
+"tewkesbury": {"memberId":5354,"was":[22,58.1,null,15.7,4.2],"gainFrom":"Conservative","standing":"new","since":2024},
 "the-wrekin": {"memberId":1576,"was":[64.7,24.3,null,8,2.9],"standing":"same","since":2005},
 "thirsk-and-malton": {"memberId":4474,"was":[62.5,17.8,null,12.5,4.5],"standing":"same","since":2015},
 "thornbury-and-yate": {"memberId":5140,"was":[32.6,58.5,null,8.7,0.2],"gainFrom":"Conservative","standing":"new","since":2024},

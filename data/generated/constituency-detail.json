@@ -39869,8 +39869,8 @@
       "nation": "England",
       "mp": {
         "name": "Cameron Thomas",
-        "party": "Independent",
-        "partyColour": "#909090",
+        "party": "Liberal Democrat",
+        "partyColour": "#fc7d0b",
         "memberId": 5354
       },
       "election": {
@@ -39922,7 +39922,8 @@
           }
         ]
       },
-      "byElection": null
+      "byElection": null,
+      "changed": "2026-12-16"
     },
     {
       "id": 4358,
