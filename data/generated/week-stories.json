@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:47:49.661Z",
+  "updatedAt": "2026-12-18T00:36:00.095Z",
   "nights": [
     {
       "date": "2026-12-14",
@@ -907,6 +907,301 @@
             "https://www.bbc.co.uk/news/articles/cw4gn1nlz717o?at_medium=RSS&at_campaign=rss",
             "https://www.bbc.co.uk/news/articles/cq1mdvkr0ekdo?at_medium=RSS&at_campaign=rss",
             "https://news.sky.com/story/former-labour-mp-conor-mcginn-found-guilty-of-sexual-assault-13623595"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "stories": [
+        {
+          "outlets": 9,
+          "reports": 20,
+          "left": {
+            "title": "Palace makes dramatic intervention over Burnham’s plan to abolish House of Lords",
+            "url": "https://www.independent.co.uk/news/uk/politics/king-charles-andy-burnham-lords-senate-plan-b3104673.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-17T21:43:33.000Z",
+            "summary": "Proposals to replace peers with indirectly elected senate were biggest surprise in prime minister’s 10-year plan – but he was warned it could bring ‘US-style gridlock’ to Parliament",
+            "imageUrl": "https://static.independent.co.uk/2026/12/17/14/36/Andy-Burnham-Hope-for-Britain-statement-2f86cc31.jpeg?width=1200&auto=webp&trim=0%2C0%2C0%2C0",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Buckingham Palace fires rare warning shot over Andy Burnham’s plan to abolish House of Lords",
+            "url": "https://www.gbnews.com/royal/buckingham-palace-rare-warning-shot-andy-burnham-house-of-lords",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-17T16:16:55.000Z",
+            "summary": "This is an incredibly unusual move from Buckingham Palace. Following Andy Burnham's pledge to abolish the House of Lords and replace it with an elected Senate, the King has authorised a statement on the proposed major sh",
+            "imageUrl": "https://assets.rbl.ms/68952317/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
+            "url": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-17T20:47:12.000Z",
+            "summary": "The PM says he is confident he can address concerns raised by Buckingham Palace about plans to replace the Lords with an indirectly elected senate.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5cc2/live/d69890a0-fa26-11f1-857b-116d6e26972c.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/people/andy-burnham.jpg",
+            "position": "50% 10%",
+            "alt": "Andy Burnham",
+            "author": "Prime Minister's Office",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16378545/What-House-Lords-Prime-Minister-proposing-change-it.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.express.co.uk/news/politics/2275197/andy-burnham-issues-stern-statement",
+            "https://www.dailymail.com/news/article-16378455/Andy-Burnham-plunging-Britain-constitutional-crisis-Kings-scrap-Lords.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.gbnews.com/royal/king-charles-house-of-lords-strong-views-andy-burnham",
+            "https://www.independent.co.uk/news/uk/politics/king-charles-andy-burnham-lords-senate-plan-b3104673.html",
+            "https://www.independent.co.uk/news/uk/politics/burnham-house-of-lords-what-does-it-do-king-b3104904.html",
+            "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_medium=RSS&at_campaign=rss",
+            "https://www.dailymail.com/news/article-16376747/Burnhams-bid-stuff-Parliament-cronies-PMs-plan-abolish-Lords-sparks-fears-Tory-clearout-upper-House-favour-allies.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.ft.com/content/d79b867f-7b10-4684-8163-ba284c293fc7?syn-25a6b1a6=1",
+            "https://www.theguardian.com/politics/live/2026/dec/17/andy-burnham-10-year-plan-for-britain-trains-bus-house-building-water-ownership-latest-news-updates",
+            "https://www.theguardian.com/politics/2026/dec/17/senate-nations-regions-replace-house-of-lords-andy-burnham-10-year-plan",
+            "https://www.ft.com/content/9b07b531-9202-48b0-b3e6-2184a697a353",
+            "https://www.mirror.co.uk/news/politics/burnham-10-year-plan-latest-37986216",
+            "https://www.mirror.co.uk/news/politics/house-of-lords-elected-burnham-37989609",
+            "https://www.gbnews.com/royal/buckingham-palace-rare-warning-shot-andy-burnham-house-of-lords",
+            "https://www.gbnews.com/royal/buckingham-palace-rare-statement-andy-burnham-house-of-lords-axed",
+            "https://www.gbnews.com/royal/royal-family-house-of-lords-abolished",
+            "https://www.thesun.co.uk/news/41419119/burnham-plans-abolish-house-lords/",
+            "https://www.ft.com/content/467c1566-d883-44da-8f99-6ee99033cba4?syn-25a6b1a6=1",
+            "https://www.gbnews.com/politics/politics-news-labour-ten-year-plan-andy-burnham-kemi-badenoch"
+          ]
+        },
+        {
+          "outlets": 7,
+          "reports": 10,
+          "left": {
+            "title": "Higher benefits for people who have paid into system under Burnham’s plan",
+            "url": "https://www.theguardian.com/politics/2026/dec/17/higher-benefits-will-go-to-people-who-have-paid-into-system-under-burnhams-plan",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-17T22:52:16.000Z",
+            "summary": "Prime minister says those who lose jobs will get more than people who have never been in work in welfare shake-up People who lose their jobs will get higher benefits compared with those who have never been in work, Andy ",
+            "imageUrl": "https://i.guim.co.uk/img/media/b036ac6b988cfff6a6071fb794cd19a0676ec04e/0_0_3405_2724/master/3405.jpg?width=140&quality=85&auto=format&fit=max&s=9067f4f2e6dc13ccf5b2a590cf557a38",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham's BBC poll tax catastrophe: Millions of benefit claimants are set to get subsidised TV licences under Labour's 'two-tier' plans",
+            "url": "https://www.dailymail.com/news/article-16375753/Burnhams-BBC-poll-tax-catastrophe-Millions-benefit-claimants-subsidised-TV-licences-Labours-two-tier.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-17T08:08:24.000Z",
+            "summary": "The Prime Minister faced backlash after unveiling plans for a £150 levy to fund the BBC, which households will have to pay even if they never watch the corporation's output.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/17/00/113137687-0-image-a-6_1797466749479.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": {
+            "title": "New BBC £150 licence fee plan for every household set out by culture secretary",
+            "url": "https://www.bbc.co.uk/news/articles/cq782p35yp4ko?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-16T21:27:42.000Z",
+            "summary": "BBC director general Matt Brittin welcomed the plan saying the BBC now needed to \"reinvent\" how it delivered for the public.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7c56/live/176c6cd0-f98e-11f1-9271-195d8410df2e.png",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.theguardian.com/politics/2026/dec/17/higher-benefits-will-go-to-people-who-have-paid-into-system-under-burnhams-plan",
+            "https://www.channel4.com/news/nearly-50-oppose-government-150-bbc-fee-on-households-exclusive-poll",
+            "https://www.dailymail.com/news/article-16375753/Burnhams-BBC-poll-tax-catastrophe-Millions-benefit-claimants-subsidised-TV-licences-Labours-two-tier.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.gbnews.com/politics/bbc-licence-fee-tax-bailiffs",
+            "https://www.mirror.co.uk/news/uk-news/bbc-licence-fee-andy-burnham-37982162",
+            "https://www.bbc.co.uk/news/articles/cq782p35yp4ko?at_medium=RSS&at_campaign=rss",
+            "https://www.channel4.com/news/if-you-benefit-from-it-you-should-pay-for-it-culture-secretary-on-new-bbc-licence-fee",
+            "https://www.bbc.co.uk/news/articles/c699ezl09n8xo?at_medium=RSS&at_campaign=rss",
+            "https://www.thesun.co.uk/news/41410455/labour-plans-two-tier-bbc-licence-fee/",
+            "https://www.mirror.co.uk/news/politics/andy-burnham-confirms-bbc-licence-37982115"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 4,
+          "left": {
+            "title": "Andy Burnham’s plan for Britain includes major spelling blunder",
+            "url": "https://www.independent.co.uk/news/uk/politics/burnham-typo-growth-10-year-plan-britain-b3104560.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-17T13:16:24.000Z",
+            "summary": "Kemi Badenoch pointed out the error as she responded to the prime minister’s plan",
+            "imageUrl": "https://static.independent.co.uk/2026/12/17/12/44/hope-for-britain-typo-gowth.png?width=1200&auto=webp&trim=490%2C5%2C104%2C0",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham's 10-year-plan document includes major spelling gaffe as Kemi Badenoch rips into PM",
+            "url": "https://www.gbnews.com/politics/andy-burnham-10-year-plan-document-major-spelling-gaffe-kemi-badenoch",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-17T12:40:51.000Z",
+            "summary": "Andy Burnham has been left red-faced after his published 10-year plan misspelt \"growth\" in one of its section headlines. The humiliating gaffe was highlighted by Tory Leader Kemi Badenoch during a fiery Commons session t",
+            "imageUrl": "https://assets.rbl.ms/68951626/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/people/kemi-badenoch.jpg",
+            "position": "50% 10%",
+            "alt": "Kemi Badenoch",
+            "author": "Roger Harris",
+            "licence": "CC BY 3.0"
+          },
+          "urls": [
+            "https://www.thesun.co.uk/news/41428878/burnham-10-year-plan-blasted-lacking-tax-welfare-cuts/",
+            "https://www.dailymail.com/news/article-16376229/Burnham-vows-trim-rail-fares-teenagers-free-bus-passes-10-year-plan-long-distance-trains-funding-comes-cutting-waste.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.independent.co.uk/news/uk/politics/burnham-typo-growth-10-year-plan-britain-b3104560.html",
+            "https://www.gbnews.com/politics/andy-burnham-10-year-plan-document-major-spelling-gaffe-kemi-badenoch"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 4,
+          "left": {
+            "title": "Matt Hancock 'splits up with CCTV lover' after breaking lockdown rules with married aide",
+            "url": "https://www.mirror.co.uk/news/uk-news/matt-hancock-splits-gina-coladangelo-37990117",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-17T20:44:04.000Z",
+            "summary": "Matt Hancock was caught kissing Gina Coladangelo at the Department of Health's London office when social distancing guidelines were enforced across the UK",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37990175.ece/ALTERNATES/s615/1_JS237995109.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Matt Hancock 'splits with lover' he was caught kissing in Whitehall office during pandemic",
+            "url": "https://www.express.co.uk/news/politics/2275186/matt-hancock-splits-with-lover-pandemic",
+            "outlet": "express",
+            "publishedAt": "2026-12-17T20:56:00.000Z",
+            "summary": "The former Health Secretary was forced to apologise after he was caught on video cheating on his spouse.",
+            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2275186_1.jpg",
+            "outletName": "Daily Express",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.gbnews.com/politics/matt-hancock-gina-coladangelo-splits-up-covid-pandemic-kiss",
+            "https://www.express.co.uk/news/politics/2275186/matt-hancock-splits-with-lover-pandemic",
+            "https://www.mirror.co.uk/news/uk-news/matt-hancock-splits-gina-coladangelo-37990117",
+            "https://www.thesun.co.uk/news/41427067/matt-hancock-splits-aide-affair/"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 5,
+          "left": {
+            "title": "BBC licence fee changes explained as Andy Burnham reveals £150 levy - what it means for you",
+            "url": "https://www.mirror.co.uk/news/politics/bbc-licence-fee-andy-burnham-37982227",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-16T09:39:25.000Z",
+            "summary": "Andy Burnham has confirmed that the BBC licence fee will be universal - but will be slashed from £180 to £150. The government says support will be available to those who cannot afford it",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37971894.ece/ALTERNATES/s615/0_589215-4.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "BBC snoopers’ army to crack down on Brits who don’t pay new licence fee using YOUR personal data handed over by No10",
+            "url": "https://www.thesun.co.uk/news/41413559/bbc-fee-snoopers-data/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-16T17:58:22.000Z",
+            "summary": "A SNOOPERS’ army will enforce the new £150 licence fee to pay for the BBC under controversial new funding plans. Andy Burnham provoked a furious backlash on Wednesday after allowing Brits’ personal data to be given to th",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fbritains-prime-minister-andy-burnham-1129958635.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": {
+            "title": "How much will the new BBC licence fee cost and who will pay?",
+            "url": "https://www.bbc.co.uk/news/articles/cz9k27yy839o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-16T15:56:17.000Z",
+            "summary": "The annual cost will be reduced but all households will be required to pay, under an overhauled system.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ea58/live/8e00f6c0-f94a-11f1-8195-9b194497d3ab.png",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/westminster-above.jpg",
+            "position": "50% 40%",
+            "alt": "",
+            "author": "Colin",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.thesun.co.uk/news/41413559/bbc-fee-snoopers-data/",
+            "https://www.bbc.co.uk/news/articles/cz9k27yy839o?at_medium=RSS&at_campaign=rss",
+            "https://www.mirror.co.uk/news/politics/bbc-licence-fee-andy-burnham-37982227",
+            "https://www.thesun.co.uk/news/41406410/burnham-tv-licence-fudge-defuses-row/",
+            "https://www.thesun.co.uk/news/41406217/andy-burnham-faces-bbc-funding-backlash/"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "US Congress vote to override Trump’s veto making Epstein files bill law",
+            "url": "https://www.channel4.com/news/us-congress-vote-to-override-trumps-veto-making-epstein-files-bill-law",
+            "outlet": "channel4",
+            "publishedAt": "2026-12-17T20:01:19.000Z",
+            "summary": "The Republican-controlled House of Representatives and Senate have both voted overwhelmingly to override President Trump's last-minute veto of a bill forcing his administration to release more of the Epstein files.",
+            "outletName": "Channel 4 News",
+            "bias": -3,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Donald Trump vetoes new Jeffrey Epstein transparency bill just before deadline",
+            "url": "https://www.gbnews.com/politics/us/donald-trump-veto-jeffrey-epstein-transparency-bill-before-deadline",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-17T04:57:56.000Z",
+            "summary": "Donald Trump has vetoed a bill which would have forced the US Department of Justice to release more documents related to Jeffrey Epstein just before the midnight deadline. The House clerk read the President's veto at 11.",
+            "imageUrl": "https://assets.rbl.ms/68945234/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/united-states.jpg",
+            "position": "50% 55%",
+            "alt": "",
+            "author": "Noclip",
+            "licence": "Public domain"
+          },
+          "urls": [
+            "https://www.channel4.com/news/us-congress-vote-to-override-trumps-veto-making-epstein-files-bill-law",
+            "https://www.gbnews.com/politics/us/donald-trump-veto-jeffrey-epstein-transparency-bill-before-deadline"
           ]
         }
       ]
