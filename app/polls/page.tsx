@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMeta({
 
 /** Matches the front page: the average is reported, not computed, so it goes
  *  stale on the same clock as the figures it quotes. */
-export const revalidate = 600;
+export const revalidate = 3600;
 
 export default function PollsPage() {
   return (

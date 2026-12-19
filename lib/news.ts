@@ -6,13 +6,13 @@ import type { NewsItem, NewsOutlet } from "@/lib/types";
  * Live news adapter.
  *
  * Pulls each masthead's politics RSS feed on the server, revalidating every
- * 10 minutes, and merges the results into one chronological table. Any feed
+ * hour, and merges the results into one chronological table. Any feed
  * that fails is skipped rather than breaking the page; if every feed fails we
  * fall back to a verified static set so the section is never empty and never
  * wrong.
  */
 
-const REVALIDATE_SECONDS = 600;
+const REVALIDATE_SECONDS = 3600;
 /**
  * Up to this many stories a masthead. It was 12 until 12 December 2026; at 12
  * the news desk could pair only 3 stories across left and right, and with every

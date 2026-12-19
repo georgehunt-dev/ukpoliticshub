@@ -14,9 +14,9 @@ import YourSeat from "@/components/YourSeat";
 import { getPhoto, type PhotoSlug } from "@/lib/photos";
 import { pageMeta } from "@/lib/seo";
 
-/** Rebuilt at most every 10 minutes; the scheduled refresh keeps it warmer
- *  than that. See DEPLOY.md and app/api/revalidate. */
-export const revalidate = 600;
+/** Rebuilt at most once an hour, to stay inside the free hosting plan; the
+ *  scheduled refresh keeps it warmer than that. See DEPLOY.md and app/api/revalidate. */
+export const revalidate = 3600;
 
 /* Worded for what people search ("uk politics", "polls", "who is my MP"),
    while the share card keeps the site's own line. */

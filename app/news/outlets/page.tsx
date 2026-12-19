@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMeta({
   path: "/news/outlets",
 });
 
-export const revalidate = 600;
+export const revalidate = 3600;
 
 /** A one-word name for under the picture, and how it reads mid-sentence. */
 const WORDS: Record<string, { label: string; phrase: string; photo?: PhotoSlug }> = {

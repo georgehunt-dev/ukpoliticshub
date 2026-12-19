@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMeta({
   path: "/news",
 });
 
-export const revalidate = 600;
+export const revalidate = 3600;
 
 export default async function NewsPage() {
   const { items, live, usingFallback, fetchedAt } = await getNews();
@@ -50,7 +50,7 @@ export default async function NewsPage() {
           {usingFallback ? (
             <>Live feeds are unavailable, showing verified recent stories. </>
           ) : (
-            <>Pulled from {live.length} politics feeds, refreshed every 10 minutes. </>
+            <>Pulled from {live.length} politics feeds, refreshed every hour. </>
           )}
           Stories are matched by their wording, so &ldquo;only on the left&rdquo; means we found
           no matching story from the right, not that none exists.

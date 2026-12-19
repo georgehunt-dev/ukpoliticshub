@@ -72,5 +72,5 @@ jobs:
           git config user.name "ukpoliticshub bot"
           git config user.email "actions@github.com"
           git add data/generated/index-status.json
-          git commit -m "index coverage for $(date -u +%Y-%m-%d)"
+          git commit -m "index coverage for $(date -u +%Y-%m-%d) [no deploy]"
           git push

@@ -14,7 +14,7 @@ import { coverageOf, ENOUGH_DAYS, withArticle } from "@/lib/outlet-coverage";
 import { leanOf, LEAN_LABEL } from "@/lib/subjects";
 import { clip, pageMeta } from "@/lib/seo";
 
-export const revalidate = 600;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return outlets.map((outlet) => ({ outlet: outlet.id }));

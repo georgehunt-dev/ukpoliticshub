@@ -22,6 +22,11 @@ Five jobs run on their own and are not logged one by one:
 - every seat's MP is checked against Parliament's list each morning
   (`check-mps.yml`).
 
+## 19 December 2026
+
+- Vercel paused the site on 17 Dec for going over the free plan (Fast Origin Transfer, 10.26 GB of 10 GB in 30 days), and it stays paused until 16 Jan 2027. Usage is now cut so it stays inside the plan: pages rebuild at most hourly, not every 10 minutes; the refresh job runs every 3 hours by day, not every 15 minutes; outlet coverage and index coverage are saved without a deploy of their own (`[no deploy]`); and the refresh and weekly-email jobs report a paused site instead of failing. The rules are in `CLAUDE.md` under "Hosting: the free plan".
+  George: "I dont want any costs on this project" and "let's wait".
+
 ## 14 December 2026
 
 - All six state and alliance scores re-checked against the latest evidence. Russia 57 to 60, which takes it from Elevated to High: cyber 58 to 68 (the first known offensive cyber attack by the Russian state on the UK, attributed on 14 December), direction 70 to 78, designation 74 to 77. It sits right on the line (59.75 before rounding). Iran 52 to 55: cyber 42 to 50, direction 66 to 70, institutions 30 to 33, UK soil 74 to 76. NATO 65 to 63: operational contribution 75 to 70, cohesion 50 to 45. China 40, the United States 59 and France and the EU 61 are unchanged. The "1,000 days" report is about Britain's readiness, so it counts under NATO and not as Russian pressure; the G20 speech and the first Burnham and Xi meeting are noted and moved nothing. The log of score changes on each page now covers the alliances too.

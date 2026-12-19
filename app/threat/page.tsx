@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
   path: "/threat",
 });
 
-export const revalidate = 600;
+export const revalidate = 3600;
 
 /** What the picker needs from an assessment, worked out here on the server. */
 function toItem(assessment: Assessment): PickerItem {

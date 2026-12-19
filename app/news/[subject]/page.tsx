@@ -15,7 +15,7 @@ import { coverageFor, labelFor, LEAN_LABEL, type Lean, MIN_INDEXABLE } from "@/l
 import { pageMeta } from "@/lib/seo";
 import { BreadcrumbStructuredData } from "@/components/StructuredData";
 
-export const revalidate = 600;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return subjects.map((subject) => ({ subject: subject.slug }));

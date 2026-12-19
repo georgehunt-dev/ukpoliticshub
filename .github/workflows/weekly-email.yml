@@ -58,6 +58,10 @@ jobs:
               "${SITE_URL}/api/weekly${EDITION:+?edition=${EDITION}}" -H "Authorization: Bearer ${REVALIDATE_SECRET}")
             echo "HTTP ${code} $(cat answer.json)"
             [ "$code" = "200" ] && exit 0
+            if [ "$code" = "402" ]; then
+              echo "::warning::Vercel has paused the site (free plan limit), so no email can be sent until it comes back."
+              exit 0
+            fi
             [ "$code" = "503" ] || break
             sleep 20
           done

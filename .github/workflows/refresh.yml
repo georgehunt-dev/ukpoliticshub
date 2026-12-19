@@ -7,13 +7,15 @@ name: Refresh live news
 # GitHub Actions runs free at any interval, so the schedule works on every plan.
 #
 # GitHub's scheduled runs are best-effort and can be delayed under load, which
-# is fine: the site's own 10-minute ISR window is the floor, and this job is
+# is fine: the site's own one-hour ISR window is the floor, and this job is
 # what keeps the cache warm on top of it.
 
 on:
   schedule:
-    # Every 15 minutes.
-    - cron: "*/15 * * * *"
+    # Every 3 hours from 6am to 9pm UTC. It was every 15 minutes, and that
+    # alone used about half of the free plan's monthly allowance (Vercel paused
+    # the site on 17 Dec 2026 for going over it).
+    - cron: "0 6-21/3 * * *"
   # Lets you trigger a refresh by hand from the Actions tab.
   workflow_dispatch:
 
@@ -40,7 +42,7 @@ jobs:
             echo "::warning::REVALIDATE_SECRET is not set, so there is nothing to refresh."
             echo "Add it under Settings -> Secrets and variables -> Actions, using the same"
             echo "value as the REVALIDATE_SECRET environment variable in Vercel."
-            echo "The site still self-refreshes on its own 10-minute cycle in the meantime."
+            echo "The site still self-refreshes on its own hourly cycle in the meantime."
             exit 0
           fi
 
@@ -54,6 +56,10 @@ jobs:
           cat "$response"
           echo
 
+          if [ "$code" = "402" ]; then
+            echo "::notice::Vercel has paused the site (free plan limit), so there is nothing to call until it comes back."
+            exit 0
+          fi
           if [ "$code" != "200" ]; then
             echo "::error::Refresh failed with HTTP ${code}"
             exit 1

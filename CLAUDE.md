@@ -6,6 +6,24 @@ This is a live public site at **ukpoliticshub.com**, not a demo. `main` auto-dep
 production via Vercel, so anything merged is published within minutes. Build and lint must
 be clean before pushing.
 
+## Hosting: the free plan
+
+The site runs on Vercel's free Hobby plan, and George wants no costs on this
+project (19 Dec 2026). Going over a limit pauses the whole site for up to 30
+days: it happened on 17 Dec 2026 (Fast Origin Transfer, 10 GB in 30 days), and
+every page showed an error until 16 Jan 2027. So:
+
+- Every push to `main` is a full deploy, and every deploy empties the cache.
+  Batch changes into as few pushes as possible; never several small ones in a
+  day.
+- Bot commits that do not need to go live at once end in `[no deploy]`, and
+  `ignoreCommand` in `vercel.json` skips them. The next ordinary deploy carries
+  them.
+- Pages rebuild at most once an hour. Do not lower a `revalidate`.
+- Check changes on a local build (`npx next start`). Never crawl or bulk-load
+  the live site, its pictures or its share cards.
+- Before heavy work, look at the usage page on Vercel.
+
 ## Read these before editing
 
 - **`README.md` → "Editorial rules baked into the code"**: the seven guarantees the site
