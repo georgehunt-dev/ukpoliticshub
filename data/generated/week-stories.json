@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T00:30:38.356Z",
+  "updatedAt": "2026-12-19T23:53:35.263Z",
   "nights": [
     {
       "date": "2026-12-14",
@@ -1489,6 +1489,230 @@
           "urls": [
             "https://www.independent.co.uk/news/uk/politics/chagos-islands-uk-us-deal-dispute-mauritius-b3105485.html",
             "https://www.gbnews.com/news/world/chagos-islands-surrender-andy-burnham-roadmap-mauritius"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "stories": [
+        {
+          "outlets": 9,
+          "reports": 16,
+          "left": {
+            "title": "Less than half of voters back Burnham bid to abolish House of Lords",
+            "url": "https://www.independent.co.uk/news/uk/politics/house-lords-burnham-palace-king-10-year-plan-b3105656.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-19T13:59:11.000Z",
+            "summary": "YouGov polling shows House of Lords reform is the second most unpopular proposal in the prime minister’s 10-year plan – but he is standing firm",
+            "imageUrl": "https://static.independent.co.uk/2026/12/19/00/f0dfae45be915ec4fd1ee847895de9e9Y29udGVudHNlYXJjaGFwaSwxNzk3NzIwOTQ2-2.86854393.jpg?width=1200&auto=webp&crop=3%3A2",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham faces backlash from his party over plot to abolish the House of Lords",
+            "url": "https://www.dailymail.com/news/article-16381169/Burnham-faces-backlash-party-plot-abolish-House-Lords.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-19T10:44:51.000Z",
+            "summary": "Labour peers urged Andy Burnham to ditch his plan to create a Senate of the Nations and Regions, saying voters would see it as a distraction.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/18/23/113177345-0-image-a-6_1797634945187.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": {
+            "title": "What is the House of Lords and how is Andy Burnham proposing to change it?",
+            "url": "https://www.bbc.co.uk/news/articles/cw33gg677lxno?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-17T17:48:25.000Z",
+            "summary": "The unelected second chamber contains almost 800 members and would be reformed under the prime minister's 10-year plan.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e3fc/live/2c6553b0-fac7-11f1-83aa-1be806eb3ef7.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/people/andy-burnham.jpg",
+            "position": "50% 10%",
+            "alt": "Andy Burnham",
+            "author": "Prime Minister's Office",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.gbnews.com/royal/king-charles-duty-question-andy-burnham-house-of-lords-reform",
+            "https://www.independent.co.uk/news/uk/politics/house-lords-burnham-palace-king-10-year-plan-b3105656.html",
+            "https://www.dailymail.com/news/article-16381169/Burnham-faces-backlash-party-plot-abolish-House-Lords.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.gbnews.com/politics/andy-burnham-house-of-lords-reform-abolition-plot-labour-peers",
+            "https://www.theguardian.com/uk-news/2026/dec/19/can-andy-burnham-abolish-uk-house-of-lords",
+            "https://www.gbnews.com/politics/andy-burnham-house-of-lords-186-million-bill-reform-figures",
+            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
+            "https://www.channel4.com/news/has-the-house-of-lords-row-overshadowed-burnhams-social-care-plans",
+            "https://www.channel4.com/news/why-burnhams-plan-to-abolish-the-house-of-lords-is-becoming-a-headache",
+            "https://www.dailymail.com/opinion/uk/article-16378537/We-constitutional-crisis-territory-ROBERT-HARDMAN.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.ft.com/content/be1c01b7-f3ee-4900-a9ae-eda9f933087c?syn-25a6b1a6=1",
+            "https://www.dailymail.com/news/article-16378545/What-House-Lords-Prime-Minister-proposing-change-it.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.mirror.co.uk/news/politics/house-lords-scrap-king-burnham-37990620",
+            "https://www.gbnews.com/politics/politics-news-andy-burnham-eu-lords-bbc-kemi-badenoch",
+            "https://www.bbc.co.uk/news/articles/cw33gg677lxno?at_medium=RSS&at_campaign=rss",
+            "https://www.mirror.co.uk/news/politics/house-of-lords-elected-burnham-37989609"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 6,
+          "left": {
+            "title": "Burnham ‘welcomes’ king’s comments on plans to abolish House of Lords",
+            "url": "https://www.theguardian.com/politics/2026/dec/19/burnham-kings-comments-abolish-house-of-lords",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-19T10:12:25.000Z",
+            "summary": "Yvette Cooper says prime minister has talked about need to debate ‘reasonable points’ raised by palace and build consensus • Can the House of Lords be abolished? Andy Burnham “welcomes” Buckingham Palace’s comments about",
+            "imageUrl": "https://i.guim.co.uk/img/media/713b0aa5a846c0911557beec18a71b2ab07fb069/209_43_4011_3209/master/4011.jpg?width=140&quality=85&auto=format&fit=max&s=e882dbeb949366bcc3f57e51bed6455e",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "King issues highly-unusual political warning on Andy Burnham’s decision to abolish the House of Lords in 10-year plan",
+            "url": "https://www.thesun.co.uk/news/41419119/burnham-plans-abolish-house-lords/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-17T12:08:21.000Z",
+            "summary": "THE King has issued a highly-unusual political warning over Andy Burnham’s decision to abolish the House of Lords. Buckingham Palace today revealed it is in talks with the PM over his plan to replace the peers with elect",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2FKS_House-of-Lords_171226_comp-2.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.theguardian.com/politics/2026/dec/19/burnham-kings-comments-abolish-house-of-lords",
+            "https://www.theguardian.com/politics/live/2026/dec/18/andy-burnham-house-of-lords-reform-king-charles-buckingham-palace-10-year-plan-latest-news-updates",
+            "https://www.gbnews.com/opinion/andy-burnham-labour-king-charles-house-of-lords-buckingham-palace-ailsa-anderson",
+            "https://www.thesun.co.uk/news/41432770/andy-burnham-house-lords-vote/",
+            "https://www.mirror.co.uk/news/politics/burnham-10-year-plan-latest-37986216",
+            "https://www.thesun.co.uk/news/41419119/burnham-plans-abolish-house-lords/"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 3,
+          "left": {
+            "title": "Andy Burnham stands his ground over plan to abolish Lords despite Charles’s intervention",
+            "url": "https://www.theguardian.com/politics/2026/dec/18/andy-burnham-plan-to-abolish-lords-charles-intervention",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-18T17:47:02.000Z",
+            "summary": "Prime minister says Britain cannot become a ‘museum state’ after Buckingham Palace expresses concern about his proposals The UK cannot become “a museum state”, Andy Burnham has said, as government officials and constitut",
+            "imageUrl": "https://i.guim.co.uk/img/media/480234dc8f2c7028fe6af68979e8d67d250ec1b1/457_19_2692_2154/master/2692.jpg?width=140&quality=85&auto=format&fit=max&s=316cc2416dfbee721f6295d09c2881be",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham doubles down on axing House of Lords despite King’s intervention & backlash over ‘avoiding’ defence & benefits",
+            "url": "https://www.thesun.co.uk/news/41431941/burnham-tax-rises-tv-levy/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-18T09:19:25.000Z",
+            "summary": "ANDY Burnham says he will \"consider carefully\" concerns from Buckingham Palace on abolishing the House of Lords - as the Tories raise concerns over the plan. The Prime Minister doubled down on pushing through changes to ",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fcrop-41431982.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.theguardian.com/politics/2026/dec/18/andy-burnham-plan-to-abolish-lords-charles-intervention",
+            "https://www.bbc.co.uk/news/articles/c9rkggkp74lpo?at_medium=RSS&at_campaign=rss",
+            "https://www.thesun.co.uk/news/41431941/burnham-tax-rises-tv-levy/"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 3,
+          "left": {
+            "title": "Matt Hancock 'splits up with CCTV lover' after breaking lockdown rules with married aide",
+            "url": "https://www.mirror.co.uk/news/uk-news/matt-hancock-splits-gina-coladangelo-37990117",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-17T20:44:04.000Z",
+            "summary": "Matt Hancock was caught kissing Gina Coladangelo at the Department of Health's London office when social distancing guidelines were enforced across the UK",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37990175.ece/ALTERNATES/s615/1_JS237995109.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Matt Hancock ‘splits up’ with former aide he was caught kissing during Covid pandemic",
+            "url": "https://www.gbnews.com/politics/matt-hancock-gina-coladangelo-splits-up-covid-pandemic-kiss",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-17T22:42:56.000Z",
+            "summary": "Matt Hancock has split from his former aide, Gina Coladangelo, ending the relationship that ended his marriage and sparked fury during the Covid pandemic. The couple have now separated, five years and seven months after ",
+            "imageUrl": "https://www.gbnews.com/media-library/watch-richard-tice-demands-apology-from-matt-hancock-over-covid-vaccines-horrendous-at-every-level.jpg?id=68953809&width=980",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-above.jpg",
+            "position": "50% 40%",
+            "alt": "",
+            "author": "Colin",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.gbnews.com/politics/matt-hancock-gina-coladangelo-splits-up-covid-pandemic-kiss",
+            "https://www.mirror.co.uk/news/uk-news/matt-hancock-splits-gina-coladangelo-37990117",
+            "https://www.thesun.co.uk/news/41427067/matt-hancock-splits-aide-affair/"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "Foreign nationals commit one in six sex offences in England and Wales – MoJ",
+            "url": "https://www.channel4.com/news/foreign-nationals-commit-one-in-six-sex-offences-in-england-and-wales-moj",
+            "outlet": "channel4",
+            "publishedAt": "2026-12-18T19:46:03.000Z",
+            "summary": "There’s another political storm at Westminster after the government backed down from a legal challenge - releasing data regarding foreign nationals and convictions.",
+            "outletName": "Channel 4 News",
+            "bias": -3,
+            "lean": "left"
+          },
+          "right": {
+            "title": "True scale of migrant sex crimewave: Foreign nationals carried out ONE IN FIVE rapes that led to conviction last year, shocking data reveals",
+            "url": "https://www.dailymail.com/news/article-16379953/Almost-one-six-people-convicted-sex-offence-year-foreign-national-official-figures-Tories-warn-migrant-crime-wave.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-19T10:12:01.000Z",
+            "summary": "New data, finally released after an 18-month battle with the government, showed 19,156 foreign national offenders (FNOs) were convicted last year, up from 14,228 in 2021 - a 35 per cent leap.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/19/07/113180497-0-image-a-2_1797665902044.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/wales.jpg",
+            "position": "50% 55%",
+            "alt": "",
+            "author": "Osian Roberts",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16379953/Almost-one-six-people-convicted-sex-offence-year-foreign-national-official-figures-Tories-warn-migrant-crime-wave.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.channel4.com/news/foreign-nationals-commit-one-in-six-sex-offences-in-england-and-wales-moj"
           ]
         }
       ]
