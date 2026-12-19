@@ -24,6 +24,7 @@ Five jobs run on their own and are not logged one by one:
 
 ## 19 December 2026
 
+- Poll average brought up to 18 December from PollCheck's 7-poll moving average: Labour 28.7, Conservative 22.3, Reform UK 20.0, Green 9.9, Lib Dem 9.1, Restore Britain 4.4 (was 29.1, 21.3, 21.1, 10.0, 8.9 and 5.0 on 12 December). Saturday polls refresh. Pushed with `[no deploy]` because the site is paused until 16 Jan 2027; the next ordinary deploy carries it.
 - Vercel paused the site on 17 Dec for going over the free plan (Fast Origin Transfer, 10.26 GB of 10 GB in 30 days), and it stays paused until 16 Jan 2027. Usage is now cut so it stays inside the plan: pages rebuild at most hourly, not every 10 minutes; the refresh job runs every 3 hours by day, not every 15 minutes; outlet coverage and index coverage are saved without a deploy of their own (`[no deploy]`); and the refresh and weekly-email jobs report a paused site instead of failing. The rules are in `CLAUDE.md` under "Hosting: the free plan".
   George: "I dont want any costs on this project" and "let's wait".
 
