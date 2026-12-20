@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T17:28:02.010Z",
+  "fetchedAt": "2026-12-20T12:43:25.952Z",
   "days": [
     {
       "date": "2026-05-21",
@@ -19753,7 +19753,69 @@
               "partySlug": null
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "David Glen Coates",
+            "party": "Conservative and Unionist Party",
+            "partySlug": "conservative",
+            "majority": 79,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "David Glen Coates",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 431,
+                "elected": true
+              },
+              {
+                "name": "Rachael Hatchett",
+                "party": "Green Party",
+                "partySlug": "green",
+                "votes": 352,
+                "elected": false
+              },
+              {
+                "name": "Juliette Nicola Stevens",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 349,
+                "elected": false
+              },
+              {
+                "name": "Mary Patricia Dwyer",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": 157,
+                "elected": false
+              },
+              {
+                "name": "Edward Hudson Oakenfull",
+                "party": "Restore Britain",
+                "partySlug": "restore-britain",
+                "votes": 126,
+                "elected": false
+              },
+              {
+                "name": "Michael John Heap",
+                "party": "Liberal Democrats",
+                "partySlug": "liberal-democrats",
+                "votes": 36,
+                "elected": false
+              },
+              {
+                "name": "Rob Marshall",
+                "party": "Derbyshire Community Party",
+                "partySlug": null,
+                "votes": 10,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.amber-valley.alport-south-west-parishes.by.2026-12-17/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.amber-valley.alport-south-west-parishes.by.2026-12-17/"
@@ -19797,7 +19859,62 @@
               "partySlug": "green"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Alex Prosser-Snelling",
+            "party": "Liberal Democrats",
+            "partySlug": "liberal-democrats",
+            "majority": 108,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Alex Prosser-Snelling",
+                "party": "Liberal Democrats",
+                "partySlug": "liberal-democrats",
+                "votes": 361,
+                "elected": true
+              },
+              {
+                "name": "Jack Stephen Risbridger",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": 253,
+                "elected": false
+              },
+              {
+                "name": "Callum Lachlan Bartram-Bell",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 190,
+                "elected": false
+              },
+              {
+                "name": "Harrison Edwards",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 162,
+                "elected": false
+              },
+              {
+                "name": "Neil Almond",
+                "party": "Restore Britain",
+                "partySlug": "restore-britain",
+                "votes": 114,
+                "elected": false
+              },
+              {
+                "name": "Ruby Clachan",
+                "party": "Green Party",
+                "partySlug": "green",
+                "votes": 62,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.north-hertfordshire.royston-palace.by.2026-12-17/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.north-hertfordshire.royston-palace.by.2026-12-17/"
@@ -19831,7 +19948,48 @@
               "partySlug": "liberal-democrats"
             }
           ],
-          "result": null,
+          "result": {
+            "winner": "Mark Edward Sutton",
+            "party": "Conservative and Unionist Party",
+            "partySlug": "conservative",
+            "majority": 466,
+            "turnoutPct": null,
+            "counts": [
+              {
+                "name": "Mark Edward Sutton",
+                "party": "Conservative and Unionist Party",
+                "partySlug": "conservative",
+                "votes": 1365,
+                "elected": true
+              },
+              {
+                "name": "Jordan Turnock",
+                "party": "Reform UK",
+                "partySlug": "reform",
+                "votes": 899,
+                "elected": false
+              },
+              {
+                "name": "Jan Jeffries",
+                "party": "Labour Party",
+                "partySlug": "labour",
+                "votes": 271,
+                "elected": false
+              },
+              {
+                "name": "Mark Ronald Middleton",
+                "party": "Liberal Democrats",
+                "partySlug": "liberal-democrats",
+                "votes": 47,
+                "elected": false
+              }
+            ],
+            "origin": "democracy-club",
+            "source": {
+              "label": "Democracy Club, recorded result",
+              "url": "https://whocanivotefor.co.uk/elections/local.staffordshire.brewood.by.2026-12-17/"
+            }
+          },
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.staffordshire.brewood.by.2026-12-17/"
