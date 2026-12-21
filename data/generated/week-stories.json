@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T23:53:35.263Z",
+  "updatedAt": "2026-12-21T00:24:21.541Z",
   "nights": [
     {
       "date": "2026-12-14",
@@ -1713,6 +1713,234 @@
           "urls": [
             "https://www.dailymail.com/news/article-16379953/Almost-one-six-people-convicted-sex-offence-year-foreign-national-official-figures-Tories-warn-migrant-crime-wave.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
             "https://www.channel4.com/news/foreign-nationals-commit-one-in-six-sex-offences-in-england-and-wales-moj"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "stories": [
+        {
+          "outlets": 10,
+          "reports": 24,
+          "left": {
+            "title": "Burnham demands anonymous briefings against King Charles ‘stop immediately’",
+            "url": "https://www.theguardian.com/politics/2026/dec/19/burnham-demands-anonymous-briefings-against-king-charles-stop-immediately",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-19T20:11:49.000Z",
+            "summary": "PM resists call for ‘leak inquiry’ after government sources quoted criticising king’s intervention over proposals for Lords reform Andy Burnham has said unauthorised briefings against King Charles must “stop immediately”",
+            "imageUrl": "https://i.guim.co.uk/img/media/583bcc1313ca61cbac4607d6d50a604fcb581226/369_0_4531_3624/master/4531.jpg?width=140&quality=85&auto=format&fit=max&s=8e9ac1e5b9b6ff5630bb5c45aa32779c",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Labour left frustrated after King Charles questioned Andy Burnham's House of Lords reform",
+            "url": "https://www.gbnews.com/politics/labour-king-charles-andy-burnham-house-of-lords-reform",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-19T01:27:19.000Z",
+            "summary": "The Government has been left frustrated after King Charles raised concerns over Andy Burnham's House of Lords reform. The Prime Minister's proposal to scrap the House of Lords and replace it with an indirectly elected up",
+            "imageUrl": "https://assets.rbl.ms/68963998/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "PM says 'unauthorised briefings' against King over plans to scrap Lords must 'stop immediately'",
+            "url": "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
+            "outlet": "sky",
+            "publishedAt": "2026-12-19T12:06:00.000Z",
+            "summary": "\"Unauthorised briefings\" against the King must \"stop immediately\", the prime minister's spokesperson has said, as the row over Andy Burnham's plans to abolish the House of Lords intensified.",
+            "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-king-charles-andy-burnham_7424256.jpg?20261204141925",
+            "outletName": "Sky News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/people/andy-burnham.jpg",
+            "position": "50% 10%",
+            "alt": "Andy Burnham",
+            "author": "Prime Minister's Office",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16384335/Arrogant-Burnham-vandal-Tory-critics-probe.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.bbc.co.uk/news/articles/cwdr1rvyz3n7o?at_medium=RSS&at_campaign=rss",
+            "https://www.gbnews.com/politics/andy-burnham-under-siege-reform-tories-demand-minister-attack-king-charles-sacked",
+            "https://www.dailymail.com/news/article-16383501/Burnham-olive-branch-Palace-briefings-plans-abolish-House-Lords.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.express.co.uk/news/politics/2275724/andy-burnham-king-lords",
+            "https://www.mirror.co.uk/news/politics/king-lords-burnham-briefing-row-37996235",
+            "https://www.express.co.uk/news/politics/2275665/andy-burnham-king-house-of-lords",
+            "https://www.gbnews.com/politics/andy-burnham-labour-astonishing-attack-king-charles",
+            "https://www.theguardian.com/politics/2026/dec/19/burnham-demands-anonymous-briefings-against-king-charles-stop-immediately",
+            "https://www.mirror.co.uk/news/politics/burnham-king-charles-house-lords-37995616",
+            "https://www.gbnews.com/royal/king-charles-duty-question-andy-burnham-house-of-lords-reform",
+            "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
+            "https://www.theguardian.com/politics/2026/dec/19/burnham-kings-comments-abolish-house-of-lords",
+            "https://www.gbnews.com/politics/andy-burnham-house-of-lords-reform-abolition-plot-labour-peers",
+            "https://www.gbnews.com/politics/labour-king-charles-andy-burnham-house-of-lords-reform",
+            "https://www.gbnews.com/politics/andy-burnham-house-of-lords-186-million-bill-reform-figures",
+            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
+            "https://www.ft.com/content/be1c01b7-f3ee-4900-a9ae-eda9f933087c?syn-25a6b1a6=1",
+            "https://novaramedia.com/2026/12/18/andy-burnham-wants-to-change-britain-just-not-that-much/",
+            "https://www.dailymail.com/news/article-16378545/What-House-Lords-Prime-Minister-proposing-change-it.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.thesun.co.uk/news/41431941/burnham-tax-rises-tv-levy/",
+            "https://www.mirror.co.uk/news/politics/house-lords-scrap-king-burnham-37990620",
+            "https://www.bbc.co.uk/news/articles/cw33gg677lxno?at_medium=RSS&at_campaign=rss",
+            "https://www.thesun.co.uk/news/41419119/burnham-plans-abolish-house-lords/"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 3,
+          "left": {
+            "title": "House of Lords Scrapped in This Parliament Says Burnham",
+            "url": "https://novaramedia.com/2026/12/17/house-of-lords-scrapped-in-this-parliament-says-burnham/",
+            "outlet": "novara",
+            "publishedAt": "2026-12-17T20:07:33.000Z",
+            "summary": "Burnham has unveiled his “10 Year Plan For Britain” which includes replacement of the House of Lords. We speak to musician and veteran Lord’s abolition campaigner Billy Bragg and The Green Party leader Zack Polanksi for ",
+            "imageUrl": "https://novaramedia.com/wp-content/uploads/2026/12/261217-web-864x486.jpg",
+            "outletName": "Novara Media",
+            "bias": -9,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Is Burnham right to prioritise scrapping the House of Lords over fixing Britain’s broken welfare system? VOTE NOW",
+            "url": "https://www.thesun.co.uk/news/41432770/andy-burnham-house-lords-vote/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-18T10:22:40.000Z",
+            "summary": "ANDY Burnham is hoping to abolish the House of Lords as part of his 10-year plan for Britain. King Charles issued a highly unusual political warning, with a Buckingham Palace statement suggesting His Majesty was concerne",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fcrop-1966630.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.thesun.co.uk/news/41432770/andy-burnham-house-lords-vote/",
+            "https://novaramedia.com/2026/12/17/house-of-lords-scrapped-in-this-parliament-says-burnham/",
+            "https://www.thesun.co.uk/news/41423077/burnham-britain-plan-vote/"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "Britain’s nurse leader warns NHS faces toughest ever winter amid corridor care crisis",
+            "url": "https://www.mirror.co.uk/news/health/nurse-nicola-ranger-nhs-corridor-37981184",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-20T19:45:18.000Z",
+            "summary": "EXCLUSIVE: Nursing boss Professor Nicola Ranger warns the NHS is showing signs of ‘a system failing’ as more patients than ever are facing 12-hour trolley waits",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37981157.ece/ALTERNATES/s615/2_AGP_MDM_24012025_RCN_005JPG.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Kemi Badenoch sends huge warning to Andy Burnham over blackouts this winter",
+            "url": "https://www.express.co.uk/news/politics/2275735/kemi-badenoch-andy-burnham-blackouts",
+            "outlet": "express",
+            "publishedAt": "2026-12-20T22:00:00.000Z",
+            "summary": "The Conservative leader has written to the PM after he failed to rule out blackouts",
+            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2275735_1.jpg",
+            "outletName": "Daily Express",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/health.jpg",
+            "position": "50% 40%",
+            "alt": "",
+            "author": "Tony Webster",
+            "licence": "CC BY 2.0"
+          },
+          "urls": [
+            "https://www.express.co.uk/news/politics/2275735/kemi-badenoch-andy-burnham-blackouts",
+            "https://www.mirror.co.uk/news/health/nurse-nicola-ranger-nhs-corridor-37981184"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "NHS hospitals braced for 35,000 alcohol-related Christmas admissions",
+            "url": "https://www.independent.co.uk/news/uk/politics/alcohol-admissions-nhs-csj-addiction-inquiry-b3105903.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-20T17:12:23.000Z",
+            "summary": "Former Labour frontbencher Jon Ashworth has teamed up with the Centre for Social Justice to launch an inquiry into alcohol misuse",
+            "imageUrl": "https://static.independent.co.uk/2026/11/24/13/15/PA-83050105-51402c98.jpeg?width=1200&auto=webp&trim=0%2C1%2C0%2C0",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "NHS braced for 35,000 hospital admissions linked to alcohol over 12 days of Christmas amid 'addiction epidemic'",
+            "url": "https://www.dailymail.com/news/article-16383613/NHS-braced-35-000-hospital-admissions-alcohol-Christmas.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-20T17:00:49.000Z",
+            "summary": "Admissions where alcohol was a primary or secondary cause hit a record high of 1,071,000 in England in 2024/25, new figures from the Office for Health Improvement and Disparities show.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/20/13/113194369-0-image-a-2_1797772830557.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.independent.co.uk/news/uk/politics/alcohol-admissions-nhs-csj-addiction-inquiry-b3105903.html",
+            "https://www.dailymail.com/news/article-16383613/NHS-braced-35-000-hospital-admissions-alcohol-Christmas.html?ns_mchannel=rss&ns_campaign=1490&ito=1490"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "Matt Hancock 'splits up with CCTV lover' after breaking lockdown rules with married aide",
+            "url": "https://www.mirror.co.uk/news/uk-news/matt-hancock-splits-gina-coladangelo-37990117",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-17T20:44:04.000Z",
+            "summary": "Matt Hancock was caught kissing Gina Coladangelo at the Department of Health's London office when social distancing guidelines were enforced across the UK",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37990175.ece/ALTERNATES/s615/1_JS237995109.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Matt Hancock splits with lover he was caught on video kissing during pandemic as they carried out secret affair",
+            "url": "https://www.thesun.co.uk/news/41427067/matt-hancock-splits-aide-affair/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-17T20:24:40.000Z",
+            "summary": "MATT Hancock and former aide Gina Coladangelo have split up after the pair were caught having an affair during the Covid pandemic. The couple, who left their spouses when caught, are understood to have now separated five",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fcrop-41428846.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-above.jpg",
+            "position": "50% 40%",
+            "alt": "",
+            "author": "Colin",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.mirror.co.uk/news/uk-news/matt-hancock-splits-gina-coladangelo-37990117",
+            "https://www.thesun.co.uk/news/41427067/matt-hancock-splits-aide-affair/"
           ]
         }
       ]
