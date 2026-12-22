@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T00:24:21.541Z",
+  "updatedAt": "2026-12-22T02:41:08.972Z",
   "nights": [
     {
       "date": "2026-12-14",
@@ -1941,6 +1941,197 @@
           "urls": [
             "https://www.mirror.co.uk/news/uk-news/matt-hancock-splits-gina-coladangelo-37990117",
             "https://www.thesun.co.uk/news/41427067/matt-hancock-splits-aide-affair/"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "stories": [
+        {
+          "outlets": 10,
+          "reports": 11,
+          "left": {
+            "title": "Andy Burnham vows to 'take action' against insiders who took swipe at King Charles",
+            "url": "https://www.mirror.co.uk/news/politics/breaking-andy-burnham-vows-take-37999532",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-21T12:32:04.000Z",
+            "summary": "Andy Burnham has said he has promised Buckingham Palace he will take action against insiders briefing against the King - and did not rule out sacking them if they are identified",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37453642.ece/ALTERNATES/s615/0_Andy-Burnham-becomes-new-PM.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham vows to 'take action' over hostile briefings targeting King Charles as Palace row escalates",
+            "url": "https://www.gbnews.com/royal/andy-burnham-king-charles-palace-row-escalates",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-21T12:33:48.000Z",
+            "summary": "Prime Minister Andy Burnham has vowed to \"take action\" against whoever was behind unauthorised Government briefings directed at the King. The Government has opened an investigation into remarks made by an anonymous sourc",
+            "imageUrl": "https://assets.rbl.ms/68974068/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "PM vows to take action after anonymous briefings against the King",
+            "url": "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-21T12:58:47.000Z",
+            "summary": "Over the weekend an unnamed government figure criticised the King for intervening on plans to scrap the House of Lords.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/31ec/live/2ee5e640-fd47-11f1-846a-eb263a05727a.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/people/andy-burnham.jpg",
+            "position": "50% 10%",
+            "alt": "Andy Burnham",
+            "author": "Prime Minister's Office",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.theguardian.com/politics/live/2026/dec/21/burnham-labour-homelessness-angela-rayner-kemi-badenoch-conservatives-house-of-lords-latest-news-updates",
+            "https://www.dailymail.com/news/article-16384969/Angela-Rayner-King-sacked-House-Lords-Burnham-Labour.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.express.co.uk/news/politics/2275981/andy-burnham-new-snub-king",
+            "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
+            "https://www.thesun.co.uk/news/41469922/andy-burnham-vows-action-king-attack-lords/",
+            "https://www.independent.co.uk/news/uk/politics/burnham-king-house-of-lords-angela-rayner-b3106251.html",
+            "https://www.gbnews.com/royal/andy-burnham-king-charles-palace-row-escalates",
+            "https://www.mirror.co.uk/news/politics/breaking-andy-burnham-vows-take-37999532",
+            "https://www.ft.com/content/5fbc4104-a691-45ed-ae7e-5d66e549d841?syn-25a6b1a6=1",
+            "https://www.mirror.co.uk/news/politics/burnham-king-charles-house-lords-37995616",
+            "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 6,
+          "left": {
+            "title": "Less than half of voters back Burnham bid to abolish House of Lords",
+            "url": "https://www.independent.co.uk/news/uk/politics/house-lords-burnham-palace-king-10-year-plan-b3105656.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-21T15:01:12.000Z",
+            "summary": "YouGov polling shows House of Lords reform is the second most unpopular proposal in the prime minister’s 10-year plan – but he is standing firm",
+            "imageUrl": "https://static.independent.co.uk/2026/12/19/00/f0dfae45be915ec4fd1ee847895de9e9Y29udGVudHNlYXJjaGFwaSwxNzk3NzIwOTQ2-2.86854393.jpg?width=1200&auto=webp&crop=3%3A2",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "King ‘felt it was his duty to publicly question’ Burnham’s plan to abolish House of Lords after highly-unusual warning",
+            "url": "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-18T21:05:36.000Z",
+            "summary": "KING Charles reportedly felt it was his constitutional duty to raise questions about the PMs proposal to scrap the House of Lords. It comes after the Prime Minister revealed his ten-year plan for Britain which detailed p",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fbritains-king-charles-iii-looks-1130303765.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": {
+            "title": "What is the House of Lords and how is Andy Burnham proposing to change it?",
+            "url": "https://www.bbc.co.uk/news/articles/cw33gg677lxno?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-17T17:48:25.000Z",
+            "summary": "The unelected second chamber contains almost 800 members and would be reformed under the prime minister's 10-year plan.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e3fc/live/2c6553b0-fac7-11f1-83aa-1be806eb3ef7.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.theguardian.com/commentisfree/picture/2026/dec/21/ben-jennings-king-charles-andy-burnham-abolish-house-of-lords-cartoon",
+            "https://www.independent.co.uk/news/uk/politics/house-lords-burnham-palace-king-10-year-plan-b3105656.html",
+            "https://www.theguardian.com/commentisfree/picture/2026/dec/20/nicola-jennings-plans-scrap-house-of-lords-andy-burnham-king-charles-cartoon",
+            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
+            "https://www.thesun.co.uk/news/41432770/andy-burnham-house-lords-vote/",
+            "https://www.bbc.co.uk/news/articles/cw33gg677lxno?at_medium=RSS&at_campaign=rss"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 3,
+          "left": {
+            "title": "Manchester City owners received £120m in taxpayer-funded property loans",
+            "url": "https://www.theguardian.com/uk-news/2026/dec/21/manchester-city-owners-received-110m-in-taxpayer-funded-property-loans",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-21T18:00:41.000Z",
+            "summary": "Exclusive: Sum criticised as ‘sweetheart’ deal that failed to deliver single affordable home The billionaire owners of Manchester City received £120m in taxpayer-funded loans as part of a “sweetheart” property deal that ",
+            "imageUrl": "https://i.guim.co.uk/img/media/a10b4127e1f5c22f1db9b281d1bb1f1734f576ee/0_0_7200_5760/master/7200.jpg?width=140&quality=85&auto=format&fit=max&s=3bc608f500ea8766f8cd0315137fead0",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Manchester City bosses given £120million in taxpayer-funded loans to build homes but NONE were affordable",
+            "url": "https://www.gbnews.com/sport/football/manchester-city-120million-taxpayer-loans-affordable-homes",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-22T02:26:37.000Z",
+            "summary": "Manchester City's owners received £120million in taxpayer-funded loans for a property deal that failed to deliver a single affordable home. Earlier this month, it was revealed that Andy Burnham - then Mayor of Greater Ma",
+            "imageUrl": "https://assets.rbl.ms/68977647/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.gbnews.com/sport/football/manchester-city-120million-taxpayer-loans-affordable-homes",
+            "https://www.dailymail.com/news/article-16387019/Manchester-City-owners-120million-build-new-flats.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.theguardian.com/uk-news/2026/dec/21/manchester-city-owners-received-110m-in-taxpayer-funded-property-loans"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "Andy Burnham insists King not upset over radical plan to axe outdated House of Lords",
+            "url": "https://www.mirror.co.uk/news/politics/house-lords-scrap-king-burnham-37990620",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-18T08:41:19.000Z",
+            "summary": "Lord Forsyth, the speaker in the upper house, had claimed Andy Burnham’s proposals to abolish the Lords and replace it with a Senate of Nations and Regions would lead to US-style gridlock",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37476361.ece/ALTERNATES/s615/1_BRITAIN-POLITICS-ROYALS.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "King issues highly-unusual political warning on Andy Burnham’s decision to abolish the House of Lords in 10-year plan",
+            "url": "https://www.thesun.co.uk/news/41419119/burnham-plans-abolish-house-lords/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-17T12:08:21.000Z",
+            "summary": "THE King has issued a highly-unusual political warning over Andy Burnham’s decision to abolish the House of Lords. Buckingham Palace today revealed it is in talks with the PM over his plan to replace the peers with elect",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2FKS_House-of-Lords_171226_comp-2.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-above.jpg",
+            "position": "50% 40%",
+            "alt": "",
+            "author": "Colin",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.mirror.co.uk/news/politics/house-lords-scrap-king-burnham-37990620",
+            "https://www.thesun.co.uk/news/41419119/burnham-plans-abolish-house-lords/"
           ]
         }
       ]
