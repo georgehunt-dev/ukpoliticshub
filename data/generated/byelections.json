@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T15:54:58.123Z",
+  "fetchedAt": "2026-12-22T19:59:08.362Z",
   "days": [
     {
       "date": "2026-05-21",
@@ -20150,6 +20150,55 @@
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.scottish-borders.leaderdale-and-melrose.by.2027-01-21/"
+          }
+        },
+        {
+          "id": "local.southwark.camberwell-green.by.2027-01-21",
+          "slug": "southwark-camberwell-green-2027-01-21",
+          "council": "Southwark",
+          "ward": "Camberwell Green",
+          "seats": 1,
+          "candidates": [
+            {
+              "name": "Billy Worboyes",
+              "party": "Restore Britain",
+              "partySlug": "restore-britain"
+            },
+            {
+              "name": "Darryl Pitt",
+              "party": "Reform UK",
+              "partySlug": "reform"
+            },
+            {
+              "name": "Francisca Mayambala",
+              "party": "Green Party",
+              "partySlug": "green"
+            },
+            {
+              "name": "Portia Mwangangye",
+              "party": "Labour Party",
+              "partySlug": "labour"
+            },
+            {
+              "name": "Robert Antony Hayward",
+              "party": "Conservative and Unionist Party",
+              "partySlug": "conservative"
+            },
+            {
+              "name": "Romeo Ssong",
+              "party": "Independent",
+              "partySlug": null
+            },
+            {
+              "name": "Sarah Anderson",
+              "party": "Liberal Democrats",
+              "partySlug": "liberal-democrats"
+            }
+          ],
+          "result": null,
+          "source": {
+            "label": "Democracy Club, candidates and elections database",
+            "url": "https://whocanivotefor.co.uk/elections/local.southwark.camberwell-green.by.2027-01-21/"
           }
         }
       ]
