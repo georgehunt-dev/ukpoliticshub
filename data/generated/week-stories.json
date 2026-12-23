@@ -1,286 +1,6 @@
 {
-  "updatedAt": "2026-12-22T02:41:08.972Z",
+  "updatedAt": "2026-12-23T01:25:14.772Z",
   "nights": [
-    {
-      "date": "2026-12-14",
-      "stories": [
-        {
-          "outlets": 7,
-          "reports": 12,
-          "left": {
-            "title": "Andy Burnham vows to confront Vladimir Putin over Ukraine - even if it's by video link",
-            "url": "https://www.mirror.co.uk/news/politics/andy-burnham-vladimir-putin-confront-37973550",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-13T20:00:03.000Z",
-            "summary": "Vladimir Putin will be attending virtually the G20 summit in Miami virtually - but Andy Burnham says the Russian President won't be welcome when the conference comes to Manchester next year",
-            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37973556.ece/ALTERNATES/s615/0_BRITAIN-POLITICS-DEFENCE.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Andy Burnham in brutal response to Vladimir Putin after Kremlin attack on UK",
-            "url": "https://www.express.co.uk/news/politics/2273880/andy-burnham-brutal-response-vladimir",
-            "outlet": "express",
-            "publishedAt": "2026-12-14T07:00:00.000Z",
-            "summary": "The Prime Minister said Britain won't be threatened by the dictator's actions",
-            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2273880_1.jpg",
-            "outletName": "Daily Express",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Burnham says he will call out Putin if he joins G20 via video",
-            "url": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-14T09:15:49.000Z",
-            "summary": "The prime minister says he will demand an immediate ceasefire in Ukraine in any meeting with the Russian president.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cbb5/live/9b315030-f7a9-11f1-8195-9b194497d3ab.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/russia.jpg",
-            "position": "50% 12%",
-            "alt": "",
-            "author": "Jorge Láscar from Melbourne, Australia",
-            "licence": "CC BY 2.0"
-          },
-          "urls": [
-            "https://www.mirror.co.uk/news/politics/g20-russia-trump-burnham-putin-37975368",
-            "https://www.independent.co.uk/news/uk/politics/andy-burnham-g20-putin-russia-ukraine-b3101915.html",
-            "https://www.bbc.co.uk/news/videos/cq772037jvz8o?at_medium=RSS&at_campaign=rss",
-            "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss",
-            "https://www.dailymail.com/news/article-16367555/Trump-expects-G20-leaders-respectful-Putin-Burnham-vowed-confront-Russian-leader.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.dailymail.com/news/article-16366813/Burnham-touches-Miami-important-week-premiership.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.express.co.uk/news/politics/2273880/andy-burnham-brutal-response-vladimir",
-            "https://www.ft.com/content/d2528c29-74e6-449d-a241-98f4a6f61bb7?syn-25a6b1a6=1",
-            "https://www.dailymail.com/news/article-16367061/Burnham-Miliband-Healey-NFL-American-football-Miami-Dolphins.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.ft.com/content/9ff735be-caa6-4acd-90b6-89a7de33217e?syn-25a6b1a6=1",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-vladimir-putin-confront-37973550",
-            "https://www.gbnews.com/news/world/vladimir-putin-g20-virtually-donald-trump-volodymyr-zelensky-peace-deal"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 7,
-          "left": {
-            "title": "Andy Burnham met Manchester City officials at 54 events while Greater Manchester Mayor",
-            "url": "https://www.channel4.com/news/andy-burnham-met-manchester-city-bosses-at-54-events-while-greater-manchester-mayor",
-            "outlet": "channel4",
-            "publishedAt": "2026-12-11T20:12:45.000Z",
-            "summary": "10 Downing Street has released the details of 54 events where Andy Burnham met officials of Manchester City Football Club during his time as Greater Manchester Mayor.",
-            "outletName": "Channel 4 News",
-            "bias": -3,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Andy Burnham says he did nothing 'dodgy' after declaring 54 interactions with Manchester City as mayor",
-            "url": "https://www.gbnews.com/politics/andy-burnham-man-city-interactions-latest-update",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-13T21:00:14.000Z",
-            "summary": "Andy Burnham has insisted that he did nothing \"dodgy\" by meeting with representatives at Manchester City 54 times as mayor of Greater Manchester, far more than previously thought. The Prime Minister declared he met the o",
-            "imageUrl": "https://assets.rbl.ms/68922075/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Burnham rejects claims his Man City dealings look 'dodgy'",
-            "url": "https://www.bbc.co.uk/news/articles/cry86zpj7vy5o?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-13T21:00:24.000Z",
-            "summary": "The PM says he has acted with \"full transparency\" in declaring the events he attended during his time as Mayor of Greater Manchester.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3d95/live/11d5e180-f72b-11f1-9e95-1bf3157f852a.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/people/andy-burnham.jpg",
-            "position": "50% 10%",
-            "alt": "Andy Burnham",
-            "author": "Prime Minister's Office",
-            "licence": "OGL 3"
-          },
-          "urls": [
-            "https://www.bbc.co.uk/news/articles/cry86zpj7vy5o?at_medium=RSS&at_campaign=rss",
-            "https://www.gbnews.com/politics/andy-burnham-man-city-interactions-latest-update",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-manchester-city-meetings-37973656",
-            "https://www.bbc.co.uk/news/articles/c60rkd0dej45o?at_medium=RSS&at_campaign=rss",
-            "https://www.channel4.com/news/questions-remain-after-burnham-releases-details-of-meetings-with-man-city-officials",
-            "https://www.bbc.co.uk/news/articles/ckreglqz01e2o?at_medium=RSS&at_campaign=rss",
-            "https://www.channel4.com/news/andy-burnham-met-manchester-city-bosses-at-54-events-while-greater-manchester-mayor"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 4,
-          "left": {
-            "title": "Russia ‘almost certainly’ behind cyber attack on UK energy sector in June, Burnham says",
-            "url": "https://www.independent.co.uk/news/uk/politics/russia-cyberattack-uk-energy-andy-burnham-putin-b3102040.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-14T12:33:04.000Z",
-            "summary": "Britain has sanctioned an arm of Russia’s domestic spy agency after claiming it was behind the first-known cyber attack on the UK’s energy sector linked to Moscow",
-            "imageUrl": "https://static.independent.co.uk/2026/12/14/02/download..?width=1200&auto=webp&trim=0%2C1%2C0%2C1",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Russia was behind unprecedented cyber attack on UK power stations just months ago, says Andy Burnham",
-            "url": "https://www.gbnews.com/politics/andy-burnham-russia-fsb-first-ever-cyber-attack-uk-power-station",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-14T07:00:02.000Z",
-            "summary": "Russian spies launched a cyber attack on the UK's power stations in the summer, Andy Burnham has declared. The Prime Minister said it was the first ever Russian state-inspired attack on UK energy infrastructure, and anno",
-            "imageUrl": "https://assets.rbl.ms/68923537/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/energy.jpg",
-            "position": "50% 50%",
-            "alt": "",
-            "author": "Original: Andy Dingley ; Edit: Muhammad",
-            "licence": "CC BY-SA 3.0"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16366835/Russian-spies-staged-cyber-attack.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.independent.co.uk/news/uk/politics/russia-cyberattack-uk-energy-andy-burnham-putin-b3102040.html",
-            "https://www.mirror.co.uk/news/politics/vladimir-putins-fsb-almost-certainly-37973980",
-            "https://www.gbnews.com/politics/andy-burnham-russia-fsb-first-ever-cyber-attack-uk-power-station"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 4,
-          "left": {
-            "title": "Healey looks to ‘change definition of defence spending’ to meet Nato target",
-            "url": "https://www.independent.co.uk/news/uk/politics/john-healey-uk-defence-spending-nato-target-b3101897.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-13T19:59:07.000Z",
-            "summary": "The UK is reportedly one of several countries looking to adjust how spending is defined",
-            "imageUrl": "https://static.independent.co.uk/2026/12/11/07/2026-12-10T084252Z_671480291_RC233PA1QYBP_RTRMADP_3_BRITAIN-INDIA-TRADE.JPG?width=1200&auto=webp&trim=0%2C2%2C0%2C2",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "John Healey begs Nato to redefine defence spending as Chancellor scrambles to reach target",
-            "url": "https://www.gbnews.com/politics/john-healey-defence-spending-nato-target-private-investment",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-13T20:01:19.000Z",
-            "summary": "John Healey is urging Nato chiefs to widen its definition of state military defence spending as the Chancellor scrambles to reach the alliance's 2035 target. Labour is hoping Nato will let the UK include investment by pr",
-            "imageUrl": "https://assets.rbl.ms/68921848/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "UK lobbies Nato to broaden definition of defence spending",
-            "url": "https://www.ft.com/content/747b20d0-83f7-4379-8106-1cbb7c410704?syn-25a6b1a6=1",
-            "outlet": "ft",
-            "publishedAt": "2026-12-13T18:00:07.000Z",
-            "summary": "Treasury explores whether state-backed investments in military suppliers can count towards alliance’s 2035 target",
-            "outletName": "Financial Times",
-            "bias": 1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/royal-navy.jpg",
-            "position": "50% 55%",
-            "alt": "",
-            "author": "LA(Phot) Owen King",
-            "licence": "OGL v1.0"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16367803/John-Healey-defending-Britain-smoke-mirrors-Nato.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.gbnews.com/politics/john-healey-defence-spending-nato-target-private-investment",
-            "https://www.independent.co.uk/news/uk/politics/john-healey-uk-defence-spending-nato-target-b3101897.html",
-            "https://www.ft.com/content/747b20d0-83f7-4379-8106-1cbb7c410704?syn-25a6b1a6=1"
-          ]
-        },
-        {
-          "outlets": 3,
-          "reports": 3,
-          "left": {
-            "title": "Britain will not be ready for war in 1,000 days amid Russian threat",
-            "url": "https://www.independent.co.uk/news/uk/politics/britain-preparing-war-russia-b3101929.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-14T06:00:53.000Z",
-            "summary": "Wes Streeting previously warned that Britain must be ready for war in 1,000 days as Moscow ramps up its hybrid warfare campaign",
-            "imageUrl": "https://static.independent.co.uk/2026/12/13/21/2026-12-01T000017Z_821328105_RC2EPOAPDRFY_RTRMADP_3_BRITAIN-POLITICS-DEFENCE.JPG?width=1200&auto=webp&trim=0%2C0%2C0%2C0",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Britain will NOT be ready for war in 1,000 days, MPs warn",
-            "url": "https://www.gbnews.com/politics/britain-not-ready-war-1000-days-andy-burnham-warning",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-14T08:06:53.000Z",
-            "summary": "The UK will not be prepared for war in 1,000 days, a report has warned Prime Minister Andy Burnham. In a new report, the All-Party Parliamentary Group on Rearmament said the UK is \"trying to be a global power on a Europe",
-            "imageUrl": "https://assets.rbl.ms/68923585/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/downing-street.jpg",
-            "position": "50% 42%",
-            "alt": "",
-            "author": "Peter McDermott",
-            "licence": "CC BY-SA 2.0"
-          },
-          "urls": [
-            "https://www.gbnews.com/politics/britain-not-ready-war-1000-days-andy-burnham-warning",
-            "https://www.independent.co.uk/news/uk/politics/britain-preparing-war-russia-b3101929.html",
-            "https://www.dailymail.com/news/article-16366691/Britain-not-ready-war-1000-days-new-report-warns.html?ns_mchannel=rss&ns_campaign=1490&ito=1490"
-          ]
-        },
-        {
-          "outlets": 2,
-          "reports": 2,
-          "left": {
-            "title": "Eisenkot vows ‘a better chapter for Israel’ on first day as new prime minister",
-            "url": "https://www.channel4.com/news/eisenkot-vows-a-better-chapter-for-israel-on-first-day-as-new-prime-minister",
-            "outlet": "channel4",
-            "publishedAt": "2026-12-11T20:17:03.000Z",
-            "summary": "Gadi Eisenkot has said he wants to write a new chapter for Israel, saying the \"time for action has arrived\".",
-            "outletName": "Channel 4 News",
-            "bias": -3,
-            "lean": "left"
-          },
-          "right": {
-            "title": "New Prime Minister Gadi Eisenkot orders inquiry into October 7 as violent protests erupt on the streets of Israel",
-            "url": "https://www.dailymail.com/news/article-16366525/New-Prime-Minister-Gadi-Eisenkot-orders-Israeli-inquiry-October-7-long-opposed-Netanyahu.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "outlet": "mail",
-            "publishedAt": "2026-12-14T01:30:37.000Z",
-            "summary": "Public opinion polls inside Israel show widespread support for an inquiry into the October 7 attack, in which an estimated 1,221 Israelis were killed and more than 250 taken hostage.",
-            "imageUrl": "https://i.dailymail.com/1s/2026/12/13/22/113066611-0-image-a-42_1797199784081.jpg",
-            "outletName": "Daily Mail",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/westminster-dusk.jpg",
-            "position": "76% 50%",
-            "alt": "",
-            "author": "Diliff",
-            "licence": "CC BY-SA 2.5"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16366525/New-Prime-Minister-Gadi-Eisenkot-orders-Israeli-inquiry-October-7-long-opposed-Netanyahu.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.channel4.com/news/eisenkot-vows-a-better-chapter-for-israel-on-first-day-as-new-prime-minister"
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-12-15",
       "stories": [
@@ -2132,6 +1852,294 @@
           "urls": [
             "https://www.mirror.co.uk/news/politics/house-lords-scrap-king-burnham-37990620",
             "https://www.thesun.co.uk/news/41419119/burnham-plans-abolish-house-lords/"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "stories": [
+        {
+          "outlets": 7,
+          "reports": 15,
+          "left": {
+            "title": "Burnham condemns 'negative briefings' against King after House of Lords intervention",
+            "url": "https://www.mirror.co.uk/news/politics/burnham-king-charles-house-lords-37995616",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-19T20:00:34.000Z",
+            "summary": "Andy Burnham has condemned 'negative unauthorised briefings' after anonymous Government sources were quoted as being critical of Buckingham Palace’s intervention over the House of Lords proposals",
+            "imageUrl": "https://i2-prod.dailyrecord.co.uk/incoming/article37990146.ece/ALTERNATES/s615/3_Britain-Politics-26338510464364.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham vows to ‘take action’ against culprit behind attack on King over plan to axe Lords",
+            "url": "https://www.thesun.co.uk/news/41469922/andy-burnham-vows-action-king-attack-lords/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-21T12:51:48.000Z",
+            "summary": "ANDY Burnham has vowed to “take action” against the culprit behind an unauthorised attack on the King. The PM confirmed an investigation was under way to hunt down the “senior government source” responsible for an anonym",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fbritains-prime-minister-andy-burnham-1130876600.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": {
+            "title": "PM vows to take action after anonymous briefings against the King",
+            "url": "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-21T12:58:47.000Z",
+            "summary": "Over the weekend an unnamed government figure criticised the King for intervening on plans to scrap the House of Lords.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/31ec/live/2ee5e640-fd47-11f1-846a-eb263a05727a.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/people/andy-burnham.jpg",
+            "position": "50% 10%",
+            "alt": "Andy Burnham",
+            "author": "Prime Minister's Office",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.gbnews.com/royal/andy-burnham-apology-king-charles",
+            "https://www.express.co.uk/news/politics/2276263/andy-burnham-apologise-king-lords",
+            "https://www.gbnews.com/opinion/andy-burnham-labour-king-charles-royal-family-house-of-lords-britain-carole-malone",
+            "https://www.theguardian.com/commentisfree/picture/2026/dec/21/ben-jennings-king-charles-andy-burnham-abolish-house-of-lords-cartoon",
+            "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
+            "https://www.thesun.co.uk/news/41469922/andy-burnham-vows-action-king-attack-lords/",
+            "https://www.gbnews.com/royal/andy-burnham-king-charles-palace-row-escalates",
+            "https://www.theguardian.com/commentisfree/picture/2026/dec/20/nicola-jennings-plans-scrap-house-of-lords-andy-burnham-king-charles-cartoon",
+            "https://www.thesun.co.uk/news/41461646/burnham-lords-palace-row-king-charles/",
+            "https://www.mirror.co.uk/news/politics/king-lords-burnham-briefing-row-37996235",
+            "https://www.mirror.co.uk/news/politics/burnham-king-charles-house-lords-37995616",
+            "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
+            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
+            "https://www.thesun.co.uk/news/41432770/andy-burnham-house-lords-vote/",
+            "https://www.thesun.co.uk/news/41431941/burnham-tax-rises-tv-levy/"
+          ]
+        },
+        {
+          "outlets": 5,
+          "reports": 6,
+          "left": {
+            "title": "Burnham praises China for clarity of its ‘direction’",
+            "url": "https://www.independent.co.uk/news/uk/politics/andy-burnham-china-podcast-xi-jinping-b3107193.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-22T16:58:25.000Z",
+            "summary": "PM tells parenting podcast that China has ‘got something’ when it comes to offering direction",
+            "imageUrl": "https://static.independent.co.uk/2026/12/16/14/2309420994..?width=1200&auto=webp&trim=0%2C0%2C0%2C0",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham praises communist China's 'clear direction' while plugging his 10-year plan",
+            "url": "https://www.dailymail.com/news/article-16387959/Burnham-plan-Britain-direction-communist-China-Labour.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-22T16:11:41.000Z",
+            "summary": "Andy Burnham insisted the giant Asian economy was 'on to something' with rolling long-term plans.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/22/10/113227013-0-image-a-32_1797935185691.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/china.jpg",
+            "position": "50% 55%",
+            "alt": "",
+            "author": "N509FZ",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16389553/PMs-praise-Chinas-repressive-communist-regime-Burnham-hails-Ten-Year-plan.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.independent.co.uk/news/uk/politics/andy-burnham-china-podcast-xi-jinping-b3107193.html",
+            "https://www.dailymail.com/news/article-16387959/Burnham-plan-Britain-direction-communist-China-Labour.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.gbnews.com/politics/andy-burnham-communist-china-brexit-britain",
+            "https://www.thesun.co.uk/news/41481901/andy-burnham-china-10-year-plan-communist-sense/",
+            "https://www.express.co.uk/news/politics/2276285/andy-burnham-china"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 6,
+          "left": {
+            "title": "‘I feel safer out here’: rough sleeper on accommodation offer",
+            "url": "https://www.channel4.com/news/i-feel-safer-out-here-rough-sleeper-on-accommodation-offer",
+            "outlet": "channel4",
+            "publishedAt": "2026-12-21T19:06:35.000Z",
+            "summary": "Andy Burnham says his pledge to find accommodation for all rough sleepers in England by Christmas is on track - as new figures showed around 6,000 people sleeping rough had been offered at least one form of accommodation",
+            "outletName": "Channel 4 News",
+            "bias": -3,
+            "lean": "left"
+          },
+          "right": {
+            "title": "'Immigration advice' sessions to count as offer of support for rough sleepers under Andy Burnham's pledge",
+            "url": "https://www.gbnews.com/politics/immigration-advice-sessions-count-support-rough-sleepers-andy-burnham-pledge",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-22T12:21:51.000Z",
+            "summary": "Immigration advice sessions for asylum seekers will count as an offer of support as part of the Prime Minister's pledge to get rough sleepers off the streets this Christmas. Homelessness Minister Florence Eshalomi has co",
+            "imageUrl": "https://assets.rbl.ms/68980105/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Government says councils confident they can offer rough sleepers route off street by Christmas",
+            "url": "https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-21T13:49:54.000Z",
+            "summary": "The data does not show how many people accepted offers or what they were offered.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c641/live/f308e820-fd0f-11f1-8905-05ea360dcf23.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.gbnews.com/opinion/andy-burnham-labour-homelessness-rough-sleepers-on-the-streets-james-price",
+            "https://www.gbnews.com/politics/immigration-advice-sessions-count-support-rough-sleepers-andy-burnham-pledge",
+            "https://www.channel4.com/news/i-feel-safer-out-here-rough-sleeper-on-accommodation-offer",
+            "https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&at_campaign=rss",
+            "https://www.mirror.co.uk/news/politics/andy-burnham-homelessness-christmas-day-37998231",
+            "https://www.mirror.co.uk/news/politics/rough-sleeping-pledge-andy-burnham-37989135"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 4,
+          "left": {
+            "title": "Albanian PM issues ‘curse’ warning to Farage and tells him to ‘stop badmouthing’ his country",
+            "url": "https://www.independent.co.uk/news/uk/politics/farage-albania-edi-rama-curse-b3107349.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-22T22:12:08.000Z",
+            "summary": "It comes after Farage said party would issue visa bans for certain countries",
+            "imageUrl": "https://static.independent.co.uk/2026/12/14/07/4b18e9029f142e49386f460f1fb1bf4bY29udGVudHNlYXJjaGFwaSwxNzk3MzE4OTQ0-2.86750307.jpg?width=1200&auto=webp&crop=3%3A2",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Albanian PM tells Nigel Farage to 'show some gratitude' to Albanians in UK and issues 'career-ending' threat",
+            "url": "https://www.gbnews.com/politics/albania-nigel-farage-migrant-brexit",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-22T17:16:41.000Z",
+            "summary": "The prime minister of Albania has hit back at Nigel Farage after the Reform UK leader proposed banning migrants from his country from entering Britain. Edi Rama accused Mr Farage of “lazy scapegoating” after he suggested",
+            "imageUrl": "https://assets.rbl.ms/68984817/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/people/nigel-farage.jpg",
+            "position": "50% 10%",
+            "alt": "Nigel Farage",
+            "author": "Laurie Noble",
+            "licence": "CC BY 3.0"
+          },
+          "urls": [
+            "https://www.independent.co.uk/news/uk/politics/farage-albania-edi-rama-curse-b3107349.html",
+            "https://www.theguardian.com/politics/live/2026/dec/22/energy-support-poorer-households-andy-burnham-labour-kemi-badenoch-conservatives-uk-politics-latest-news",
+            "https://www.gbnews.com/politics/albania-nigel-farage-migrant-brexit",
+            "https://www.express.co.uk/news/politics/2276368/Crime-Labour-Andy-Burnham-Nigel-Farage-Albania-drugs"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 4,
+          "left": {
+            "title": "Shabana Mahmood warned immigration changes will drive top scientists out of Britain",
+            "url": "https://www.mirror.co.uk/news/politics/scientists-immigration-uk-mahmood-reforms-38001911",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-22T08:27:36.000Z",
+            "summary": "More than 100 researchers, including three Nobel laureates, claimed the plans would make it harder for those born overseas to gain permanent residency, and put off top talent coming to the UK",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37974721.ece/ALTERNATES/s615/2_Eritreans-banned-from-visiting-UK.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Academics urge Shabana Mahmood to make MORE exemptions to her immigration reforms",
+            "url": "https://www.gbnews.com/politics/shabana-mahmood-migrant-reform-academics-exemptions",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-22T00:42:28.000Z",
+            "summary": "More than 100 academics have urged Shabana Mahmood to make more exemptions to her immigration reforms. A group of researchers, including three Nobel laureates, warned the Home Secretary that her plans to make it more dif",
+            "imageUrl": "https://assets.rbl.ms/68977401/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Mahmood's immigration rules threaten future of science in UK, academics warn",
+            "url": "https://www.bbc.co.uk/news/articles/c5y44dn09g93o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-22T08:59:04.000Z",
+            "summary": "More than 100 scientists write to the home secretary urging her to reconsider changes to Indefinite Leave to Remain.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/16e6/live/89ec86c0-fdba-11f1-a178-a59b0bd09e0f.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/people/shabana-mahmood.jpg",
+            "position": "50% 10%",
+            "alt": "Shabana Mahmood",
+            "author": "Lauren Hurley / No 10 Downing Street",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.independent.co.uk/news/uk/politics/immigration-reforms-threat-uk-science-shabana-mahmood-b3106917.html",
+            "https://www.bbc.co.uk/news/articles/c5y44dn09g93o?at_medium=RSS&at_campaign=rss",
+            "https://www.mirror.co.uk/news/politics/scientists-immigration-uk-mahmood-reforms-38001911",
+            "https://www.gbnews.com/politics/shabana-mahmood-migrant-reform-academics-exemptions"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 3,
+          "left": {
+            "title": "PM may moderate plan to trim police forces in England and Wales, senior chiefs fear",
+            "url": "https://www.theguardian.com/uk-news/2026/dec/23/burnham-may-limit-cut-number-police-forces-england-and-wales-chiefs-fear",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-23T00:14:09.000Z",
+            "summary": "Rescue plan would have slashed 43 constabularies to nine, but Burnham now expected to compromise on 20 or more Senior police chiefs are increasingly fearful Andy Burnham will compromise on a radical plan to slash the num",
+            "imageUrl": "https://i.guim.co.uk/img/media/e997967725beffa62bf3aca42f471c639d630c9f/589_0_4583_3667/master/4583.jpg?width=140&quality=85&auto=format&fit=max&s=b7721a0ffcc40bdf3ca62775e2818b51",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham 'plans to slash police forces by almost half' in radical overhaul",
+            "url": "https://www.gbnews.com/politics/andy-burnham-plans-slash-police-forces-half",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-23T00:18:31.000Z",
+            "summary": "Andy Burnham plans to slash the number of police forces in England and Wales by almost half. The Prime Minister will reduce the 43 constabularies to a \"minimum of 20\" after a package of reforms is published in the new ye",
+            "imageUrl": "https://assets.rbl.ms/68986246/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16389569/Burnham-planning-halve-police-forces.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.gbnews.com/politics/andy-burnham-plans-slash-police-forces-half",
+            "https://www.theguardian.com/uk-news/2026/dec/23/burnham-may-limit-cut-number-police-forces-england-and-wales-chiefs-fear"
           ]
         }
       ]
