@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T19:59:08.362Z",
+  "fetchedAt": "2026-12-23T14:09:13.353Z",
   "days": [
     {
       "date": "2026-05-21",
@@ -20104,6 +20104,94 @@
       "date": "2027-01-21",
       "ballots": [
         {
+          "id": "local.dorset.bridport.by.2027-01-21",
+          "slug": "dorset-bridport-2027-01-21",
+          "council": "Dorset Council",
+          "ward": "Bridport",
+          "seats": 1,
+          "candidates": [
+            {
+              "name": "Andy Holdridge",
+              "party": "Liberal Democrats",
+              "partySlug": "liberal-democrats"
+            },
+            {
+              "name": "Anya Saltmarsh",
+              "party": "Green Party",
+              "partySlug": "green"
+            },
+            {
+              "name": "Jacqui Allan",
+              "party": "Reform UK",
+              "partySlug": "reform"
+            },
+            {
+              "name": "Max Stenner",
+              "party": "Restore Britain",
+              "partySlug": "restore-britain"
+            },
+            {
+              "name": "Samantha Foot",
+              "party": "Labour Party",
+              "partySlug": "labour"
+            },
+            {
+              "name": "Una Christopher",
+              "party": "Conservative and Unionist Party",
+              "partySlug": "conservative"
+            }
+          ],
+          "result": null,
+          "source": {
+            "label": "Democracy Club, candidates and elections database",
+            "url": "https://whocanivotefor.co.uk/elections/local.dorset.bridport.by.2027-01-21/"
+          }
+        },
+        {
+          "id": "local.hackney.hackney-wick.by.2027-01-21",
+          "slug": "hackney-hackney-wick-2027-01-21",
+          "council": "London Borough of Hackney",
+          "ward": "Hackney Wick",
+          "seats": 1,
+          "candidates": [
+            {
+              "name": "Alana Heaney",
+              "party": "Green Party",
+              "partySlug": "green"
+            },
+            {
+              "name": "Elechi Mbonye",
+              "party": "Liberal Democrats",
+              "partySlug": "liberal-democrats"
+            },
+            {
+              "name": "Jessica Webb",
+              "party": "Labour Party",
+              "partySlug": "labour"
+            },
+            {
+              "name": "Joe Ransom",
+              "party": "Restore Britain",
+              "partySlug": "restore-britain"
+            },
+            {
+              "name": "Paul Clay",
+              "party": "Reform UK",
+              "partySlug": "reform"
+            },
+            {
+              "name": "Tareke Gregg",
+              "party": "Conservative and Unionist Party",
+              "partySlug": "conservative"
+            }
+          ],
+          "result": null,
+          "source": {
+            "label": "Democracy Club, candidates and elections database",
+            "url": "https://whocanivotefor.co.uk/elections/local.hackney.hackney-wick.by.2027-01-21/"
+          }
+        },
+        {
           "id": "local.scottish-borders.leaderdale-and-melrose.by.2027-01-21",
           "slug": "scottish-borders-leaderdale-and-melrose-2027-01-21",
           "council": "Scottish Borders",
@@ -20199,6 +20287,50 @@
           "source": {
             "label": "Democracy Club, candidates and elections database",
             "url": "https://whocanivotefor.co.uk/elections/local.southwark.camberwell-green.by.2027-01-21/"
+          }
+        },
+        {
+          "id": "local.worcester.st-peters-parish.by.2027-01-21",
+          "slug": "worcester-st-peters-parish-2027-01-21",
+          "council": "Worcester",
+          "ward": "St Peter's Parish",
+          "seats": 1,
+          "candidates": [
+            {
+              "name": "Bertie Ballinger",
+              "party": "Conservative and Unionist Party",
+              "partySlug": "conservative"
+            },
+            {
+              "name": "Liam O'Brien Porter",
+              "party": "Reform UK",
+              "partySlug": "reform"
+            },
+            {
+              "name": "Merrick Sidney Whitehouse Feast",
+              "party": "Restore Britain",
+              "partySlug": "restore-britain"
+            },
+            {
+              "name": "Rachael Alexander",
+              "party": "Green Party",
+              "partySlug": "green"
+            },
+            {
+              "name": "Rob Minter",
+              "party": "Labour Party",
+              "partySlug": "labour"
+            },
+            {
+              "name": "Simon Paul Cottingham",
+              "party": "Liberal Democrats",
+              "partySlug": "liberal-democrats"
+            }
+          ],
+          "result": null,
+          "source": {
+            "label": "Democracy Club, candidates and elections database",
+            "url": "https://whocanivotefor.co.uk/elections/local.worcester.st-peters-parish.by.2027-01-21/"
           }
         }
       ]
