@@ -1,311 +1,6 @@
 {
-  "updatedAt": "2026-12-23T01:25:14.772Z",
+  "updatedAt": "2026-12-24T01:29:50.264Z",
   "nights": [
-    {
-      "date": "2026-12-15",
-      "stories": [
-        {
-          "outlets": 8,
-          "reports": 11,
-          "left": {
-            "title": "Leaked memo shows UK ambassador told PM Donald Trump is 'more angry bird than lame duck'",
-            "url": "https://www.mirror.co.uk/news/politics/donald-trump-andy-burnham-ambassador-37980478",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-15T15:19:06.000Z",
-            "summary": "A memo by Britain's ambassador to the US, Sir Christian Turner, warned that Donald Trump's friendship with Vladimir Putin is blocking progress on ending the Ukraine war - and compared him to an 'angry bird'",
-            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37979382.ece/ALTERNATES/s615/1_G20-Summit-Trump-26349177915531.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Trump hit with brutal two-word jibe in bombshell memo over Putin",
-            "url": "https://www.express.co.uk/news/politics/2274453/trump-angry-bird-memo-putin-friendship",
-            "outlet": "express",
-            "publishedAt": "2026-12-15T14:51:00.000Z",
-            "summary": "Britain's ambassador to the US branded Donald Trump an 'angry bird' and warned his friendship with Vladimir Putin is blocking peace in Ukraine.",
-            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2274453_1.jpg",
-            "outletName": "Daily Express",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/russia.jpg",
-            "position": "50% 12%",
-            "alt": "",
-            "author": "Jorge Láscar from Melbourne, Australia",
-            "licence": "CC BY 2.0"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16371319/Trumps-friendship-Putin-scuppering-efforts-end-Ukraine-war-Britains-US-ambassador-warns-Burnham-leaked-memo.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.mirror.co.uk/news/politics/g20-russia-trump-burnham-putin-37975368",
-            "https://www.mirror.co.uk/news/politics/donald-trump-andy-burnham-ambassador-37980478",
-            "https://www.express.co.uk/news/politics/2274453/trump-angry-bird-memo-putin-friendship",
-            "https://www.gbnews.com/politics/british-ambassador-blames-donald-trump-friendship-vladimir-putin-not-stopping-ukraine-war",
-            "https://www.bbc.co.uk/news/articles/cwe9kepe14mdo?at_medium=RSS&at_campaign=rss",
-            "https://www.independent.co.uk/news/uk/politics/burnham-putin-trump-g20-ukraine-war-b3102532.html",
-            "https://www.mirror.co.uk/news/politics/burnham-putin-g20-ukraine-war-37977756",
-            "https://www.channel4.com/news/putin-joins-g20-by-videolink",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-stands-up-vladimir-37977640",
-            "https://www.thesun.co.uk/news/41376813/andy-burnham-to-confront-putin-over-ukraine-invasion/"
-          ]
-        },
-        {
-          "outlets": 6,
-          "reports": 8,
-          "left": {
-            "title": "Burnham insists he took a firm line on Russia at G20 despite ‘strategic defeat’ row",
-            "url": "https://www.theguardian.com/world/2026/dec/15/burnham-russia-g20-strategic-defeat",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-15T09:31:38.000Z",
-            "summary": "Prime minister has been accused by Boris Johnson and Ben Wallace of rowing back on UK policy over Russia’s invasion of Ukraine Andy Burnham has insisted he took a firm line against Russia’s invasion of Ukraine during the",
-            "imageUrl": "https://i.guim.co.uk/img/media/4b1e040017ed1189ed97e3f4614357fd86146ce6/401_0_4728_3783/master/4728.jpg?width=140&quality=85&auto=format&fit=max&s=b07529e73650ca1cdfed5a3c0da3b030",
-            "outletName": "The Guardian",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Careless Burnham hands Putin a Ukraine war gift as Russian state media mocks UK's 'softening' support for Kyiv after PM says invader should not fear 'strategic defeat'",
-            "url": "https://www.dailymail.com/news/article-16370405/Does-Britain-Ukraine-joining-NATO-Burnham-Russia.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "outlet": "mail",
-            "publishedAt": "2026-12-15T15:13:39.000Z",
-            "summary": "State controlled media in Moscow seized on remarks made by the Prime Minister last night at the G20 in Miami that were criticised by Boris Johnson and other Russia hawks.",
-            "imageUrl": "https://i.dailymail.com/1s/2026/12/15/09/113095473-0-image-a-4_1797326805061.jpg",
-            "outletName": "Daily Mail",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Burnham insists UK stance on Russia over Ukraine unchanged after 'strategic defeat' row",
-            "url": "https://www.bbc.co.uk/news/articles/c6wy4rxn0141o?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-15T14:50:52.000Z",
-            "summary": "Former PM Boris Johnson has criticised Burnham for saying Britain does not seek \"the strategic defeat of Russia\".",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/75ec/live/f8d85d20-f874-11f1-b1cd-f33974b307a7.png",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/people/andy-burnham.jpg",
-            "position": "50% 10%",
-            "alt": "Andy Burnham",
-            "author": "Prime Minister's Office",
-            "licence": "OGL 3"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16370405/Does-Britain-Ukraine-joining-NATO-Burnham-Russia.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.theguardian.com/politics/live/2026/dec/15/uk-andy-burnham-g20-russia-ai-trump-casey-defence-latest-news-updates",
-            "https://www.bbc.co.uk/news/articles/c6wy4rxn0141o?at_medium=RSS&at_campaign=rss",
-            "https://www.theguardian.com/politics/2026/dec/15/burnham-strategic-defeat-russia-row-boris-johnson-mi6-nato",
-            "https://www.express.co.uk/news/politics/2274328/andy-burnham-had-his-churchill",
-            "https://www.ft.com/content/b421feec-566b-4545-9dbc-60070c3d5aaf?syn-25a6b1a6=1",
-            "https://www.theguardian.com/world/2026/dec/15/burnham-russia-g20-strategic-defeat",
-            "https://www.gbnews.com/politics/politics-news-latest-g20-andy-burnham-ai-warning-conservatives-reform"
-          ]
-        },
-        {
-          "outlets": 5,
-          "reports": 9,
-          "left": {
-            "title": "Questions remain after Burnham releases details of meetings with Man City officials",
-            "url": "https://www.channel4.com/news/questions-remain-after-burnham-releases-details-of-meetings-with-man-city-officials",
-            "outlet": "channel4",
-            "publishedAt": "2026-12-12T19:32:08.000Z",
-            "summary": "The Conservatives have said the Prime Minister still has questions to answer after Downing Street released a dossier yesterday evening containing details of 54 meetings held between Andy Burnham and Manchester City offic",
-            "outletName": "Channel 4 News",
-            "bias": -3,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Andy Burnham had 54 dealings with Man City despite claiming just ‘one significant meeting’ – as dossier finally released",
-            "url": "https://www.thesun.co.uk/news/41348226/andy-burnham-man-city-meetings-published/",
-            "outlet": "sun",
-            "publishedAt": "2026-12-11T18:08:54.000Z",
-            "summary": "ANDY Burnham had 54 dealings with Manchester City and pushed for regular chats with the club’s ownership, a dossier has revealed. The PM’s meetings with the scandal-hit side were finally published late last night followi",
-            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fimage_0f6d3f.png",
-            "outletName": "The Sun",
-            "bias": 6,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Burnham releases list of 54 events showing dealings with Manchester City",
-            "url": "https://www.bbc.co.uk/news/articles/ckreglqz01e2o?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-12T08:06:20.000Z",
-            "summary": "The prime minister has insisted details of his dealings with the club will show he \"acted in the right way\".",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ab10/live/2153d320-f487-11f1-82ed-d7a9ea026b70.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/downing-street.jpg",
-            "position": "50% 42%",
-            "alt": "",
-            "author": "Peter McDermott",
-            "licence": "CC BY-SA 2.0"
-          },
-          "urls": [
-            "https://www.thesun.co.uk/news/41392712/andy-burnham-lobbied-for-man-city-bosses/",
-            "https://www.dailymail.com/news/article-16369655/Kemi-PM-corruption-Man-City.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.bbc.co.uk/news/articles/cry86zpj7vy5o?at_medium=RSS&at_campaign=rss",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-manchester-city-meetings-37973656",
-            "https://www.bbc.co.uk/news/articles/c60rkd0dej45o?at_medium=RSS&at_campaign=rss",
-            "https://www.channel4.com/news/questions-remain-after-burnham-releases-details-of-meetings-with-man-city-officials",
-            "https://www.bbc.co.uk/news/articles/ckreglqz01e2o?at_medium=RSS&at_campaign=rss",
-            "https://www.thesun.co.uk/news/41348226/andy-burnham-man-city-meetings-published/",
-            "https://www.thesun.co.uk/news/41345282/suspicion-burnham-man-city-labour/"
-          ]
-        },
-        {
-          "outlets": 5,
-          "reports": 6,
-          "left": {
-            "title": "Russia ‘almost certainly’ behind cyber attack on UK energy sector in June, Burnham says",
-            "url": "https://www.independent.co.uk/news/uk/politics/russia-cyberattack-uk-energy-andy-burnham-putin-b3102040.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-14T16:15:36.000Z",
-            "summary": "Britain has sanctioned an arm of Russia’s domestic spy agency after claiming it was behind the first-known cyber attack on the UK’s energy sector linked to Moscow",
-            "imageUrl": "https://static.independent.co.uk/2026/12/14/02/download..?width=1200&auto=webp&trim=0%2C1%2C0%2C1",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Russia was behind unprecedented cyber attack on UK power stations just months ago, says Andy Burnham",
-            "url": "https://www.gbnews.com/politics/andy-burnham-russia-fsb-first-ever-cyber-attack-uk-power-station",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-14T07:00:02.000Z",
-            "summary": "Russian spies launched a cyber attack on the UK's power stations in the summer, Andy Burnham has declared. The Prime Minister said it was the first ever Russian state-inspired attack on UK energy infrastructure, and anno",
-            "imageUrl": "https://assets.rbl.ms/68923537/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/energy.jpg",
-            "position": "50% 50%",
-            "alt": "",
-            "author": "Original: Andy Dingley ; Edit: Muhammad",
-            "licence": "CC BY-SA 3.0"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16369029/Russian-cyber-attack-took-UK-power-plant-offline.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.independent.co.uk/news/uk/politics/andy-burnham-putin-g20-ukraine-russia-b3102366.html",
-            "https://www.independent.co.uk/news/uk/politics/russia-cyberattack-uk-energy-andy-burnham-putin-b3102040.html",
-            "https://www.thesun.co.uk/news/41382298/russia-cyber-attack-vladimir-putin-energy-infrastructure-uk/",
-            "https://www.mirror.co.uk/news/politics/vladimir-putins-fsb-almost-certainly-37973980",
-            "https://www.gbnews.com/politics/andy-burnham-russia-fsb-first-ever-cyber-attack-uk-power-station"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 6,
-          "left": {
-            "title": "Andy Burnham spotted leaving Donald Trump's bizarre Mar A Lago dinner party early",
-            "url": "https://www.mirror.co.uk/news/politics/g20-trump-leaders-andy-burnham-37978453",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-15T08:01:42.000Z",
-            "summary": "The US President made the G20 leaders schlep 70 miles from the summit venue up the Florida coast to his Palm Beach bolthole for what was billed as a 'leaders dinner'",
-            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37978452.ece/ALTERNATES/s615/2_US-POLITICS-DIPLOMACY-G20.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Burnham wines and dines with leaders at glitzy G20 banquet dinner at Mar-a-Lago as Boris Johnson accuses him of U-turn on Ukraine that would bring Putin cheer",
-            "url": "https://www.dailymail.com/news/article-16369423/Burnhams-words-cheer-Putin-says-Boris.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "outlet": "mail",
-            "publishedAt": "2026-12-15T13:01:05.000Z",
-            "summary": "The Prime Minister and his wife Marie-France van Heel attended an exclusive dinner at the US President's Palm Beach retreat following the first day of the G20 summit.",
-            "imageUrl": "https://i.dailymail.com/1s/2026/12/15/01/113090455-0-image-a-99_1797299240938.jpg",
-            "outletName": "Daily Mail",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Burnham says he will call out Putin if he joins G20 via video",
-            "url": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-14T09:15:49.000Z",
-            "summary": "The prime minister says he will demand an immediate ceasefire in Ukraine in any meeting with the Russian president.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cbb5/live/9b315030-f7a9-11f1-8195-9b194497d3ab.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/westminster-dusk.jpg",
-            "position": "76% 50%",
-            "alt": "",
-            "author": "Diliff",
-            "licence": "CC BY-SA 2.5"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16369423/Burnhams-words-cheer-Putin-says-Boris.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.mirror.co.uk/news/politics/g20-trump-leaders-andy-burnham-37978453",
-            "https://www.gbnews.com/politics/boris-johnson-andy-burnham-g20-russia-comments-row",
-            "https://www.mirror.co.uk/news/politics/burnham-putin-ukraine-russia-g20-37977825",
-            "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-vladimir-putin-confront-37973550"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 5,
-          "left": {
-            "title": "Dangerous AI incident could be ‘weeks away’, Burnham warns",
-            "url": "https://www.independent.co.uk/news/uk/politics/any-burnham-ai-sam-altman-tim-cook-miami-b3102656.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-15T12:08:25.000Z",
-            "summary": "The warning followed the prime minister’s meeting with technology bosses in Miami on Sunday, on the eve of the G20 summit",
-            "imageUrl": "https://static.independent.co.uk/2026/12/14/07/d741b24b3231921d8985933043d76d89Y29udGVudHNlYXJjaGFwaSwxNzk3MjY1MTcy-2.86772741.jpg?width=1200&auto=webp&crop=3%3A2",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "World could be just 'weeks away' from a 'dangerous AI event', Burnham warns",
-            "url": "https://www.dailymail.com/news/article-16369733/World-weeks-away-dangerous-AI-event-Burnham.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "outlet": "mail",
-            "publishedAt": "2026-12-15T01:29:31.000Z",
-            "summary": "The Prime Minister is lobbying world leaders at the G20 summit to agree that controls are urgently needed given the speed at which the technology is developing.",
-            "imageUrl": "https://i.dailymail.com/1s/2026/12/15/00/113082103-0-image-a-23_1797294811203.jpg",
-            "outletName": "Daily Mail",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Dangerous AI incident could be weeks away, warns PM",
-            "url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-15T13:21:46.000Z",
-            "summary": "Andy Burnham made the comments after meeting AI bosses on the sidelines of the G20 summit in Miami.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7177/live/f68a3b50-f85c-11f1-8532-635291c868b6.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/westminster-above.jpg",
-            "position": "50% 40%",
-            "alt": "",
-            "author": "Colin",
-            "licence": "CC BY-SA 4.0"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16370489/British-Anthropic-founder-warns-severe-risk-AI-unleash-biological-weapon-Burnham-fears-world-weeks-away-dangerous-incident.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
-            "https://www.independent.co.uk/news/uk/politics/any-burnham-ai-sam-altman-tim-cook-miami-b3102656.html",
-            "https://www.dailymail.com/news/article-16369733/World-weeks-away-dangerous-AI-event-Burnham.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-ai-technology-g20-37977880"
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-12-16",
       "stories": [
@@ -2140,6 +1835,299 @@
             "https://www.dailymail.com/news/article-16389569/Burnham-planning-halve-police-forces.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
             "https://www.gbnews.com/politics/andy-burnham-plans-slash-police-forces-half",
             "https://www.theguardian.com/uk-news/2026/dec/23/burnham-may-limit-cut-number-police-forces-england-and-wales-chiefs-fear"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "stories": [
+        {
+          "outlets": 7,
+          "reports": 10,
+          "left": {
+            "title": "Burnham puts homelessness pledge at heart of first Christmas message",
+            "url": "https://www.theguardian.com/society/2026/dec/24/burnham-homelessness-pledge-first-christmas-message",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-24T00:01:46.000Z",
+            "summary": "Prime minister reiterates promise to offer every rough sleeper in England a route off the streets by 25 December Andy Burnham has reiterated his promise to offer every rough sleeper in England a route off the streets in ",
+            "imageUrl": "https://i.guim.co.uk/img/media/ef16d1afec48a6b4f1d3aeeab40207a4bbb1bae7/17_0_4163_3333/master/4163.jpg?width=140&quality=85&auto=format&fit=max&s=ec83660fd53fa0d625fe6ba0743e46c2",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham's homelessness pledge is a sham while rough sleepers remain on our streets",
+            "url": "https://www.gbnews.com/opinion/andy-burnham-labour-homelessness-rough-sleepers-on-the-streets-james-price",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-22T14:57:15.000Z",
+            "summary": "We all know the difference between offering a child a sprout at Christmas and them eating one. Everyone except, apparently, Andy Burnham. Yesterday morning, Downing Street triumphantly announced that Burnham’s first-day ",
+            "imageUrl": "https://assets.rbl.ms/67641415/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Government says councils confident they can offer rough sleepers route off street by Christmas",
+            "url": "https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-21T13:49:54.000Z",
+            "summary": "The data does not show how many people accepted offers or what they were offered.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c641/live/f308e820-fd0f-11f1-8905-05ea360dcf23.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/people/andy-burnham.jpg",
+            "position": "50% 10%",
+            "alt": "Andy Burnham",
+            "author": "Prime Minister's Office",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16377665/forgotten-Homeless-people-Andy-Burnhams-pledge-end-rough-sleeping-Christmas.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.mirror.co.uk/news/politics/andy-burnham-christmas-message-homelessness-38007203",
+            "https://www.theguardian.com/society/2026/dec/24/burnham-homelessness-pledge-first-christmas-message",
+            "https://www.gbnews.com/politics/andy-burnham-christmas-message-homelessness",
+            "https://www.independent.co.uk/news/uk/politics/andy-burnham-christmas-message-homelessness-b3107573.html",
+            "https://www.gbnews.com/opinion/andy-burnham-labour-homelessness-rough-sleepers-on-the-streets-james-price",
+            "https://www.gbnews.com/politics/immigration-advice-sessions-count-support-rough-sleepers-andy-burnham-pledge",
+            "https://www.channel4.com/news/i-feel-safer-out-here-rough-sleeper-on-accommodation-offer",
+            "https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&at_campaign=rss",
+            "https://www.mirror.co.uk/news/politics/andy-burnham-homelessness-christmas-day-37998231"
+          ]
+        },
+        {
+          "outlets": 6,
+          "reports": 10,
+          "left": {
+            "title": "Ben Jennings on King Charles’s reaction to Andy Burnham’s plan to abolish the House of Lords – cartoon",
+            "url": "https://www.theguardian.com/commentisfree/picture/2026/dec/21/ben-jennings-king-charles-andy-burnham-abolish-house-of-lords-cartoon",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-21T17:38:39.000Z",
+            "summary": "Continue reading...",
+            "imageUrl": "https://i.guim.co.uk/img/media/b0a07f60c241c42cf66603a1a3cd0566ee2081cf/0_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=f00fdec3a649577841402a33b2c15b59",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "King ‘felt it was his duty to publicly question’ Burnham’s plan to abolish House of Lords after highly-unusual warning",
+            "url": "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-18T21:05:36.000Z",
+            "summary": "KING Charles reportedly felt it was his constitutional duty to raise questions about the PMs proposal to scrap the House of Lords. It comes after the Prime Minister revealed his ten-year plan for Britain which detailed p",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fbritains-king-charles-iii-looks-1130303765.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": {
+            "title": "PM says 'unauthorised briefings' against King over plans to scrap Lords must 'stop immediately'",
+            "url": "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
+            "outlet": "sky",
+            "publishedAt": "2026-12-19T12:06:00.000Z",
+            "summary": "\"Unauthorised briefings\" against the King must \"stop immediately\", the prime minister's spokesperson has said, as the row over Andy Burnham's plans to abolish the House of Lords intensified.",
+            "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-king-charles-andy-burnham_7424256.jpg?20261204141925",
+            "outletName": "Sky News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.gbnews.com/news/andy-burnham-lords-plan-fraught-with-danger",
+            "https://www.thesun.co.uk/news/41491998/andy-burnham-house-of-lords-lawyers-warning-democracy/",
+            "https://www.theguardian.com/commentisfree/picture/2026/dec/21/ben-jennings-king-charles-andy-burnham-abolish-house-of-lords-cartoon",
+            "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
+            "https://www.thesun.co.uk/news/41469922/andy-burnham-vows-action-king-attack-lords/",
+            "https://www.theguardian.com/commentisfree/picture/2026/dec/20/nicola-jennings-plans-scrap-house-of-lords-andy-burnham-king-charles-cartoon",
+            "https://www.thesun.co.uk/news/41461646/burnham-lords-palace-row-king-charles/",
+            "https://www.mirror.co.uk/news/politics/king-lords-burnham-briefing-row-37996235",
+            "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
+            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 4,
+          "left": {
+            "title": "Prime Minister urges change in male attitudes after Joanne Young case",
+            "url": "https://www.channel4.com/news/prime-minister-urges-change-in-male-attitudes-after-joanne-young-case",
+            "outlet": "channel4",
+            "publishedAt": "2026-12-22T18:42:43.000Z",
+            "summary": "Police investigating the drug rapes and sexual assaults of Joanne Young have appealed for help in finding a seventh suspect after a sixth man was jailed today.",
+            "outletName": "Channel 4 News",
+            "bias": -3,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Joanne Young's case exposes the depraved online world where women's rape is entertainment",
+            "url": "https://www.gbnews.com/opinion/joanne-young-women-rape-philip-young-life-sentence-abuse-cathy-larkman",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-23T14:02:15.000Z",
+            "summary": "No one can fail to be horrified by the case of Joanne Young. This 49-year-old mother of three was drugged and raped repeatedly over the course of 13 years at the hands of her then husband, Philip. The details which emerg",
+            "imageUrl": "https://assets.rbl.ms/68974908/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Burnham says men and boys need to call out abuse after Joanne Young case",
+            "url": "https://www.bbc.co.uk/news/articles/cqpvv2mp9evvo?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-22T17:29:00.000Z",
+            "summary": "Rape Crisis warns that cases where women are drugged and abused are \"significantly more common than we previously thought\".",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e74d/live/d254d580-fde1-11f1-b2ba-512104b4ad08.png",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.gbnews.com/opinion/joanne-young-women-rape-philip-young-life-sentence-abuse-cathy-larkman",
+            "https://www.channel4.com/news/prime-minister-urges-change-in-male-attitudes-after-joanne-young-case",
+            "https://www.bbc.co.uk/news/articles/cqpvv2mp9evvo?at_medium=RSS&at_campaign=rss",
+            "https://www.ft.com/content/1824a69a-2830-424c-9299-ce818cebeee2?syn-25a6b1a6=1"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 4,
+          "left": {
+            "title": "Burnham to slash number of police forces in England and Wales",
+            "url": "https://www.independent.co.uk/news/uk/politics/andy-burnham-shabana-mahmood-police-forces-b3107460.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-23T10:53:51.000Z",
+            "summary": "It comes after Andy Burnham’s 10-year plan comitted to replacing ‘mismatched set of confused and overlapping services’",
+            "imageUrl": "https://static.independent.co.uk/2026/08/14/15/01M009M09RDGWP1GPTCD1CWREA.jpg?width=1200&auto=webp&trim=276%2C0%2C276%2C0",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham 'plans to slash police forces by almost half' in radical overhaul",
+            "url": "https://www.gbnews.com/politics/andy-burnham-plans-slash-police-forces-half",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-23T00:18:31.000Z",
+            "summary": "Andy Burnham plans to slash the number of police forces in England and Wales by almost half. The Prime Minister will reduce the 43 constabularies to a \"minimum of 20\" after a package of reforms is published in the new ye",
+            "imageUrl": "https://assets.rbl.ms/68986246/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/wales.jpg",
+            "position": "50% 55%",
+            "alt": "",
+            "author": "Osian Roberts",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.independent.co.uk/news/uk/politics/andy-burnham-shabana-mahmood-police-forces-b3107460.html",
+            "https://www.dailymail.com/news/article-16389569/Burnham-planning-halve-police-forces.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.mirror.co.uk/news/politics/police-cuts-burnham-mahmood-38005697",
+            "https://www.gbnews.com/politics/andy-burnham-plans-slash-police-forces-half"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 3,
+          "left": {
+            "title": "Andy Burnham compares giving children smartphones to handing them cigarettes",
+            "url": "https://www.mirror.co.uk/news/politics/andy-burnham-smartphones-like-cigarettes-38002513",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-22T10:33:51.000Z",
+            "summary": "The Prime Minister made the comparison while appearing on the parenting-themed comedy podcast Parenting Hell with Rob Beckett and Josh Widdicombe.",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article38002586.ece/ALTERNATES/s615/0_Andy-Burnham-visit-to-Newham.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Giving a smartphone to a young child is like giving them a packet of cigarettes, Burnham claims",
+            "url": "https://www.dailymail.com/news/article-16389695/Giving-smartphone-young-child-like-giving-packet-cigarettes-Burnham-claims.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-23T01:19:30.000Z",
+            "summary": "The Prime Minister said he did not believe the mobiles were suitable for primary school pupils, who he said should be living and playing instead.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/22/23/113240197-0-image-a-12_1797983169728.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": {
+            "title": "PM says smartphones for young children like giving them cigarettes",
+            "url": "https://www.bbc.co.uk/news/articles/crkgg98k2j7eo?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-22T11:33:04.000Z",
+            "summary": "Andy Burnham says new guidance will help parents who are facing pressure to buy their young children phones.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1e7d/live/614a2eb0-fe01-11f1-857b-116d6e26972c.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/westminster-above.jpg",
+            "position": "50% 40%",
+            "alt": "",
+            "author": "Colin",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16389695/Giving-smartphone-young-child-like-giving-packet-cigarettes-Burnham-claims.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.bbc.co.uk/news/articles/crkgg98k2j7eo?at_medium=RSS&at_campaign=rss",
+            "https://www.mirror.co.uk/news/politics/andy-burnham-smartphones-like-cigarettes-38002513"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "David Cameron spotted with masked Mexican wrestlers after watching match",
+            "url": "https://www.mirror.co.uk/news/politics/david-cameron-mexican-wrestling-pictures-38004147",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-22T15:31:50.000Z",
+            "summary": "A source close to the UK's Prime Minister from 2010 to 2016 joked that he went to the La Catedral de la Lucha Libre venue expecting 'Nine Lessons and Carols'.",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article38004265.ece/ALTERNATES/s615/0_Wrestling-Stars-Of-The-Mexican-Lucha-Libre-Come-To-London.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Former Prime Minister David Cameron spotted enjoying Mexican wrestling match",
+            "url": "https://www.gbnews.com/sport/david-cameron-prime-minister-mexican-wrestling-match",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-22T21:47:21.000Z",
+            "summary": "Lord David Cameron, the former Prime Minister, was seen attending a lucha libre bout in the Mexican capital. He attended the Mexico City event with his family, and the organisers, Consejo Mundial de Lucha Libre (also kno",
+            "imageUrl": "https://assets.rbl.ms/68985590/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/london.jpg",
+            "position": "50% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY 3.0"
+          },
+          "urls": [
+            "https://www.gbnews.com/sport/david-cameron-prime-minister-mexican-wrestling-match",
+            "https://www.mirror.co.uk/news/politics/david-cameron-mexican-wrestling-pictures-38004147"
           ]
         }
       ]
