@@ -20003,7 +20003,181 @@
      }
     }
    }
+  },
+  {
+   "date": "2026-12-25",
+   "stories": 236,
+   "outlets": {
+    "novara": {
+     "total": 10,
+     "subjects": {
+      "nigel-farage": 1,
+      "reform-uk": 1,
+      "zack-polanski": 1,
+      "green-party": 1,
+      "crime": 1,
+      "defence": 1
+     }
+    },
+    "guardian": {
+     "total": 21,
+     "subjects": {
+      "nigel-farage": 6,
+      "reform-uk": 6,
+      "andy-burnham": 6,
+      "labour": 6,
+      "housing": 1,
+      "defence": 1,
+      "russia": 1,
+      "kemi-badenoch": 1,
+      "conservatives": 1,
+      "rupert-lowe": 1,
+      "economy": 1
+     }
+    },
+    "mirror": {
+     "total": 25,
+     "subjects": {
+      "defence": 1,
+      "russia": 1,
+      "andy-burnham": 6,
+      "nigel-farage": 3,
+      "labour": 6,
+      "reform-uk": 3,
+      "housing": 3,
+      "immigration": 3,
+      "crime": 1,
+      "economy": 1,
+      "nhs": 1,
+      "europe": 1
+     }
+    },
+    "independent": {
+     "total": 6,
+     "subjects": {
+      "andy-burnham": 2,
+      "labour": 2,
+      "crime": 1,
+      "nigel-farage": 2,
+      "reform-uk": 2,
+      "defence": 2,
+      "russia": 1,
+      "economy": 1
+     }
+    },
+    "channel4": {
+     "total": 15,
+     "subjects": {
+      "defence": 5,
+      "russia": 3,
+      "nhs": 1,
+      "iran": 1,
+      "immigration": 1,
+      "crime": 2,
+      "nigel-farage": 1,
+      "reform-uk": 1
+     }
+    },
+    "bbc": {
+     "total": 43,
+     "subjects": {
+      "defence": 6,
+      "nigel-farage": 6,
+      "reform-uk": 6,
+      "economy": 4,
+      "andy-burnham": 16,
+      "labour": 16,
+      "immigration": 4,
+      "iran": 1,
+      "nhs": 2,
+      "kemi-badenoch": 1,
+      "conservatives": 1,
+      "housing": 3
+     }
+    },
+    "sky": {
+     "total": 10,
+     "subjects": {
+      "andy-burnham": 5,
+      "labour": 5,
+      "defence": 2,
+      "russia": 2,
+      "kemi-badenoch": 1,
+      "conservatives": 1,
+      "economy": 1,
+      "crime": 1
+     }
+    },
+    "ft": {
+     "total": 25,
+     "subjects": {
+      "defence": 2,
+      "russia": 1,
+      "china": 1,
+      "economy": 3,
+      "energy": 2,
+      "crime": 1,
+      "andy-burnham": 1,
+      "labour": 1,
+      "nigel-farage": 1,
+      "reform-uk": 1
+     }
+    },
+    "sun": {
+     "total": 30,
+     "subjects": {
+      "europe": 1,
+      "andy-burnham": 25,
+      "labour": 25,
+      "china": 2,
+      "nigel-farage": 2,
+      "reform-uk": 2,
+      "crime": 3,
+      "economy": 6,
+      "kemi-badenoch": 3,
+      "conservatives": 3,
+      "immigration": 1,
+      "defence": 1
+     }
+    },
+    "mail": {
+     "total": 21,
+     "subjects": {
+      "andy-burnham": 12,
+      "labour": 12,
+      "kemi-badenoch": 1,
+      "conservatives": 1,
+      "defence": 3,
+      "russia": 1,
+      "immigration": 3,
+      "crime": 3,
+      "economy": 1,
+      "china": 1,
+      "nhs": 1
+     }
+    },
+    "gbnews": {
+     "total": 30,
+     "subjects": {
+      "andy-burnham": 15,
+      "labour": 15,
+      "economy": 3,
+      "defence": 6,
+      "nigel-farage": 3,
+      "reform-uk": 3,
+      "russia": 1,
+      "ed-davey": 1,
+      "liberal-democrats": 1,
+      "crime": 2,
+      "kemi-badenoch": 1,
+      "conservatives": 1,
+      "immigration": 2,
+      "europe": 1,
+      "china": 1
+     }
+    }
+   }
   }
  ],
- "updatedAt": "2026-12-24T01:55:36.244Z"
+ "updatedAt": "2026-12-25T01:50:09.683Z"
 }
