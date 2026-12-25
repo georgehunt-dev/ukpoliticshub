@@ -1,331 +1,6 @@
 {
-  "updatedAt": "2026-12-24T01:29:50.264Z",
+  "updatedAt": "2026-12-25T01:21:15.191Z",
   "nights": [
-    {
-      "date": "2026-12-16",
-      "stories": [
-        {
-          "outlets": 9,
-          "reports": 11,
-          "left": {
-            "title": "Andy Burnham confirms BBC licence fee shake-up for every UK household",
-            "url": "https://www.mirror.co.uk/news/politics/andy-burnham-confirms-bbc-licence-37982115",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-16T06:07:33.000Z",
-            "summary": "Lisa Nandy, the Culture Secretary, warned that without major reform of the licence fee the BBC would 'die' as she unveiled the plan for all households to pay £150-per-year",
-            "imageUrl": "https://i2-prod.mirror.co.uk/tv/tv-news/article37932208.ece/ALTERNATES/s615/1_Government-Announce-Plans-To-Abolish-The-BBC-Licence-Fee-In-2027.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "‘Modern-day Stasi!’ Nigel Farage lambasts Labour’s plan to make every single household cough up BBC licence fee",
-            "url": "https://www.gbnews.com/politics/bbc-licence-fee-nigel-farage-reaction",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-16T21:58:51.000Z",
-            "summary": "Nigel Farage has blasted Labour’s new licence fee scheme, warning that enforcing the levy on all British households will create a “modern-day Stasi”. Earlier today, Culture Secretary Lisa Nandy announced plans to impose ",
-            "imageUrl": "https://assets.rbl.ms/68943999/origin.png",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "New BBC licence fee plan for every household set out by culture secretary",
-            "url": "https://www.bbc.co.uk/news/articles/cq782p35yp4ko?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-16T21:27:42.000Z",
-            "summary": "BBC director general Matt Brittin welcomed the plan saying the BBC now needed to \"reinvent\" how it delivered for the public.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7c56/live/176c6cd0-f98e-11f1-9271-195d8410df2e.png",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/people/andy-burnham.jpg",
-            "position": "50% 10%",
-            "alt": "Andy Burnham",
-            "author": "Prime Minister's Office",
-            "licence": "OGL 3"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16375753/Burnhams-BBC-poll-tax-catastrophe-Millions-benefit-claimants-subsidised-TV-licences-Labours-two-tier.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.gbnews.com/politics/bbc-licence-fee-tax-bailiffs",
-            "https://www.gbnews.com/politics/bbc-licence-fee-nigel-farage-reaction",
-            "https://www.bbc.co.uk/news/articles/cq782p35yp4ko?at_medium=RSS&at_campaign=rss",
-            "https://www.channel4.com/news/if-you-benefit-from-it-you-should-pay-for-it-culture-secretary-on-new-bbc-licence-fee",
-            "https://www.theguardian.com/politics/live/2026/dec/16/kemi-badenoch-conservatives-andy-burnham-bbc-licence-fee-uk-labour-pmqs-politics-latest-news",
-            "https://www.gbnews.com/politics/disgusting-britons-rage-over-andy-burnham-s-bbc-licence-fee-plans",
-            "https://www.independent.co.uk/news/uk/home-news/tv-licence-fee-bbc-burnham-levy-changes-b3103591.html",
-            "https://www.thesun.co.uk/news/41410455/labour-plans-two-tier-bbc-licence-fee/",
-            "https://www.ft.com/content/93285e9e-72e3-44ca-87a7-adbd441e958f?syn-25a6b1a6=1",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-confirms-bbc-licence-37982115"
-          ]
-        },
-        {
-          "outlets": 6,
-          "reports": 8,
-          "left": {
-            "title": "BBC must crack down on stars’ ‘inflated’ salaries under new licence fee deal, Burnham says",
-            "url": "https://www.independent.co.uk/news/uk/politics/bbc-licence-fee-burnham-stars-salaries-b3103589.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-16T09:44:04.000Z",
-            "summary": "The prime minister said people will not want the corporation to be given a ‘blank cheque’ after he announced plans to introduce a £150 levy on every UK household",
-            "imageUrl": "https://static.independent.co.uk/2026/12/15/22/2dded43d85c7926ecabe1cab4d2b6518Y29udGVudHNlYXJjaGFwaSwxNzk3NDU5MTEx-2.86821834.jpg?width=1200&auto=webp&crop=3%3A2",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "BBC stars face wages axe as Andy Burnham orders bosses to cut 'inflated salaries' in return for new levy",
-            "url": "https://www.gbnews.com/politics/bbc-andy-burnham-licence-fee",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-16T06:02:38.000Z",
-            "summary": "The BBC will be told to cut eye-watering salaries paid to its stars as part of a plan to force all Britons to pay the licence fee, Andy Burnham said last night. The Prime Minister told GB News that there are \"inflated sa",
-            "imageUrl": "https://assets.rbl.ms/68938204/origin.png",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Henry Zeffman: Some clarity over licence fee but questions remain for BBC and Burnham",
-            "url": "https://www.bbc.co.uk/news/articles/c699ezl09n8xo?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-16T16:01:41.000Z",
-            "summary": "The prime minister announced a new £150 funding plan for the BBC that is £30 less than the current licence fee.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/81fe/live/2b2a8f10-f92d-11f1-8195-9b194497d3ab.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/downing-street.jpg",
-            "position": "50% 42%",
-            "alt": "",
-            "author": "Peter McDermott",
-            "licence": "CC BY-SA 2.0"
-          },
-          "urls": [
-            "https://www.mirror.co.uk/news/uk-news/bbc-licence-fee-andy-burnham-37982162",
-            "https://www.dailymail.com/news/article-16372829/BBC-tax-household-Burnham-confirms-150-charge.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.gbnews.com/politics/bbc-licence-fee-abolish-petition-subscription-andy-burnham-household-levy",
-            "https://www.thesun.co.uk/news/41413559/bbc-fee-snoopers-data/",
-            "https://www.bbc.co.uk/news/articles/c699ezl09n8xo?at_medium=RSS&at_campaign=rss",
-            "https://www.independent.co.uk/news/uk/politics/burnham-bbc-licence-fee-levy-b3103393.html",
-            "https://www.independent.co.uk/news/uk/politics/bbc-licence-fee-burnham-stars-salaries-b3103589.html",
-            "https://www.gbnews.com/politics/bbc-andy-burnham-licence-fee"
-          ]
-        },
-        {
-          "outlets": 6,
-          "reports": 6,
-          "left": {
-            "title": "Burnham admits he will cut public spending to fund 10-year plan",
-            "url": "https://www.theguardian.com/politics/2026/dec/16/burnham-admits-he-will-cut-public-spending-to-fund-10-year-plan",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-16T22:30:56.000Z",
-            "summary": "PM says Plan for Britain will involve ‘reprioritisation’, with measures expected to include social care and AI reform Andy Burnham has admitted he will cut public spending to fund his 10-year plan, but described the poli",
-            "imageUrl": "https://i.guim.co.uk/img/media/6d8ab8bf1b5b5510dee702656ea48789b30ad824/0_0_4753_3802/master/4753.jpg?width=140&quality=85&auto=format&fit=max&s=4eec9adb1b5e2ca4d66cf3b97578474d",
-            "outletName": "The Guardian",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Andy Burnham orders Cabinet ministers to find MORE cuts to fund 10-year plan",
-            "url": "https://www.gbnews.com/politics/andy-burnham-cabinet-ministers-cuts-fund-10-year-plan",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-16T15:57:12.000Z",
-            "summary": "Andy Burnham has demanded significant spending cuts across more Government departments for his 10-year plan for Britain, set to be unveiled tomorrow. The Prime Minister describes the slashing of funding, which could put ",
-            "imageUrl": "https://assets.rbl.ms/68941454/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Burnham to fund 10-year plan with spending cuts",
-            "url": "https://www.ft.com/content/8f7c6853-e74d-4477-9e65-6ca472567bea?syn-25a6b1a6=1",
-            "outlet": "ft",
-            "publishedAt": "2026-12-16T12:20:23.000Z",
-            "summary": "Prime minister promises blueprint due out on Thursday will not be ‘fluffy’",
-            "outletName": "Financial Times",
-            "bias": 1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/westminster-dusk.jpg",
-            "position": "76% 50%",
-            "alt": "",
-            "author": "Diliff",
-            "licence": "CC BY-SA 2.5"
-          },
-          "urls": [
-            "https://www.theguardian.com/politics/2026/dec/16/burnham-admits-he-will-cut-public-spending-to-fund-10-year-plan",
-            "https://www.dailymail.com/news/article-16374623/No-roadmap-lower-taxes-10-year-plan-PM-admits.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.independent.co.uk/news/uk/politics/andy-burnham-10-year-plan-b3104091.html",
-            "https://www.express.co.uk/news/politics/2274748/andy-burnham-wont-rule-out",
-            "https://www.gbnews.com/politics/andy-burnham-cabinet-ministers-cuts-fund-10-year-plan",
-            "https://www.ft.com/content/8f7c6853-e74d-4477-9e65-6ca472567bea?syn-25a6b1a6=1"
-          ]
-        },
-        {
-          "outlets": 5,
-          "reports": 8,
-          "left": {
-            "title": "Burnham and Man City chairman cross paths at G20 after details of meetings published",
-            "url": "https://www.independent.co.uk/news/uk/politics/burnham-khaldoon-al-mubarak-man-city-g20-summit-b3104102.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-16T18:35:14.000Z",
-            "summary": "Burnham published details of his meetings with Manchester City officials last week",
-            "imageUrl": "https://static.independent.co.uk/2026/12/11/19/e9ccdca61b2eaa355de2bb22d9cbeff6Y29udGVudHNlYXJjaGFwaSwxNzk3MTAxMzc1-2.86048293.jpg?width=1200&auto=webp&crop=3%3A2",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Andy Burnham accused of new Man City 'cover up' after 'secret' meeting",
-            "url": "https://www.express.co.uk/news/politics/2274827/andy-burnham-new-man-city",
-            "outlet": "express",
-            "publishedAt": "2026-12-16T17:30:00.000Z",
-            "summary": "The Prime Minister met the football club's chairman in Miami just two days ago",
-            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2274827_1.jpg",
-            "outletName": "Daily Express",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": {
-            "title": "PM speaks to Manchester City chairman for first time since financial ruling",
-            "url": "https://news.sky.com/story/pm-speaks-to-manchester-city-chairman-for-first-time-since-financial-ruling-13624575",
-            "outlet": "sky",
-            "publishedAt": "2026-12-16T19:18:00.000Z",
-            "summary": "Prime Minister Andy Burnham has spoken to Manchester City chairman Khaldoon Al Mubarak for the first time since the Premier League publicly implicated the Abu Dhabi official in the club's financial rule breaches, Sky New",
-            "imageUrl": "https://e3.365dm.com/26/10/1920x1080/skynews-khaldoon-al-mubarak_7367140.jpg?20261003105649",
-            "outletName": "Sky News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/westminster-above.jpg",
-            "position": "50% 40%",
-            "alt": "",
-            "author": "Colin",
-            "licence": "CC BY-SA 4.0"
-          },
-          "urls": [
-            "https://www.thesun.co.uk/news/41416166/burnham-secret-meeting-man-city-boss/",
-            "https://news.sky.com/story/pm-speaks-to-manchester-city-chairman-for-first-time-since-financial-ruling-13624575",
-            "https://www.gbnews.com/sport/football/andy-burnham-manchester-city-chairman-speak",
-            "https://www.independent.co.uk/news/uk/politics/burnham-khaldoon-al-mubarak-man-city-g20-summit-b3104102.html",
-            "https://www.express.co.uk/news/politics/2274827/andy-burnham-new-man-city",
-            "https://www.gbnews.com/politics/andy-burnham-organised-private-meeting-manchester-city-chairman-downing-street",
-            "https://www.thesun.co.uk/news/41406219/burnham-met-man-city-chairman-before-guilty-verdict/",
-            "https://www.thesun.co.uk/news/41392712/andy-burnham-lobbied-for-man-city-bosses/"
-          ]
-        },
-        {
-          "outlets": 5,
-          "reports": 6,
-          "left": {
-            "title": "Lee Anderson ‘willing to be arrested’ over not paying new BBC licence fee",
-            "url": "https://www.independent.co.uk/tv/news/bbc-licence-fee-lee-anderson-video-b3103705.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-16T10:37:27.000Z",
-            "summary": "Lee Anderson has stated he is prepared to be arrested rather than pay a proposed £150 annual levy to fund the BBC , an initiative put forward by Andy Burnham to replace the existing licence fee.",
-            "imageUrl": "https://static.independent.co.uk/2026/12/16/10/45/2946f609-eb90-4208-beae-1b4e97f58ef3-thumbnail.jpeg?width=1200&auto=webp&trim=0%2C20%2C0%2C180",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Fury as Burnham forces EVERY UK home to pay new £150 BBC tax instead of licence fee with ‘sanctions’ for those refusing",
-            "url": "https://www.thesun.co.uk/news/41403222/andy-burnham-bbc-levy-plan/",
-            "outlet": "sun",
-            "publishedAt": "2026-12-15T21:30:17.000Z",
-            "summary": "ANDY Burnham's controversial plans for millions of Brits to pay a new £150-a-year bill to bankroll the BBC have been branded \"extortion\". The furious backlash comes as the PM threatened \"significant sanctions\" for those ",
-            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fcrop-41405492_03d25f.jpg?quality%3D90%26strip%3Dall",
-            "outletName": "The Sun",
-            "bias": 6,
-            "lean": "right"
-          },
-          "title": {
-            "title": "How much will the new BBC licence fee cost and who will pay?",
-            "url": "https://www.bbc.co.uk/news/articles/cz9k27yy839o?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-16T15:56:17.000Z",
-            "summary": "The annual cost will be reduced but all households will be required to pay, under an overhauled system.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ea58/live/8e00f6c0-f94a-11f1-8195-9b194497d3ab.png",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/london.jpg",
-            "position": "50% 50%",
-            "alt": "",
-            "author": "Diliff",
-            "licence": "CC BY 3.0"
-          },
-          "urls": [
-            "https://www.channel4.com/news/how-the-government-could-force-you-to-pay-a-150-for-the-bbc",
-            "https://www.bbc.co.uk/news/articles/cz9k27yy839o?at_medium=RSS&at_campaign=rss",
-            "https://www.independent.co.uk/tv/news/bbc-licence-fee-lee-anderson-video-b3103705.html",
-            "https://www.gbnews.com/politics/politics-news-kemi-badenoch-andy-burnham-labour-conservatives-reform-g20",
-            "https://www.thesun.co.uk/news/41406217/andy-burnham-faces-bbc-funding-backlash/",
-            "https://www.thesun.co.uk/news/41403222/andy-burnham-bbc-levy-plan/"
-          ]
-        },
-        {
-          "outlets": 5,
-          "reports": 6,
-          "left": {
-            "title": "Former Labour MP found guilty of sexually assaulting parliament staff member",
-            "url": "https://www.theguardian.com/uk-news/2026/dec/16/former-labour-mp-found-guilty-of-sexually-assaulting-parliament-staff-member",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-16T19:24:07.000Z",
-            "summary": "Conor McGinn, who was MP for St Helens North, kissed and groped woman at a London club in 2022 A former Labour MP has been found guilty of sexually assaulting a parliamentary member of staff. Conor McGinn, 42, was convic",
-            "imageUrl": "https://i.guim.co.uk/img/media/9878c594a7667b5c16a5e0b2238ad95b770d3db6/411_0_5051_4040/master/5051.jpg?width=140&quality=85&auto=format&fit=max&s=e3682e04486845241e74c6eaa8bea57f",
-            "outletName": "The Guardian",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Labour MP guilty of kissing and groping Parliament staff member without her consent in Soho club",
-            "url": "https://www.dailymail.com/news/article-16374951/Former-Labour-MP-guilty-kissing-groping-Parliament-staff-member-without-consent-Soho-club.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "outlet": "mail",
-            "publishedAt": "2026-12-16T21:42:41.000Z",
-            "summary": "Conor McGinn, 42, non-consensually kissed a woman and grabbed her breasts at the £3,200-per-year central London Arts Club in 2022.",
-            "imageUrl": "https://i.dailymail.com/1s/2026/12/16/18/113131725-0-image-a-14_1797447174404.jpg",
-            "outletName": "Daily Mail",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Ex-MP guilty of sexually assaulting woman",
-            "url": "https://www.bbc.co.uk/news/articles/cw4gn1nlz717o?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-16T17:53:35.000Z",
-            "summary": "Conor McGinn, 42, kissed and groped the woman at the Arts Theatre Club in Soho, London in 2022.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8f64/live/1dca0f20-f974-11f1-be5f-ddde268a644a.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/london.jpg",
-            "position": "50% 50%",
-            "alt": "",
-            "author": "Diliff",
-            "licence": "CC BY 3.0"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16374951/Former-Labour-MP-guilty-kissing-groping-Parliament-staff-member-without-consent-Soho-club.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.theguardian.com/uk-news/2026/dec/16/former-labour-mp-found-guilty-of-sexually-assaulting-parliament-staff-member",
-            "https://www.independent.co.uk/news/uk/crime/conor-mcginn-labour-sexual-assault-b3104028.html",
-            "https://www.bbc.co.uk/news/articles/cw4gn1nlz717o?at_medium=RSS&at_campaign=rss",
-            "https://www.bbc.co.uk/news/articles/cq1mdvkr0ekdo?at_medium=RSS&at_campaign=rss",
-            "https://news.sky.com/story/former-labour-mp-conor-mcginn-found-guilty-of-sexual-assault-13623595"
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-12-17",
       "stories": [
@@ -2128,6 +1803,302 @@
           "urls": [
             "https://www.gbnews.com/sport/david-cameron-prime-minister-mexican-wrestling-match",
             "https://www.mirror.co.uk/news/politics/david-cameron-mexican-wrestling-pictures-38004147"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "stories": [
+        {
+          "outlets": 6,
+          "reports": 6,
+          "left": {
+            "title": "Russia summons former UK defence secretary Ben Wallace to military court",
+            "url": "https://www.theguardian.com/uk-news/2026/dec/24/russia-summons-former-uk-defence-secretary-ben-wallace-to-military-court",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-24T09:55:17.000Z",
+            "summary": "Wallace says charge of ‘assisting terrorism’ is part of ‘rather desperate’ attempt to intimidate political opponents The former defence secretary Sir Ben Wallace said he had been told that he was scheduled to appear in a",
+            "imageUrl": "https://i.guim.co.uk/img/media/f4f14aa547902e966e8635984e44ba5c3e34edbb/543_40_1921_1537/master/1921.jpg?width=140&quality=85&auto=format&fit=max&s=cb7cf7794f663c4f98f25d34b0b92485",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Vladimir Putin 'charges former defence secretary Sir Ben Wallace with terrorism'",
+            "url": "https://www.gbnews.com/politics/vladimir-putin-charges-defence-secretary-sir-ben-wallace-terrorism",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-24T11:51:53.000Z",
+            "summary": "Sir Ben Wallace has been placed on trial in absentia by Russia on a terrorism charge. The former Defence Secretary is due to face an accusation of \"assisting terrorist activity\" at a hearing held at Moscow's Second Weste",
+            "imageUrl": "https://assets.rbl.ms/68997656/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Ben Wallace charged with terrorism by Russian military court",
+            "url": "https://www.ft.com/content/900c0e89-e095-4477-be4b-9501f0d013c0?syn-25a6b1a6=1",
+            "outlet": "ft",
+            "publishedAt": "2026-12-24T13:15:02.000Z",
+            "summary": "Former UK defence secretary is accused in absentia of ‘assisting terrorist activity’",
+            "outletName": "Financial Times",
+            "bias": 1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/russia.jpg",
+            "position": "50% 12%",
+            "alt": "",
+            "author": "Jorge Láscar from Melbourne, Australia",
+            "licence": "CC BY 2.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16392677/Russia-putting-trial-terrorism-Xmas-Eve-shows-desperate-Putin-says-Tory-ex-minister-Ben-Wallace-warns-Kremlin-step-attacks-West-2027.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.independent.co.uk/news/uk/politics/ben-wallace-putin-moscow-ukraine-war-b3108056.html",
+            "https://www.ft.com/content/900c0e89-e095-4477-be4b-9501f0d013c0?syn-25a6b1a6=1",
+            "https://www.gbnews.com/politics/vladimir-putin-charges-defence-secretary-sir-ben-wallace-terrorism",
+            "https://www.mirror.co.uk/news/politics/vladimir-putin-ben-wallace-terrorism-38009852",
+            "https://www.theguardian.com/uk-news/2026/dec/24/russia-summons-former-uk-defence-secretary-ben-wallace-to-military-court"
+          ]
+        },
+        {
+          "outlets": 5,
+          "reports": 9,
+          "left": {
+            "title": "Nicola Jennings on plans to scrap the House of Lords – cartoon",
+            "url": "https://www.theguardian.com/commentisfree/picture/2026/dec/20/nicola-jennings-plans-scrap-house-of-lords-andy-burnham-king-charles-cartoon",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-20T16:35:23.000Z",
+            "summary": "Continue reading...",
+            "imageUrl": "https://i.guim.co.uk/img/media/f9b9e3fdded65a7a6874ce4c7f229fd6bfb69ff8/0_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=57b9bab9c4730ff6020308015233b661",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham’s plan to axe House of Lords could hammer Brits with £138m bill & make democracy ‘unworkable’",
+            "url": "https://www.thesun.co.uk/news/41491998/andy-burnham-house-of-lords-lawyers-warning-democracy/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-23T13:22:11.000Z",
+            "summary": "ANDY Burnham’s plans to scrap the House of Lords could saddle taxpayers with an extra £138million bill a year, experts have warned. Leading lawyers also fear replacing peers with elected senators could make parliamentary",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2FDD-17-12-burnham-lords_COMP.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": {
+            "title": "PM says 'unauthorised briefings' against King over plans to scrap Lords must 'stop immediately'",
+            "url": "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
+            "outlet": "sky",
+            "publishedAt": "2026-12-19T12:06:00.000Z",
+            "summary": "\"Unauthorised briefings\" against the King must \"stop immediately\", the prime minister's spokesperson has said, as the row over Andy Burnham's plans to abolish the House of Lords intensified.",
+            "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-king-charles-andy-burnham_7424256.jpg?20261204141925",
+            "outletName": "Sky News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.gbnews.com/news/andy-burnham-lords-plan-fraught-with-danger",
+            "https://www.thesun.co.uk/news/41491998/andy-burnham-house-of-lords-lawyers-warning-democracy/",
+            "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
+            "https://www.thesun.co.uk/news/41469922/andy-burnham-vows-action-king-attack-lords/",
+            "https://www.theguardian.com/commentisfree/picture/2026/dec/20/nicola-jennings-plans-scrap-house-of-lords-andy-burnham-king-charles-cartoon",
+            "https://www.thesun.co.uk/news/41461646/burnham-lords-palace-row-king-charles/",
+            "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
+            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
+            "https://www.thesun.co.uk/news/41431941/burnham-tax-rises-tv-levy/"
+          ]
+        },
+        {
+          "outlets": 5,
+          "reports": 9,
+          "left": {
+            "title": "Ex-defence minister Al Carns hits out at people behind ‘gut-wrenching’ theft of medals as £50k reward offered",
+            "url": "https://www.independent.co.uk/news/uk/home-news/al-carns-plea-medals-watches-burgled-b3108016.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-24T14:42:59.000Z",
+            "summary": "Former armed forces minister says he believes burglary of his Poole home was ‘a targeted job’",
+            "imageUrl": "https://static.independent.co.uk/2026/12/23/15/12/carns-medals-742bcf71.jpeg?width=1200&auto=webp&trim=0%2C0%2C0%2C0",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Massive £50,000 reward offered in hunt for Al Carns military medal thieves as police issue statement",
+            "url": "https://www.gbnews.com/politics/al-carns-reward-offered-former-labour-mp-military-medal-thieves-police-issue-statement",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-24T09:25:44.000Z",
+            "summary": "A former member of the House of Lords has offered a huge £50,000 reward for the return of Al Carns' military medals after the Labour MP was burgled at his home. Mr Carns revealed on social media yesterday thieves had bro",
+            "imageUrl": "https://assets.rbl.ms/68997009/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "£50k reward offered in hunt for ex-minister's stolen medals",
+            "url": "https://www.bbc.co.uk/news/articles/cv5yy3y80l40o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-24T06:08:43.000Z",
+            "summary": "Al Carns says his Distinguished Service Order (DSO), Military Cross, and OBE were taken.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/05e8/live/06c4d430-fee3-11f1-9964-5fae67907ab3.png",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/royal-navy.jpg",
+            "position": "50% 55%",
+            "alt": "",
+            "author": "LA(Phot) Owen King",
+            "licence": "OGL v1.0"
+          },
+          "urls": [
+            "https://www.express.co.uk/news/politics/2276901/Al-Carns-war-medals-Labour-thieves-Dorset-military-cross",
+            "https://www.independent.co.uk/news/uk/home-news/al-carns-plea-medals-watches-burgled-b3108016.html",
+            "https://www.bbc.co.uk/news/articles/c63rrxpgqpnro?at_medium=RSS&at_campaign=rss",
+            "https://www.dailymail.com/news/article-16392615/Al-Carns-Christmas-ruined-military-medals-home-burglary.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.gbnews.com/politics/al-carns-reward-offered-former-labour-mp-military-medal-thieves-police-issue-statement",
+            "https://www.bbc.co.uk/news/articles/cv5yy3y80l40o?at_medium=RSS&at_campaign=rss",
+            "https://www.dailymail.com/news/article-16391163/Al-Carns-reveals-military-medals-stolen-home-burglary.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.gbnews.com/politics/al-carns-medals-stolen-labour-chirsmtas",
+            "https://www.gbnews.com/politics/al-carns-war-veteran-labour-mp-medals-stolen-from-home-days-before-christmas"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 5,
+          "left": {
+            "title": "Brits need to have more babies to tackle birth rate crisis, says Bridget Phillipson",
+            "url": "https://www.mirror.co.uk/news/politics/bridget-phillipson-birth-rate-babies-38009449",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-24T07:59:13.000Z",
+            "summary": "Women and Equalities minister Bridget Phillipson said the record low birth-rate is having an impact across society, after experts warned the UK will be reliant on migration for decades to sustain an ageing population",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article11096741.ece/ALTERNATES/s615/0_Newborn-baby-crying.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Labour Cabinet Minister Bridget Phillipson says Brits must have more babies",
+            "url": "https://www.express.co.uk/news/politics/2276746/labour-cabinet-minister-bridget-phillipson",
+            "outlet": "express",
+            "publishedAt": "2026-12-24T08:31:00.000Z",
+            "summary": "Low birth rate is 'a real worry'",
+            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2276746_1.jpg",
+            "outletName": "Daily Express",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/people/bridget-phillipson.jpg",
+            "position": "50% 10%",
+            "alt": "Bridget Phillipson",
+            "author": "©House of Commons",
+            "licence": "CC BY 3.0"
+          },
+          "urls": [
+            "https://www.theguardian.com/money/2026/dec/24/bridget-phillipson-women-more-babies-better-conditions-for-parents-parental-leave-birthrates",
+            "https://www.theguardian.com/politics/live/2026/dec/24/bridget-phillipson-says-it-should-be-easier-for-women-to-have-more-babies-uk-politics-live",
+            "https://www.express.co.uk/news/politics/2276746/labour-cabinet-minister-bridget-phillipson",
+            "https://www.mirror.co.uk/news/politics/bridget-phillipson-birth-rate-babies-38009449",
+            "https://www.gbnews.com/politics/labour-minister-national-imperative-british-women-have-more-children"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 4,
+          "left": {
+            "title": "Burnham hits back at Milei in Christmas message for Falklands: ‘Your islands will remain British’",
+            "url": "https://www.independent.co.uk/news/uk/politics/javier-milei-donald-trump-falklands-argentina-uk-b3108124.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-24T21:46:14.000Z",
+            "summary": "Argentina’s president takes aim at Britain as he says he will recover islands",
+            "imageUrl": "https://static.independent.co.uk/2026/04/24/11/2264666710.jpg?width=1200&auto=webp&crop=3%3A2",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham says the Falklands 'will remain British as long as you want them to be' in Christmas message to islanders",
+            "url": "https://www.dailymail.com/news/article-16393433/Burnham-says-Falklands-remain-British-long-you-want-Christmas-message-islanders.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-24T23:14:48.000Z",
+            "summary": "The Prime Minister told the Falkland Islanders that the 'UK's complete and unwavering commitment to...the people of the Falkland Islands' was always certain.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/24/22/113273499-0-image-a-6_1798150682719.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16393433/Burnham-says-Falklands-remain-British-long-you-want-Christmas-message-islanders.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.independent.co.uk/news/uk/politics/javier-milei-donald-trump-falklands-argentina-uk-b3108124.html",
+            "https://www.gbnews.com/politics/andy-burnham-hits-back-argentina-javier-milei-falklands-threat",
+            "https://www.mirror.co.uk/news/politics/falklands-argentina-uk-milei-trump-38011401"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 4,
+          "left": {
+            "title": "Prime Minister urges change in male attitudes after Joanne Young case",
+            "url": "https://www.channel4.com/news/prime-minister-urges-change-in-male-attitudes-after-joanne-young-case",
+            "outlet": "channel4",
+            "publishedAt": "2026-12-22T18:42:43.000Z",
+            "summary": "Police investigating the drug rapes and sexual assaults of Joanne Young have appealed for help in finding a seventh suspect after a sixth man was jailed today.",
+            "outletName": "Channel 4 News",
+            "bias": -3,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Joanne Young's case exposes the depraved online world where women's rape is entertainment",
+            "url": "https://www.gbnews.com/opinion/joanne-young-women-rape-philip-young-life-sentence-abuse-cathy-larkman",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-23T14:02:15.000Z",
+            "summary": "No one can fail to be horrified by the case of Joanne Young. This 49-year-old mother of three was drugged and raped repeatedly over the course of 13 years at the hands of her then husband, Philip. The details which emerg",
+            "imageUrl": "https://assets.rbl.ms/68974908/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Burnham says men and boys need to call out abuse after Joanne Young case",
+            "url": "https://www.bbc.co.uk/news/articles/cqpvv2mp9evvo?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-22T17:29:00.000Z",
+            "summary": "Rape Crisis warns that cases where women are drugged and abused are \"significantly more common than we previously thought\".",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e74d/live/d254d580-fde1-11f1-b2ba-512104b4ad08.png",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/westminster-above.jpg",
+            "position": "50% 40%",
+            "alt": "",
+            "author": "Colin",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.gbnews.com/opinion/joanne-young-women-rape-philip-young-life-sentence-abuse-cathy-larkman",
+            "https://www.channel4.com/news/prime-minister-urges-change-in-male-attitudes-after-joanne-young-case",
+            "https://www.bbc.co.uk/news/articles/cqpvv2mp9evvo?at_medium=RSS&at_campaign=rss",
+            "https://www.ft.com/content/1824a69a-2830-424c-9299-ce818cebeee2?syn-25a6b1a6=1"
           ]
         }
       ]
