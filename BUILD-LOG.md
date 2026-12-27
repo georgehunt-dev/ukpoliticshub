@@ -22,6 +22,10 @@ Five jobs run on their own and are not logged one by one:
 - every seat's MP is checked against Parliament's list each morning
   (`check-mps.yml`).
 
+## 27 December 2026
+
+- Poll average brought up to 24 December from PollCheck's 7-poll moving average: Labour 27.4, Conservative 22.6, Reform UK 20.7, Lib Dem 10.4, Green 9.4, Restore Britain 4.4 (was 28.7, 22.3, 20.0, 9.1, 9.9 and 4.4 on 18 December). YouGov's polls of 13-14 and 20-21 December added from its own write-ups, and its trend note moved to the newer one. Saturday polls refresh, run a day late. Pushed with `[no deploy]` because the site is still paused until 16 Jan 2027.
+
 ## 19 December 2026
 
 - Poll average brought up to 18 December from PollCheck's 7-poll moving average: Labour 28.7, Conservative 22.3, Reform UK 20.0, Green 9.9, Lib Dem 9.1, Restore Britain 4.4 (was 29.1, 21.3, 21.1, 10.0, 8.9 and 5.0 on 12 December). Saturday polls refresh. Pushed with `[no deploy]` because the site is paused until 16 Jan 2027; the next ordinary deploy carries it.

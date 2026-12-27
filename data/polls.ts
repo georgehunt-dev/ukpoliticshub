@@ -9,20 +9,20 @@ import type { Poll, PollEntry, Source } from "@/lib/types";
  * reader can independently check.
  */
 
-export const POLL_AVERAGE_AS_OF = "2026-12-18";
+export const POLL_AVERAGE_AS_OF = "2026-12-24";
 
 export const POLL_AVERAGE_SOURCE: Source = {
   label: "PollCheck, 7-poll moving average",
   url: "https://www.pollcheck.co.uk/gb-polls",
-  date: "2026-12-18",
+  date: "2026-12-24",
 };
 
 export const pollAverage: PollEntry[] = [
-  { party: "labour", pct: 28.7, change: 0 },
-  { party: "conservative", pct: 22.3, change: 0 },
-  { party: "reform", pct: 20.0, change: 0 },
-  { party: "green", pct: 9.9, change: 0 },
-  { party: "liberal-democrats", pct: 9.1, change: 0 },
+  { party: "labour", pct: 27.4, change: 0 },
+  { party: "conservative", pct: 22.6, change: 0 },
+  { party: "reform", pct: 20.7, change: 0 },
+  { party: "liberal-democrats", pct: 10.4, change: 0 },
+  { party: "green", pct: 9.4, change: 0 },
   /* Not on the same basis as the five above, and the source says so. It is a
      7-poll average of only the polls that report the party at all, and the
      figure depends heavily on how the question is put: in the 30 days to
@@ -46,11 +46,11 @@ export const pollOther = Number(
 export const trendNotes: { text: string; source: Source }[] = [
   {
     text:
-      "YouGov's 6-7 December poll compared its tracker average over the last month with the month before the Makerfield by-election in June: Labour up eight points and the Conservatives up four, with the Greens down five and Reform UK down four.",
+      "YouGov's 20-21 December poll compared its tracker average over the last month with the month before the Makerfield by-election in June: Labour up eight points and the Conservatives up three, with the Greens down five and Reform UK down four.",
     source: {
-      label: "YouGov, Voting intention, 6-7 December 2026",
-      url: "https://yougov.com/en-gb/articles/56128-voting-intention-6-7-december-2026-lab-26-con-22-ref-20-ld-13-grn-10",
-      date: "2026-12-08",
+      label: "YouGov, Voting intention, 20-21 December 2026",
+      url: "https://yougov.com/en-gb/articles/56219-voting-intention-20-21-december-2026-lab-27-con-22-ref-22-ld-12-grn-10",
+      date: "2026-12-22",
     },
   },
   {
@@ -85,6 +85,34 @@ export const trendNotes: { text: string; source: Source }[] = [
  * detailed result, so that is what is printed here.
  */
 export const recentPolls: Poll[] = [
+  {
+    pollster: "YouGov",
+    fieldwork: "20-21 December 2026",
+    sampleSize: 2081,
+    url: "https://yougov.com/en-gb/articles/56219-voting-intention-20-21-december-2026-lab-27-con-22-ref-22-ld-12-grn-10",
+    results: {
+      labour: 27,
+      conservative: 22,
+      reform: 22,
+      "liberal-democrats": 12,
+      green: 10,
+      "restore-britain": 5,
+    },
+  },
+  {
+    pollster: "YouGov",
+    fieldwork: "13-14 December 2026",
+    sampleSize: 2262,
+    url: "https://yougov.com/en-gb/articles/56161-voting-intention-13-14-december-2026-lab-27-ref-21-con-21-ld-12-grn-10",
+    results: {
+      labour: 27,
+      conservative: 21,
+      reform: 21,
+      "liberal-democrats": 12,
+      green: 10,
+      "restore-britain": 3,
+    },
+  },
   {
     pollster: "Opinium",
     fieldwork: "9-11 December 2026",
