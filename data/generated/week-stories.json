@@ -1,230 +1,6 @@
 {
-  "updatedAt": "2026-12-27T00:48:17.685Z",
+  "updatedAt": "2026-12-28T01:06:02.920Z",
   "nights": [
-    {
-      "date": "2026-12-19",
-      "stories": [
-        {
-          "outlets": 9,
-          "reports": 16,
-          "left": {
-            "title": "Less than half of voters back Burnham bid to abolish House of Lords",
-            "url": "https://www.independent.co.uk/news/uk/politics/house-lords-burnham-palace-king-10-year-plan-b3105656.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-19T13:59:11.000Z",
-            "summary": "YouGov polling shows House of Lords reform is the second most unpopular proposal in the prime minister’s 10-year plan – but he is standing firm",
-            "imageUrl": "https://static.independent.co.uk/2026/12/19/00/f0dfae45be915ec4fd1ee847895de9e9Y29udGVudHNlYXJjaGFwaSwxNzk3NzIwOTQ2-2.86854393.jpg?width=1200&auto=webp&crop=3%3A2",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Andy Burnham faces backlash from his party over plot to abolish the House of Lords",
-            "url": "https://www.dailymail.com/news/article-16381169/Burnham-faces-backlash-party-plot-abolish-House-Lords.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "outlet": "mail",
-            "publishedAt": "2026-12-19T10:44:51.000Z",
-            "summary": "Labour peers urged Andy Burnham to ditch his plan to create a Senate of the Nations and Regions, saying voters would see it as a distraction.",
-            "imageUrl": "https://i.dailymail.com/1s/2026/12/18/23/113177345-0-image-a-6_1797634945187.jpg",
-            "outletName": "Daily Mail",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": {
-            "title": "What is the House of Lords and how is Andy Burnham proposing to change it?",
-            "url": "https://www.bbc.co.uk/news/articles/cw33gg677lxno?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-17T17:48:25.000Z",
-            "summary": "The unelected second chamber contains almost 800 members and would be reformed under the prime minister's 10-year plan.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e3fc/live/2c6553b0-fac7-11f1-83aa-1be806eb3ef7.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/people/andy-burnham.jpg",
-            "position": "50% 10%",
-            "alt": "Andy Burnham",
-            "author": "Prime Minister's Office",
-            "licence": "OGL 3"
-          },
-          "urls": [
-            "https://www.gbnews.com/royal/king-charles-duty-question-andy-burnham-house-of-lords-reform",
-            "https://www.independent.co.uk/news/uk/politics/house-lords-burnham-palace-king-10-year-plan-b3105656.html",
-            "https://www.dailymail.com/news/article-16381169/Burnham-faces-backlash-party-plot-abolish-House-Lords.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.gbnews.com/politics/andy-burnham-house-of-lords-reform-abolition-plot-labour-peers",
-            "https://www.theguardian.com/uk-news/2026/dec/19/can-andy-burnham-abolish-uk-house-of-lords",
-            "https://www.gbnews.com/politics/andy-burnham-house-of-lords-186-million-bill-reform-figures",
-            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
-            "https://www.channel4.com/news/has-the-house-of-lords-row-overshadowed-burnhams-social-care-plans",
-            "https://www.channel4.com/news/why-burnhams-plan-to-abolish-the-house-of-lords-is-becoming-a-headache",
-            "https://www.dailymail.com/opinion/uk/article-16378537/We-constitutional-crisis-territory-ROBERT-HARDMAN.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.ft.com/content/be1c01b7-f3ee-4900-a9ae-eda9f933087c?syn-25a6b1a6=1",
-            "https://www.dailymail.com/news/article-16378545/What-House-Lords-Prime-Minister-proposing-change-it.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.mirror.co.uk/news/politics/house-lords-scrap-king-burnham-37990620",
-            "https://www.gbnews.com/politics/politics-news-andy-burnham-eu-lords-bbc-kemi-badenoch",
-            "https://www.bbc.co.uk/news/articles/cw33gg677lxno?at_medium=RSS&at_campaign=rss",
-            "https://www.mirror.co.uk/news/politics/house-of-lords-elected-burnham-37989609"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 6,
-          "left": {
-            "title": "Burnham ‘welcomes’ king’s comments on plans to abolish House of Lords",
-            "url": "https://www.theguardian.com/politics/2026/dec/19/burnham-kings-comments-abolish-house-of-lords",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-19T10:12:25.000Z",
-            "summary": "Yvette Cooper says prime minister has talked about need to debate ‘reasonable points’ raised by palace and build consensus • Can the House of Lords be abolished? Andy Burnham “welcomes” Buckingham Palace’s comments about",
-            "imageUrl": "https://i.guim.co.uk/img/media/713b0aa5a846c0911557beec18a71b2ab07fb069/209_43_4011_3209/master/4011.jpg?width=140&quality=85&auto=format&fit=max&s=e882dbeb949366bcc3f57e51bed6455e",
-            "outletName": "The Guardian",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "King issues highly-unusual political warning on Andy Burnham’s decision to abolish the House of Lords in 10-year plan",
-            "url": "https://www.thesun.co.uk/news/41419119/burnham-plans-abolish-house-lords/",
-            "outlet": "sun",
-            "publishedAt": "2026-12-17T12:08:21.000Z",
-            "summary": "THE King has issued a highly-unusual political warning over Andy Burnham’s decision to abolish the House of Lords. Buckingham Palace today revealed it is in talks with the PM over his plan to replace the peers with elect",
-            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2FKS_House-of-Lords_171226_comp-2.jpg?quality%3D90%26strip%3Dall",
-            "outletName": "The Sun",
-            "bias": 6,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/downing-street.jpg",
-            "position": "50% 42%",
-            "alt": "",
-            "author": "Peter McDermott",
-            "licence": "CC BY-SA 2.0"
-          },
-          "urls": [
-            "https://www.theguardian.com/politics/2026/dec/19/burnham-kings-comments-abolish-house-of-lords",
-            "https://www.theguardian.com/politics/live/2026/dec/18/andy-burnham-house-of-lords-reform-king-charles-buckingham-palace-10-year-plan-latest-news-updates",
-            "https://www.gbnews.com/opinion/andy-burnham-labour-king-charles-house-of-lords-buckingham-palace-ailsa-anderson",
-            "https://www.thesun.co.uk/news/41432770/andy-burnham-house-lords-vote/",
-            "https://www.mirror.co.uk/news/politics/burnham-10-year-plan-latest-37986216",
-            "https://www.thesun.co.uk/news/41419119/burnham-plans-abolish-house-lords/"
-          ]
-        },
-        {
-          "outlets": 3,
-          "reports": 3,
-          "left": {
-            "title": "Andy Burnham stands his ground over plan to abolish Lords despite Charles’s intervention",
-            "url": "https://www.theguardian.com/politics/2026/dec/18/andy-burnham-plan-to-abolish-lords-charles-intervention",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-18T17:47:02.000Z",
-            "summary": "Prime minister says Britain cannot become a ‘museum state’ after Buckingham Palace expresses concern about his proposals The UK cannot become “a museum state”, Andy Burnham has said, as government officials and constitut",
-            "imageUrl": "https://i.guim.co.uk/img/media/480234dc8f2c7028fe6af68979e8d67d250ec1b1/457_19_2692_2154/master/2692.jpg?width=140&quality=85&auto=format&fit=max&s=316cc2416dfbee721f6295d09c2881be",
-            "outletName": "The Guardian",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Burnham doubles down on axing House of Lords despite King’s intervention & backlash over ‘avoiding’ defence & benefits",
-            "url": "https://www.thesun.co.uk/news/41431941/burnham-tax-rises-tv-levy/",
-            "outlet": "sun",
-            "publishedAt": "2026-12-18T09:19:25.000Z",
-            "summary": "ANDY Burnham says he will \"consider carefully\" concerns from Buckingham Palace on abolishing the House of Lords - as the Tories raise concerns over the plan. The Prime Minister doubled down on pushing through changes to ",
-            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fcrop-41431982.jpg?quality%3D90%26strip%3Dall",
-            "outletName": "The Sun",
-            "bias": 6,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/westminster-dusk.jpg",
-            "position": "76% 50%",
-            "alt": "",
-            "author": "Diliff",
-            "licence": "CC BY-SA 2.5"
-          },
-          "urls": [
-            "https://www.theguardian.com/politics/2026/dec/18/andy-burnham-plan-to-abolish-lords-charles-intervention",
-            "https://www.bbc.co.uk/news/articles/c9rkggkp74lpo?at_medium=RSS&at_campaign=rss",
-            "https://www.thesun.co.uk/news/41431941/burnham-tax-rises-tv-levy/"
-          ]
-        },
-        {
-          "outlets": 3,
-          "reports": 3,
-          "left": {
-            "title": "Matt Hancock 'splits up with CCTV lover' after breaking lockdown rules with married aide",
-            "url": "https://www.mirror.co.uk/news/uk-news/matt-hancock-splits-gina-coladangelo-37990117",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-17T20:44:04.000Z",
-            "summary": "Matt Hancock was caught kissing Gina Coladangelo at the Department of Health's London office when social distancing guidelines were enforced across the UK",
-            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37990175.ece/ALTERNATES/s615/1_JS237995109.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Matt Hancock ‘splits up’ with former aide he was caught kissing during Covid pandemic",
-            "url": "https://www.gbnews.com/politics/matt-hancock-gina-coladangelo-splits-up-covid-pandemic-kiss",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-17T22:42:56.000Z",
-            "summary": "Matt Hancock has split from his former aide, Gina Coladangelo, ending the relationship that ended his marriage and sparked fury during the Covid pandemic. The couple have now separated, five years and seven months after ",
-            "imageUrl": "https://www.gbnews.com/media-library/watch-richard-tice-demands-apology-from-matt-hancock-over-covid-vaccines-horrendous-at-every-level.jpg?id=68953809&width=980",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/westminster-above.jpg",
-            "position": "50% 40%",
-            "alt": "",
-            "author": "Colin",
-            "licence": "CC BY-SA 4.0"
-          },
-          "urls": [
-            "https://www.gbnews.com/politics/matt-hancock-gina-coladangelo-splits-up-covid-pandemic-kiss",
-            "https://www.mirror.co.uk/news/uk-news/matt-hancock-splits-gina-coladangelo-37990117",
-            "https://www.thesun.co.uk/news/41427067/matt-hancock-splits-aide-affair/"
-          ]
-        },
-        {
-          "outlets": 2,
-          "reports": 2,
-          "left": {
-            "title": "Foreign nationals commit one in six sex offences in England and Wales – MoJ",
-            "url": "https://www.channel4.com/news/foreign-nationals-commit-one-in-six-sex-offences-in-england-and-wales-moj",
-            "outlet": "channel4",
-            "publishedAt": "2026-12-18T19:46:03.000Z",
-            "summary": "There’s another political storm at Westminster after the government backed down from a legal challenge - releasing data regarding foreign nationals and convictions.",
-            "outletName": "Channel 4 News",
-            "bias": -3,
-            "lean": "left"
-          },
-          "right": {
-            "title": "True scale of migrant sex crimewave: Foreign nationals carried out ONE IN FIVE rapes that led to conviction last year, shocking data reveals",
-            "url": "https://www.dailymail.com/news/article-16379953/Almost-one-six-people-convicted-sex-offence-year-foreign-national-official-figures-Tories-warn-migrant-crime-wave.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "outlet": "mail",
-            "publishedAt": "2026-12-19T10:12:01.000Z",
-            "summary": "New data, finally released after an 18-month battle with the government, showed 19,156 foreign national offenders (FNOs) were convicted last year, up from 14,228 in 2021 - a 35 per cent leap.",
-            "imageUrl": "https://i.dailymail.com/1s/2026/12/19/07/113180497-0-image-a-2_1797665902044.jpg",
-            "outletName": "Daily Mail",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/wales.jpg",
-            "position": "50% 55%",
-            "alt": "",
-            "author": "Osian Roberts",
-            "licence": "CC BY-SA 4.0"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16379953/Almost-one-six-people-convicted-sex-offence-year-foreign-national-official-figures-Tories-warn-migrant-crime-wave.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.channel4.com/news/foreign-nationals-commit-one-in-six-sex-offences-in-england-and-wales-moj"
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-12-20",
       "stories": [
@@ -2042,6 +1818,258 @@
           "urls": [
             "https://www.gbnews.com/politics/andy-burnham-hits-back-argentina-javier-milei-falklands-threat",
             "https://www.mirror.co.uk/news/politics/falklands-argentina-uk-milei-trump-38011401"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "stories": [
+        {
+          "outlets": 4,
+          "reports": 5,
+          "left": {
+            "title": "Labour close to winning majority again, mega-poll shows in hammer blow to Farage",
+            "url": "https://www.mirror.co.uk/news/politics/labour-election-majority-reform-farage-38015305",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-27T08:53:12.000Z",
+            "summary": "A new mega poll forecast Labour to win 314 seats if there was a general election tomorrow - a massive turnaround from the start of the year when Nigel Farage was on course for Downing Street",
+            "imageUrl": "https://i2-prod.dailystar.co.uk/incoming/article37995338.ece/ALTERNATES/s615/0_BRITAIN-POLITICS.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Blow to Burnham as new poll suggests he’d need Lib Dem boss Ed Davey to keep him in No10 if an election were held today",
+            "url": "https://www.thesun.co.uk/news/41530577/burnham-needs-ed-davey-power/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-28T00:11:52.000Z",
+            "summary": "ANDY Burnham could need Sir Ed Davey to keep him in No10 if an election were held tomorrow, according to a new mega-poll. Labour would lose 91 seats, leaving the PM 12 short of a Commons majority on 314. It means that Li",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fcrop-41530593_5a7b22.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/people/andy-burnham.jpg",
+            "position": "50% 10%",
+            "alt": "Andy Burnham",
+            "author": "Prime Minister's Office",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16396659/Early-election-leave-Burnham-deal-Lib-Dems-pass-law-poll.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.thesun.co.uk/news/41530577/burnham-needs-ed-davey-power/",
+            "https://www.mirror.co.uk/news/politics/nigel-farage-reform-labour-election-38015873",
+            "https://www.independent.co.uk/news/uk/politics/labour-general-election-poll-burnham-latest-b3108800.html",
+            "https://www.mirror.co.uk/news/politics/labour-election-majority-reform-farage-38015305"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 8,
+          "left": {
+            "title": "Ben Jennings on King Charles’s reaction to Andy Burnham’s plan to abolish the House of Lords – cartoon",
+            "url": "https://www.theguardian.com/commentisfree/picture/2026/dec/21/ben-jennings-king-charles-andy-burnham-abolish-house-of-lords-cartoon",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-21T17:38:39.000Z",
+            "summary": "Discover and buy more of Ben’s cartoons here Order your own print of this cartoon from the Guardian Print Shop Ben’s latest book, Drawn to the Chaos, is available to order now Continue reading...",
+            "imageUrl": "https://i.guim.co.uk/img/media/b0a07f60c241c42cf66603a1a3cd0566ee2081cf/0_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=f00fdec3a649577841402a33b2c15b59",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "King ‘felt it was his duty to publicly question’ Burnham’s plan to abolish House of Lords after highly-unusual warning",
+            "url": "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-18T21:05:36.000Z",
+            "summary": "KING Charles reportedly felt it was his constitutional duty to raise questions about the PMs proposal to scrap the House of Lords. It comes after the Prime Minister revealed his ten-year plan for Britain which detailed p",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fbritains-king-charles-iii-looks-1130303765.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": {
+            "title": "PM says 'unauthorised briefings' against King over plans to scrap Lords must 'stop immediately'",
+            "url": "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
+            "outlet": "sky",
+            "publishedAt": "2026-12-19T12:06:00.000Z",
+            "summary": "\"Unauthorised briefings\" against the King must \"stop immediately\", the prime minister's spokesperson has said, as the row over Andy Burnham's plans to abolish the House of Lords intensified.",
+            "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-king-charles-andy-burnham_7424256.jpg?20261204141925",
+            "outletName": "Sky News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.theguardian.com/commentisfree/picture/2026/dec/21/ben-jennings-king-charles-andy-burnham-abolish-house-of-lords-cartoon",
+            "https://www.thesun.co.uk/news/41469922/andy-burnham-vows-action-king-attack-lords/",
+            "https://www.theguardian.com/commentisfree/picture/2026/dec/20/nicola-jennings-plans-scrap-house-of-lords-andy-burnham-king-charles-cartoon",
+            "https://www.thesun.co.uk/news/41461646/burnham-lords-palace-row-king-charles/",
+            "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
+            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
+            "https://www.thesun.co.uk/news/41432770/andy-burnham-house-lords-vote/",
+            "https://www.thesun.co.uk/news/41431941/burnham-tax-rises-tv-levy/"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "Andy Burnham must stand up to tech billionaires over AI, union chief warns",
+            "url": "https://www.independent.co.uk/news/uk/politics/andy-burnham-tuc-general-secretary-paul-nowak-artificial-intelligence-billionaires-b3106690.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-28T00:01:56.000Z",
+            "summary": "Exclusive: TUC general secretary Paul Nowak tells Andy Burnham that 2027 is ‘pivotal’ to take control of the artificial intelligence agenda but also warns that the PM could be facing strikes over suppressed wages",
+            "imageUrl": "https://static.independent.co.uk/2026/12/21/12/2026-12-21T123608Z_447820421_RC2CCPANHCFP_RTRMADP_3_BRITAIN-POLITICS.JPG?width=1200&auto=webp&trim=0%2C0%2C0%2C0",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham warned not to cave in to union demands for 'costly' new employment laws",
+            "url": "https://www.express.co.uk/news/politics/2277306/andy-burnham-union-demands-employment-rights",
+            "outlet": "express",
+            "publishedAt": "2026-12-27T14:59:00.000Z",
+            "summary": "The Tories have warned Andy Burnham not to cave in to union demands for a second Employment Rights Act after the TUC chief's 2027 rallying cry",
+            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2277306_1.jpg",
+            "outletName": "Daily Express",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.independent.co.uk/news/uk/politics/andy-burnham-tuc-general-secretary-paul-nowak-artificial-intelligence-billionaires-b3106690.html",
+            "https://www.express.co.uk/news/politics/2277306/andy-burnham-union-demands-employment-rights"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
+            "url": "https://www.theguardian.com/lifeandstyle/2026/dec/27/larry-cat-andy-burnham-no-10",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-27T10:34:07.000Z",
+            "summary": "PM working on ‘diplomatic implications’ of Axel’s arrival for Larry, Downing Street’s chief mouser and ‘national treasure’ Andy Burnham’s new year resolution to bring his dog, Axel, to live on Downing Street has prompted",
+            "imageUrl": "https://i.guim.co.uk/img/media/2ff090f6e128ef5c381d55b3cf82a1ecc2474bd5/1249_0_6245_4998/master/6245.jpg?width=140&quality=85&auto=format&fit=max&s=1ffef6a1db70fe9b36f127f55c671e05",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham is 'working through the diplomatic implications' of moving dog Axel into Downing Street with Larry the cat",
+            "url": "https://www.dailymail.com/news/article-16396323/Burnham-working-diplomatic-implications-moving-dog-Axel-Downing-Street-Larry-cat.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-27T20:39:21.000Z",
+            "summary": "Andy Burnham's says he is 'looking forward to' finally welcoming his hound Axel into No10 but insiders have expressed concern over how this might affect the property's popular pet - Larry the cat.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/27/18/113297771-0-image-a-15_1798394585338.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-above.jpg",
+            "position": "50% 40%",
+            "alt": "",
+            "author": "Colin",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16396323/Burnham-working-diplomatic-implications-moving-dog-Axel-Downing-Street-Larry-cat.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.theguardian.com/lifeandstyle/2026/dec/27/larry-cat-andy-burnham-no-10"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "Sixty days worth of sewage 'dumped in English waters last Boxing Day'",
+            "url": "https://www.mirror.co.uk/news/politics/boxing-day-swim-sewage-water-38012800",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-26T00:03:27.000Z",
+            "summary": "The Lib Dems obtained analysis of Environment Agency data and found 184 storm overflows in England discharged sewage on December 26 2025 - up from 157 the year before",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37472960.ece/ALTERNATES/s615/3_Britain-Comes-to-Terms-With-Its-NewWaterPoor-Reality.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Water firms pumped two months-worth of sewage into English waters on Boxing Day last year, damning figures reveal",
+            "url": "https://www.thesun.co.uk/news/41505685/water-firms-dumped-sewage-english-waters/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-25T22:30:00.000Z",
+            "summary": "WATER firms pumped two months-worth of sewage into English waters on Boxing Day alone last year, figures reveal. A total of 184 storm overflows spewed out effluent for a combined 1,466 hours, according to the Environment",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fflood-alert-remains-place-river-1131466125.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/london.jpg",
+            "position": "50% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY 3.0"
+          },
+          "urls": [
+            "https://www.mirror.co.uk/news/politics/boxing-day-swim-sewage-water-38012800",
+            "https://www.thesun.co.uk/news/41505685/water-firms-dumped-sewage-english-waters/"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "Vladimir Putin responds to Burnham after being confronted over illegal Ukraine invasion",
+            "url": "https://www.mirror.co.uk/news/politics/putin-burnham-russia-ukraine-g20-38013351",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-25T21:29:58.000Z",
+            "summary": "Andy Burnham used his debut at the G20 to urge Vladimir Putin to end the war in Ukraine - the Russian President now says it was 'inappropriate'",
+            "imageUrl": "https://i2-prod.dailystar.co.uk/incoming/article38013353.ece/ALTERNATES/s615/5_Russia-Putin-26359506712248.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Vladimir Putin launches astonishing Christmas attack on Andy Burnham after being publicly challenged over Ukraine",
+            "url": "https://www.gbnews.com/news/world/vladimir-putin-christmas-attack-andy-burnham-ukraine",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-25T19:35:34.000Z",
+            "summary": "Vladimir Putin has launched an astonishing Christmas attack on Andy Burnham, after the Prime Minister publicly challenged the Russian despot over his war on Ukraine. At the G20 summit in Miami earlier this month, Mr Burn",
+            "imageUrl": "https://assets.rbl.ms/69010735/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/russia.jpg",
+            "position": "50% 12%",
+            "alt": "",
+            "author": "Jorge Láscar from Melbourne, Australia",
+            "licence": "CC BY 2.0"
+          },
+          "urls": [
+            "https://www.mirror.co.uk/news/politics/putin-burnham-russia-ukraine-g20-38013351",
+            "https://www.gbnews.com/news/world/vladimir-putin-christmas-attack-andy-burnham-ukraine"
           ]
         }
       ]
