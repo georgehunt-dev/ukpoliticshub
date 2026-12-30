@@ -1,197 +1,6 @@
 {
-  "updatedAt": "2026-12-29T03:43:05.783Z",
+  "updatedAt": "2026-12-30T01:53:40.115Z",
   "nights": [
-    {
-      "date": "2026-12-21",
-      "stories": [
-        {
-          "outlets": 10,
-          "reports": 11,
-          "left": {
-            "title": "Andy Burnham vows to 'take action' against insiders who took swipe at King Charles",
-            "url": "https://www.mirror.co.uk/news/politics/breaking-andy-burnham-vows-take-37999532",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-21T12:32:04.000Z",
-            "summary": "Andy Burnham has said he has promised Buckingham Palace he will take action against insiders briefing against the King - and did not rule out sacking them if they are identified",
-            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37453642.ece/ALTERNATES/s615/0_Andy-Burnham-becomes-new-PM.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Andy Burnham vows to 'take action' over hostile briefings targeting King Charles as Palace row escalates",
-            "url": "https://www.gbnews.com/royal/andy-burnham-king-charles-palace-row-escalates",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-21T12:33:48.000Z",
-            "summary": "Prime Minister Andy Burnham has vowed to \"take action\" against whoever was behind unauthorised Government briefings directed at the King. The Government has opened an investigation into remarks made by an anonymous sourc",
-            "imageUrl": "https://assets.rbl.ms/68974068/origin.png",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "PM vows to take action after anonymous briefings against the King",
-            "url": "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-21T12:58:47.000Z",
-            "summary": "Over the weekend an unnamed government figure criticised the King for intervening on plans to scrap the House of Lords.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/31ec/live/2ee5e640-fd47-11f1-846a-eb263a05727a.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/people/andy-burnham.jpg",
-            "position": "50% 10%",
-            "alt": "Andy Burnham",
-            "author": "Prime Minister's Office",
-            "licence": "OGL 3"
-          },
-          "urls": [
-            "https://www.theguardian.com/politics/live/2026/dec/21/burnham-labour-homelessness-angela-rayner-kemi-badenoch-conservatives-house-of-lords-latest-news-updates",
-            "https://www.dailymail.com/news/article-16384969/Angela-Rayner-King-sacked-House-Lords-Burnham-Labour.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.express.co.uk/news/politics/2275981/andy-burnham-new-snub-king",
-            "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
-            "https://www.thesun.co.uk/news/41469922/andy-burnham-vows-action-king-attack-lords/",
-            "https://www.independent.co.uk/news/uk/politics/burnham-king-house-of-lords-angela-rayner-b3106251.html",
-            "https://www.gbnews.com/royal/andy-burnham-king-charles-palace-row-escalates",
-            "https://www.mirror.co.uk/news/politics/breaking-andy-burnham-vows-take-37999532",
-            "https://www.ft.com/content/5fbc4104-a691-45ed-ae7e-5d66e549d841?syn-25a6b1a6=1",
-            "https://www.mirror.co.uk/news/politics/burnham-king-charles-house-lords-37995616",
-            "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 6,
-          "left": {
-            "title": "Less than half of voters back Burnham bid to abolish House of Lords",
-            "url": "https://www.independent.co.uk/news/uk/politics/house-lords-burnham-palace-king-10-year-plan-b3105656.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-21T15:01:12.000Z",
-            "summary": "YouGov polling shows House of Lords reform is the second most unpopular proposal in the prime minister’s 10-year plan – but he is standing firm",
-            "imageUrl": "https://static.independent.co.uk/2026/12/19/00/f0dfae45be915ec4fd1ee847895de9e9Y29udGVudHNlYXJjaGFwaSwxNzk3NzIwOTQ2-2.86854393.jpg?width=1200&auto=webp&crop=3%3A2",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "King ‘felt it was his duty to publicly question’ Burnham’s plan to abolish House of Lords after highly-unusual warning",
-            "url": "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
-            "outlet": "sun",
-            "publishedAt": "2026-12-18T21:05:36.000Z",
-            "summary": "KING Charles reportedly felt it was his constitutional duty to raise questions about the PMs proposal to scrap the House of Lords. It comes after the Prime Minister revealed his ten-year plan for Britain which detailed p",
-            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fbritains-king-charles-iii-looks-1130303765.jpg?quality%3D90%26strip%3Dall",
-            "outletName": "The Sun",
-            "bias": 6,
-            "lean": "right"
-          },
-          "title": {
-            "title": "What is the House of Lords and how is Andy Burnham proposing to change it?",
-            "url": "https://www.bbc.co.uk/news/articles/cw33gg677lxno?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-17T17:48:25.000Z",
-            "summary": "The unelected second chamber contains almost 800 members and would be reformed under the prime minister's 10-year plan.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e3fc/live/2c6553b0-fac7-11f1-83aa-1be806eb3ef7.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/downing-street.jpg",
-            "position": "50% 42%",
-            "alt": "",
-            "author": "Peter McDermott",
-            "licence": "CC BY-SA 2.0"
-          },
-          "urls": [
-            "https://www.theguardian.com/commentisfree/picture/2026/dec/21/ben-jennings-king-charles-andy-burnham-abolish-house-of-lords-cartoon",
-            "https://www.independent.co.uk/news/uk/politics/house-lords-burnham-palace-king-10-year-plan-b3105656.html",
-            "https://www.theguardian.com/commentisfree/picture/2026/dec/20/nicola-jennings-plans-scrap-house-of-lords-andy-burnham-king-charles-cartoon",
-            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
-            "https://www.thesun.co.uk/news/41432770/andy-burnham-house-lords-vote/",
-            "https://www.bbc.co.uk/news/articles/cw33gg677lxno?at_medium=RSS&at_campaign=rss"
-          ]
-        },
-        {
-          "outlets": 3,
-          "reports": 3,
-          "left": {
-            "title": "Manchester City owners received £120m in taxpayer-funded property loans",
-            "url": "https://www.theguardian.com/uk-news/2026/dec/21/manchester-city-owners-received-110m-in-taxpayer-funded-property-loans",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-21T18:00:41.000Z",
-            "summary": "Exclusive: Sum criticised as ‘sweetheart’ deal that failed to deliver single affordable home The billionaire owners of Manchester City received £120m in taxpayer-funded loans as part of a “sweetheart” property deal that ",
-            "imageUrl": "https://i.guim.co.uk/img/media/a10b4127e1f5c22f1db9b281d1bb1f1734f576ee/0_0_7200_5760/master/7200.jpg?width=140&quality=85&auto=format&fit=max&s=3bc608f500ea8766f8cd0315137fead0",
-            "outletName": "The Guardian",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Manchester City bosses given £120million in taxpayer-funded loans to build homes but NONE were affordable",
-            "url": "https://www.gbnews.com/sport/football/manchester-city-120million-taxpayer-loans-affordable-homes",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-22T02:26:37.000Z",
-            "summary": "Manchester City's owners received £120million in taxpayer-funded loans for a property deal that failed to deliver a single affordable home. Earlier this month, it was revealed that Andy Burnham - then Mayor of Greater Ma",
-            "imageUrl": "https://assets.rbl.ms/68977647/origin.png",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/westminster-dusk.jpg",
-            "position": "76% 50%",
-            "alt": "",
-            "author": "Diliff",
-            "licence": "CC BY-SA 2.5"
-          },
-          "urls": [
-            "https://www.gbnews.com/sport/football/manchester-city-120million-taxpayer-loans-affordable-homes",
-            "https://www.dailymail.com/news/article-16387019/Manchester-City-owners-120million-build-new-flats.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.theguardian.com/uk-news/2026/dec/21/manchester-city-owners-received-110m-in-taxpayer-funded-property-loans"
-          ]
-        },
-        {
-          "outlets": 2,
-          "reports": 2,
-          "left": {
-            "title": "Andy Burnham insists King not upset over radical plan to axe outdated House of Lords",
-            "url": "https://www.mirror.co.uk/news/politics/house-lords-scrap-king-burnham-37990620",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-18T08:41:19.000Z",
-            "summary": "Lord Forsyth, the speaker in the upper house, had claimed Andy Burnham’s proposals to abolish the Lords and replace it with a Senate of Nations and Regions would lead to US-style gridlock",
-            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37476361.ece/ALTERNATES/s615/1_BRITAIN-POLITICS-ROYALS.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "King issues highly-unusual political warning on Andy Burnham’s decision to abolish the House of Lords in 10-year plan",
-            "url": "https://www.thesun.co.uk/news/41419119/burnham-plans-abolish-house-lords/",
-            "outlet": "sun",
-            "publishedAt": "2026-12-17T12:08:21.000Z",
-            "summary": "THE King has issued a highly-unusual political warning over Andy Burnham’s decision to abolish the House of Lords. Buckingham Palace today revealed it is in talks with the PM over his plan to replace the peers with elect",
-            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2FKS_House-of-Lords_171226_comp-2.jpg?quality%3D90%26strip%3Dall",
-            "outletName": "The Sun",
-            "bias": 6,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/westminster-above.jpg",
-            "position": "50% 40%",
-            "alt": "",
-            "author": "Colin",
-            "licence": "CC BY-SA 4.0"
-          },
-          "urls": [
-            "https://www.mirror.co.uk/news/politics/house-lords-scrap-king-burnham-37990620",
-            "https://www.thesun.co.uk/news/41419119/burnham-plans-abolish-house-lords/"
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-12-22",
       "stories": [
@@ -2101,6 +1910,294 @@
           "urls": [
             "https://www.express.co.uk/news/politics/2277342/families-cost-of-living-squeeze-2027",
             "https://www.mirror.co.uk/news/politics/energy-bills-burnham-cost-poll-38013557"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "stories": [
+        {
+          "outlets": 9,
+          "reports": 22,
+          "left": {
+            "title": "Burnham calls US strikes on Cuba ‘concerning’",
+            "url": "https://www.channel4.com/news/burnham-calls-us-strikes-on-cuba-concerning",
+            "outlet": "channel4",
+            "publishedAt": "2026-12-28T17:29:11.000Z",
+            "summary": "The UK government has said it is \"concerned\" about the Cuba strike - saying it was \"vital to uphold international law\" and avoid any further escalation.",
+            "outletName": "Channel 4 News",
+            "bias": -3,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham left 'concerned' over Cuba strikes as Labour Left put pressure on PM to condemn Donald Trump",
+            "url": "https://www.gbnews.com/politics/andy-burnham-cuba-labour-donald-trump",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-28T12:46:17.000Z",
+            "summary": "Andy Burnham is \"concerned\" after the US carried out \"precision strikes\" against Cuba, a Government spokesman has said. The Prime Minister has been facing calls from the Labour Left to condemn Donald Trump , with a prote",
+            "imageUrl": "https://assets.rbl.ms/69027850/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "UK 'can't support' US strikes on Cuba, says Burnham",
+            "url": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-29T15:51:58.000Z",
+            "summary": "The prime minister says the UK government has not seen evidence that would justify the US's military action.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/20f2/live/386033c0-0381-11f2-b462-6bbda1ac84cb.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/united-states.jpg",
+            "position": "50% 55%",
+            "alt": "",
+            "author": "Noclip",
+            "licence": "Public domain"
+          },
+          "urls": [
+            "https://www.mirror.co.uk/news/world-news/cuba-donald-trump-attack-updates-38016965",
+            "https://www.dailymail.com/news/article-16400629/Burnham-Miliband-fail-Trumps-blitz-Havana.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.independent.co.uk/news/uk/politics/cuba-miliband-burnham-trump-uk-b3109499.html",
+            "https://www.gbnews.com/news/us/cuba-us-bombing-united-nations-response-andy-burnham",
+            "https://www.mirror.co.uk/news/politics/donald-trump-cuba-strike-un-38021357",
+            "https://www.gbnews.com/opinion/andy-burnhams-cuba-comments-labour-left",
+            "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+            "https://www.channel4.com/news/strikes-on-cuba-violated-international-law-un-secretary-general-condemns-us-attack",
+            "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+            "https://www.dailymail.com/news/article-16399059/Miliband-says-Britain-support-Trumps-strike-against-Cuba-seen-evidence-legal-amid-pressure-Labour-MPs-Burnham-condemn-US-President.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.theguardian.com/world/2026/dec/29/us-allies-response-cuba-attack-divided-wary-diplomatic-offence-analysis",
+            "https://www.express.co.uk/news/politics/2277695/andy-burnham-cuba-donald-trump",
+            "https://www.gbnews.com/politics/andy-burnham-donald-trump-us-strikes-cuba",
+            "https://www.thesun.co.uk/news/41538348/ed-miliband-uk-trump-cuba-strikes/",
+            "https://www.mirror.co.uk/news/politics/donald-trump-cuba-ed-miliband-38019357",
+            "https://www.gbnews.com/politics/ed-miliband-uk-strikes-donald-trump-cuba",
+            "https://www.express.co.uk/news/politics/2277611/ed-miliband-breaks-silence-donald",
+            "https://www.gbnews.com/news/world/donald-trump-lashes-out-at-emmanuel-macron-over-cuba-rebuke-should-focus-on-french-revolution",
+            "https://www.thesun.co.uk/news/41535500/andy-burnham-awol-cuba-strike-food-video/",
+            "https://www.theguardian.com/politics/2026/dec/28/andy-burnham-mps-us-strike-cuba",
+            "https://www.channel4.com/news/burnham-calls-us-strikes-on-cuba-concerning",
+            "https://www.gbnews.com/politics/andy-burnham-cuba-labour-donald-trump"
+          ]
+        },
+        {
+          "outlets": 5,
+          "reports": 5,
+          "left": {
+            "title": "France sets up new police unit to intercept migrant boats launching from remote beaches",
+            "url": "https://www.independent.co.uk/news/uk/politics/france-migrant-taxi-boats-police-unit-b3109724.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-30T00:01:21.000Z",
+            "summary": "The move comes as Channel crossings fall to their lowest annual total in six years, with 25,636 migrants arriving in the UK so far in 2026",
+            "imageUrl": "https://static.independent.co.uk/2026/12/29/17/48/01MB0M7RRZYHXF8XBEVJ9EFHDS.jpg?width=1200&auto=webp&trim=0%2C0%2C0%2C0",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "More than 25,000 small boat migrants arrived in UK this year",
+            "url": "https://www.express.co.uk/news/politics/2277791/small-boat-migrants-channel-crossings",
+            "outlet": "express",
+            "publishedAt": "2026-12-30T00:01:00.000Z",
+            "summary": "The Tories hit out at the \"disgraceful\" number of Channel crossings",
+            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2277791_1.jpg",
+            "outletName": "Daily Express",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Small boat arrivals fell in 2026 - what might be behind the drop?",
+            "url": "https://www.bbc.co.uk/news/articles/c64gg5nzdd15o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-29T05:48:49.000Z",
+            "summary": "The government says its strategy of going after people smugglers is working - opposition parties claim it is failing to \"smash the gangs\".",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9b7c/live/559ae600-02ce-11f2-abcf-c1c05d62fe1b.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.gbnews.com/news/migrant-crisis-labour-decade-small-boat-channel-crossings-2036-deal",
+            "https://www.independent.co.uk/news/uk/politics/france-migrant-taxi-boats-police-unit-b3109724.html",
+            "https://www.express.co.uk/news/politics/2277791/small-boat-migrants-channel-crossings",
+            "https://www.dailymail.com/news/article-16399189/Nearly-26-000-small-boat-migrants-arrived-UK-year-despite-Labours-pledge-smash-smuggling-gangs.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.bbc.co.uk/news/articles/c64gg5nzdd15o?at_medium=RSS&at_campaign=rss"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 3,
+          "left": {
+            "title": "No10 rubbishes 'nonsense' Larry the Cat claim as Andy Burnham prepares for dog arrival",
+            "url": "https://www.mirror.co.uk/news/politics/larry-the-cat-andy-burnham-38020359",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-29T13:39:37.000Z",
+            "summary": "No10 has said reports that Andy Burnham is waiting for Larry to die before bringing his dog to Downing Street are \"nonsense\" - and said the chief mouser is in good health",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article36725359.ece/ALTERNATES/s615/2_Campaign-Launches-to-Become-Next-UK-Prime-Minister.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham is NOT waiting for 19-year-old Larry the cat to die so he can move his dog in, claim No10",
+            "url": "https://www.thesun.co.uk/news/41550876/andy-burnham-larry-the-cat-dog/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-29T23:46:15.000Z",
+            "summary": "DOWNING Street has denied Andy Burnham is waiting for 19-year-old Larry the cat to die so he can move his dog in. The Prime Minister has raised concerns that Axel, a white bichon-poo, could spook the tabby. A source said",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fcrop-41553949.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/people/andy-burnham.jpg",
+            "position": "50% 10%",
+            "alt": "Andy Burnham",
+            "author": "Prime Minister's Office",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.thesun.co.uk/news/41550876/andy-burnham-larry-the-cat-dog/",
+            "https://www.dailymail.com/news/article-16399033/Andy-Burnham-Larry-Cat-die-dog-Downing-Street-no-replacement-Chief-Mouser.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.mirror.co.uk/news/politics/larry-the-cat-andy-burnham-38020359"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 3,
+          "left": {
+            "title": "Special educational needs overhaul in England is postcode lottery, minister says",
+            "url": "https://www.theguardian.com/education/2026/dec/29/special-educational-needs-send-postcode-lottery-england-minister",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-29T09:57:43.000Z",
+            "summary": "Georgia Gould says there is ‘a lot of work to do’ as councils warn of shortages of key professionals The government’s overhaul of special needs education in England is patchy and a “postcode lottery”, the schools ministe",
+            "imageUrl": "https://i.guim.co.uk/img/media/a31771797040e21a3a2464dff3a3d9798a9d825a/191_0_2536_2029/master/2536.jpg?width=140&quality=85&auto=format&fit=max&s=c09a2387326a0e968c1907841af8a1a3",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Labour's special needs reforms dealt blow as minister admits expert support is 'patchy'",
+            "url": "https://www.dailymail.com/news/article-16399165/Labour-special-needs-reforms-minister-experts-patchy.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-29T20:18:51.000Z",
+            "summary": "Georgia Gould said there is 'a lot of work to do' to get the 'experts at hand' service running - a key component of the reforms.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/29/20/113331761-0-image-a-11_1798575472464.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Special educational needs reform rollout 'patchy', minister says",
+            "url": "https://www.bbc.co.uk/news/articles/cqn00l7z008zo?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-29T03:11:34.000Z",
+            "summary": "Councils say a \"chronic short supply\" of speech and language therapists could undermine the plans.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/173c/live/5ebe2340-fe1a-11f1-8a12-ff4890b186c7.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/people/georgia-gould.jpg",
+            "position": "50% 10%",
+            "alt": "Georgia Gould",
+            "author": "©House of Commons / Roger Harris",
+            "licence": "CC BY 3.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16399165/Labour-special-needs-reforms-minister-experts-patchy.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.theguardian.com/education/2026/dec/29/special-educational-needs-send-postcode-lottery-england-minister",
+            "https://www.bbc.co.uk/news/articles/cqn00l7z008zo?at_medium=RSS&at_campaign=rss"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 3,
+          "left": {
+            "title": "Donald Trump's 3 options for Cuba after wild Havana attack as 'playground bully' faces global fury",
+            "url": "https://www.mirror.co.uk/news/us-news/trump-cuba-options-havana-attack-38020731",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-29T14:25:36.000Z",
+            "summary": "EXCLUSIVE: US President Donald Trump boxed himself into a corner after Monday morning's bombing raid on Havana — and he's now left with just three options to deal with Cuba",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article38020771.ece/ALTERNATES/s615/0_President-Trump-Speaks-To-The-Press-After-Military-Strike-On-Cuba.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Protesters to descend on London for 'emergency' demonstration over Donald Trump's attack on Cuba",
+            "url": "https://www.gbnews.com/news/cuba-protest-london-emergency-demonstration-donald-trump",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-28T12:01:01.000Z",
+            "summary": "Campaigners in support of Cuba are set to descend on London after US President Donald Trump's attack on the island nation. Following the \"precision strikes\" on an \"offensive drone and missile programme\", Cuba Solidarity ",
+            "imageUrl": "https://assets.rbl.ms/69027787/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.mirror.co.uk/news/us-news/trump-cuba-options-havana-attack-38020731",
+            "https://www.gbnews.com/news/cuba-british-tourists-urgent-travel-warning-us-attacks",
+            "https://www.gbnews.com/news/cuba-protest-london-emergency-demonstration-donald-trump"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "Inheritance and pension tax rule change for UK in 2027 confirmed by Andy Burnham's government",
+            "url": "https://www.mirror.co.uk/news/uk-news/inheritance-tax-change-uk-2027-38022068",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-30T01:25:49.000Z",
+            "summary": "The major change will see one benefit fall into the tax net for the first time, as part of a package of reforms that will affect millions around the UK - including tenants, homeowners, landlords, and first-time buyers",
+            "imageUrl": "https://i2-prod.dailyrecord.co.uk/incoming/article37959278.ece/ALTERNATES/s615/3_JS204898292.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham 'three-year rule' 2027 plan for unmarried couples living together update",
+            "url": "https://www.express.co.uk/finance/personalfinance/2277700/new-andy-burnham-three-year-rule-plan-unmarried-couples-living-together-update",
+            "outlet": "express",
+            "publishedAt": "2026-12-29T12:22:00.000Z",
+            "summary": "All you need to know as the UK Government is consulting on major reforms for couples who live together outside of marriage",
+            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/23/590x/2277700_1.jpg",
+            "outletName": "Daily Express",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/economy.jpg",
+            "position": "50% 35%",
+            "alt": "",
+            "author": "It's No Game",
+            "licence": "CC BY 2.0"
+          },
+          "urls": [
+            "https://www.mirror.co.uk/news/uk-news/inheritance-tax-change-uk-2027-38022068",
+            "https://www.express.co.uk/finance/personalfinance/2277700/new-andy-burnham-three-year-rule-plan-unmarried-couples-living-together-update"
           ]
         }
       ]
