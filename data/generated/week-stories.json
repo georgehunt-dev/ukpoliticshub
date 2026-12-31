@@ -1,294 +1,6 @@
 {
-  "updatedAt": "2026-12-30T01:53:40.115Z",
+  "updatedAt": "2026-12-31T01:44:02.909Z",
   "nights": [
-    {
-      "date": "2026-12-22",
-      "stories": [
-        {
-          "outlets": 7,
-          "reports": 15,
-          "left": {
-            "title": "Burnham condemns 'negative briefings' against King after House of Lords intervention",
-            "url": "https://www.mirror.co.uk/news/politics/burnham-king-charles-house-lords-37995616",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-19T20:00:34.000Z",
-            "summary": "Andy Burnham has condemned 'negative unauthorised briefings' after anonymous Government sources were quoted as being critical of Buckingham Palace’s intervention over the House of Lords proposals",
-            "imageUrl": "https://i2-prod.dailyrecord.co.uk/incoming/article37990146.ece/ALTERNATES/s615/3_Britain-Politics-26338510464364.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Andy Burnham vows to ‘take action’ against culprit behind attack on King over plan to axe Lords",
-            "url": "https://www.thesun.co.uk/news/41469922/andy-burnham-vows-action-king-attack-lords/",
-            "outlet": "sun",
-            "publishedAt": "2026-12-21T12:51:48.000Z",
-            "summary": "ANDY Burnham has vowed to “take action” against the culprit behind an unauthorised attack on the King. The PM confirmed an investigation was under way to hunt down the “senior government source” responsible for an anonym",
-            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fbritains-prime-minister-andy-burnham-1130876600.jpg?quality%3D90%26strip%3Dall",
-            "outletName": "The Sun",
-            "bias": 6,
-            "lean": "right"
-          },
-          "title": {
-            "title": "PM vows to take action after anonymous briefings against the King",
-            "url": "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-21T12:58:47.000Z",
-            "summary": "Over the weekend an unnamed government figure criticised the King for intervening on plans to scrap the House of Lords.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/31ec/live/2ee5e640-fd47-11f1-846a-eb263a05727a.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/people/andy-burnham.jpg",
-            "position": "50% 10%",
-            "alt": "Andy Burnham",
-            "author": "Prime Minister's Office",
-            "licence": "OGL 3"
-          },
-          "urls": [
-            "https://www.gbnews.com/royal/andy-burnham-apology-king-charles",
-            "https://www.express.co.uk/news/politics/2276263/andy-burnham-apologise-king-lords",
-            "https://www.gbnews.com/opinion/andy-burnham-labour-king-charles-royal-family-house-of-lords-britain-carole-malone",
-            "https://www.theguardian.com/commentisfree/picture/2026/dec/21/ben-jennings-king-charles-andy-burnham-abolish-house-of-lords-cartoon",
-            "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
-            "https://www.thesun.co.uk/news/41469922/andy-burnham-vows-action-king-attack-lords/",
-            "https://www.gbnews.com/royal/andy-burnham-king-charles-palace-row-escalates",
-            "https://www.theguardian.com/commentisfree/picture/2026/dec/20/nicola-jennings-plans-scrap-house-of-lords-andy-burnham-king-charles-cartoon",
-            "https://www.thesun.co.uk/news/41461646/burnham-lords-palace-row-king-charles/",
-            "https://www.mirror.co.uk/news/politics/king-lords-burnham-briefing-row-37996235",
-            "https://www.mirror.co.uk/news/politics/burnham-king-charles-house-lords-37995616",
-            "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
-            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
-            "https://www.thesun.co.uk/news/41432770/andy-burnham-house-lords-vote/",
-            "https://www.thesun.co.uk/news/41431941/burnham-tax-rises-tv-levy/"
-          ]
-        },
-        {
-          "outlets": 5,
-          "reports": 6,
-          "left": {
-            "title": "Burnham praises China for clarity of its ‘direction’",
-            "url": "https://www.independent.co.uk/news/uk/politics/andy-burnham-china-podcast-xi-jinping-b3107193.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-22T16:58:25.000Z",
-            "summary": "PM tells parenting podcast that China has ‘got something’ when it comes to offering direction",
-            "imageUrl": "https://static.independent.co.uk/2026/12/16/14/2309420994..?width=1200&auto=webp&trim=0%2C0%2C0%2C0",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Burnham praises communist China's 'clear direction' while plugging his 10-year plan",
-            "url": "https://www.dailymail.com/news/article-16387959/Burnham-plan-Britain-direction-communist-China-Labour.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "outlet": "mail",
-            "publishedAt": "2026-12-22T16:11:41.000Z",
-            "summary": "Andy Burnham insisted the giant Asian economy was 'on to something' with rolling long-term plans.",
-            "imageUrl": "https://i.dailymail.com/1s/2026/12/22/10/113227013-0-image-a-32_1797935185691.jpg",
-            "outletName": "Daily Mail",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/china.jpg",
-            "position": "50% 55%",
-            "alt": "",
-            "author": "N509FZ",
-            "licence": "CC BY-SA 4.0"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16389553/PMs-praise-Chinas-repressive-communist-regime-Burnham-hails-Ten-Year-plan.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.independent.co.uk/news/uk/politics/andy-burnham-china-podcast-xi-jinping-b3107193.html",
-            "https://www.dailymail.com/news/article-16387959/Burnham-plan-Britain-direction-communist-China-Labour.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.gbnews.com/politics/andy-burnham-communist-china-brexit-britain",
-            "https://www.thesun.co.uk/news/41481901/andy-burnham-china-10-year-plan-communist-sense/",
-            "https://www.express.co.uk/news/politics/2276285/andy-burnham-china"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 6,
-          "left": {
-            "title": "‘I feel safer out here’: rough sleeper on accommodation offer",
-            "url": "https://www.channel4.com/news/i-feel-safer-out-here-rough-sleeper-on-accommodation-offer",
-            "outlet": "channel4",
-            "publishedAt": "2026-12-21T19:06:35.000Z",
-            "summary": "Andy Burnham says his pledge to find accommodation for all rough sleepers in England by Christmas is on track - as new figures showed around 6,000 people sleeping rough had been offered at least one form of accommodation",
-            "outletName": "Channel 4 News",
-            "bias": -3,
-            "lean": "left"
-          },
-          "right": {
-            "title": "'Immigration advice' sessions to count as offer of support for rough sleepers under Andy Burnham's pledge",
-            "url": "https://www.gbnews.com/politics/immigration-advice-sessions-count-support-rough-sleepers-andy-burnham-pledge",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-22T12:21:51.000Z",
-            "summary": "Immigration advice sessions for asylum seekers will count as an offer of support as part of the Prime Minister's pledge to get rough sleepers off the streets this Christmas. Homelessness Minister Florence Eshalomi has co",
-            "imageUrl": "https://assets.rbl.ms/68980105/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Government says councils confident they can offer rough sleepers route off street by Christmas",
-            "url": "https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-21T13:49:54.000Z",
-            "summary": "The data does not show how many people accepted offers or what they were offered.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c641/live/f308e820-fd0f-11f1-8905-05ea360dcf23.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/downing-street.jpg",
-            "position": "50% 42%",
-            "alt": "",
-            "author": "Peter McDermott",
-            "licence": "CC BY-SA 2.0"
-          },
-          "urls": [
-            "https://www.gbnews.com/opinion/andy-burnham-labour-homelessness-rough-sleepers-on-the-streets-james-price",
-            "https://www.gbnews.com/politics/immigration-advice-sessions-count-support-rough-sleepers-andy-burnham-pledge",
-            "https://www.channel4.com/news/i-feel-safer-out-here-rough-sleeper-on-accommodation-offer",
-            "https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&at_campaign=rss",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-homelessness-christmas-day-37998231",
-            "https://www.mirror.co.uk/news/politics/rough-sleeping-pledge-andy-burnham-37989135"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 4,
-          "left": {
-            "title": "Albanian PM issues ‘curse’ warning to Farage and tells him to ‘stop badmouthing’ his country",
-            "url": "https://www.independent.co.uk/news/uk/politics/farage-albania-edi-rama-curse-b3107349.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-22T22:12:08.000Z",
-            "summary": "It comes after Farage said party would issue visa bans for certain countries",
-            "imageUrl": "https://static.independent.co.uk/2026/12/14/07/4b18e9029f142e49386f460f1fb1bf4bY29udGVudHNlYXJjaGFwaSwxNzk3MzE4OTQ0-2.86750307.jpg?width=1200&auto=webp&crop=3%3A2",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Albanian PM tells Nigel Farage to 'show some gratitude' to Albanians in UK and issues 'career-ending' threat",
-            "url": "https://www.gbnews.com/politics/albania-nigel-farage-migrant-brexit",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-22T17:16:41.000Z",
-            "summary": "The prime minister of Albania has hit back at Nigel Farage after the Reform UK leader proposed banning migrants from his country from entering Britain. Edi Rama accused Mr Farage of “lazy scapegoating” after he suggested",
-            "imageUrl": "https://assets.rbl.ms/68984817/origin.png",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/people/nigel-farage.jpg",
-            "position": "50% 10%",
-            "alt": "Nigel Farage",
-            "author": "Laurie Noble",
-            "licence": "CC BY 3.0"
-          },
-          "urls": [
-            "https://www.independent.co.uk/news/uk/politics/farage-albania-edi-rama-curse-b3107349.html",
-            "https://www.theguardian.com/politics/live/2026/dec/22/energy-support-poorer-households-andy-burnham-labour-kemi-badenoch-conservatives-uk-politics-latest-news",
-            "https://www.gbnews.com/politics/albania-nigel-farage-migrant-brexit",
-            "https://www.express.co.uk/news/politics/2276368/Crime-Labour-Andy-Burnham-Nigel-Farage-Albania-drugs"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 4,
-          "left": {
-            "title": "Shabana Mahmood warned immigration changes will drive top scientists out of Britain",
-            "url": "https://www.mirror.co.uk/news/politics/scientists-immigration-uk-mahmood-reforms-38001911",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-22T08:27:36.000Z",
-            "summary": "More than 100 researchers, including three Nobel laureates, claimed the plans would make it harder for those born overseas to gain permanent residency, and put off top talent coming to the UK",
-            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37974721.ece/ALTERNATES/s615/2_Eritreans-banned-from-visiting-UK.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Academics urge Shabana Mahmood to make MORE exemptions to her immigration reforms",
-            "url": "https://www.gbnews.com/politics/shabana-mahmood-migrant-reform-academics-exemptions",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-22T00:42:28.000Z",
-            "summary": "More than 100 academics have urged Shabana Mahmood to make more exemptions to her immigration reforms. A group of researchers, including three Nobel laureates, warned the Home Secretary that her plans to make it more dif",
-            "imageUrl": "https://assets.rbl.ms/68977401/origin.png",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Mahmood's immigration rules threaten future of science in UK, academics warn",
-            "url": "https://www.bbc.co.uk/news/articles/c5y44dn09g93o?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-22T08:59:04.000Z",
-            "summary": "More than 100 scientists write to the home secretary urging her to reconsider changes to Indefinite Leave to Remain.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/16e6/live/89ec86c0-fdba-11f1-a178-a59b0bd09e0f.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/people/shabana-mahmood.jpg",
-            "position": "50% 10%",
-            "alt": "Shabana Mahmood",
-            "author": "Lauren Hurley / No 10 Downing Street",
-            "licence": "OGL 3"
-          },
-          "urls": [
-            "https://www.independent.co.uk/news/uk/politics/immigration-reforms-threat-uk-science-shabana-mahmood-b3106917.html",
-            "https://www.bbc.co.uk/news/articles/c5y44dn09g93o?at_medium=RSS&at_campaign=rss",
-            "https://www.mirror.co.uk/news/politics/scientists-immigration-uk-mahmood-reforms-38001911",
-            "https://www.gbnews.com/politics/shabana-mahmood-migrant-reform-academics-exemptions"
-          ]
-        },
-        {
-          "outlets": 3,
-          "reports": 3,
-          "left": {
-            "title": "PM may moderate plan to trim police forces in England and Wales, senior chiefs fear",
-            "url": "https://www.theguardian.com/uk-news/2026/dec/23/burnham-may-limit-cut-number-police-forces-england-and-wales-chiefs-fear",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-23T00:14:09.000Z",
-            "summary": "Rescue plan would have slashed 43 constabularies to nine, but Burnham now expected to compromise on 20 or more Senior police chiefs are increasingly fearful Andy Burnham will compromise on a radical plan to slash the num",
-            "imageUrl": "https://i.guim.co.uk/img/media/e997967725beffa62bf3aca42f471c639d630c9f/589_0_4583_3667/master/4583.jpg?width=140&quality=85&auto=format&fit=max&s=b7721a0ffcc40bdf3ca62775e2818b51",
-            "outletName": "The Guardian",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Andy Burnham 'plans to slash police forces by almost half' in radical overhaul",
-            "url": "https://www.gbnews.com/politics/andy-burnham-plans-slash-police-forces-half",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-23T00:18:31.000Z",
-            "summary": "Andy Burnham plans to slash the number of police forces in England and Wales by almost half. The Prime Minister will reduce the 43 constabularies to a \"minimum of 20\" after a package of reforms is published in the new ye",
-            "imageUrl": "https://assets.rbl.ms/68986246/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/westminster-dusk.jpg",
-            "position": "76% 50%",
-            "alt": "",
-            "author": "Diliff",
-            "licence": "CC BY-SA 2.5"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16389569/Burnham-planning-halve-police-forces.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.gbnews.com/politics/andy-burnham-plans-slash-police-forces-half",
-            "https://www.theguardian.com/uk-news/2026/dec/23/burnham-may-limit-cut-number-police-forces-england-and-wales-chiefs-fear"
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-12-23",
       "stories": [
@@ -2198,6 +1910,233 @@
           "urls": [
             "https://www.mirror.co.uk/news/uk-news/inheritance-tax-change-uk-2027-38022068",
             "https://www.express.co.uk/finance/personalfinance/2277700/new-andy-burnham-three-year-rule-plan-unmarried-couples-living-together-update"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "stories": [
+        {
+          "outlets": 7,
+          "reports": 12,
+          "left": {
+            "title": "Burnham says UK ‘can’t support’ Trump’s strikes on Cuba as ministers urge de-escalation",
+            "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+            "outlet": "guardian",
+            "publishedAt": "2026-12-29T18:57:39.000Z",
+            "summary": "PM stops short of condemning US attack, a move one former ambassador said could trigger ‘vindictive’ response Could Trump’s attack backfire? What you need to know Burnham avoids risk of retaliation by pulling punches ove",
+            "imageUrl": "https://i.guim.co.uk/img/media/60c8dc500c0cec892cd0b10d4ce7eea517d8ee1a/314_0_4007_3205/master/4007.jpg?width=140&quality=85&auto=format&fit=max&s=448bdb703b023f0f2c61d8d30aa608e9",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "US unleashes blistering defence of Cuba strikes after Andy Burnham says Britain 'can't support' bombing",
+            "url": "https://www.gbnews.com/news/us/cuba-us-bombing-united-nations-response-andy-burnham",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-29T19:57:06.000Z",
+            "summary": "The United States has issued a blistering response to critics of its bombing of the Cuban communist regime, just hours after Andy Burnham declared that the UK \"cannot support\" the move. Washington’s Ambassador to the Uni",
+            "imageUrl": "https://assets.rbl.ms/69043525/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "UK 'can't support' US strikes on Cuba, says Burnham",
+            "url": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-29T15:51:58.000Z",
+            "summary": "The prime minister says the UK government has not seen evidence that would justify the US's military action.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/20f2/live/386033c0-0381-11f2-b462-6bbda1ac84cb.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/united-states.jpg",
+            "position": "50% 55%",
+            "alt": "",
+            "author": "Noclip",
+            "licence": "Public domain"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16401395/Campaign-group-backed-Labours-union-allies-demands-Burnham-impose-sanctions-US-Cuba-strike.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.mirror.co.uk/news/world-news/cuba-donald-trump-attack-updates-38016965",
+            "https://www.gbnews.com/news/us/cuba-us-bombing-united-nations-response-andy-burnham",
+            "https://www.mirror.co.uk/news/politics/donald-trump-cuba-strike-un-38021357",
+            "https://www.gbnews.com/opinion/andy-burnhams-cuba-comments-labour-left",
+            "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+            "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+            "https://www.thesun.co.uk/news/41538348/ed-miliband-uk-trump-cuba-strikes/",
+            "https://www.mirror.co.uk/news/politics/donald-trump-cuba-ed-miliband-38019357",
+            "https://www.gbnews.com/politics/ed-miliband-uk-strikes-donald-trump-cuba",
+            "https://www.thesun.co.uk/news/41535500/andy-burnham-awol-cuba-strike-food-video/",
+            "https://www.channel4.com/news/burnham-calls-us-strikes-on-cuba-concerning"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 3,
+          "left": {
+            "title": "Donald Trump's 3 options for Cuba after wild Havana attack as 'playground bully' faces global fury",
+            "url": "https://www.mirror.co.uk/news/us-news/trump-cuba-options-havana-attack-38020731",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-29T14:25:36.000Z",
+            "summary": "EXCLUSIVE: US President Donald Trump boxed himself into a corner after Monday morning's bombing raid on Havana — and he's now left with just three options to deal with Cuba",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article38020771.ece/ALTERNATES/s615/1_President-Trump-Speaks-To-The-Press-After-Military-Strike-On-Cuba.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham and Miliband fail to back Trump's blitz on Havana",
+            "url": "https://www.dailymail.com/news/article-16400629/Burnham-Miliband-fail-Trumps-blitz-Havana.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-30T00:35:59.000Z",
+            "summary": "The Prime Minister stated the UK had no proof that President Donald Trump's attacks were warranted.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/29/23/113334789-0-image-a-78_1798585951916.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16400629/Burnham-Miliband-fail-Trumps-blitz-Havana.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.mirror.co.uk/news/us-news/trump-cuba-options-havana-attack-38020731",
+            "https://www.thesun.co.uk/news/41532833/no10-concerned-trump-cuba-strike/"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 3,
+          "left": {
+            "title": "New French police unit to target migrant 'taxi boats' in Channel crossings crackdown",
+            "url": "https://www.mirror.co.uk/news/politics/boat-crossings-france-migrants-channel-38022370",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-30T08:27:54.000Z",
+            "summary": "Operating out of Normandy in France, it will intercept so-called 'taxi boats' at sea, using specialist techniques to stop them from collecting migrants along the coast",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article37962779.ece/ALTERNATES/s615/2_Migrant-Channel-crossing-incidents.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Number of migrants blocked from Channel crossings plummets by a third in 2026 despite Labour handing France over half a billion pounds more to stop the boats",
+            "url": "https://www.dailymail.com/news/article-16402399/Number-migrants-blocked-Channel-crossings-plummets.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-31T00:01:59.000Z",
+            "summary": "Official figures show French border guards blocked 14,398 migrants from crossing in small boats between January 1 and December 20 - down from 22,476 (36 per cent) last year.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/30/16/112424373-0-image-a-15_1798649922324.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": {
+            "title": "New UK-funded French task force to target small boat crossings from remote spots",
+            "url": "https://www.bbc.co.uk/news/articles/cky887z36686o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-30T08:27:38.000Z",
+            "summary": "The unit has been created to stop boats in remote areas amid fears that gangs will move operations.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7c4b/live/d0079ef0-0428-11f2-9be4-255d8ae9759a.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16402399/Number-migrants-blocked-Channel-crossings-plummets.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.mirror.co.uk/news/politics/boat-crossings-france-migrants-channel-38022370",
+            "https://www.bbc.co.uk/news/articles/cky887z36686o?at_medium=RSS&at_campaign=rss"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 3,
+          "left": {
+            "title": "No10 rubbishes 'nonsense' Larry the Cat claim as Andy Burnham prepares for dog arrival",
+            "url": "https://www.mirror.co.uk/news/politics/larry-the-cat-andy-burnham-38020359",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-29T13:39:37.000Z",
+            "summary": "No10 has said reports that Andy Burnham is waiting for Larry to die before bringing his dog to Downing Street are \"nonsense\" - and said the chief mouser is in good health",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article36725359.ece/ALTERNATES/s615/2_Campaign-Launches-to-Become-Next-UK-Prime-Minister.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham is NOT waiting for 19-year-old Larry the cat to die so he can move his dog in, claim No10",
+            "url": "https://www.thesun.co.uk/news/41550876/andy-burnham-larry-the-cat-dog/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-29T23:46:15.000Z",
+            "summary": "DOWNING Street has denied Andy Burnham is waiting for 19-year-old Larry the cat to die so he can move his dog in. The Prime Minister has raised concerns that Axel, a white bichon-poo, could spook the tabby. A source said",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fcrop-41553949.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/people/andy-burnham.jpg",
+            "position": "50% 10%",
+            "alt": "Andy Burnham",
+            "author": "Prime Minister's Office",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.thesun.co.uk/news/41560278/burnham-mocked-larry-cat-downing-street-dog-row/",
+            "https://www.thesun.co.uk/news/41550876/andy-burnham-larry-the-cat-dog/",
+            "https://www.mirror.co.uk/news/politics/larry-the-cat-andy-burnham-38020359"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "Strikes on Cuba violated international law, UN secretary general condemns US attack",
+            "url": "https://www.channel4.com/news/strikes-on-cuba-violated-international-law-un-secretary-general-condemns-us-attack",
+            "outlet": "channel4",
+            "publishedAt": "2026-12-29T18:39:29.000Z",
+            "summary": "The US attack on Cuba may have been short and swift but the war of words is only just beginning.",
+            "outletName": "Channel 4 News",
+            "bias": -3,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham told to go further in condemning US strikes on Cuba",
+            "url": "https://www.dailymail.com/news/article-16402487/Andy-Burnham-told-condemning-US-strikes-Cuba.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-31T01:18:30.000Z",
+            "summary": "Mr Burnham was told there will 'never be a convenient moment' to stand up to the US President and was urged to label the bombing a 'breach of international law'.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/30/17/113350145-0-image-a-8_1798653026050.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-above.jpg",
+            "position": "50% 40%",
+            "alt": "",
+            "author": "Colin",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16402487/Andy-Burnham-told-condemning-US-strikes-Cuba.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.channel4.com/news/strikes-on-cuba-violated-international-law-un-secretary-general-condemns-us-attack"
           ]
         }
       ]
