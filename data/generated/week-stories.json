@@ -1,299 +1,6 @@
 {
-  "updatedAt": "2026-12-31T01:44:02.909Z",
+  "updatedAt": "2027-01-01T01:55:49.733Z",
   "nights": [
-    {
-      "date": "2026-12-23",
-      "stories": [
-        {
-          "outlets": 7,
-          "reports": 10,
-          "left": {
-            "title": "Burnham puts homelessness pledge at heart of first Christmas message",
-            "url": "https://www.theguardian.com/society/2026/dec/24/burnham-homelessness-pledge-first-christmas-message",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-24T00:01:46.000Z",
-            "summary": "Prime minister reiterates promise to offer every rough sleeper in England a route off the streets by 25 December Andy Burnham has reiterated his promise to offer every rough sleeper in England a route off the streets in ",
-            "imageUrl": "https://i.guim.co.uk/img/media/ef16d1afec48a6b4f1d3aeeab40207a4bbb1bae7/17_0_4163_3333/master/4163.jpg?width=140&quality=85&auto=format&fit=max&s=ec83660fd53fa0d625fe6ba0743e46c2",
-            "outletName": "The Guardian",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Andy Burnham's homelessness pledge is a sham while rough sleepers remain on our streets",
-            "url": "https://www.gbnews.com/opinion/andy-burnham-labour-homelessness-rough-sleepers-on-the-streets-james-price",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-22T14:57:15.000Z",
-            "summary": "We all know the difference between offering a child a sprout at Christmas and them eating one. Everyone except, apparently, Andy Burnham. Yesterday morning, Downing Street triumphantly announced that Burnham’s first-day ",
-            "imageUrl": "https://assets.rbl.ms/67641415/origin.png",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Government says councils confident they can offer rough sleepers route off street by Christmas",
-            "url": "https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-21T13:49:54.000Z",
-            "summary": "The data does not show how many people accepted offers or what they were offered.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c641/live/f308e820-fd0f-11f1-8905-05ea360dcf23.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/people/andy-burnham.jpg",
-            "position": "50% 10%",
-            "alt": "Andy Burnham",
-            "author": "Prime Minister's Office",
-            "licence": "OGL 3"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16377665/forgotten-Homeless-people-Andy-Burnhams-pledge-end-rough-sleeping-Christmas.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-christmas-message-homelessness-38007203",
-            "https://www.theguardian.com/society/2026/dec/24/burnham-homelessness-pledge-first-christmas-message",
-            "https://www.gbnews.com/politics/andy-burnham-christmas-message-homelessness",
-            "https://www.independent.co.uk/news/uk/politics/andy-burnham-christmas-message-homelessness-b3107573.html",
-            "https://www.gbnews.com/opinion/andy-burnham-labour-homelessness-rough-sleepers-on-the-streets-james-price",
-            "https://www.gbnews.com/politics/immigration-advice-sessions-count-support-rough-sleepers-andy-burnham-pledge",
-            "https://www.channel4.com/news/i-feel-safer-out-here-rough-sleeper-on-accommodation-offer",
-            "https://www.bbc.co.uk/news/articles/ckreed217w3zo?at_medium=RSS&at_campaign=rss",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-homelessness-christmas-day-37998231"
-          ]
-        },
-        {
-          "outlets": 6,
-          "reports": 10,
-          "left": {
-            "title": "Ben Jennings on King Charles’s reaction to Andy Burnham’s plan to abolish the House of Lords – cartoon",
-            "url": "https://www.theguardian.com/commentisfree/picture/2026/dec/21/ben-jennings-king-charles-andy-burnham-abolish-house-of-lords-cartoon",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-21T17:38:39.000Z",
-            "summary": "Continue reading...",
-            "imageUrl": "https://i.guim.co.uk/img/media/b0a07f60c241c42cf66603a1a3cd0566ee2081cf/0_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=f00fdec3a649577841402a33b2c15b59",
-            "outletName": "The Guardian",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "King ‘felt it was his duty to publicly question’ Burnham’s plan to abolish House of Lords after highly-unusual warning",
-            "url": "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
-            "outlet": "sun",
-            "publishedAt": "2026-12-18T21:05:36.000Z",
-            "summary": "KING Charles reportedly felt it was his constitutional duty to raise questions about the PMs proposal to scrap the House of Lords. It comes after the Prime Minister revealed his ten-year plan for Britain which detailed p",
-            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fbritains-king-charles-iii-looks-1130303765.jpg?quality%3D90%26strip%3Dall",
-            "outletName": "The Sun",
-            "bias": 6,
-            "lean": "right"
-          },
-          "title": {
-            "title": "PM says 'unauthorised briefings' against King over plans to scrap Lords must 'stop immediately'",
-            "url": "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
-            "outlet": "sky",
-            "publishedAt": "2026-12-19T12:06:00.000Z",
-            "summary": "\"Unauthorised briefings\" against the King must \"stop immediately\", the prime minister's spokesperson has said, as the row over Andy Burnham's plans to abolish the House of Lords intensified.",
-            "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-king-charles-andy-burnham_7424256.jpg?20261204141925",
-            "outletName": "Sky News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/downing-street.jpg",
-            "position": "50% 42%",
-            "alt": "",
-            "author": "Peter McDermott",
-            "licence": "CC BY-SA 2.0"
-          },
-          "urls": [
-            "https://www.gbnews.com/news/andy-burnham-lords-plan-fraught-with-danger",
-            "https://www.thesun.co.uk/news/41491998/andy-burnham-house-of-lords-lawyers-warning-democracy/",
-            "https://www.theguardian.com/commentisfree/picture/2026/dec/21/ben-jennings-king-charles-andy-burnham-abolish-house-of-lords-cartoon",
-            "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
-            "https://www.thesun.co.uk/news/41469922/andy-burnham-vows-action-king-attack-lords/",
-            "https://www.theguardian.com/commentisfree/picture/2026/dec/20/nicola-jennings-plans-scrap-house-of-lords-andy-burnham-king-charles-cartoon",
-            "https://www.thesun.co.uk/news/41461646/burnham-lords-palace-row-king-charles/",
-            "https://www.mirror.co.uk/news/politics/king-lords-burnham-briefing-row-37996235",
-            "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
-            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 4,
-          "left": {
-            "title": "Prime Minister urges change in male attitudes after Joanne Young case",
-            "url": "https://www.channel4.com/news/prime-minister-urges-change-in-male-attitudes-after-joanne-young-case",
-            "outlet": "channel4",
-            "publishedAt": "2026-12-22T18:42:43.000Z",
-            "summary": "Police investigating the drug rapes and sexual assaults of Joanne Young have appealed for help in finding a seventh suspect after a sixth man was jailed today.",
-            "outletName": "Channel 4 News",
-            "bias": -3,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Joanne Young's case exposes the depraved online world where women's rape is entertainment",
-            "url": "https://www.gbnews.com/opinion/joanne-young-women-rape-philip-young-life-sentence-abuse-cathy-larkman",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-23T14:02:15.000Z",
-            "summary": "No one can fail to be horrified by the case of Joanne Young. This 49-year-old mother of three was drugged and raped repeatedly over the course of 13 years at the hands of her then husband, Philip. The details which emerg",
-            "imageUrl": "https://assets.rbl.ms/68974908/origin.png",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Burnham says men and boys need to call out abuse after Joanne Young case",
-            "url": "https://www.bbc.co.uk/news/articles/cqpvv2mp9evvo?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-22T17:29:00.000Z",
-            "summary": "Rape Crisis warns that cases where women are drugged and abused are \"significantly more common than we previously thought\".",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e74d/live/d254d580-fde1-11f1-b2ba-512104b4ad08.png",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/westminster-dusk.jpg",
-            "position": "76% 50%",
-            "alt": "",
-            "author": "Diliff",
-            "licence": "CC BY-SA 2.5"
-          },
-          "urls": [
-            "https://www.gbnews.com/opinion/joanne-young-women-rape-philip-young-life-sentence-abuse-cathy-larkman",
-            "https://www.channel4.com/news/prime-minister-urges-change-in-male-attitudes-after-joanne-young-case",
-            "https://www.bbc.co.uk/news/articles/cqpvv2mp9evvo?at_medium=RSS&at_campaign=rss",
-            "https://www.ft.com/content/1824a69a-2830-424c-9299-ce818cebeee2?syn-25a6b1a6=1"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 4,
-          "left": {
-            "title": "Burnham to slash number of police forces in England and Wales",
-            "url": "https://www.independent.co.uk/news/uk/politics/andy-burnham-shabana-mahmood-police-forces-b3107460.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-23T10:53:51.000Z",
-            "summary": "It comes after Andy Burnham’s 10-year plan comitted to replacing ‘mismatched set of confused and overlapping services’",
-            "imageUrl": "https://static.independent.co.uk/2026/08/14/15/01M009M09RDGWP1GPTCD1CWREA.jpg?width=1200&auto=webp&trim=276%2C0%2C276%2C0",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Andy Burnham 'plans to slash police forces by almost half' in radical overhaul",
-            "url": "https://www.gbnews.com/politics/andy-burnham-plans-slash-police-forces-half",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-23T00:18:31.000Z",
-            "summary": "Andy Burnham plans to slash the number of police forces in England and Wales by almost half. The Prime Minister will reduce the 43 constabularies to a \"minimum of 20\" after a package of reforms is published in the new ye",
-            "imageUrl": "https://assets.rbl.ms/68986246/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/wales.jpg",
-            "position": "50% 55%",
-            "alt": "",
-            "author": "Osian Roberts",
-            "licence": "CC BY-SA 4.0"
-          },
-          "urls": [
-            "https://www.independent.co.uk/news/uk/politics/andy-burnham-shabana-mahmood-police-forces-b3107460.html",
-            "https://www.dailymail.com/news/article-16389569/Burnham-planning-halve-police-forces.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.mirror.co.uk/news/politics/police-cuts-burnham-mahmood-38005697",
-            "https://www.gbnews.com/politics/andy-burnham-plans-slash-police-forces-half"
-          ]
-        },
-        {
-          "outlets": 3,
-          "reports": 3,
-          "left": {
-            "title": "Andy Burnham compares giving children smartphones to handing them cigarettes",
-            "url": "https://www.mirror.co.uk/news/politics/andy-burnham-smartphones-like-cigarettes-38002513",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-22T10:33:51.000Z",
-            "summary": "The Prime Minister made the comparison while appearing on the parenting-themed comedy podcast Parenting Hell with Rob Beckett and Josh Widdicombe.",
-            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article38002586.ece/ALTERNATES/s615/0_Andy-Burnham-visit-to-Newham.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Giving a smartphone to a young child is like giving them a packet of cigarettes, Burnham claims",
-            "url": "https://www.dailymail.com/news/article-16389695/Giving-smartphone-young-child-like-giving-packet-cigarettes-Burnham-claims.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "outlet": "mail",
-            "publishedAt": "2026-12-23T01:19:30.000Z",
-            "summary": "The Prime Minister said he did not believe the mobiles were suitable for primary school pupils, who he said should be living and playing instead.",
-            "imageUrl": "https://i.dailymail.com/1s/2026/12/22/23/113240197-0-image-a-12_1797983169728.jpg",
-            "outletName": "Daily Mail",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": {
-            "title": "PM says smartphones for young children like giving them cigarettes",
-            "url": "https://www.bbc.co.uk/news/articles/crkgg98k2j7eo?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-22T11:33:04.000Z",
-            "summary": "Andy Burnham says new guidance will help parents who are facing pressure to buy their young children phones.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1e7d/live/614a2eb0-fe01-11f1-857b-116d6e26972c.jpg",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/westminster-above.jpg",
-            "position": "50% 40%",
-            "alt": "",
-            "author": "Colin",
-            "licence": "CC BY-SA 4.0"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16389695/Giving-smartphone-young-child-like-giving-packet-cigarettes-Burnham-claims.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.bbc.co.uk/news/articles/crkgg98k2j7eo?at_medium=RSS&at_campaign=rss",
-            "https://www.mirror.co.uk/news/politics/andy-burnham-smartphones-like-cigarettes-38002513"
-          ]
-        },
-        {
-          "outlets": 2,
-          "reports": 2,
-          "left": {
-            "title": "David Cameron spotted with masked Mexican wrestlers after watching match",
-            "url": "https://www.mirror.co.uk/news/politics/david-cameron-mexican-wrestling-pictures-38004147",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-22T15:31:50.000Z",
-            "summary": "A source close to the UK's Prime Minister from 2010 to 2016 joked that he went to the La Catedral de la Lucha Libre venue expecting 'Nine Lessons and Carols'.",
-            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article38004265.ece/ALTERNATES/s615/0_Wrestling-Stars-Of-The-Mexican-Lucha-Libre-Come-To-London.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Former Prime Minister David Cameron spotted enjoying Mexican wrestling match",
-            "url": "https://www.gbnews.com/sport/david-cameron-prime-minister-mexican-wrestling-match",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-22T21:47:21.000Z",
-            "summary": "Lord David Cameron, the former Prime Minister, was seen attending a lucha libre bout in the Mexican capital. He attended the Mexico City event with his family, and the organisers, Consejo Mundial de Lucha Libre (also kno",
-            "imageUrl": "https://assets.rbl.ms/68985590/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/london.jpg",
-            "position": "50% 50%",
-            "alt": "",
-            "author": "Diliff",
-            "licence": "CC BY 3.0"
-          },
-          "urls": [
-            "https://www.gbnews.com/sport/david-cameron-prime-minister-mexican-wrestling-match",
-            "https://www.mirror.co.uk/news/politics/david-cameron-mexican-wrestling-pictures-38004147"
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-12-24",
       "stories": [
@@ -2137,6 +1844,271 @@
           "urls": [
             "https://www.dailymail.com/news/article-16402487/Andy-Burnham-told-condemning-US-strikes-Cuba.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
             "https://www.channel4.com/news/strikes-on-cuba-violated-international-law-un-secretary-general-condemns-us-attack"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "stories": [
+        {
+          "outlets": 6,
+          "reports": 6,
+          "left": {
+            "title": "Reform UK unveils plan to axe BBC licence fee and sell Channel 4 in major media shake-up",
+            "url": "https://www.independent.co.uk/news/uk/politics/bbc-reform-farage-channel-4-licence-fee-b3110498.html",
+            "outlet": "independent",
+            "publishedAt": "2026-12-31T13:17:36.000Z",
+            "summary": "The party says the licence fee is ‘extorting millions of people in a cost-of-living crisis’",
+            "imageUrl": "https://static.independent.co.uk/2026/12/18/07/236c7a26f5eb73cf328e311cfe3bfa91Y29udGVudHNlYXJjaGFwaSwxNzk3NjYyOTg5-2.86698620.jpg?width=1200&auto=webp&crop=3%3A2",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Farage unveils Reform plan to scrap the BBC licence fee and pay for stripped-back broadcaster using £1 billion from sale of Channel 4 and subscriptions",
+            "url": "https://www.dailymail.com/news/article-16403621/Reform-unveils-plan-fund-basic-BBC-scrapping-licence-fee-using-1-billion-sale-Channel-4.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2026-12-31T15:18:21.000Z",
+            "summary": "The party has promised to scrap the licence fee to save families £150 a year, as well as to reform the public service broadcaster.",
+            "imageUrl": "https://i.dailymail.com/1s/2026/12/31/08/113359941-0-image-a-20_1798706773676.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Reform says it would sell Channel 4 to help fund stripped back BBC",
+            "url": "https://www.bbc.co.uk/news/articles/cm788e8ppjjxo?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-31T14:57:33.000Z",
+            "summary": "Nigel Farage's party wants to abolish the licence fee and stop government plans to charge every household an annual £150.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ea1e/live/304cac60-0451-11f2-b858-7d969661e661.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/people/nigel-farage.jpg",
+            "position": "50% 10%",
+            "alt": "Nigel Farage",
+            "author": "Laurie Noble",
+            "licence": "CC BY 3.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16403621/Reform-unveils-plan-fund-basic-BBC-scrapping-licence-fee-using-1-billion-sale-Channel-4.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.bbc.co.uk/news/articles/cm788e8ppjjxo?at_medium=RSS&at_campaign=rss",
+            "https://www.independent.co.uk/news/uk/politics/bbc-reform-farage-channel-4-licence-fee-b3110498.html",
+            "https://www.express.co.uk/news/politics/2278107/reform-reveal-plan-turn-one",
+            "https://www.gbnews.com/politics/nigel-farage-channel-4-bbc-tv-licence",
+            "https://www.thesun.co.uk/news/41568158/nigel-farage-axe-bbc-fee-sell-channel-4/"
+          ]
+        },
+        {
+          "outlets": 5,
+          "reports": 9,
+          "left": {
+            "title": "US Launches Illegal Attack Against Cuba",
+            "url": "https://novaramedia.com/2026/12/28/us-launches-illegal-attack-against-cuba/",
+            "outlet": "novara",
+            "publishedAt": "2026-12-28T10:35:48.000Z",
+            "summary": "The US has launched an unprovoked and illegal attack on Cuba with an airstrike targeting the Port of Havana. In a statement posted on his Truth Social site, US president Donald Trump confirmed the attack, writing: “At my",
+            "imageUrl": "https://novaramedia.com/wp-content/uploads/2026/12/Screenshot-2026-12-28-at-10.30.13-am-864x562.png",
+            "outletName": "Novara Media",
+            "bias": -9,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham FINALLY speaks out on Trump’s strikes against Cuba – hours after PM slammed for going AWOL",
+            "url": "https://www.thesun.co.uk/news/41538348/ed-miliband-uk-trump-cuba-strikes/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-29T11:23:35.000Z",
+            "summary": "ANDY Burnham yesterday issued a 30-word social media post refusing to back Donald Trump — 30 hours after the US President ordered strikes against Cuba. The Prime Minister, who has been accused of going missing on world a",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fnewspress-collage-qyhd810s9-1798546268230.jpg?quality%3D90%26strip%3Dall%261798546277%261798546277",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": {
+            "title": "UK 'can't support' US strikes on Cuba, says Burnham",
+            "url": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-29T15:51:58.000Z",
+            "summary": "The prime minister says the UK government has not seen evidence that would justify the US's military action.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/20f2/live/386033c0-0381-11f2-b462-6bbda1ac84cb.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/united-states.jpg",
+            "position": "50% 55%",
+            "alt": "",
+            "author": "Noclip",
+            "licence": "Public domain"
+          },
+          "urls": [
+            "https://www.mirror.co.uk/news/world-news/cuba-donald-trump-attack-updates-38016965",
+            "https://www.gbnews.com/news/us/cuba-us-bombing-united-nations-response-andy-burnham",
+            "https://www.mirror.co.uk/news/politics/donald-trump-cuba-strike-un-38021357",
+            "https://www.gbnews.com/opinion/andy-burnhams-cuba-comments-labour-left",
+            "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+            "https://www.thesun.co.uk/news/41538348/ed-miliband-uk-trump-cuba-strikes/",
+            "https://www.mirror.co.uk/news/politics/donald-trump-cuba-ed-miliband-38019357",
+            "https://www.thesun.co.uk/news/41535500/andy-burnham-awol-cuba-strike-food-video/",
+            "https://novaramedia.com/2026/12/28/us-launches-illegal-attack-against-cuba/"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 3,
+          "left": {
+            "title": "Burnham vows to continue cost of living support in New Year’s message as Britons face soaring energy bills",
+            "url": "https://www.independent.co.uk/news/uk/politics/burnham-badenoch-farage-new-year-b3110727.html",
+            "outlet": "independent",
+            "publishedAt": "2027-01-01T00:14:06.000Z",
+            "summary": "No mention of Brexit in prime minister’s 1 January address as Nigel Farage predicts chances of a 2027 general election have fallen",
+            "imageUrl": "https://static.independent.co.uk/2026/12/31/14/03/EMBARGOED-TO-0001-FRIDAY-JANUARY-1-66b5fd87.jpeg?width=1200&auto=webp&trim=0%2C0%2C1%2C0",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham hails £2 bus cap and £100 energy support in New Year's message... but doesn't mention Brexit or small boats crisis",
+            "url": "https://www.gbnews.com/politics/andy-burnham-bus-cap-energy-support-new-year",
+            "outlet": "gbnews",
+            "publishedAt": "2027-01-01T00:01:04.000Z",
+            "summary": "Andy Burnham has hailed the £2 cap on single bus fares and £100 support for energy bills in his New Year's message to the nation. The Prime Minister, who delivered his message from Downing Street, opened by discussing hi",
+            "imageUrl": "https://assets.rbl.ms/69052669/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/energy.jpg",
+            "position": "50% 50%",
+            "alt": "",
+            "author": "Original: Andy Dingley ; Edit: Muhammad",
+            "licence": "CC BY-SA 3.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16404555/Is-Andy-Burnhams-lacklustre-New-Years-message-nation-ignores-tax-defence-migration.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.independent.co.uk/news/uk/politics/burnham-badenoch-farage-new-year-b3110727.html",
+            "https://www.gbnews.com/politics/andy-burnham-bus-cap-energy-support-new-year"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 3,
+          "left": {
+            "title": "Donald Trump reportedly meets with officials to discuss fresh military strikes on Iran",
+            "url": "https://www.channel4.com/news/donald-trump-reportedly-meets-with-officials-to-discuss-fresh-military-strikes-on-iran",
+            "outlet": "channel4",
+            "publishedAt": "2026-12-31T16:48:45.000Z",
+            "summary": "US President Donald Trump has reportedly met top administration officials at Mar-a-Lago to discuss whether to launch fresh military strikes on Iran.",
+            "outletName": "Channel 4 News",
+            "bias": -3,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Donald Trump says Iran could have provided 'powerful' weapons to Cuba with Mar-a-Lago KEY target",
+            "url": "https://www.gbnews.com/politics/us/donald-trump-iran-very-powerful-weapons-cuba",
+            "outlet": "gbnews",
+            "publishedAt": "2026-12-30T03:47:15.000Z",
+            "summary": "Donald Trump has warned that Iran may have supplied \"very powerful\" weapons to the Cuban regime amid intelligence suggesting his Mar-a-Lago residence in Florida could have been a target. Sitting just 242 miles from Cuba'",
+            "imageUrl": "https://assets.rbl.ms/69045674/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/iran.jpg",
+            "position": "50% 50%",
+            "alt": "",
+            "author": "Bernard Gagnon",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.gbnews.com/news/us/donald-trump-cuba-bombing-cia-report-leaked",
+            "https://www.channel4.com/news/donald-trump-reportedly-meets-with-officials-to-discuss-fresh-military-strikes-on-iran",
+            "https://www.gbnews.com/politics/us/donald-trump-iran-very-powerful-weapons-cuba"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 3,
+          "left": {
+            "title": "No10 rubbishes 'nonsense' Larry the Cat claim as Andy Burnham prepares for dog arrival",
+            "url": "https://www.mirror.co.uk/news/politics/larry-the-cat-andy-burnham-38020359",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-29T13:39:37.000Z",
+            "summary": "No10 has said reports that Andy Burnham is waiting for Larry to die before bringing his dog to Downing Street are \"nonsense\" - and said the chief mouser is in good health",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article36725359.ece/ALTERNATES/s615/2_Campaign-Launches-to-Become-Next-UK-Prime-Minister.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham is NOT waiting for 19-year-old Larry the cat to die so he can move his dog in, claim No10",
+            "url": "https://www.thesun.co.uk/news/41550876/andy-burnham-larry-the-cat-dog/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-29T23:46:15.000Z",
+            "summary": "DOWNING Street has denied Andy Burnham is waiting for 19-year-old Larry the cat to die so he can move his dog in. The Prime Minister has raised concerns that Axel, a white bichon-poo, could spook the tabby. A source said",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fcrop-41553949.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/people/andy-burnham.jpg",
+            "position": "50% 10%",
+            "alt": "Andy Burnham",
+            "author": "Prime Minister's Office",
+            "licence": "OGL 3"
+          },
+          "urls": [
+            "https://www.thesun.co.uk/news/41560278/burnham-mocked-larry-cat-downing-street-dog-row/",
+            "https://www.thesun.co.uk/news/41550876/andy-burnham-larry-the-cat-dog/",
+            "https://www.mirror.co.uk/news/politics/larry-the-cat-andy-burnham-38020359"
+          ]
+        },
+        {
+          "outlets": 2,
+          "reports": 2,
+          "left": {
+            "title": "Burnham calls US strikes on Cuba ‘concerning’",
+            "url": "https://www.channel4.com/news/burnham-calls-us-strikes-on-cuba-concerning",
+            "outlet": "channel4",
+            "publishedAt": "2026-12-28T17:29:11.000Z",
+            "summary": "The UK government has said it is \"concerned\" about the Cuba strike - saying it was \"vital to uphold international law\" and avoid any further escalation.",
+            "outletName": "Channel 4 News",
+            "bias": -3,
+            "lean": "left"
+          },
+          "right": {
+            "title": "No10 ‘concerned’ over Trump’s Cuba strike as Burnham faces pressure from Labour left to condemn blitz on communist state",
+            "url": "https://www.thesun.co.uk/news/41532833/no10-concerned-trump-cuba-strike/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-28T13:15:04.000Z",
+            "summary": "DOWNING Street expressed “concern” over Donald Trump’s decision to launch air strikes on Cuba. No10 said it was not involved in the operation and remained “focused on avoiding further escalation in the region” - with the",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fcrop-41532979.jpg?quality%3D90%26strip%3Dall",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.channel4.com/news/burnham-calls-us-strikes-on-cuba-concerning",
+            "https://www.thesun.co.uk/news/41532833/no10-concerned-trump-cuba-strike/"
           ]
         }
       ]
