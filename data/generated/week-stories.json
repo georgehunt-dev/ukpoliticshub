@@ -1,302 +1,6 @@
 {
-  "updatedAt": "2027-01-01T01:55:49.733Z",
+  "updatedAt": "2027-01-02T01:59:59.378Z",
   "nights": [
-    {
-      "date": "2026-12-24",
-      "stories": [
-        {
-          "outlets": 6,
-          "reports": 6,
-          "left": {
-            "title": "Russia summons former UK defence secretary Ben Wallace to military court",
-            "url": "https://www.theguardian.com/uk-news/2026/dec/24/russia-summons-former-uk-defence-secretary-ben-wallace-to-military-court",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-24T09:55:17.000Z",
-            "summary": "Wallace says charge of ‘assisting terrorism’ is part of ‘rather desperate’ attempt to intimidate political opponents The former defence secretary Sir Ben Wallace said he had been told that he was scheduled to appear in a",
-            "imageUrl": "https://i.guim.co.uk/img/media/f4f14aa547902e966e8635984e44ba5c3e34edbb/543_40_1921_1537/master/1921.jpg?width=140&quality=85&auto=format&fit=max&s=cb7cf7794f663c4f98f25d34b0b92485",
-            "outletName": "The Guardian",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Vladimir Putin 'charges former defence secretary Sir Ben Wallace with terrorism'",
-            "url": "https://www.gbnews.com/politics/vladimir-putin-charges-defence-secretary-sir-ben-wallace-terrorism",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-24T11:51:53.000Z",
-            "summary": "Sir Ben Wallace has been placed on trial in absentia by Russia on a terrorism charge. The former Defence Secretary is due to face an accusation of \"assisting terrorist activity\" at a hearing held at Moscow's Second Weste",
-            "imageUrl": "https://assets.rbl.ms/68997656/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Ben Wallace charged with terrorism by Russian military court",
-            "url": "https://www.ft.com/content/900c0e89-e095-4477-be4b-9501f0d013c0?syn-25a6b1a6=1",
-            "outlet": "ft",
-            "publishedAt": "2026-12-24T13:15:02.000Z",
-            "summary": "Former UK defence secretary is accused in absentia of ‘assisting terrorist activity’",
-            "outletName": "Financial Times",
-            "bias": 1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/russia.jpg",
-            "position": "50% 12%",
-            "alt": "",
-            "author": "Jorge Láscar from Melbourne, Australia",
-            "licence": "CC BY 2.0"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16392677/Russia-putting-trial-terrorism-Xmas-Eve-shows-desperate-Putin-says-Tory-ex-minister-Ben-Wallace-warns-Kremlin-step-attacks-West-2027.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.independent.co.uk/news/uk/politics/ben-wallace-putin-moscow-ukraine-war-b3108056.html",
-            "https://www.ft.com/content/900c0e89-e095-4477-be4b-9501f0d013c0?syn-25a6b1a6=1",
-            "https://www.gbnews.com/politics/vladimir-putin-charges-defence-secretary-sir-ben-wallace-terrorism",
-            "https://www.mirror.co.uk/news/politics/vladimir-putin-ben-wallace-terrorism-38009852",
-            "https://www.theguardian.com/uk-news/2026/dec/24/russia-summons-former-uk-defence-secretary-ben-wallace-to-military-court"
-          ]
-        },
-        {
-          "outlets": 5,
-          "reports": 9,
-          "left": {
-            "title": "Nicola Jennings on plans to scrap the House of Lords – cartoon",
-            "url": "https://www.theguardian.com/commentisfree/picture/2026/dec/20/nicola-jennings-plans-scrap-house-of-lords-andy-burnham-king-charles-cartoon",
-            "outlet": "guardian",
-            "publishedAt": "2026-12-20T16:35:23.000Z",
-            "summary": "Continue reading...",
-            "imageUrl": "https://i.guim.co.uk/img/media/f9b9e3fdded65a7a6874ce4c7f229fd6bfb69ff8/0_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=57b9bab9c4730ff6020308015233b661",
-            "outletName": "The Guardian",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Burnham’s plan to axe House of Lords could hammer Brits with £138m bill & make democracy ‘unworkable’",
-            "url": "https://www.thesun.co.uk/news/41491998/andy-burnham-house-of-lords-lawyers-warning-democracy/",
-            "outlet": "sun",
-            "publishedAt": "2026-12-23T13:22:11.000Z",
-            "summary": "ANDY Burnham’s plans to scrap the House of Lords could saddle taxpayers with an extra £138million bill a year, experts have warned. Leading lawyers also fear replacing peers with elected senators could make parliamentary",
-            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2FDD-17-12-burnham-lords_COMP.jpg?quality%3D90%26strip%3Dall",
-            "outletName": "The Sun",
-            "bias": 6,
-            "lean": "right"
-          },
-          "title": {
-            "title": "PM says 'unauthorised briefings' against King over plans to scrap Lords must 'stop immediately'",
-            "url": "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
-            "outlet": "sky",
-            "publishedAt": "2026-12-19T12:06:00.000Z",
-            "summary": "\"Unauthorised briefings\" against the King must \"stop immediately\", the prime minister's spokesperson has said, as the row over Andy Burnham's plans to abolish the House of Lords intensified.",
-            "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-king-charles-andy-burnham_7424256.jpg?20261204141925",
-            "outletName": "Sky News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/downing-street.jpg",
-            "position": "50% 42%",
-            "alt": "",
-            "author": "Peter McDermott",
-            "licence": "CC BY-SA 2.0"
-          },
-          "urls": [
-            "https://www.gbnews.com/news/andy-burnham-lords-plan-fraught-with-danger",
-            "https://www.thesun.co.uk/news/41491998/andy-burnham-house-of-lords-lawyers-warning-democracy/",
-            "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o?at_medium=RSS&at_campaign=rss",
-            "https://www.thesun.co.uk/news/41469922/andy-burnham-vows-action-king-attack-lords/",
-            "https://www.theguardian.com/commentisfree/picture/2026/dec/20/nicola-jennings-plans-scrap-house-of-lords-andy-burnham-king-charles-cartoon",
-            "https://www.thesun.co.uk/news/41461646/burnham-lords-palace-row-king-charles/",
-            "https://news.sky.com/story/burnham-defends-plans-to-abolish-house-of-lords-as-rift-with-palace-denied-13625580",
-            "https://www.thesun.co.uk/news/41439731/king-questions-burnham-lords-plan/",
-            "https://www.thesun.co.uk/news/41431941/burnham-tax-rises-tv-levy/"
-          ]
-        },
-        {
-          "outlets": 5,
-          "reports": 9,
-          "left": {
-            "title": "Ex-defence minister Al Carns hits out at people behind ‘gut-wrenching’ theft of medals as £50k reward offered",
-            "url": "https://www.independent.co.uk/news/uk/home-news/al-carns-plea-medals-watches-burgled-b3108016.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-24T14:42:59.000Z",
-            "summary": "Former armed forces minister says he believes burglary of his Poole home was ‘a targeted job’",
-            "imageUrl": "https://static.independent.co.uk/2026/12/23/15/12/carns-medals-742bcf71.jpeg?width=1200&auto=webp&trim=0%2C0%2C0%2C0",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Massive £50,000 reward offered in hunt for Al Carns military medal thieves as police issue statement",
-            "url": "https://www.gbnews.com/politics/al-carns-reward-offered-former-labour-mp-military-medal-thieves-police-issue-statement",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-24T09:25:44.000Z",
-            "summary": "A former member of the House of Lords has offered a huge £50,000 reward for the return of Al Carns' military medals after the Labour MP was burgled at his home. Mr Carns revealed on social media yesterday thieves had bro",
-            "imageUrl": "https://assets.rbl.ms/68997009/origin.jpg",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "£50k reward offered in hunt for ex-minister's stolen medals",
-            "url": "https://www.bbc.co.uk/news/articles/cv5yy3y80l40o?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-24T06:08:43.000Z",
-            "summary": "Al Carns says his Distinguished Service Order (DSO), Military Cross, and OBE were taken.",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/05e8/live/06c4d430-fee3-11f1-9964-5fae67907ab3.png",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/royal-navy.jpg",
-            "position": "50% 55%",
-            "alt": "",
-            "author": "LA(Phot) Owen King",
-            "licence": "OGL v1.0"
-          },
-          "urls": [
-            "https://www.express.co.uk/news/politics/2276901/Al-Carns-war-medals-Labour-thieves-Dorset-military-cross",
-            "https://www.independent.co.uk/news/uk/home-news/al-carns-plea-medals-watches-burgled-b3108016.html",
-            "https://www.bbc.co.uk/news/articles/c63rrxpgqpnro?at_medium=RSS&at_campaign=rss",
-            "https://www.dailymail.com/news/article-16392615/Al-Carns-Christmas-ruined-military-medals-home-burglary.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.gbnews.com/politics/al-carns-reward-offered-former-labour-mp-military-medal-thieves-police-issue-statement",
-            "https://www.bbc.co.uk/news/articles/cv5yy3y80l40o?at_medium=RSS&at_campaign=rss",
-            "https://www.dailymail.com/news/article-16391163/Al-Carns-reveals-military-medals-stolen-home-burglary.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.gbnews.com/politics/al-carns-medals-stolen-labour-chirsmtas",
-            "https://www.gbnews.com/politics/al-carns-war-veteran-labour-mp-medals-stolen-from-home-days-before-christmas"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 5,
-          "left": {
-            "title": "Brits need to have more babies to tackle birth rate crisis, says Bridget Phillipson",
-            "url": "https://www.mirror.co.uk/news/politics/bridget-phillipson-birth-rate-babies-38009449",
-            "outlet": "mirror",
-            "publishedAt": "2026-12-24T07:59:13.000Z",
-            "summary": "Women and Equalities minister Bridget Phillipson said the record low birth-rate is having an impact across society, after experts warned the UK will be reliant on migration for decades to sustain an ageing population",
-            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article11096741.ece/ALTERNATES/s615/0_Newborn-baby-crying.jpg",
-            "outletName": "Daily Mirror",
-            "bias": -6,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Labour Cabinet Minister Bridget Phillipson says Brits must have more babies",
-            "url": "https://www.express.co.uk/news/politics/2276746/labour-cabinet-minister-bridget-phillipson",
-            "outlet": "express",
-            "publishedAt": "2026-12-24T08:31:00.000Z",
-            "summary": "Low birth rate is 'a real worry'",
-            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2276746_1.jpg",
-            "outletName": "Daily Express",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/people/bridget-phillipson.jpg",
-            "position": "50% 10%",
-            "alt": "Bridget Phillipson",
-            "author": "©House of Commons",
-            "licence": "CC BY 3.0"
-          },
-          "urls": [
-            "https://www.theguardian.com/money/2026/dec/24/bridget-phillipson-women-more-babies-better-conditions-for-parents-parental-leave-birthrates",
-            "https://www.theguardian.com/politics/live/2026/dec/24/bridget-phillipson-says-it-should-be-easier-for-women-to-have-more-babies-uk-politics-live",
-            "https://www.express.co.uk/news/politics/2276746/labour-cabinet-minister-bridget-phillipson",
-            "https://www.mirror.co.uk/news/politics/bridget-phillipson-birth-rate-babies-38009449",
-            "https://www.gbnews.com/politics/labour-minister-national-imperative-british-women-have-more-children"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 4,
-          "left": {
-            "title": "Burnham hits back at Milei in Christmas message for Falklands: ‘Your islands will remain British’",
-            "url": "https://www.independent.co.uk/news/uk/politics/javier-milei-donald-trump-falklands-argentina-uk-b3108124.html",
-            "outlet": "independent",
-            "publishedAt": "2026-12-24T21:46:14.000Z",
-            "summary": "Argentina’s president takes aim at Britain as he says he will recover islands",
-            "imageUrl": "https://static.independent.co.uk/2026/04/24/11/2264666710.jpg?width=1200&auto=webp&crop=3%3A2",
-            "outletName": "The Independent",
-            "bias": -4,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Burnham says the Falklands 'will remain British as long as you want them to be' in Christmas message to islanders",
-            "url": "https://www.dailymail.com/news/article-16393433/Burnham-says-Falklands-remain-British-long-you-want-Christmas-message-islanders.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "outlet": "mail",
-            "publishedAt": "2026-12-24T23:14:48.000Z",
-            "summary": "The Prime Minister told the Falkland Islanders that the 'UK's complete and unwavering commitment to...the people of the Falkland Islands' was always certain.",
-            "imageUrl": "https://i.dailymail.com/1s/2026/12/24/22/113273499-0-image-a-6_1798150682719.jpg",
-            "outletName": "Daily Mail",
-            "bias": 7,
-            "lean": "right"
-          },
-          "title": null,
-          "picture": {
-            "file": "/img/photos/westminster-dusk.jpg",
-            "position": "76% 50%",
-            "alt": "",
-            "author": "Diliff",
-            "licence": "CC BY-SA 2.5"
-          },
-          "urls": [
-            "https://www.dailymail.com/news/article-16393433/Burnham-says-Falklands-remain-British-long-you-want-Christmas-message-islanders.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-            "https://www.independent.co.uk/news/uk/politics/javier-milei-donald-trump-falklands-argentina-uk-b3108124.html",
-            "https://www.gbnews.com/politics/andy-burnham-hits-back-argentina-javier-milei-falklands-threat",
-            "https://www.mirror.co.uk/news/politics/falklands-argentina-uk-milei-trump-38011401"
-          ]
-        },
-        {
-          "outlets": 4,
-          "reports": 4,
-          "left": {
-            "title": "Prime Minister urges change in male attitudes after Joanne Young case",
-            "url": "https://www.channel4.com/news/prime-minister-urges-change-in-male-attitudes-after-joanne-young-case",
-            "outlet": "channel4",
-            "publishedAt": "2026-12-22T18:42:43.000Z",
-            "summary": "Police investigating the drug rapes and sexual assaults of Joanne Young have appealed for help in finding a seventh suspect after a sixth man was jailed today.",
-            "outletName": "Channel 4 News",
-            "bias": -3,
-            "lean": "left"
-          },
-          "right": {
-            "title": "Joanne Young's case exposes the depraved online world where women's rape is entertainment",
-            "url": "https://www.gbnews.com/opinion/joanne-young-women-rape-philip-young-life-sentence-abuse-cathy-larkman",
-            "outlet": "gbnews",
-            "publishedAt": "2026-12-23T14:02:15.000Z",
-            "summary": "No one can fail to be horrified by the case of Joanne Young. This 49-year-old mother of three was drugged and raped repeatedly over the course of 13 years at the hands of her then husband, Philip. The details which emerg",
-            "imageUrl": "https://assets.rbl.ms/68974908/origin.png",
-            "outletName": "GB News",
-            "bias": 8,
-            "lean": "right"
-          },
-          "title": {
-            "title": "Burnham says men and boys need to call out abuse after Joanne Young case",
-            "url": "https://www.bbc.co.uk/news/articles/cqpvv2mp9evvo?at_medium=RSS&at_campaign=rss",
-            "outlet": "bbc",
-            "publishedAt": "2026-12-22T17:29:00.000Z",
-            "summary": "Rape Crisis warns that cases where women are drugged and abused are \"significantly more common than we previously thought\".",
-            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e74d/live/d254d580-fde1-11f1-b2ba-512104b4ad08.png",
-            "outletName": "BBC News",
-            "bias": -1,
-            "lean": "centre"
-          },
-          "picture": {
-            "file": "/img/photos/westminster-above.jpg",
-            "position": "50% 40%",
-            "alt": "",
-            "author": "Colin",
-            "licence": "CC BY-SA 4.0"
-          },
-          "urls": [
-            "https://www.gbnews.com/opinion/joanne-young-women-rape-philip-young-life-sentence-abuse-cathy-larkman",
-            "https://www.channel4.com/news/prime-minister-urges-change-in-male-attitudes-after-joanne-young-case",
-            "https://www.bbc.co.uk/news/articles/cqpvv2mp9evvo?at_medium=RSS&at_campaign=rss",
-            "https://www.ft.com/content/1824a69a-2830-424c-9299-ce818cebeee2?syn-25a6b1a6=1"
-          ]
-        }
-      ]
-    },
     {
       "date": "2026-12-25",
       "stories": [
@@ -2109,6 +1813,246 @@
           "urls": [
             "https://www.channel4.com/news/burnham-calls-us-strikes-on-cuba-concerning",
             "https://www.thesun.co.uk/news/41532833/no10-concerned-trump-cuba-strike/"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "stories": [
+        {
+          "outlets": 6,
+          "reports": 6,
+          "left": {
+            "title": "Nigel Farage marries long-term partner Laure Ferrari in surprise ceremony on New Year’s Eve",
+            "url": "https://www.independent.co.uk/news/uk/politics/nigel-farage-wedding-laure-ferrari-new-years-eve-b3111116.html",
+            "outlet": "independent",
+            "publishedAt": "2027-01-01T18:03:31.000Z",
+            "summary": "The couple have been in a relationship for around a decade",
+            "imageUrl": "https://static.independent.co.uk/2027/01/01/16/01MB90AEDN8416FPNNHBSNGDB6.jpg?width=1200&auto=webp&trim=0%2C0%2C0%2C0",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Nigel Farage marries French politician Laure Ferrari in secret ceremony on New Year’s Eve",
+            "url": "https://www.gbnews.com/politics/nigel-farage-secret-wedding-ceremony-laure-ferrari",
+            "outlet": "gbnews",
+            "publishedAt": "2027-01-01T14:08:07.000Z",
+            "summary": "Nigel Farage has married his long-term girlfriend Laure Ferrari in a secret wedding ceremony on New Year's Eve. The Reform UK leader tied the knot with the 47-year-old French politician at a country estate in Essex, just",
+            "imageUrl": "https://assets.rbl.ms/69059956/origin.png",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": {
+            "title": "Nigel Farage marries long-term partner Laure Ferrari",
+            "url": "https://www.bbc.co.uk/news/articles/c6pww7dl7ldgo?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2027-01-01T19:33:30.000Z",
+            "summary": "The couple have been in a relationship for a number of years but had not previously announced their engagement.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/72a4/live/aa5127d0-0612-11f2-9442-7bcd45367936.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/people/nigel-farage.jpg",
+            "position": "50% 10%",
+            "alt": "Nigel Farage",
+            "author": "Laurie Noble",
+            "licence": "CC BY 3.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16405727/Nigel-Farage-62-marries-French-girlfriend-Laure-Ferrari-47-surprise-New-Year-ceremony.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.bbc.co.uk/news/articles/c6pww7dl7ldgo?at_medium=RSS&at_campaign=rss",
+            "https://www.independent.co.uk/news/uk/politics/nigel-farage-wedding-laure-ferrari-new-years-eve-b3111116.html",
+            "https://www.theguardian.com/politics/2027/jan/01/nigel-farage-marries-laure-ferrari-george-cottrell-best-man",
+            "https://www.express.co.uk/news/politics/2278402/nigel-farage-marries-laure-ferrari-secret-wedding",
+            "https://www.gbnews.com/politics/nigel-farage-secret-wedding-ceremony-laure-ferrari"
+          ]
+        },
+        {
+          "outlets": 5,
+          "reports": 7,
+          "left": {
+            "title": "Donald Trump reportedly meets with officials to discuss fresh military strikes on Iran",
+            "url": "https://www.channel4.com/news/donald-trump-reportedly-meets-with-officials-to-discuss-fresh-military-strikes-on-iran",
+            "outlet": "channel4",
+            "publishedAt": "2026-12-31T16:48:45.000Z",
+            "summary": "US President Donald Trump has reportedly met top administration officials at Mar-a-Lago to discuss whether to launch fresh military strikes on Iran.",
+            "outletName": "Channel 4 News",
+            "bias": -3,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Andy Burnham urged Donald Trump to consider 'alternatives to military action' on Iran",
+            "url": "https://www.dailymail.com/news/article-16406055/Britain-evacuates-staff-Iran-Donald-Trump-teases-US-strikes.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "outlet": "mail",
+            "publishedAt": "2027-01-02T00:32:56.000Z",
+            "summary": "Britain urgently removed embassy staff in Tehran, while the Foreign Office updated its travel advice amid fears US President Donald Trump could carry out fresh strikes on the Islamic Republic.",
+            "imageUrl": "https://i.dailymail.com/1s/2027/01/01/22/113386163-0-image-a-13_1798841026843.jpg",
+            "outletName": "Daily Mail",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": {
+            "title": "UK withdraws diplomats from Iran as fears rise of new US military strikes",
+            "url": "https://www.ft.com/content/fa0f9e88-429f-482d-9386-7221529e1506?syn-25a6b1a6=1",
+            "outlet": "ft",
+            "publishedAt": "2027-01-01T18:47:19.000Z",
+            "summary": "Donald Trump has been weighing renewed attacks against the Islamic republic",
+            "outletName": "Financial Times",
+            "bias": 1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/iran.jpg",
+            "position": "50% 50%",
+            "alt": "",
+            "author": "Bernard Gagnon",
+            "licence": "CC BY-SA 4.0"
+          },
+          "urls": [
+            "https://www.dailymail.com/news/article-16406055/Britain-evacuates-staff-Iran-Donald-Trump-teases-US-strikes.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+            "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+            "https://www.gbnews.com/news/iran-war-donald-trump-israel-us-andy-burnham-tehran",
+            "https://www.gbnews.com/news/world/iran-donald-trump-strikes-andy-burnham-talks",
+            "https://www.ft.com/content/fa0f9e88-429f-482d-9386-7221529e1506?syn-25a6b1a6=1",
+            "https://www.gbnews.com/news/world/iran-british-embassy-evacuated-us-strikes-donald-trump",
+            "https://www.channel4.com/news/donald-trump-reportedly-meets-with-officials-to-discuss-fresh-military-strikes-on-iran"
+          ]
+        },
+        {
+          "outlets": 5,
+          "reports": 5,
+          "left": {
+            "title": "UK bans sale of cigarettes and other tobacco products to anyone born after 2008",
+            "url": "https://www.theguardian.com/society/2027/jan/01/uk-new-smoking-tobacco-ban-sales-anyone-born-after-2008",
+            "outlet": "guardian",
+            "publishedAt": "2027-01-01T05:00:10.000Z",
+            "summary": "Health leaders and politicians hail landmark law designed to create country’s first smoke-free generation The UK has permanently banned the sale or supply of cigarettes to anyone born after 2008 in a landmark moment for ",
+            "imageUrl": "https://i.guim.co.uk/img/media/c03d132e8ab9b1ec9f0165ccbcbc49fb9858ccf8/695_0_3542_2832/master/3542.jpg?width=140&quality=85&auto=format&fit=max&s=f46fab0e61f1d18b29667c8578675fbb",
+            "outletName": "The Guardian",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Smoking ban comes into force as anyone born after 2008 can never legally buy cigarettes",
+            "url": "https://www.express.co.uk/news/politics/2278322/generational-smoking-ban-comes-into-force",
+            "outlet": "express",
+            "publishedAt": "2027-01-01T09:35:00.000Z",
+            "summary": "Shops are now banned for life from selling tobacco to anyone born on or after January 1, 2009, as critics warn of a black market boom",
+            "imageUrl": "https://cdn.images.express.co.uk/img/dynamic/139/590x/2278322_1.jpg",
+            "outletName": "Daily Express",
+            "bias": 7,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/downing-street.jpg",
+            "position": "50% 42%",
+            "alt": "",
+            "author": "Peter McDermott",
+            "licence": "CC BY-SA 2.0"
+          },
+          "urls": [
+            "https://www.channel4.com/news/uk-law-bans-sale-of-cigarettes-and-tobacco-to-under-18s-from-today",
+            "https://www.express.co.uk/news/politics/2278322/generational-smoking-ban-comes-into-force",
+            "https://www.theguardian.com/society/2027/jan/01/uk-new-smoking-tobacco-ban-sales-anyone-born-after-2008",
+            "https://www.mirror.co.uk/news/health/smoking-ban-tobacco-uk-18-38026810",
+            "https://www.dailymail.com/news/article-16403847/new-years-day-2027-laws-labour-britain.html?ns_mchannel=rss&ns_campaign=1490&ito=1490"
+          ]
+        },
+        {
+          "outlets": 4,
+          "reports": 6,
+          "left": {
+            "title": "World leaders turn against isolated Donald Trump after Cuba strikes",
+            "url": "https://www.mirror.co.uk/news/politics/donald-trump-cuba-strike-un-38021357",
+            "outlet": "mirror",
+            "publishedAt": "2026-12-29T19:30:00.000Z",
+            "summary": "Prime Minister Andy Burnham said Britain could not support Donald Trump's bombing of a naval shipyard in Havana on December 28, which has triggered global condemnation",
+            "imageUrl": "https://i2-prod.mirror.co.uk/incoming/article38021704.ece/ALTERNATES/s615/4_US-Cuba-Trump-26362609180485.jpg",
+            "outletName": "Daily Mirror",
+            "bias": -6,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Burnham FINALLY speaks out on Trump’s strikes against Cuba – hours after PM slammed for going AWOL",
+            "url": "https://www.thesun.co.uk/news/41538348/ed-miliband-uk-trump-cuba-strikes/",
+            "outlet": "sun",
+            "publishedAt": "2026-12-29T11:23:35.000Z",
+            "summary": "ANDY Burnham yesterday issued a 30-word social media post refusing to back Donald Trump — 30 hours after the US President ordered strikes against Cuba. The Prime Minister, who has been accused of going missing on world a",
+            "imageUrl": "https://www.thesun.co.uk/wp-content%2Fuploads%2F2026%2F12%2Fnewspress-collage-qyhd810s9-1798546268230.jpg?quality%3D90%26strip%3Dall%261798546277%261798546277",
+            "outletName": "The Sun",
+            "bias": 6,
+            "lean": "right"
+          },
+          "title": {
+            "title": "UK 'can't support' US strikes on Cuba, says Burnham",
+            "url": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+            "outlet": "bbc",
+            "publishedAt": "2026-12-29T15:51:58.000Z",
+            "summary": "The prime minister says the UK government has not seen evidence that would justify the US's military action.",
+            "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/20f2/live/386033c0-0381-11f2-b462-6bbda1ac84cb.jpg",
+            "outletName": "BBC News",
+            "bias": -1,
+            "lean": "centre"
+          },
+          "picture": {
+            "file": "/img/photos/united-states.jpg",
+            "position": "50% 55%",
+            "alt": "",
+            "author": "Noclip",
+            "licence": "Public domain"
+          },
+          "urls": [
+            "https://www.mirror.co.uk/news/world-news/cuba-donald-trump-attack-updates-38016965",
+            "https://www.mirror.co.uk/news/politics/donald-trump-cuba-strike-un-38021357",
+            "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+            "https://www.thesun.co.uk/news/41538348/ed-miliband-uk-trump-cuba-strikes/",
+            "https://www.thesun.co.uk/news/41535500/andy-burnham-awol-cuba-strike-food-video/",
+            "https://novaramedia.com/2026/12/28/us-launches-illegal-attack-against-cuba/"
+          ]
+        },
+        {
+          "outlets": 3,
+          "reports": 3,
+          "left": {
+            "title": "Cost of living to rise £1,100 in 2027 creating New Year headache for Burnham",
+            "url": "https://www.independent.co.uk/news/uk/politics/cost-of-living-inflation-andy-burnham-new-year-b3111000.html",
+            "outlet": "independent",
+            "publishedAt": "2027-01-01T12:33:35.000Z",
+            "summary": "The prime minister has said he wants to create ‘breathing space’ for Britons but new analysis shows the scale of the task he has on his hands",
+            "imageUrl": "https://static.independent.co.uk/2026/12/31/22/9ae5e8cc85bc87b86977592e3b08825fY29udGVudHNlYXJjaGFwaSwxNzk4NzM5MTY1-2.85382580.jpg?width=1200&auto=webp&crop=3%3A2",
+            "outletName": "The Independent",
+            "bias": -4,
+            "lean": "left"
+          },
+          "right": {
+            "title": "Britons facing £1,100 increase in living costs thanks to rising food prices and higher energy bills",
+            "url": "https://www.gbnews.com/money/britons-facing-rising-food-prices-energy-bills",
+            "outlet": "gbnews",
+            "publishedAt": "2027-01-01T04:23:54.000Z",
+            "summary": "Households across Britain have been warned to brace for a £1,100 rise in their cost of living in 2027, according to new PwC analysis. The consultancy's calculations, reported by The Times, point to rising energy and food",
+            "imageUrl": "https://assets.rbl.ms/69056249/origin.jpg",
+            "outletName": "GB News",
+            "bias": 8,
+            "lean": "right"
+          },
+          "title": null,
+          "picture": {
+            "file": "/img/photos/westminster-dusk.jpg",
+            "position": "76% 50%",
+            "alt": "",
+            "author": "Diliff",
+            "licence": "CC BY-SA 2.5"
+          },
+          "urls": [
+            "https://www.independent.co.uk/news/uk/politics/cost-of-living-inflation-andy-burnham-new-year-b3111000.html",
+            "https://www.gbnews.com/money/britons-facing-rising-food-prices-energy-bills",
+            "https://www.mirror.co.uk/news/politics/andy-burnham-bills-cost-living-38027220"
           ]
         }
       ]
